@@ -1,5 +1,6 @@
 
 const audio = document.getElementById("audio");
+const HEART = '<svg class="heart" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.5s-7.5-4.6-9.6-9.2C.9 7.9 3 4.5 6.4 4.5c2.1 0 3.6 1.2 4.4 2.6h2.4c.8-1.4 2.3-2.6 4.4-2.6 3.4 0 5.5 3.4 4 6.8-2.1 4.6-9.6 9.2-9.6 9.2z"/></svg>';
 /* ================= Music: every song, playlists, Up Next ================= */
 const STYLES = [
   ['Rock', /rock|punk|metal/],
@@ -160,7 +161,7 @@ function renderRows(soft) {
       <div class="r-main"><b>${esc(s.title)}${s.spare ? ' <em class="tag">extra take</em>' : ''}</b><span>${esc(s.singer)}</span></div>
       <span class="r-story" style="--c:${s.color}">${esc(s.story)}</span>
       <span class="r-genre">${esc(s.genre)}</span>
-      <button class="r-love${LOVED.has(s.key) ? ' on' : ''}" aria-label="${LOVED.has(s.key) ? 'Unlove' : 'Love'} ${esc(s.title)}">${LOVED.has(s.key) ? '♥' : '♡'}</button>
+      <button class="r-love${LOVED.has(s.key) ? ' on' : ''}" aria-label="${LOVED.has(s.key) ? 'Unlove' : 'Love'} ${esc(s.title)}">${HEART}</button>
       <span class="r-dur">${fmt(s.dur)}</span>
       <button class="r-more" aria-label="More for ${esc(s.title)}" aria-haspopup="menu">⋯</button>
     </div>`).join('') : `<p class="empty">${pl ? 'This playlist is empty. Use the ⋯ button on any song to add it here.' : V.coll === 'liked' ? 'Tap ♡ on any song to keep it here.' : 'No songs match. Try clearing the search or filters.'}</p>`;
@@ -171,7 +172,7 @@ function renderRows(soft) {
 function renderAll() { renderLib(); renderRows(); paintLove(); }
 function paintLove() {
   const k = Q.list[Q.pos], on = !!k && LOVED.has(k);
-  ['#barLove', '#npLove'].forEach(id => { const b = $(id); if (!b) return; b.textContent = on ? '♥' : '♡'; b.classList.toggle('on', on); b.disabled = !k; b.setAttribute('aria-pressed', on); b.setAttribute('aria-label', on ? 'Unlove this song' : 'Love this song'); });
+  ['#barLove', '#npLove'].forEach(id => { const b = $(id); if (!b) return; b.innerHTML = HEART; b.classList.toggle('on', on); b.disabled = !k; b.setAttribute('aria-pressed', on); b.setAttribute('aria-label', on ? 'Unlove this song' : 'Love this song'); });
 }
 function toggleLoveCurrent() {
   const k = Q.list[Q.pos]; if (!k) return;
