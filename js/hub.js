@@ -349,6 +349,8 @@ function paintToggles() {
   $('#shuf').classList.toggle('on', Q.shuffle); $('#shuf').setAttribute('aria-pressed', Q.shuffle);
   $('#rep').classList.toggle('on', Q.repeat !== 'off'); $('#rep').textContent = Q.repeat === 'one' ? '↻1' : '↻';
   $('#rep').setAttribute('aria-label', 'Repeat ' + Q.repeat);
+  const ns = $('#np [data-c=shuf]'), nr = $('#np [data-c=rep]');
+  if (ns) { ns.classList.toggle('on', Q.shuffle); nr.classList.toggle('on', Q.repeat !== 'off'); nr.textContent = Q.repeat === 'one' ? '↻1' : '↻'; }
 }
 
 /* ---------- player ---------- */
@@ -362,7 +364,7 @@ function start(autoplay, at) {
   document.body.classList.add('has-song');
   if ('mediaSession' in navigator && window.MediaMetadata) navigator.mediaSession.metadata = new MediaMetadata({ title: s.title, artist: s.singer, album: s.story, artwork: [{ src: new URL(s.thumb, location.href).href, sizes: '360x360', type: 'image/jpeg' }] });
   counted = {}; if (autoplay) { hit('plays'); hit('p-' + s.key); }
-  saveQ(); renderRows(true); renderSide(); markPlaying();
+  saveQ(); renderRows(true); renderSide(); markPlaying(); renderNP();
 }
 function markPlaying() { const cur = Q.list[Q.pos]; document.querySelectorAll('.row').forEach(r => r.classList.toggle('playing', r.dataset.k === cur)); }
 function next(auto) {
@@ -374,8 +376,8 @@ function next(auto) {
 }
 function prev() { if (audio.currentTime > 4 || Q.pos <= 0) { audio.currentTime = 0; return; } Q.pos--; start(true); }
 function restore() { paintToggles(); if (Q.pos >= 0 && Q.list[Q.pos]) start(false, Q.t || 0); }
-audio.addEventListener('play', () => { $('#pp').textContent = '⏸'; $('#pp').setAttribute('aria-label', 'Pause'); document.body.classList.add('is-playing'); });
-audio.addEventListener('pause', () => { $('#pp').textContent = '▶'; $('#pp').setAttribute('aria-label', 'Play'); document.body.classList.remove('is-playing'); saveQ(); });
+audio.addEventListener('play', () => { $('#pp').textContent = '⏸'; $('#pp').setAttribute('aria-label', 'Pause'); document.body.classList.add('is-playing'); npPP(); });
+audio.addEventListener('pause', () => { $('#pp').textContent = '▶'; $('#pp').setAttribute('aria-label', 'Play'); document.body.classList.remove('is-playing'); saveQ(); npPP(); });
 audio.addEventListener('loadedmetadata', () => { const s = BY[Q.list[Q.pos]]; if (s && !s.dur && isFinite(audio.duration)) { s.dur = Math.round(audio.duration); DUR[s.key] = s.dur; store.set('nqDur', DUR); } $('#tdur').textContent = fmt(audio.duration); });
 let lastSave = 0;
 audio.addEventListener('timeupdate', () => {
@@ -384,7 +386,7 @@ audio.addEventListener('timeupdate', () => {
   $('#tcur').textContent = fmt(t) || '0:00';
   if (d && t / d > .8 && !counted.f) { counted.f = 1; hit('f-' + Q.list[Q.pos]); }
   if (Date.now() - lastSave > 5000) { lastSave = Date.now(); saveQ(); }
-  syncLyrics(t);
+  syncLyrics(t); npTick(t, d);
 });
 audio.addEventListener('ended', () => next(true));
 let seeking = false;
@@ -419,7 +421,7 @@ function openPanel(p) {
 function closePanel() { document.body.classList.remove('side-open'); renderSide(); }
 $('#qBtn').onclick = () => (document.body.classList.contains('side-open') && V.panel === 'queue') ? closePanel() : openPanel('queue');
 $('#lyrBtn').onclick = () => (document.body.classList.contains('side-open') && V.panel === 'lyrics') ? closePanel() : openPanel('lyrics');
-$('#barArtBtn').onclick = () => openPanel('lyrics');
+$('#barArtBtn').onclick = () => openNP();
 $('#sideX').onclick = closePanel;
 document.querySelector('.side-tabs').addEventListener('click', e => { const b = e.target.closest('[data-p]'); if (b) { V.panel = b.dataset.p; renderSide(); } });
 function qItem(k, i, cls) {
@@ -479,6 +481,67 @@ function syncLyrics(t) {
   if (on && document.body.classList.contains('side-open')) {
     const body = $('#sideBody'); const top = on.offsetTop - body.clientHeight * .38;
     body.scrollTo({ top, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+  }
+}
+
+/* ---------- full-screen Now Playing ---------- */
+let npFollow = store.get('nqFollow', true), npShowLyr = store.get('nqShowLyr', true), npHold = 0, npLast = null;
+function openNP() {
+  if (Q.pos < 0) { toast('Pick a song first'); return; }
+  $('#np').hidden = false; document.body.classList.add('np-open'); renderNP(); $('#npX').focus();
+}
+function closeNP() { $('#np').hidden = true; document.body.classList.remove('np-open'); }
+$('#npX').onclick = closeNP;
+$('#fsBtn').onclick = () => $('#np').hidden ? openNP() : closeNP();
+document.addEventListener('keydown', e => { if (e.key === 'Escape' && !$('#np').hidden) closeNP(); });
+$('#np .np-ctl').onclick = e => { const b = e.target.closest('[data-c]'); if (!b) return; ({ shuf: () => setShuffle(!Q.shuffle), prev, pp: () => $('#pp').click(), next: () => next(false), rep: cycleRepeat })[b.dataset.c](); };
+$('#npSeek').addEventListener('input', e => { npSeeking = true; if (audio.duration) $('#npCur').textContent = fmt(e.target.value / 1000 * audio.duration); });
+$('#npSeek').addEventListener('change', e => { npSeeking = false; if (audio.duration) audio.currentTime = e.target.value / 1000 * audio.duration; });
+let npSeeking = false;
+function paintNPOpts() {
+  $('#npFollow').classList.toggle('on', npFollow); $('#npFollow').setAttribute('aria-pressed', npFollow);
+  $('#npLyrToggle').classList.toggle('on', npShowLyr); $('#npLyrToggle').setAttribute('aria-pressed', npShowLyr);
+  $('#np').classList.toggle('no-lyr', !npShowLyr);
+}
+$('#npFollow').onclick = () => { npFollow = !npFollow; store.set('nqFollow', npFollow); npHold = 0; paintNPOpts(); npLast = null; npTick(audio.currentTime, audio.duration); };
+$('#npLyrToggle').onclick = () => { npShowLyr = !npShowLyr; store.set('nqShowLyr', npShowLyr); paintNPOpts(); };
+$('#npQueue').onclick = () => { closeNP(); openPanel('queue'); };
+['wheel', 'touchmove', 'pointerdown'].forEach(ev => $('#npRight').addEventListener(ev, () => { npHold = Date.now() + 4000; }, { passive: true }));
+function npPP() { const b = $('#np .np-pp'); if (b) { b.textContent = audio.paused ? '▶' : '⏸'; b.setAttribute('aria-label', audio.paused ? 'Play' : 'Pause'); } }
+function renderNP() {
+  if ($('#np').hidden) return;
+  const s = BY[Q.list[Q.pos]]; if (!s) return;
+  $('#npArt').src = s.full; $('#npArt').onerror = () => { $('#npArt').onerror = null; $('#npArt').src = s.thumb; };
+  $('#npBg').style.backgroundImage = `url("${s.full}")`;
+  $('#npTitle').textContent = s.title; $('#npSub').textContent = `${s.singer} · ${s.story}`;
+  const lines = s.lines || [];
+  let last = '';
+  $('#npLyr').className = 'np-lyr' + (s.synced ? ' synced' : '');
+  $('#npLyr').innerHTML = (lines.length ? lines.map(x => {
+    if (x.tag) { last = x.tag; return ''; }
+    const words = String(x.l).split(/\s+/);
+    const wt = Array.isArray(x.w) && x.w.length === words.length ? x.w : null;
+    const inner = wt ? words.map((w, i) => `<span data-w="${wt[i]}">${esc(w)}</span>`).join(' ') : esc(x.l);
+    return `<p data-t="${x.t ?? ''}">${inner}</p>`;
+  }).join('') : '<p class="np-none">No lyrics for this one. Just listen.</p>') + (s.synced ? '' : (lines.length ? '<p class="np-note">This song\'s lyrics aren\'t timed yet, so they don\'t follow along.</p>' : ''));
+  $('#npLyr').querySelectorAll('p[data-t]').forEach(p => { if (p.dataset.t !== '') p.onclick = () => { audio.currentTime = +p.dataset.t; audio.play(); npHold = 0; }; });
+  $('#npRight').scrollTop = 0; npLast = null; paintNPOpts(); paintToggles(); npPP();
+  npTick(audio.currentTime || 0, audio.duration || 0);
+}
+function npTick(t, d) {
+  if ($('#np').hidden) return;
+  if (!npSeeking) $('#npSeek').value = d ? Math.round(t / d * 1000) : 0;
+  $('#npCur').textContent = fmt(t) || '0:00'; $('#npDur').textContent = fmt(d) || '0:00';
+  const box = $('#npLyr'); if (!box.classList.contains('synced')) return;
+  const ps = [...box.querySelectorAll('p[data-t]')].filter(p => p.dataset.t !== '');
+  let on = null;
+  for (let i = 0; i < ps.length; i++) { const st = +ps[i].dataset.t, nx = ps[i + 1] ? +ps[i + 1].dataset.t : 1e9; if (t >= st - .15 && t < nx) on = ps[i]; }
+  if (on) on.querySelectorAll('span[data-w]').forEach(w => w.classList.toggle('sung', t >= +w.dataset.w - .05));
+  if (on === npLast) return;
+  ps.forEach(p => { p.classList.toggle('on', p === on); p.classList.toggle('past', !!on && +p.dataset.t < +on.dataset.t); if (p !== on) p.querySelectorAll('.sung').forEach(w => w.classList.remove('sung')); });
+  npLast = on;
+  if (on && npFollow && Date.now() > npHold) {
+    const R = $('#npRight'); R.scrollTo({ top: on.offsetTop - R.clientHeight * .35, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
   }
 }
 

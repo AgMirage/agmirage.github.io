@@ -12,7 +12,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..800;1,9..144,300..700&family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/hub.css?v=6">
+<link rel="stylesheet" href="css/hub.css?v=7">
 </head>
 <body>
 <canvas id="sky" aria-hidden="true"></canvas>
@@ -83,7 +83,7 @@
 </footer>
 
 <div class="bar" id="bar">
-  <button class="bar-art" id="barArtBtn" aria-label="Show lyrics"><img id="barArt" alt=""></button>
+  <button class="bar-art" id="barArtBtn" aria-label="Open full screen player"><img id="barArt" alt=""></button>
   <div class="bar-meta"><b id="barTitle">Nothing playing</b><span id="barSub">Pick a song in Music</span></div>
   <div class="bar-ctl">
     <button id="shuf" class="tog" aria-label="Shuffle" aria-pressed="false" title="Shuffle">⤮</button>
@@ -95,14 +95,37 @@
   <div class="bar-seek"><span class="time" id="tcur">0:00</span><input type="range" id="seek" min="0" max="1000" value="0" aria-label="Seek"><span class="time" id="tdur">0:00</span></div>
   <div class="bar-right">
     <button id="lyrBtn" class="tog" aria-label="Lyrics" title="Lyrics">❝</button>
+    <button id="fsBtn" class="tog" aria-label="Full screen player" title="Full screen">⤢</button>
     <button id="qBtn" class="tog" aria-label="Up Next" title="Up Next">☰</button>
     <input type="range" id="vol" min="0" max="100" value="100" aria-label="Volume">
   </div>
+</div>
+<div class="np" id="np" hidden role="dialog" aria-label="Now playing">
+  <div class="np-bg" id="npBg"></div>
+  <button class="np-x" id="npX" aria-label="Close full screen">⌄</button>
+  <div class="np-left">
+    <img class="np-art" id="npArt" alt="">
+    <div class="np-meta"><b id="npTitle"></b><span id="npSub"></span></div>
+    <div class="np-seek"><span class="time" id="npCur">0:00</span><input type="range" id="npSeek" min="0" max="1000" value="0" aria-label="Seek"><span class="time" id="npDur">0:00</span></div>
+    <div class="np-ctl">
+      <button data-c="shuf" class="tog" aria-label="Shuffle">⤮</button>
+      <button data-c="prev" aria-label="Previous song">⏮</button>
+      <button data-c="pp" class="np-pp" aria-label="Play">▶</button>
+      <button data-c="next" aria-label="Next song">⏭</button>
+      <button data-c="rep" class="tog" aria-label="Repeat">↻</button>
+    </div>
+    <div class="np-opts">
+      <button id="npFollow" class="chip on" aria-pressed="true">Follow lyrics</button>
+      <button id="npLyrToggle" class="chip on" aria-pressed="true">Show lyrics</button>
+      <button id="npQueue" class="chip">Up Next</button>
+    </div>
+  </div>
+  <div class="np-right" id="npRight"><div class="np-lyr" id="npLyr"></div></div>
 </div>
 <div class="menu" id="menu" hidden role="menu"></div>
 <div class="modal" id="modal" hidden><form class="mbox" id="mform"><h3 id="mtitle">New playlist</h3><input id="minput" maxlength="60" required aria-label="Playlist name"><div class="mbtns"><button type="button" class="btn ghost" id="mcancel">Cancel</button><button class="btn solid" id="mok">Create</button></div></form></div>
 <audio id="audio" preload="metadata"></audio>
 
-<script src="js/hub.js?v=6"></script>
+<script src="js/hub.js?v=7"></script>
 </body>
 </html>
