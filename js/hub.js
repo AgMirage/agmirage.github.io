@@ -100,6 +100,8 @@ const STYLES = [
 const SOURCES = [
   { key: 'enc', story: 'Encore Academy', base: '/encore-academy/', files: ['data/site.json'], dur: 'data/dur-encore.json', color: '#e9a6ff' },
   { key: 'encx', story: 'Encore Academy', base: '/encore-academy/', files: ['data/spares.json'], dur: 'data/dur-encore.json', spare: true, color: '#e9a6ff' },
+  { key: 'v2', story: 'Encore V2: The Doomed Extra', base: '/encore-academy/', files: ['data/site.json'], only: 'v2', color: '#7fd8ff' },
+  { key: 'v2x', story: 'Encore V2: The Doomed Extra', base: '/encore-academy/', files: ['data/spares.json'], only: 'v2', spare: true, color: '#7fd8ff' },
   { key: 'ig', story: 'Idol Gate Academy', base: '/idol-gate-academy/', files: ['data/site.json'], color: '#ff8ad8' },
   { key: 'sf', story: 'Star Fusion (unreleased)', base: '', files: ['data/songs.json'], color: '#b9a3ff' },
 ];
@@ -107,6 +109,8 @@ const COLLS = [
   { id: 'all', name: 'All songs' },
   { id: 'enc', name: 'Encore Academy' },
   { id: 'encx', name: 'Encore extra takes' },
+  { id: 'v2', name: 'Encore V2: The Doomed Extra' },
+  { id: 'v2x', name: 'Encore V2 extra takes' },
   { id: 'ig', name: 'Idol Gate Academy' },
   { id: 'sf', name: 'Unreleased: Star Fusion' },
   { id: 'liked', name: 'Loved songs' },
@@ -135,6 +139,7 @@ async function loadLibrary() {
         const d = await fetch(src.base + f, { cache: 'no-cache' }).then(r => { if (!r.ok) throw 0; return r.json(); });
         (d.songs || []).forEach((s, i) => {
           if (s.after) return;
+          if (src.base === '/encore-academy/' && !!s.v2 !== (src.only === 'v2')) return; /* V2 songs get their own collection */
           const key = src.key === 'sf' ? s.id : `${src.key}-${s.id}`;
           let lines = s.lines;
           if (!lines && s.lyrics) lines = s.lyrics.split('\n').map(l => l.trim()).filter(Boolean).map(l => /^\[/.test(l) ? { tag: l.slice(1, l.indexOf(']')).split(' - ')[0] } : { l });
@@ -200,7 +205,7 @@ function fillSelects() {
 function visible() {
   const pl = curPL();
   let L = pl ? pl.songs.map(k => BY[k]) : V.coll === 'all' ? LIB.slice() : V.coll === 'liked' ? LIB.filter(s => LOVED.has(s.key)) : LIB.filter(s => s.coll === V.coll);
-  if (!V.takes && !pl && V.coll !== 'encx') L = L.filter(s => !s.spare);
+  if (!V.takes && !pl && V.coll !== 'encx' && V.coll !== 'v2x') L = L.filter(s => !s.spare);
   if (V.style) L = L.filter(s => s.styles.includes(V.style));
   if (V.singer) L = L.filter(s => nrm(s.singer).includes(nrm(V.singer)));
   if (V.q) {
