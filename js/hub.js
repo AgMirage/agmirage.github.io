@@ -193,6 +193,8 @@ $('#lib').addEventListener('click', e => {
   V.coll = b.dataset.c; if (V.coll.startsWith('pl:') || V.coll === 'liked') V.sort = 'default';
   $('#sort').value = V.sort; renderAll(); $('#rows').scrollTop = 0;
 });
+const ownKeys = () => { const pl = curPL(); return pl ? pl.songs.slice() : [...LOVED]; };
+const setOwnKeys = keys => { const pl = curPL(); if (pl) { pl.songs = keys; savePL(); } else { LOVED = new Set(keys); store.set('nqLoved', keys); } };
 const ownList = () => V.coll === 'liked' || V.coll.startsWith('pl:'); /* lists the listener orders themselves */
 const curPL = () => V.coll.startsWith('pl:') ? PL.find(p => 'pl:' + p.id === V.coll) : null;
 
@@ -305,6 +307,7 @@ function openMenu(btn, k) {
     <div class="msep">Add to playlist</div>
     ${PL.map(p => `<button data-a="pl" data-p="${p.id}">${esc(p.name)}${p.songs.includes(k) ? ' ✓' : ''}</button>`).join('')}
     <button data-a="newpl">+ New playlist</button>
+    ${ownList() && !V.q && !V.style && !V.singer ? `<div class="msep">Move in ${pl ? 'this playlist' : 'Loved songs'}</div><button data-a="top">Move to top</button><button data-a="pos">Move to position…</button><button data-a="bottom">Move to bottom</button>` : ''}
     ${pl ? '<div class="msep"></div><button data-a="rm">Remove from this playlist</button>' : ''}`;
   m.hidden = false;
   const r = btn.getBoundingClientRect(), mw = m.offsetWidth, mh = m.offsetHeight;
@@ -317,6 +320,12 @@ function openMenu(btn, k) {
     if (a === 'later') { appendQ(k); toast(`Added "${s.title}" to Up Next`); }
     if (a === 'pl') { const p = PL.find(x => x.id === b.dataset.p); if (!p.songs.includes(k)) { p.songs.push(k); (p.added = p.added || {})[k] = Date.now(); savePL(); renderLib(); toast(`Added to ${p.name}`); } }
     if (a === 'newpl') askName('New playlist', '', 'Create', name => { PL.push({ id: Date.now().toString(36), name, songs: [k] }); savePL(); renderLib(); toast(`Made ${name}`); });
+    if (a === 'top' || a === 'bottom' || a === 'pos') {
+      const keys = ownKeys(), from = keys.indexOf(k);
+      const go = to => { to = Math.max(0, Math.min(keys.length - 1, to)); keys.splice(from, 1); keys.splice(to, 0, k); setOwnKeys(keys); V.sort = 'default'; $('#sort').value = 'default'; renderRows(); toast(`Moved to #${to + 1}`); };
+      if (a === 'top') go(0); else if (a === 'bottom') go(keys.length - 1);
+      else askName(`Move "${s.title}" to position (1 to ${keys.length})`, String(from + 1), 'Move', n => { const v = parseInt(n, 10); if (v > 0) go(v - 1); });
+    }
     if (a === 'rm') { pl.songs = pl.songs.filter(x => x !== k); savePL(); renderAll(); }
   };
   m.querySelector('button').focus();
@@ -610,14 +619,21 @@ function sortable(box, sel, onDrop) {
     g.onpointerdown = e => {
       e.preventDefault();
       const item = g.closest(sel), items = [...box.querySelectorAll(sel)], from = items.indexOf(item);
-      const h = item.offsetHeight; let to = from; const y0 = e.clientY;
+      const h = item.offsetHeight; let to = from; const y0 = e.clientY, s0 = box.scrollTop; let py = e.clientY, raf = 0;
       item.classList.add('dragging'); g.setPointerCapture(e.pointerId);
-      g.onpointermove = ev => {
-        const dy = ev.clientY - y0; item.style.transform = `translateY(${dy}px)`;
+      /* near the top or bottom edge the list scrolls by itself, faster the closer you get */
+      const edge = () => { const r = box.getBoundingClientRect(), z = 70; let v = 0;
+        if (py < r.top + z) v = -Math.ceil((r.top + z - py) / 4); else if (py > r.bottom - z) v = Math.ceil((py - r.bottom + z) / 4);
+        if (v) { const b4 = box.scrollTop; box.scrollTop += v; if (box.scrollTop !== b4) move(); } raf = requestAnimationFrame(edge); };
+      raf = requestAnimationFrame(edge);
+      const move = () => {
+        const dy = py - y0 + (box.scrollTop - s0); item.style.transform = `translateY(${dy}px)`;
         to = Math.max(0, Math.min(items.length - 1, from + Math.round(dy / h)));
         items.forEach((it, i) => { if (it === item) return; let s = 0; if (from < to && i > from && i <= to) s = -h; if (from > to && i < from && i >= to) s = h; it.style.transform = s ? `translateY(${s}px)` : ''; });
       };
+      g.onpointermove = ev => { py = ev.clientY; move(); };
       g.onpointerup = g.onpointercancel = () => {
+        cancelAnimationFrame(raf);
         g.onpointermove = g.onpointerup = g.onpointercancel = null;
         items.forEach(it => { it.style.transform = ''; }); item.classList.remove('dragging');
         if (to !== from) onDrop(from, to);
