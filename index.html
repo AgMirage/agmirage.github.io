@@ -12,7 +12,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..800;1,9..144,300..700&family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/hub.css?v=7">
+<link rel="stylesheet" href="css/hub.css?v=8">
 </head>
 <body>
 <canvas id="sky" aria-hidden="true"></canvas>
@@ -117,15 +117,16 @@
     <div class="np-opts">
       <button id="npFollow" class="chip on" aria-pressed="true">Follow lyrics</button>
       <button id="npLyrToggle" class="chip on" aria-pressed="true">Show lyrics</button>
-      <button id="npQueue" class="chip">Up Next</button>
+      <button id="npQueue" class="chip" aria-pressed="false">Up Next</button>
     </div>
   </div>
   <div class="np-right" id="npRight"><div class="np-lyr" id="npLyr"></div></div>
+  <aside class="np-q" id="npQ" aria-label="Up Next"><div class="np-qh"><b>Up Next</b><button class="np-qx" id="npQX" aria-label="Close Up Next">✕</button></div><div class="np-qbody side-body" id="npQBody"></div></aside>
 </div>
 <div class="menu" id="menu" hidden role="menu"></div>
 <div class="modal" id="modal" hidden><form class="mbox" id="mform"><h3 id="mtitle">New playlist</h3><input id="minput" maxlength="60" required aria-label="Playlist name"><div class="mbtns"><button type="button" class="btn ghost" id="mcancel">Cancel</button><button class="btn solid" id="mok">Create</button></div></form></div>
 <audio id="audio" preload="metadata"></audio>
 
-<script src="js/hub.js?v=7"></script>
+<script src="js/hub.js?v=8"></script>
 </body>
 </html>

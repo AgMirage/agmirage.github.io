@@ -428,32 +428,44 @@ function qItem(k, i, cls) {
   const s = BY[k];
   return `<div class="qi ${cls}" data-i="${i}">${cls === 'up' ? '<span class="grip" aria-hidden="true">⠿</span>' : ''}<img src="${esc(s.thumb)}" alt="" onerror="this.onerror=null;this.src='${esc(s.full)}'"><div><b>${esc(s.title)}</b><span>${esc(s.singer)}</span></div>${cls === 'up' ? `<button class="qx" aria-label="Remove ${esc(s.title)} from Up Next">✕</button>` : ''}</div>`;
 }
+function fillQueue(body) {
+  const cur = Q.list[Q.pos], up = Q.list.slice(Q.pos + 1);
+  body.innerHTML = !cur ? '<p class="empty">Nothing playing yet. Pick any song and the rest of that list lines up here.</p>' : `
+    <h4>Now playing</h4>${qItem(cur, Q.pos, 'now')}
+    <div class="qh"><h4>Up next <small>${up.length} song${up.length === 1 ? '' : 's'}${Q.shuffle ? ', shuffled' : ''}</small></h4>
+      <span>${Q.shuffle ? '<button class="lnk q-reshuf">Shuffle again</button>' : ''}${up.length ? '<button class="lnk q-clear">Clear</button>' : ''}</span></div>
+    <div class="qlist">${up.map((k, j) => qItem(k, Q.pos + 1 + j, 'up')).join('') || '<p class="empty">Up Next is empty. Use ⋯ on a song to add one.</p>'}</div>
+    <p class="qhint">Drag ⠿ to change the order. Tap a song to jump to it.</p>`;
+  if (!cur) return;
+  const rs = body.querySelector('.q-reshuf'), qc = body.querySelector('.q-clear');
+  if (rs) rs.onclick = () => { Q.list = Q.list.slice(0, Q.pos + 1).concat(smartShuffle(Q.list.slice(Q.pos + 1), cur)); saveQ(); renderSide(); };
+  if (qc) qc.onclick = () => { Q.list = Q.list.slice(0, Q.pos + 1); saveQ(); renderSide(); };
+  const ql = body.querySelector('.qlist');
+  ql.onclick = e => {
+    const it = e.target.closest('.qi'); if (!it) return;
+    const i = +it.dataset.i;
+    if (e.target.closest('.qx')) { Q.list.splice(i, 1); saveQ(); renderSide(); return; }
+    if (e.target.closest('.grip')) return;
+    Q.pos = i; start(true);
+  };
+  sortable(ql, '.qi', (from, to) => { const a = Q.list, o = Q.pos + 1; a.splice(o + to, 0, a.splice(o + from, 1)[0]); saveQ(); renderSide(); });
+}
+let npQOpen = false;
+function renderNPQ() {
+  const np = $('#np'); if (!np) return;
+  np.classList.toggle('q-open', npQOpen);
+  $('#npQueue').classList.toggle('on', npQOpen); $('#npQueue').setAttribute('aria-pressed', npQOpen);
+  if (npQOpen && !np.hidden) fillQueue($('#npQBody'));
+}
 function renderSide() {
+  renderNPQ();
   const open = document.body.classList.contains('side-open');
   $('#qBtn').classList.toggle('on', open && V.panel === 'queue');
   $('#lyrBtn').classList.toggle('on', open && V.panel === 'lyrics');
   document.querySelectorAll('.side-tabs [data-p]').forEach(b => { b.classList.toggle('on', b.dataset.p === V.panel); b.setAttribute('aria-selected', b.dataset.p === V.panel); });
   const body = $('#sideBody');
   if (V.panel === 'queue') {
-    const cur = Q.list[Q.pos], up = Q.list.slice(Q.pos + 1);
-    body.innerHTML = !cur ? '<p class="empty">Nothing playing yet. Pick any song and the rest of that list lines up here.</p>' : `
-      <h4>Now playing</h4>${qItem(cur, Q.pos, 'now')}
-      <div class="qh"><h4>Up next <small>${up.length} song${up.length === 1 ? '' : 's'}${Q.shuffle ? ', shuffled' : ''}</small></h4>
-        <span>${Q.shuffle ? '<button class="lnk" id="reshuf">Shuffle again</button>' : ''}${up.length ? '<button class="lnk" id="qclear">Clear</button>' : ''}</span></div>
-      <div class="qlist" id="qlist">${up.map((k, j) => qItem(k, Q.pos + 1 + j, 'up')).join('') || '<p class="empty">Up Next is empty. Use ⋯ on a song to add one.</p>'}</div>
-      <p class="qhint">Drag ⠿ to change the order. Tap a song to jump to it.</p>`;
-    if (!cur) return;
-    $('#reshuf') && ($('#reshuf').onclick = () => { Q.list = Q.list.slice(0, Q.pos + 1).concat(smartShuffle(Q.list.slice(Q.pos + 1), cur)); saveQ(); renderSide(); });
-    $('#qclear') && ($('#qclear').onclick = () => { Q.list = Q.list.slice(0, Q.pos + 1); saveQ(); renderSide(); });
-    const ql = $('#qlist');
-    ql.onclick = e => {
-      const it = e.target.closest('.qi'); if (!it) return;
-      const i = +it.dataset.i;
-      if (e.target.closest('.qx')) { Q.list.splice(i, 1); saveQ(); renderSide(); return; }
-      if (e.target.closest('.grip')) return;
-      Q.pos = i; start(true);
-    };
-    sortable(ql, '.qi', (from, to) => { const a = Q.list, o = Q.pos + 1; a.splice(o + to, 0, a.splice(o + from, 1)[0]); saveQ(); renderSide(); });
+    fillQueue(body);
   } else {
     const s = BY[Q.list[Q.pos]];
     if (!s) { body.innerHTML = '<p class="empty">Play a song to see its lyrics.</p>'; return; }
@@ -505,7 +517,8 @@ function paintNPOpts() {
 }
 $('#npFollow').onclick = () => { npFollow = !npFollow; store.set('nqFollow', npFollow); npHold = 0; paintNPOpts(); npLast = null; npTick(audio.currentTime, audio.duration); };
 $('#npLyrToggle').onclick = () => { npShowLyr = !npShowLyr; store.set('nqShowLyr', npShowLyr); paintNPOpts(); };
-$('#npQueue').onclick = () => { closeNP(); openPanel('queue'); };
+$('#npQueue').onclick = () => { npQOpen = !npQOpen; renderNPQ(); };
+$('#npQX').onclick = () => { npQOpen = false; renderNPQ(); };
 ['wheel', 'touchmove', 'pointerdown'].forEach(ev => $('#npRight').addEventListener(ev, () => { npHold = Date.now() + 4000; }, { passive: true }));
 function npPP() { const b = $('#np .np-pp'); if (b) { b.textContent = audio.paused ? '▶' : '⏸'; b.setAttribute('aria-label', audio.paused ? 'Play' : 'Pause'); } }
 function renderNP() {
@@ -527,6 +540,7 @@ function renderNP() {
   $('#npLyr').querySelectorAll('p[data-t]').forEach(p => { if (p.dataset.t !== '') p.onclick = () => { audio.currentTime = +p.dataset.t; audio.play(); npHold = 0; }; });
   $('#npRight').scrollTop = 0; npLast = null; paintNPOpts(); paintToggles(); npPP();
   npTick(audio.currentTime || 0, audio.duration || 0);
+  renderNPQ();
 }
 function npTick(t, d) {
   if ($('#np').hidden) return;
