@@ -34,7 +34,7 @@ function esc(x){return String(x||'').replace(/[&<>"]/g,function(c){return {'&':'
 ['visitors','visits','plays'].forEach(function(k){get(k).then(function(v){document.getElementById(k).textContent=v;});});
 (async function(){
   var d=await (await fetch('data/stories.json',{cache:'no-store'})).json(), rows=[];
-  for (var se of d.series) for (var s of se.stories) if(!s.soon) rows.push([s.title,await get('play-'+s.id),await get('site-'+s.id)]);
+  for (var se of d.series) for (var s of se.stories) if(!s.soon||s.site) rows.push([s.title,s.soon?'-':await get('play-'+s.id),await get('site-'+s.id)]);
   document.getElementById('st').innerHTML=rows.map(function(r){return '<tr><td>'+esc(r[0])+'</td><td class="r">'+r[1]+'</td><td class="r">'+r[2]+'</td></tr>';}).join('');
   var S=(await (await fetch('data/songs.json',{cache:'no-store'})).json()).songs, out=[];
   for (var x of S) out.push([x.title,await get('p-'+x.id),await get('f-'+x.id)]);
