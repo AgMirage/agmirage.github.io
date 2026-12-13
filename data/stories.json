@@ -71,17 +71,19 @@
     {
      "id": "encore-v2",
      "title": "I Became the Doomed Extra at Encore Academy",
-     "soon": true,
      "cover": "img/encore-v2.jpg",
      "hook": "You woke up inside your favorite game as the extra who dies on day 14.",
      "line": "You know the whole plot. Nobody else does. Rewrite it before the fire.",
      "facts": [
+      "PG-13",
+      "♀37 ♂11",
       "Transmigration",
       "Death flags",
       "Hidden system window"
      ],
      "site": "https://agmirage.github.io/encore-academy/v2/",
-     "siteLabel": "Visit the V2 site"
+     "siteLabel": "Visit the V2 site",
+     "play": "https://ooc.ai/story/6b1dd5bcb4d846b30c0e9093"
     }
    ]
   },
