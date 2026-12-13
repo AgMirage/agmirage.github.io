@@ -52,7 +52,7 @@ async function stories() {
           <p class="hook">${esc(s.hook)}</p>
           <p class="line">${esc(s.line)}</p>
           <ul class="facts">${s.facts.filter(f => f !== '18+').map(f => `<li>${esc(f)}</li>`).join('')}</ul>
-          ${s.soon ? '<p class="soon-note">In the works now. It will show up here the day it goes live.</p>' : `
+          ${s.soon ? `<p class="soon-note">In the works now. It will show up here the day it goes live.</p>${s.site ? `<div class="acts" style="margin-top:12px"><a class="btn ghost" href="${esc(s.site)}" target="_blank" rel="noopener" data-hit="site-${s.id}">${esc(s.siteLabel)}</a></div>` : ''}` : `
           <div class="acts">
             <a class="btn solid" href="${esc(s.play)}" target="_blank" rel="noopener" data-hit="play-${s.id}">Play on OOC</a>
             ${s.site ? `<a class="btn ghost" href="${esc(s.site)}" target="_blank" rel="noopener" data-hit="site-${s.id}">${esc(s.siteLabel || 'Visit the site')}</a>` : ''}
