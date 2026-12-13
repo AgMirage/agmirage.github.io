@@ -24,7 +24,7 @@ const SOURCES = [
   { key: 'sf', story: 'Star Fusion (unreleased)', base: '', files: ['data/songs.json'], color: '#b9a3ff' },
 ];
 /* Best songs first: the same "Begin here" picks as the Encore sites, so a new listener doesn't start on a weak track. */
-const STARTER = ['enc-come-and-take-it', 'sf-still-yours', 'enc-not-mine', 'encx-spare-let-your-ego-breathe', 'v2-v2-spoilers', 'enc-fight-me', 'v2-v2-day-fourteen', 'enc-noon', 'v2-v2-not-her', 'v2-v2-hold-the-door', 'enc-day-off', 'enc-send', 'enc-let-you-win', 'enc-born-for-the-crown', 'enc-rematch'];
+const STARTER = ['enc-come-and-take-it', 'sf-still-yours', 'enc-noon', 'enc-not-mine', 'enc-send', 'encx-spare-let-your-ego-breathe', 'enc-fight-me', 'v2-v2-day-fourteen', 'v2-v2-not-her', 'v2-v2-spoilers', 'v2-v2-hold-the-door', 'enc-day-off', 'enc-let-you-win', 'enc-born-for-the-crown', 'enc-rematch'];
 const COLLS = [
   { id: 'start', name: 'Start here' },
   { id: 'all', name: 'All songs' },
