@@ -23,7 +23,10 @@ const SOURCES = [
   { key: 'ig', story: 'Idol Gate Academy', base: '/idol-gate-academy/', files: ['data/site.json'], color: '#ff8ad8' },
   { key: 'sf', story: 'Star Fusion (unreleased)', base: '', files: ['data/songs.json'], color: '#b9a3ff' },
 ];
+/* Best songs first: the same "Begin here" picks as the Encore sites, so a new listener doesn't start on a weak track. */
+const STARTER = ['enc-come-and-take-it', 'v2-v2-hold-the-door', 'enc-not-mine', 'encx-spare-let-your-ego-breathe', 'v2-v2-spoilers', 'enc-fight-me', 'v2-v2-day-fourteen', 'enc-noon', 'v2-v2-not-her', 'enc-day-off', 'enc-send', 'enc-let-you-win', 'enc-born-for-the-crown', 'enc-rematch', 'enc-thin-ice', 'sf-still-yours'];
 const COLLS = [
+  { id: 'start', name: 'Start here' },
   { id: 'all', name: 'All songs' },
   { id: 'enc', name: 'Encore Academy' },
   { id: 'encx', name: 'Encore extra takes' },
@@ -41,7 +44,7 @@ let LIB = [], BY = {};
 let PL = store.get('nqPlaylists', []);
 let LOVED = new Set(store.get('nqLoved', []));
 let DUR = store.get('nqDur', {});
-const V = { coll: 'all', q: '', sort: 'default', style: '', singer: '', takes: true, panel: 'queue' };
+const V = { coll: 'start', q: '', sort: 'default', style: '', singer: '', takes: true, panel: 'queue' };
 let Q = store.get('nqQueue', { list: [], base: [], pos: -1, shuffle: false, repeat: 'off', t: 0 });
 const savePL = () => store.set('nqPlaylists', PL);
 const saveQ = () => store.set('nqQueue', { ...Q, t: audio.currentTime || 0 });
@@ -63,7 +66,7 @@ async function loadLibrary() {
           if (!lines && s.lyrics) lines = s.lyrics.split('\n').map(l => l.trim()).filter(Boolean).map(l => /^\[/.test(l) ? { tag: l.slice(1, l.indexOf(']')).split(' - ')[0] } : { l });
           out.push({
             key, id: s.id, title: s.title, singer: s.singer || '', genre: s.genre || '', styles: styleOf(s.genre),
-            coll: src.key, story: src.story, color: src.color, spare: !!src.spare, order: si * 1000 + i,
+            coll: src.key, story: src.story, color: src.color, spare: !!src.spare, order: STARTER.includes(key) ? -1000 + STARTER.indexOf(key) : si * 1000 + i,
             audio: src.base + 'audio/' + s.id + '.mp3',
             thumb: src.key === 'sf' ? (s.set === 'Star Fusion rework' ? 'img/sf-th-1.jpg' : 'img/sf-th-2.jpg') : `${src.base}img/th/${s.art}.jpg`,
             full: src.key === 'sf' ? 'img/star-fusion.jpg' : `${src.base}img/${s.art}.jpg`,
@@ -97,7 +100,7 @@ async function probeDurations() {
 
 /* ---------- library sidebar ---------- */
 function renderLib() {
-  const count = id => id === 'all' ? LIB.length : id === 'liked' ? LOVED.size : LIB.filter(s => s.coll === id).length;
+  const count = id => id === 'start' ? STARTER.filter(k => BY[k]).length : id === 'all' ? LIB.length : id === 'liked' ? LOVED.size : LIB.filter(s => s.coll === id).length;
   $('#lib').innerHTML = `
     <h3>Library</h3>
     ${COLLS.filter(c => c.id === 'all' || c.id === 'liked' || count(c.id)).map(c => `<button class="lb${V.coll === c.id ? ' on' : ''}" data-c="${c.id}">${esc(c.name)}<span>${count(c.id)}</span></button>`).join('')}
@@ -125,7 +128,7 @@ function fillSelects() {
 }
 function visible() {
   const pl = curPL();
-  let L = pl ? pl.songs.map(k => BY[k]) : V.coll === 'all' ? LIB.slice() : V.coll === 'liked' ? [...LOVED].map(k => BY[k]).filter(Boolean) : LIB.filter(s => s.coll === V.coll);
+  let L = pl ? pl.songs.map(k => BY[k]) : V.coll === 'start' ? STARTER.map(k => BY[k]).filter(Boolean) : V.coll === 'all' ? LIB.slice() : V.coll === 'liked' ? [...LOVED].map(k => BY[k]).filter(Boolean) : LIB.filter(s => s.coll === V.coll);
   if (!V.takes && !pl && V.coll !== 'encx' && V.coll !== 'v2x') L = L.filter(s => !s.spare);
   if (V.style) L = L.filter(s => s.styles.includes(V.style));
   if (V.singer) L = L.filter(s => nrm(s.singer).includes(nrm(V.singer)));
