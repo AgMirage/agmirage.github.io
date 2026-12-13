@@ -20,6 +20,8 @@ p{font-size:13px;opacity:.55;margin-top:24px}
 <div class="c"><div class="n" id="visits">…</div><div class="l">visits</div></div>
 <div class="c"><div class="n" id="plays">…</div><div class="l">song plays</div></div>
 </div>
+<h2>Where visits came from</h2>
+<p id="from" style="opacity:.85">Counting started Dec 13. Loading...</p>
 <h2>Clicks on each story</h2>
 <table><thead><tr><th>Story</th><th class="r">Play on OOC</th><th class="r">Story site</th></tr></thead><tbody id="st"></tbody></table>
 <h2>Songs played on the hub</h2>
@@ -41,6 +43,9 @@ function get(k){return new Promise(function(res){Q.push({k:k,res:res});pump();})
 function esc(x){return String(x||'').replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
 ['visitors','visits','plays'].forEach(function(k){get(k).then(function(v){document.getElementById(k).textContent=v;});});
 (async function(){
+  var F=[['ooc','OOC'],['discord','Discord'],['search','Search'],['other','Other sites'],['direct','No link info (typed, app, or hidden)']],fo=[];
+  for (var f of F) fo.push(f[1]+': <b>'+(await get('from-'+f[0]))+'</b>');
+  document.getElementById('from').innerHTML=fo.join(' &nbsp;·&nbsp; ')+'<br><span style="font-size:12px;opacity:.7">Counting started Dec 13, 2026. Earlier visits aren\'t in here.</span>';
   var d=await (await fetch('data/stories.json',{cache:'no-store'})).json(), rows=[];
   var st=document.getElementById('st'), sg=document.getElementById('sg'), pr=document.getElementById('prog');
   function drawSt(){st.innerHTML=rows.map(function(r){return '<tr><td>'+esc(r[0])+'</td><td class="r">'+r[1]+'</td><td class="r">'+r[2]+'</td></tr>';}).join('');}

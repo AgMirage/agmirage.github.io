@@ -76,6 +76,9 @@ async function stories() {
 (function count() {
   if (OWNER || !LIVE) return;
   hit('visits');
+  /* where the visit came from (only what the browser tells us) */
+  try { const r = document.referrer || ''; const h = r ? new URL(r).hostname : '';
+    if (!h.endsWith('agmirage.github.io')) hit('from-' + (!h ? 'direct' : /ooc\.ai$/.test(h) ? 'ooc' : /discord/.test(h) ? 'discord' : /google|bing|duckduckgo/.test(h) ? 'search' : 'other')); } catch (e) {}
   try { if (!localStorage.getItem('hubSeen')) { localStorage.setItem('hubSeen', '1'); hit('visitors'); } } catch (e) {}
 })();
 
