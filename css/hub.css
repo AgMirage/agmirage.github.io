@@ -405,3 +405,13 @@ body.np-open .bar{display:none}
   .np.q-open .np-right{display:none}
   .np.q-open .np-art{width:min(30vw,120px)}
 }
+
+/* love button in player bar + full screen */
+.bar-meta{flex-direction:row;align-items:center;gap:4px}
+.bm-txt{display:flex;flex-direction:column;min-width:0;flex:1}
+.bar .love-btn{flex:none;width:34px;height:34px;font-size:19px;color:var(--mist)}
+.love-btn.on{color:#ff7ab8!important}
+.love-btn:disabled{opacity:.35;cursor:default}
+.bar .love-btn:not(:disabled):hover{background:rgba(255,255,255,.1)}
+.np-love{background:rgba(255,255,255,.1);border:0;color:#fff;font-size:22px;width:44px;height:44px;border-radius:50%;cursor:pointer;display:block;margin:8px auto 0}
+.np-love:hover{background:rgba(255,255,255,.18)}

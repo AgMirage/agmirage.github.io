@@ -168,7 +168,17 @@ function renderRows(soft) {
   lastRows = html; $('#rows').innerHTML = html;
   if (drag) sortable($('#rows'), '.row', (from, to) => { const a = pl.songs; a.splice(to, 0, a.splice(from, 1)[0]); savePL(); renderRows(); });
 }
-function renderAll() { renderLib(); renderRows(); }
+function renderAll() { renderLib(); renderRows(); paintLove(); }
+function paintLove() {
+  const k = Q.list[Q.pos], on = !!k && LOVED.has(k);
+  ['#barLove', '#npLove'].forEach(id => { const b = $(id); if (!b) return; b.textContent = on ? '♥' : '♡'; b.classList.toggle('on', on); b.disabled = !k; b.setAttribute('aria-pressed', on); b.setAttribute('aria-label', on ? 'Unlove this song' : 'Love this song'); });
+}
+function toggleLoveCurrent() {
+  const k = Q.list[Q.pos]; if (!k) return;
+  const was = LOVED.has(k); was ? LOVED.delete(k) : LOVED.add(k); store.set('nqLoved', [...LOVED]); renderAll();
+  toast(was ? 'Removed from Loved songs' : 'Added to Loved songs');
+}
+$('#barLove').onclick = toggleLoveCurrent; $('#npLove').onclick = toggleLoveCurrent;
 $('#q').addEventListener('input', e => { V.q = e.target.value; renderRows(); });
 $('#sort').onchange = e => { V.sort = e.target.value; renderRows(); };
 $('#style').onchange = e => { V.style = e.target.value; renderRows(); };
@@ -282,7 +292,7 @@ function start(autoplay, at) {
   document.body.classList.add('has-song');
   if ('mediaSession' in navigator && window.MediaMetadata) navigator.mediaSession.metadata = new MediaMetadata({ title: s.title, artist: s.singer, album: s.story, artwork: [{ src: new URL(s.thumb, location.href).href, sizes: '360x360', type: 'image/jpeg' }] });
   counted = {}; if (autoplay) { hit('plays'); hit('p-' + s.key); }
-  saveQ(); renderRows(true); renderSide(); markPlaying(); renderNP();
+  saveQ(); paintToggles(); renderRows(true); renderSide(); markPlaying(); renderNP(); paintLove();
 }
 function markPlaying() { const cur = Q.list[Q.pos]; document.querySelectorAll('.row').forEach(r => r.classList.toggle('playing', r.dataset.k === cur)); }
 function next(auto) {
