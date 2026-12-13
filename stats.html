@@ -24,24 +24,33 @@ p{font-size:13px;opacity:.55;margin-top:24px}
 <table><thead><tr><th>Story</th><th class="r">Play on OOC</th><th class="r">Story site</th></tr></thead><tbody id="st"></tbody></table>
 <h2>Songs played on the hub</h2>
 <table><thead><tr><th>Song</th><th class="r">Started</th><th class="r">Listened to the end</th></tr></thead><tbody id="sg"></tbody></table>
+<p id="prog" style="opacity:.7">Checking songs...</p>
 <p>This browser is now marked as yours, so your own visits and clicks don't count.</p>
 </div>
 <script>
 try{localStorage.setItem('hubOwner','1');}catch(e){}
 var B='https://abacus.jasoncameron.dev/get/agmirage-hub/';
-function get(k){return fetch(B+k).then(function(r){return r.ok?r.json():{value:0};}).then(function(j){return (j&&j.value)||0;}).catch(function(){return 0;});}
+/* The counter service allows ~30 requests per few seconds, so ask slowly and retry when it says "too many". */
+var Q=[],busy=false;
+function pump(){if(busy||!Q.length)return;busy=true;var it=Q.shift();
+  fetch(B+it.k).then(function(r){
+    if(r.status===429){Q.unshift(it);setTimeout(function(){busy=false;pump();},3000);return;}
+    return (r.ok?r.json():{value:0}).then(function(j){it.res((j&&j.value)||0);setTimeout(function(){busy=false;pump();},380);});
+  }).catch(function(){it.res(0);setTimeout(function(){busy=false;pump();},380);});}
+function get(k){return new Promise(function(res){Q.push({k:k,res:res});pump();});}
 function esc(x){return String(x||'').replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
 ['visitors','visits','plays'].forEach(function(k){get(k).then(function(v){document.getElementById(k).textContent=v;});});
 (async function(){
   var d=await (await fetch('data/stories.json',{cache:'no-store'})).json(), rows=[];
-  for (var se of d.series) for (var s of se.stories) if(!s.soon||s.site) rows.push([s.title,s.soon?'-':await get('play-'+s.id),await get('site-'+s.id)]);
-  document.getElementById('st').innerHTML=rows.map(function(r){return '<tr><td>'+esc(r[0])+'</td><td class="r">'+r[1]+'</td><td class="r">'+r[2]+'</td></tr>';}).join('');
-  var SRC=[['enc','/encore-academy/data/site.json','Encore'],['encx','/encore-academy/data/spares.json','Encore take'],['ig','/idol-gate-academy/data/site.json','Idol Gate'],['sf','data/songs.json','Star Fusion']], S=[];
-  for (var src of SRC){ try{ var dd=await (await fetch(src[1],{cache:'no-store'})).json(); (dd.songs||[]).forEach(function(x){ if(!x.after) S.push({k:src[0]==='sf'?x.id:src[0]+'-'+x.id,t:x.title,st:src[2]}); }); }catch(e){} }
-  var out=[]; var i=0;
-  async function w(){ while(i<S.length){ var x=S[i++]; out.push([x.t+' ('+x.st+')',await get('p-'+x.k),await get('f-'+x.k)]); } }
-  await Promise.all([w(),w(),w(),w()]);
-  out.sort(function(a,b){return b[1]-a[1]||b[2]-a[2];}); out=out.filter(function(r){return r[1]>0;});
-  document.getElementById('sg').innerHTML=out.map(function(r){return '<tr><td>'+esc(r[0])+'</td><td class="r">'+r[1]+'</td><td class="r">'+r[2]+'</td></tr>';}).join('');
+  var st=document.getElementById('st'), sg=document.getElementById('sg'), pr=document.getElementById('prog');
+  function drawSt(){st.innerHTML=rows.map(function(r){return '<tr><td>'+esc(r[0])+'</td><td class="r">'+r[1]+'</td><td class="r">'+r[2]+'</td></tr>';}).join('');}
+  for (var se of d.series) for (var s of se.stories){ rows.push([s.title,s.soon?'-':await get('play-'+s.id),await get('site-'+s.id)]); drawSt(); }
+  var SRC=[['enc','/encore-academy/data/site.json','Encore',false],['encx','/encore-academy/data/spares.json','Encore take',false],['v2','/encore-academy/data/site.json','Encore V2',true],['v2x','/encore-academy/data/spares.json','Encore V2 take',true],['ig','/idol-gate-academy/data/site.json','Idol Gate',null],['sf','data/songs.json','Star Fusion',null]], S=[];
+  for (var src of SRC){ try{ var dd=await (await fetch(src[1],{cache:'no-store'})).json(); (dd.songs||[]).forEach(function(x){ if(x.after) return; if(src[3]!==null && !!x.v2!==src[3]) return; S.push({k:src[0]==='sf'?x.id:src[0]+'-'+x.id,t:x.title,st:src[2]}); }); }catch(e){} }
+  var out=[];
+  function drawSg(){var o=out.slice().sort(function(a,b){return b[1]-a[1]||b[2]-a[2];});sg.innerHTML=o.map(function(r){return '<tr><td>'+esc(r[0])+'</td><td class="r">'+r[1]+'</td><td class="r">'+r[2]+'</td></tr>';}).join('');}
+  for (var i=0;i<S.length;i++){ var x=S[i]; pr.textContent='Checking songs: '+(i+1)+' of '+S.length+'...';
+    var p=await get('p-'+x.k); if(p>0){ var f=await get('f-'+x.k); out.push([x.t+' ('+x.st+')',p,f]); drawSg(); } }
+  pr.textContent=out.length?'All '+S.length+' songs checked.':'All '+S.length+' songs checked. No plays yet.';
 })();
 </script></body></html>
