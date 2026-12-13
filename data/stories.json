@@ -1,0 +1,84 @@
+{
+ "series": [
+  {
+   "id": "class-zero",
+   "name": "Class Zero",
+   "color": "#5fd4e0",
+   "glow": "#2b6fd6",
+   "stories": [
+    {
+     "id": "misfits",
+     "title": "Class Zero: Misfits of Kestrel Academy",
+     "cover": "img/misfits.jpg",
+     "hook": "Every school has a useless class. Kestrel's is called Class Zero, and you're its newest member.",
+     "line": "The academy's useless class. Unless you aren't.",
+     "facts": ["Superpower academy", "Slow burn", "30 endings", "281 images", "3 ways to start"],
+     "play": "https://ooc.ai/s/6b1606d6e965337e16d367d3",
+     "site": "https://agmirage.github.io/class-zero/",
+     "siteLabel": "Open the Registry"
+    },
+    {
+     "id": "unsealed",
+     "title": "Class Zero: Unsealed",
+     "adult": true,
+     "cover": "https://image.static.ooc.ai/vw2UvVGQJk-APENmcjH-BjeMDAbW-Pp/47880562-94ac-496a-b630-a4a4f1c99e9e_origin.webp",
+     "fallback": "img/unsealed.jpg",
+     "hook": "The academy ranked you dead last. They have no idea what you really are.",
+     "line": "Ranked last at a superpower academy. 37 love interests across five nations.",
+     "facts": ["18+", "♀24 ♂13", "20 endings", "350 images", "3 ways to start"],
+     "play": "https://ooc.ai/s/6b17b7c0f358510663d39c84",
+     "site": "https://agmirage.github.io/class-zero/unsealed/",
+     "siteLabel": "Open the 18+ Registry"
+    }
+   ]
+  },
+  {
+   "id": "encore",
+   "name": "Encore",
+   "color": "#e9a6ff",
+   "glow": "#8b3fd9",
+   "stories": [
+    {
+     "id": "encore",
+     "title": "Encore Academy",
+     "adult": true,
+     "cover": "img/encore.jpg",
+     "hook": "Your instrument is alive. Don't fall for it.",
+     "line": "Instruments wake up as human spirits who fight beside you, and sometimes fall for you. You walk in as the beginner nobody's watching.",
+     "facts": ["18+", "♀37 ♂11", "100+ original songs", "445 images", "Play as a student, a spirit, or anyone in the cast"],
+     "play": "https://ooc.ai/s/6b19e93b82eb6f126aebfe00",
+     "site": "https://agmirage.github.io/encore-academy/",
+     "siteLabel": "Play the soundtrack"
+    },
+    {
+     "id": "encore-v2",
+     "title": "I Became the Doomed Extra at Encore Academy",
+     "soon": true,
+     "cover": "img/encore-v2.jpg",
+     "hook": "You woke up inside your favorite game as the extra who dies on day 14.",
+     "line": "You know the whole plot. Nobody else does. Rewrite it before the fire.",
+     "facts": ["Transmigration", "Death flags", "Hidden system window"]
+    }
+   ]
+  },
+  {
+   "id": "idol-gate",
+   "name": "Idol Gate",
+   "color": "#ff8ad8",
+   "glow": "#5b4bff",
+   "stories": [
+    {
+     "id": "idol-gate",
+     "title": "Idol Gate Academy",
+     "cover": "img/idol-gate.jpg",
+     "hook": "Monsters come out of the sky. Idols sing them back.",
+     "line": "Debut as an F-rank idol. Nobody needs to know you're secretly SSS.",
+     "facts": ["♀30 ♂10", "Original songs", "321 images", "30 endings", "3 ways to start"],
+     "play": "https://ooc.ai/s/6b1cedde0d02d30e0071241a",
+     "site": "https://agmirage.github.io/idol-gate-academy/",
+     "siteLabel": "Visit the site"
+    }
+   ]
+  }
+ ]
+}

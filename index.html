@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NightQuill · Stories and songs</title>
+<meta name="claude:search" content="An author hub for NightQuill's interactive academy stories on OOC, with covers, hooks and play links for each story. It also has a music player for unreleased original songs with lyrics and hidden secrets. Starry night-sky look with fanned book covers.">
+<meta name="description" content="Every interactive story NightQuill has made on OOC, plus the original songs that never made it into a story.">
+<meta property="og:title" content="NightQuill · Stories and songs">
+<meta property="og:description" content="Interactive academy stories with hidden-power MCs, secret routes and original soundtracks.">
+<meta property="og:image" content="https://agmirage.github.io/img/og.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..800;1,9..144,300..700&family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/hub.css?v=2">
+</head>
+<body>
+<canvas id="sky" aria-hidden="true"></canvas>
+
+<header class="top">
+  <a class="mark" href="#home">NightQuill</a>
+  <nav>
+    <a href="#stories" data-tab="stories">Stories</a>
+    <a href="#unreleased" data-tab="unreleased">Unreleased songs</a>
+  </nav>
+</header>
+
+<main>
+  <section id="home" class="hero">
+    <div class="hero-text">
+      <h1>NightQuill</h1>
+      <p class="lede">I write the stories I want to play: hidden-power main characters, misfit classes, love interests who take their sweet time, endings to hunt, and way too many images.</p>
+      <div class="hero-cta">
+        <a class="btn solid" href="#stories">Browse the stories</a>
+        <a class="btn ghost" href="#unreleased">Hear the unreleased songs</a>
+      </div>
+      <p class="where">Every story plays free on <a href="https://ooc.ai/profile/vw2UvVGQJk-APENmcjH-BjeMDAbW-Pp" target="_blank" rel="noopener">OOC, where I'm NightQuill</a>.</p>
+    </div>
+    <div class="fan" id="fan" aria-hidden="true"></div>
+  </section>
+
+  <section id="stories" class="stories" tabindex="-1">
+    <h2 class="sec">The stories</h2>
+    <div id="series"></div>
+  </section>
+
+  <section id="unreleased" class="unreleased" tabindex="-1">
+    <div class="sf-banner">
+      <img src="img/star-fusion.jpg" alt="Kalista holding a single glowing card among the stars">
+      <div class="sf-copy">
+        <h2>Unreleased songs</h2>
+        <p>These were written for <b>Star Fusion</b>, a story about dying stars and the cards you pull out of them. The story never launched. The songs were too good to bury, so they live here.</p>
+        <button class="btn solid" id="playAll">Play all 16</button>
+      </div>
+    </div>
+    <div class="deck">
+      <ol class="tracks" id="tracks"></ol>
+      <article class="now" id="now" aria-live="polite">
+        <p class="hint">Pick a song to see its lyrics.</p>
+      </article>
+    </div>
+  </section>
+</main>
+
+<footer class="foot">
+  <p>Stories, songs and art by NightQuill.</p>
+  <p><a href="https://ooc.ai/profile/vw2UvVGQJk-APENmcjH-BjeMDAbW-Pp" target="_blank" rel="noopener">Follow me on OOC</a></p>
+</footer>
+
+<div class="bar" id="bar" hidden>
+  <img id="barArt" alt="">
+  <div class="bar-meta"><b id="barTitle"></b><span id="barSub"></span></div>
+  <button id="prev" aria-label="Previous song">⏮</button>
+  <button id="pp" aria-label="Play">▶</button>
+  <button id="next" aria-label="Next song">⏭</button>
+  <input type="range" id="seek" min="0" max="1000" value="0" aria-label="Seek">
+  <span class="time" id="time">0:00</span>
+</div>
+<audio id="audio" preload="none"></audio>
+
+<script src="js/hub.js?v=3"></script>
+</body>
+</html>
