@@ -190,9 +190,10 @@ function renderLib() {
 $('#lib').addEventListener('click', e => {
   if (e.target.closest('#newPl')) return askName('New playlist', '', 'Create', name => { const p = { id: Date.now().toString(36), name, songs: [] }; PL.push(p); savePL(); V.coll = 'pl:' + p.id; renderAll(); });
   const b = e.target.closest('[data-c]'); if (!b) return;
-  V.coll = b.dataset.c; if (V.coll.startsWith('pl:')) V.sort = 'default';
+  V.coll = b.dataset.c; if (V.coll.startsWith('pl:') || V.coll === 'liked') V.sort = 'default';
   $('#sort').value = V.sort; renderAll(); $('#rows').scrollTop = 0;
 });
+const ownList = () => V.coll === 'liked' || V.coll.startsWith('pl:'); /* lists the listener orders themselves */
 const curPL = () => V.coll.startsWith('pl:') ? PL.find(p => 'pl:' + p.id === V.coll) : null;
 
 /* ---------- song list ---------- */
@@ -214,7 +215,10 @@ function visible() {
   }
   const by = { title: (a, b) => a.title.localeCompare(b.title), singer: (a, b) => a.singer.localeCompare(b.singer) || a.title.localeCompare(b.title),
     story: (a, b) => a.story.localeCompare(b.story) || a.order - b.order, long: (a, b) => b.dur - a.dur, short: (a, b) => (a.dur || 1e9) - (b.dur || 1e9), new: (a, b) => b.order - a.order };
-  if (by[V.sort]) L.sort(by[V.sort]);
+  if (V.sort === 'added' && ownList()) {
+    const ts = pl ? (k => (pl.added && pl.added[k]) || pl.songs.indexOf(k)) : (k => [...LOVED].indexOf(k));
+    L.sort((a, b) => ts(b.key) - ts(a.key));
+  } else if (by[V.sort]) L.sort(by[V.sort]);
   return L;
 }
 const fmt = s => (s && isFinite(s)) ? `${Math.floor(s / 60)}:${String(Math.floor(s % 60)).padStart(2, '0')}` : '';
@@ -240,7 +244,9 @@ let lastRows = '';
 function renderRows(soft) {
   renderHead();
   const L = visible(), pl = curPL(), cur = Q.list[Q.pos];
-  const drag = pl && V.sort === 'default' && !V.q && !V.style && !V.singer;
+  const own = ownList(), drag = own && V.sort === 'default' && !V.q && !V.style && !V.singer;
+  const so = $('#sort'); so.options[0].text = own ? 'My order' : 'Story order'; so.querySelector('[value=added]').hidden = !own;
+  if (!own && V.sort === 'added') { V.sort = 'default'; so.value = 'default'; }
   const html = L.length ? L.map((s, i) => `
     <div class="row${s.key === cur ? ' playing' : ''}" role="listitem" data-k="${s.key}" data-i="${i}">
       ${drag ? '<span class="grip" title="Drag to reorder" aria-hidden="true">⠿</span>' : ''}
@@ -254,7 +260,15 @@ function renderRows(soft) {
     </div>`).join('') : `<p class="empty">${pl ? 'This playlist is empty. Use the ⋯ button on any song to add it here.' : V.coll === 'liked' ? 'Tap ♡ on any song to keep it here.' : 'No songs match. Try clearing the search or filters.'}</p>`;
   if (soft && html === lastRows) return;
   lastRows = html; $('#rows').innerHTML = html;
-  if (drag) sortable($('#rows'), '.row', (from, to) => { const a = pl.songs; a.splice(to, 0, a.splice(from, 1)[0]); savePL(); renderRows(); });
+  const tip = own && L.length > 1 ? (drag ? '<p class="ord-tip">Drag ⠿ to put these songs in your own order.</p>'
+    : V.sort !== 'default' && !V.q && !V.style && !V.singer ? '<p class="ord-tip">Sorted for now. <button class="lnk" id="keepOrd">Keep this order</button></p>' : '') : '';
+  if (tip) $('#rows').insertAdjacentHTML('afterbegin', tip);
+  const ko = $('#keepOrd'); if (ko) ko.onclick = () => { const keys = L.map(s => s.key); if (pl) { pl.songs = keys; savePL(); } else { LOVED = new Set(keys); store.set('nqLoved', keys); } V.sort = 'default'; so.value = 'default'; renderRows(); toast('Saved as your order'); };
+  if (drag) sortable($('#rows'), '.row', (from, to) => {
+    if (pl) { const a = pl.songs; a.splice(to, 0, a.splice(from, 1)[0]); savePL(); }
+    else { const a = [...LOVED]; a.splice(to, 0, a.splice(from, 1)[0]); LOVED = new Set(a); store.set('nqLoved', a); }
+    renderRows();
+  });
 }
 function renderAll() { renderLib(); renderRows(); paintLove(); }
 function paintLove() {
@@ -301,7 +315,7 @@ function openMenu(btn, k) {
     const a = b.dataset.a; closeMenu();
     if (a === 'next') { insertNext(k); toast(`"${s.title}" plays next`); }
     if (a === 'later') { appendQ(k); toast(`Added "${s.title}" to Up Next`); }
-    if (a === 'pl') { const p = PL.find(x => x.id === b.dataset.p); if (!p.songs.includes(k)) { p.songs.push(k); savePL(); renderLib(); toast(`Added to ${p.name}`); } }
+    if (a === 'pl') { const p = PL.find(x => x.id === b.dataset.p); if (!p.songs.includes(k)) { p.songs.push(k); (p.added = p.added || {})[k] = Date.now(); savePL(); renderLib(); toast(`Added to ${p.name}`); } }
     if (a === 'newpl') askName('New playlist', '', 'Create', name => { PL.push({ id: Date.now().toString(36), name, songs: [k] }); savePL(); renderLib(); toast(`Made ${name}`); });
     if (a === 'rm') { pl.songs = pl.songs.filter(x => x !== k); savePL(); renderAll(); }
   };

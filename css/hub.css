@@ -424,3 +424,4 @@ body.np-open .bar{display:none}
 .on>.heart{fill:currentColor}
 .np-love .heart{width:22px;height:22px}
 .r-love:active .heart,.love-btn:active .heart{transform:scale(.88)}
+.ord-tip{margin:0 0 6px;padding:6px 12px;font-size:13px;color:var(--mist)}.ord-tip .lnk{margin-left:6px}
