@@ -461,7 +461,7 @@ function renderNP() {
   $('#npLyr').innerHTML = (lines.length ? lines.map(x => {
     if (x.tag) { last = x.tag; return ''; }
     const words = String(x.l).split(/\s+/);
-    const wt = Array.isArray(x.w) && x.w.length === words.length ? x.w : null;
+    const wt = null; // whole-line highlight (Kaia, Dec 12); word times kept in data
     const inner = wt ? words.map((w, i) => `<span data-w="${wt[i]}">${esc(w)}</span>`).join(' ') : esc(x.l);
     return `<p data-t="${x.t ?? ''}">${inner}</p>`;
   }).join('') : '<p class="np-none">No lyrics for this one. Just listen.</p>') + (s.synced ? '' : (lines.length ? '<p class="np-note">This song\'s lyrics aren\'t timed yet, so they don\'t follow along.</p>' : ''));

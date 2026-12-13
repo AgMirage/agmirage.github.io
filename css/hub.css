@@ -372,7 +372,7 @@ body:not(.has-song) .bar-art img{visibility:hidden}
 .np-lyr p{font-family:var(--sans);font-weight:700;font-size:clamp(24px,2.5vw,36px);line-height:1.3;margin:0 0 18px;color:rgba(255,255,255,.9);cursor:default}
 .np-lyr.synced p{color:rgba(255,255,255,.32);cursor:pointer;transition:color .3s,opacity .3s,transform .3s;transform-origin:left center}
 .np-lyr.synced p.past{color:rgba(255,255,255,.5)}
-.np-lyr.synced p.on{color:rgba(255,255,255,.42);transform:scale(1.02)}
+.np-lyr.synced p.on{color:#fff;transform:scale(1.02);text-shadow:0 0 22px rgba(242,201,125,.35)}
 .np-lyr.synced p.on:not(:has(span)){color:#fff}
 .np-lyr span{transition:color .12s,text-shadow .2s}
 .np-lyr p.on span.sung{color:#fff;text-shadow:0 0 22px rgba(242,201,125,.45)}
