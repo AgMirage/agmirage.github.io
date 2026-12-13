@@ -10,8 +10,6 @@
   --sans:'Figtree',system-ui,-apple-system,sans-serif;
 }
 *{box-sizing:border-box}
-html{scroll-behavior:smooth}
-@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 body{margin:0;color:var(--moon);font-family:var(--sans);font-size:17px;line-height:1.55;
   background:radial-gradient(120% 80% at 80% -10%,#3a2380 0%,transparent 55%),
              radial-gradient(90% 70% at -10% 40%,#123a6b 0%,transparent 55%),
@@ -154,3 +152,40 @@ main{max-width:1180px;margin:0 auto;padding:0 clamp(18px,4vw,48px)}
 }
 .bar[hidden]{display:none}
 section{scroll-margin-top:70px}
+
+.view{display:none}
+.view.on{display:block}
+.hero.view.on{display:grid}
+.stories.view.on,.unreleased.view.on{padding-top:10px}
+.fan a{cursor:pointer}
+/* compact stories grid (less scrolling) */
+.sec{font-size:clamp(30px,3.4vw,42px);margin:6px 0 4px}
+#series{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,520px),1fr));gap:18px;margin-top:18px}
+.series{margin:0;display:contents}
+.series-name{display:none}
+.story,.story:nth-child(odd of .story){grid-template-columns:150px minmax(0,1fr);gap:18px;align-items:start;margin:0;padding:16px}
+.story:nth-child(odd of .story) .cover{order:0}
+.story h3{font-size:22px;margin:0 0 6px}
+.story .hook{font-size:17px;margin:0 0 8px}
+.story .line{font-size:15px;margin:0 0 10px}
+.facts{gap:6px;margin:0 0 12px}
+.facts li{font-size:12.5px;padding:3px 9px}
+.acts .btn{padding:9px 16px;font-size:14.5px}
+.cover .badge{font-size:12px}
+/* compact unreleased */
+.sf-banner{min-height:230px}
+.sf-copy{padding:24px 30px}
+.sf-copy h2{font-size:clamp(30px,3.4vw,44px);margin-bottom:8px}
+.sf-copy p{margin-bottom:14px;font-size:16px}
+.deck{margin-top:18px;gap:20px}
+.tracks{display:grid;grid-template-columns:1fr 1fr;column-gap:8px}
+.tracks li:has(h4){grid-column:1/-1}
+.track{padding:6px 8px;gap:10px}
+.track img{width:38px;height:38px}
+.track .ts{font-size:13px}
+.now{top:70px;max-height:calc(100vh - 170px)}
+@media (max-width:860px){
+  .story,.story:nth-child(odd of .story){grid-template-columns:110px minmax(0,1fr)}
+  .cover{max-width:none}
+  .tracks{grid-template-columns:1fr}
+}

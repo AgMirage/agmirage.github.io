@@ -68,6 +68,7 @@ async function stories() {
     return `<a href="#s-${s.id}" style="--g:${s.glow};transform:translateX(calc(-50% + ${k * 46}%)) rotate(${k * 7}deg) translateY(${Math.abs(k) * 4}%);z-index:${10 - Math.abs(Math.round(k))}" tabindex="-1">${coverImg(s)}</a>`;
   }).join('');
   requestAnimationFrame(() => fan.classList.add('ready'));
+  if (location.hash.startsWith('#s-')) route();
   document.addEventListener('click', e => { const a = e.target.closest('[data-hit]'); if (a) hit(a.dataset.hit); });
 }
 
@@ -136,13 +137,19 @@ $('#next').onclick = () => play((cur + 1) % SONGS.length);
 $('#prev').onclick = () => play(audio.currentTime > 4 ? cur : (cur - 1 + SONGS.length) % SONGS.length);
 $('#seek').oninput = e => { if (audio.duration) audio.currentTime = e.target.value / 1000 * audio.duration; };
 
-/* nav highlight */
-const secs = ['stories', 'unreleased'];
-addEventListener('scroll', () => {
-  let on = '';
-  for (const id of secs) { const r = document.getElementById(id).getBoundingClientRect(); if (r.top < innerHeight * .4) on = id; }
-  document.querySelectorAll('.top nav a').forEach(a => a.classList.toggle('on', a.dataset.tab === on));
-}, { passive: true });
+/* tabs: one view at a time, no long scrolling */
+const VIEWS = ['home', 'stories', 'unreleased'];
+function route() {
+  let id = location.hash.slice(1) || 'home', target = null;
+  if (id.startsWith('s-')) { target = id; id = 'stories'; }
+  if (!VIEWS.includes(id)) id = 'home';
+  VIEWS.forEach(v => document.getElementById(v).classList.toggle('on', v === id));
+  document.querySelectorAll('.top nav a').forEach(a => a.classList.toggle('on', a.dataset.tab === id));
+  const t = target && document.getElementById(target);
+  if (t) t.scrollIntoView({ block: 'start' }); else scrollTo(0, 0);
+}
+addEventListener('hashchange', route);
+route();
 
 /* visitor counter (no account, same service as the Encore site) */
 (function count() {
