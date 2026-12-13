@@ -272,8 +272,18 @@ function setShuffle(on) {
   if (cur) {
     const done = Q.list.slice(0, Q.pos + 1);
     const rest = Q.list.slice(Q.pos + 1);
-    if (on) Q.list = done.concat(smartShuffle(rest, cur));
-    else { const bi = Q.base.indexOf(cur); const after = bi >= 0 ? Q.base.slice(bi + 1) : rest; const extra = rest.filter(k => !after.includes(k)); Q.list = done.concat(extra, after.filter(k => rest.includes(k))); }
+    if (on) {
+      /* mix the WHOLE playlist (songs before this one too), not just what was left after it */
+      const pool = (Q.base.length ? Q.base : Q.list).filter(k => k !== cur);
+      const added = rest.filter(k => !Q.base.includes(k)); /* songs you queued by hand stay up front */
+      Q.list = [cur, ...added, ...smartShuffle(pool.filter(k => !added.includes(k)), cur)]; Q.pos = 0;
+    }
+    else {
+      /* back to the playlist's own order, carrying on from this song */
+      const bi = Q.base.indexOf(cur); const added = rest.filter(k => !Q.base.includes(k));
+      if (bi >= 0) { Q.list = [...Q.base.slice(0, bi + 1), ...added, ...Q.base.slice(bi + 1)]; Q.pos = bi; }
+      else Q.list = done.concat(added, Q.base);
+    }
   }
   saveQ(); paintToggles(); renderSide(); toast(on ? 'Shuffle on: Up Next is mixed' : 'Shuffle off: back in order');
 }
