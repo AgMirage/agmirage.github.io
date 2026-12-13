@@ -22,7 +22,7 @@ p{font-size:13px;opacity:.55;margin-top:24px}
 </div>
 <h2>Clicks on each story</h2>
 <table><thead><tr><th>Story</th><th class="r">Play on OOC</th><th class="r">Story site</th></tr></thead><tbody id="st"></tbody></table>
-<h2>Unreleased songs</h2>
+<h2>Songs played on the hub</h2>
 <table><thead><tr><th>Song</th><th class="r">Started</th><th class="r">Listened to the end</th></tr></thead><tbody id="sg"></tbody></table>
 <p>This browser is now marked as yours, so your own visits and clicks don't count.</p>
 </div>
@@ -36,9 +36,12 @@ function esc(x){return String(x||'').replace(/[&<>"]/g,function(c){return {'&':'
   var d=await (await fetch('data/stories.json',{cache:'no-store'})).json(), rows=[];
   for (var se of d.series) for (var s of se.stories) if(!s.soon||s.site) rows.push([s.title,s.soon?'-':await get('play-'+s.id),await get('site-'+s.id)]);
   document.getElementById('st').innerHTML=rows.map(function(r){return '<tr><td>'+esc(r[0])+'</td><td class="r">'+r[1]+'</td><td class="r">'+r[2]+'</td></tr>';}).join('');
-  var S=(await (await fetch('data/songs.json',{cache:'no-store'})).json()).songs, out=[];
-  for (var x of S) out.push([x.title,await get('p-'+x.id),await get('f-'+x.id)]);
-  out.sort(function(a,b){return b[1]-a[1]||b[2]-a[2];});
+  var SRC=[['enc','/encore-academy/data/site.json','Encore'],['encx','/encore-academy/data/spares.json','Encore take'],['ig','/idol-gate-academy/data/site.json','Idol Gate'],['sf','data/songs.json','Star Fusion']], S=[];
+  for (var src of SRC){ try{ var dd=await (await fetch(src[1],{cache:'no-store'})).json(); (dd.songs||[]).forEach(function(x){ if(!x.after) S.push({k:src[0]==='sf'?x.id:src[0]+'-'+x.id,t:x.title,st:src[2]}); }); }catch(e){} }
+  var out=[]; var i=0;
+  async function w(){ while(i<S.length){ var x=S[i++]; out.push([x.t+' ('+x.st+')',await get('p-'+x.k),await get('f-'+x.k)]); } }
+  await Promise.all([w(),w(),w(),w()]);
+  out.sort(function(a,b){return b[1]-a[1]||b[2]-a[2];}); out=out.filter(function(r){return r[1]>0;});
   document.getElementById('sg').innerHTML=out.map(function(r){return '<tr><td>'+esc(r[0])+'</td><td class="r">'+r[1]+'</td><td class="r">'+r[2]+'</td></tr>';}).join('');
 })();
 </script></body></html>
