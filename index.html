@@ -12,7 +12,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..800;1,9..144,300..700&family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/hub.css?v=10">
+<link rel="stylesheet" href="css/hub.css?v=12">
 </head>
 <body>
 <canvas id="sky" aria-hidden="true"></canvas>
@@ -116,6 +116,7 @@
     </div>
     <div class="np-opts">
       <button id="npFollow" class="chip on" aria-pressed="true">Follow lyrics</button>
+      <button id="npWords" class="chip" aria-pressed="false" title="Fills each word in as it's sung, like the Encore site. The timing is automatic, so it can be a little off.">Karaoke fill</button>
       <button id="npLyrToggle" class="chip on" aria-pressed="true">Show lyrics</button>
       <button id="npQueue" class="chip" aria-pressed="false">Up Next</button>
     </div>
@@ -127,6 +128,6 @@
 <div class="modal" id="modal" hidden><form class="mbox" id="mform"><h3 id="mtitle">New playlist</h3><input id="minput" maxlength="60" required aria-label="Playlist name"><div class="mbtns"><button type="button" class="btn ghost" id="mcancel">Cancel</button><button class="btn solid" id="mok">Create</button></div></form></div>
 <audio id="audio" preload="metadata"></audio>
 
-<script src="js/hub.js?v=12"></script>
+<script src="js/hub.js?v=14"></script>
 </body>
 </html>

@@ -317,7 +317,7 @@ $('#mcancel').onclick = closeModal;
 $('#modal').onclick = e => { if (e.target.id === 'modal') closeModal(); };
 
 let toastT;
-function toast(t) { let el = $('#toast'); if (!el) { el = document.createElement('div'); el.id = 'toast'; el.setAttribute('role', 'status'); document.body.appendChild(el); } el.textContent = t; el.classList.add('on'); clearTimeout(toastT); toastT = setTimeout(() => el.classList.remove('on'), 1800); }
+function toast(t) { let el = $('#toast'); if (!el) { el = document.createElement('div'); el.id = 'toast'; el.setAttribute('role', 'status'); document.body.appendChild(el); } el.textContent = t; el.classList.add('on'); clearTimeout(toastT); toastT = setTimeout(() => el.classList.remove("on"), t.length > 40 ? 4500 : 1800); }
 
 /* ---------- queue + shuffle ---------- */
 /* smart shuffle: random, but no same singer or same story twice in a row when it can help it */
@@ -507,7 +507,7 @@ function syncLyrics(t) {
 }
 
 /* ---------- full-screen Now Playing ---------- */
-let npFollow = store.get('nqFollow', true), npShowLyr = store.get('nqShowLyr', true), npHold = 0, npLast = null;
+let npWords = store.get('nqWords', false), npFollow = store.get('nqFollow', true), npShowLyr = store.get('nqShowLyr', true), npHold = 0, npLast = null;
 function openNP() {
   if (Q.pos < 0) { toast('Pick a song first'); return; }
   $('#np').hidden = false; document.body.classList.add('np-open'); renderNP(); $('#npX').focus();
@@ -524,7 +524,10 @@ function paintNPOpts() {
   $('#npFollow').classList.toggle('on', npFollow); $('#npFollow').setAttribute('aria-pressed', npFollow);
   $('#npLyrToggle').classList.toggle('on', npShowLyr); $('#npLyrToggle').setAttribute('aria-pressed', npShowLyr);
   $('#np').classList.toggle('no-lyr', !npShowLyr);
+  $('#npWords').classList.toggle('on', npWords); $('#npWords').setAttribute('aria-pressed', npWords);
 }
+(function npLoop() { if (npWords && !$('#np').hidden && !audio.paused) npTick(audio.currentTime, audio.duration || 0); requestAnimationFrame(npLoop); })();
+$('#npWords').onclick = () => { npWords = !npWords; store.set('nqWords', npWords); renderNP(); toast(npWords ? 'Karaoke fill on. The timing is automatic, so it can be a little off.' : 'Whole lines light up'); };
 $('#npFollow').onclick = () => { npFollow = !npFollow; store.set('nqFollow', npFollow); npHold = 0; paintNPOpts(); npLast = null; npTick(audio.currentTime, audio.duration); };
 $('#npLyrToggle').onclick = () => { npShowLyr = !npShowLyr; store.set('nqShowLyr', npShowLyr); paintNPOpts(); };
 $('#npQueue').onclick = () => { npQOpen = !npQOpen; renderNPQ(); };
@@ -543,8 +546,9 @@ function renderNP() {
   $('#npLyr').innerHTML = (lines.length ? lines.map(x => {
     if (x.tag) { last = x.tag; return ''; }
     const words = String(x.l).split(/\s+/);
-    const wt = null; // whole-line highlight (Kaia, Dec 12); word times kept in data
-    const inner = wt ? words.map((w, i) => `<span data-w="${wt[i]}">${esc(w)}</span>`).join(' ') : esc(x.l);
+    const wt = npWords && Array.isArray(x.w) && x.w.length === words.length ? x.w : null;
+    const we = wt && Array.isArray(x.we) && x.we.length === words.length ? x.we : null;
+    const inner = wt ? words.map((w, i) => `<span data-w="${wt[i]}" data-we="${we ? we[i] : wt[i] + .3}">${esc(w)}</span>`).join(' ') : esc(x.l);
     return `<p data-t="${x.t ?? ''}">${inner}</p>`;
   }).join('') : '<p class="np-none">No lyrics for this one. Just listen.</p>') + (s.synced ? '' : (lines.length ? '<p class="np-note">This song\'s lyrics aren\'t timed yet, so they don\'t follow along.</p>' : ''));
   $('#npLyr').querySelectorAll('p[data-t]').forEach(p => { if (p.dataset.t !== '') p.onclick = () => { audio.currentTime = +p.dataset.t; audio.play(); npHold = 0; }; });
@@ -560,9 +564,10 @@ function npTick(t, d) {
   const ps = [...box.querySelectorAll('p[data-t]')].filter(p => p.dataset.t !== '');
   let on = null;
   for (let i = 0; i < ps.length; i++) { const st = +ps[i].dataset.t, nx = ps[i + 1] ? +ps[i + 1].dataset.t : 1e9; if (t >= st - .15 && t < nx) on = ps[i]; }
-  if (on) on.querySelectorAll('span[data-w]').forEach(w => w.classList.toggle('sung', t >= +w.dataset.w - .05));
+  // karaoke fill, same as the Encore site: each word sweeps left to right over the time it is sung
+  if (on) on.querySelectorAll('span[data-w]').forEach(w => { const a = +w.dataset.w, b = Math.max(+w.dataset.we, a + .05); const p = t <= a ? 0 : t >= b ? 1 : (t - a) / (b - a); w.style.setProperty('--p', (p * 100).toFixed(1) + '%'); w.classList.toggle('sung', p > 0); });
   if (on === npLast) return;
-  ps.forEach(p => { p.classList.toggle('on', p === on); p.classList.toggle('past', !!on && +p.dataset.t < +on.dataset.t); if (p !== on) p.querySelectorAll('.sung').forEach(w => w.classList.remove('sung')); });
+  ps.forEach(p => { p.classList.toggle('on', p === on); p.classList.toggle('past', !!on && +p.dataset.t < +on.dataset.t); if (p !== on) p.querySelectorAll('.sung').forEach(w => { w.classList.remove('sung'); w.style.removeProperty('--p'); }); });
   npLast = on;
   if (on && npFollow && Date.now() > npHold) {
     const R = $('#npRight'); R.scrollTo({ top: on.offsetTop - R.clientHeight * .35, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
