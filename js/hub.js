@@ -205,7 +205,7 @@ function fillSelects() {
 }
 function visible() {
   const pl = curPL();
-  let L = pl ? pl.songs.map(k => BY[k]) : V.coll === 'all' ? LIB.slice() : V.coll === 'liked' ? LIB.filter(s => LOVED.has(s.key)) : LIB.filter(s => s.coll === V.coll);
+  let L = pl ? pl.songs.map(k => BY[k]) : V.coll === 'all' ? LIB.slice() : V.coll === 'liked' ? [...LOVED].map(k => BY[k]).filter(Boolean) : LIB.filter(s => s.coll === V.coll);
   if (!V.takes && !pl && V.coll !== 'encx' && V.coll !== 'v2x') L = L.filter(s => !s.spare);
   if (V.style) L = L.filter(s => s.styles.includes(V.style));
   if (V.singer) L = L.filter(s => nrm(s.singer).includes(nrm(V.singer)));
