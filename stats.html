@@ -58,7 +58,7 @@ td .st{font-weight:600;white-space:normal}
 <main id="main"></main>
 <script>
 /* Marks this browser as Kaia's on EVERY site (all share agmirage.github.io), so her own visits never count. */
-['hubOwner','encOwner','czOwner','esOwner'].forEach(function(k){try{localStorage.setItem(k,'1');}catch(e){}});
+['hubOwner','encOwner','czOwner','esOwner','igOwner'].forEach(function(k){try{localStorage.setItem(k,'1');}catch(e){}});
 
 var AB='https://abacus.jasoncameron.dev/get/';
 var OOC='https://api.ooc.ai/ooc-api/stories/';
@@ -73,7 +73,8 @@ var S=[
   tabs:[['music','Soundtrack'],['cast','Cast'],['world','The World'],['endings','Endings'],['afterhours','After Hours']]},
  {id:'encore-v2',t:'Encore V2: The Doomed Extra',ooc:'6b1dd5bcb4d846b30c0e9093',site:'/encore-academy/v2/',ns:'agmirage-encorev2',songs:true,
   tabs:[['music','Soundtrack'],['story','The Story'],['cast','Cast'],['canon','The Canon'],['world','The World']]},
- {id:'idol-gate',t:'Idol Gate Academy',ooc:'6b1c72db25d373350bd1aadb',site:'/idol-gate-academy/',ns:null},
+ {id:'idol-gate',t:'Idol Gate Academy',ooc:'6b1c72db25d373350bd1aadb',site:'/idol-gate-academy/',ns:'agmirage-idolgate',songs:true,since:'Dec 13, 2026, 10 PM',
+  tabs:[['music','Soundtrack'],['cast','Cast'],['world','The World'],['endings','Endings']]},
  {id:'eighth-sin',t:'The Eighth Deadly Sin',ooc:'6b1f56dda0c5974af5db4369',site:'/eighth-sin/',ns:'agmirage-eighth3',
   tabs:[['home','Home'],['world','The world'],['cast','The cast'],['story','The story'],['play','How to play'],['endings','Endings'],['after','After hours']],
   extra:[['Which Sin quiz',[['q-start','Started'],['q-pride','Pride'],['q-greed','Greed'],['q-wrath','Wrath'],['q-envy','Envy'],['q-lust','Lust'],['q-gluttony','Gluttony'],['q-sloth','Sloth'],['q-sorrow','The Eighth'],['q-share','Shared']]],
@@ -155,8 +156,8 @@ S.forEach(function(s){
   h+='<div class="grp"><h2>From my hub</h2><div class="chips"><span class="chip">Play on OOC clicks<b>'+slot(HUB.ns+'/play-'+s.id)+'</b></span><span class="chip">Website clicks<b>'+slot(HUB.ns+'/site-'+s.id)+'</b></span></div></div>';
   if(!s.ns){h+='<p class="note">This story\'s website doesn\'t have a visitor counter, so only the OOC numbers are here.</p></section>';html+=h;return;}
   h+='<div class="grp"><h2>Website</h2><div class="tiles">'+[['visitors','people (first visits)'],['visits','visits']].concat(s.songs?[['plays','song plays']]:[]).map(function(k){return '<div class="tile"><div class="v">'+slot(s.ns+'/'+k[0])+'</div><div class="l">'+k[1]+'</div></div>';}).join('')+'</div></div>';
-  var fr=s.id==='eighth-sin'?FROM:FROM.slice(1);
-  h+='<div class="grp"><h2>Where visits came from (since Dec 13)</h2><div class="chips">'+fr.map(function(f){return '<span class="chip">'+f[1]+'<b>'+slot(s.ns+'/from-'+f[0])+'</b></span>';}).join('')+'</div></div>';
+  var fr=(s.id==='eighth-sin'||s.id==='idol-gate')?FROM:FROM.slice(1);
+  if(s.since)h+='<p class="note" style="margin-top:0">This site\'s counter started '+s.since+'.</p>';h+='<div class="grp"><h2>Where visits came from (since Dec 13)</h2><div class="chips">'+fr.map(function(f){return '<span class="chip">'+f[1]+'<b>'+slot(s.ns+'/from-'+f[0])+'</b></span>';}).join('')+'</div></div>';
   h+='<div class="grp"><h2>Tab opens (once per visit)</h2><div class="chips">'+s.tabs.map(function(t){return '<span class="chip">'+t[1]+'<b>'+slot(s.ns+'/t-'+t[0])+'</b></span>';}).join('')+'</div></div>';
   (s.extra||[]).forEach(function(g){h+='<div class="grp"><h2>'+esc(g[0])+'</h2><div class="chips">'+g[1].map(function(t){return '<span class="chip">'+t[1]+'<b>'+slot(s.ns+'/'+t[0])+'</b></span>';}).join('')+'</div></div>';});
   if(s.songs)h+='<div class="grp"><h2>Songs played on this site</h2><div class="tw songs"><table><thead><tr><th>#</th><th>Song</th><th>Started</th><th>Listened to the end</th></tr></thead><tbody id="sg-'+s.id+'"><tr><td colspan="4" class="sub">Waiting...</td></tr></tbody></table></div><div class="note" id="pr-'+s.id+'"></div></div>';
@@ -175,7 +176,7 @@ addEventListener('hashchange',route);
 function detailKeys(){
   var L=[];
   L.push(['hub',HUB.ns,FROM.slice(1).map(function(f){return 'from-'+f[0];}).concat([].concat.apply([],S.map(function(s){return ['play-'+s.id,'site-'+s.id];})))]);
-  S.forEach(function(s){if(!s.ns)return;var ks=(s.id==='eighth-sin'?FROM:FROM.slice(1)).map(function(f){return 'from-'+f[0];}).concat(s.tabs.map(function(t){return 't-'+t[0];}));(s.extra||[]).forEach(function(g){g[1].forEach(function(t){ks.push(t[0]);});});L.push([s.id,s.ns,ks]);});
+  S.forEach(function(s){if(!s.ns)return;var ks=((s.id==='eighth-sin'||s.id==='idol-gate')?FROM:FROM.slice(1)).map(function(f){return 'from-'+f[0];}).concat(s.tabs.map(function(t){return 't-'+t[0];}));(s.extra||[]).forEach(function(g){g[1].forEach(function(t){ks.push(t[0]);});});L.push([s.id,s.ns,ks]);});
   return L;
 }
 async function songList(grp,ns,list,tbId,prId){
@@ -197,7 +198,8 @@ async function loadSongs(){
   var ig=(await jget('/idol-gate-academy/data/site.json')).songs||[];ig.forEach(function(x){if(!x.after)H.push({k:'ig-'+x.id,t:x.title,tag:'Idol Gate'});});
   ((await jget('/data/songs.json')).songs||[]).forEach(function(x){if(!x.after)H.push({k:x.id,t:x.title,tag:'Star Fusion'});});
   ((await jget('/data/eighth-sin.json')).songs||[]).forEach(function(x){if(!x.after)H.push({k:x.id,t:x.title,tag:'Eighth Sin'});});
-  var jobs=[['hub-songs',HUB.ns,H,'sg-hub','pr-hub'],['encore-songs','agmirage-encore',encAll.map(function(x){return Object.assign({},x);}),'sg-encore','pr-encore'],['encore-v2-songs','agmirage-encorev2',encAll.map(function(x){return Object.assign({},x);}),'sg-encore-v2','pr-encore-v2']];
+  var igAll=ig.filter(function(x){return !x.after;}).map(function(s){return {k:s.id,t:s.title,who:s.singer};}).concat(((await jget('/idol-gate-academy/data/spares.json')).songs||[]).map(function(s){return {k:s.id,t:s.title,who:s.singer,tag:'spare'};}));
+  var jobs=[['idol-gate-songs','agmirage-idolgate',igAll,'sg-idol-gate','pr-idol-gate'],['hub-songs',HUB.ns,H,'sg-hub','pr-hub'],['encore-songs','agmirage-encore',encAll.map(function(x){return Object.assign({},x);}),'sg-encore','pr-encore'],['encore-v2-songs','agmirage-encorev2',encAll.map(function(x){return Object.assign({},x);}),'sg-encore-v2','pr-encore-v2']];
   await Promise.all(jobs.map(function(j){return songList(j[0],j[1],j[2],j[3],j[4]);}));
 }
 var running=false;
