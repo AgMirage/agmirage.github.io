@@ -1,0 +1,55 @@
+"""Hourly stats snapshot for agmirage.github.io/stats.html graphs.
+Reads every story (OOC id + site counter name) straight from stats.html, so a new
+story added there is tracked automatically. Appends one row to history.json."""
+import json, re, sys, time, urllib.request
+
+OUT = sys.argv[2]
+html = open(sys.argv[1], encoding='utf-8').read()
+stories = re.findall(r"\{id:'([^']+)',t:'([^']+)',ooc:'([0-9a-f]+)'(?:,site:'[^']*')?(?:,ns:'([^']+)')?(?:,songs:(true))?", html)
+hub = re.search(r"HUB=\{ns:'([^']+)'", html).group(1)
+F = ['chatUserCount', 'chatCount', 'totalMessageCount', 'likeCount', 'commentCount']
+
+def get(url):
+    for i in range(4):
+        try:
+            req = urllib.request.Request(url, headers={'User-Agent': 'stats-snapshot'})
+            with urllib.request.urlopen(req, timeout=20) as r:
+                return json.loads(r.read().decode())
+        except urllib.error.HTTPError as e:
+            if e.code == 404: return None
+            time.sleep(3 + i * 3)
+        except Exception:
+            time.sleep(3 + i * 3)
+    return None
+
+try: H = json.load(open(OUT))
+except Exception: H = {'meta': {}, 'rows': []}
+
+row = {'t': int(time.time()), 'o': {}, 'a': {}}
+for sid, title, ooc, ns, songs in stories:
+    j = get('https://api.ooc.ai/ooc-api/stories/' + ooc)
+    d = (j or {}).get('data') or {}
+    if d:
+        row['o'][sid] = [d.get(f) for f in F]
+        m = H['meta'].setdefault(sid, {})
+        m['title'] = title
+        if d.get('visibility') == 'public' and not m.get('public'):
+            m['public'] = row['t']  # first snapshot where it was public
+        for k in ('publishedAt', 'publishTime', 'firstPublishedAt', 'createdAt', 'createTime', 'updatedAt'):
+            if d.get(k) and k not in m: m[k] = d.get(k)
+        if '--keys' in sys.argv:
+            print(sid, {k: v for k, v in d.items() if not isinstance(v, (dict, list)) and not (isinstance(v, str) and len(v) > 80)})
+    time.sleep(0.4)
+
+def ab(ns, k):
+    j = get('https://abacus.jasoncameron.dev/get/%s/%s' % (ns, k)); time.sleep(0.45)
+    return (j or {}).get('value')
+
+for sid, title, ooc, ns, songs in stories:
+    if ns: row['a'][sid] = [ab(ns, 'visitors'), ab(ns, 'visits')] + ([ab(ns, 'plays')] if songs else [])
+row['a']['hub'] = [ab(hub, 'visitors'), ab(hub, 'visits'), ab(hub, 'plays')]
+
+H['fields'] = {'o': ['players', 'chats', 'messages', 'likes', 'comments'], 'a': ['visitors', 'visits', 'plays']}
+H['rows'].append(row)
+json.dump(H, open(OUT, 'w'), separators=(',', ':'))
+print('rows:', len(H['rows']), 'stories:', len(stories), json.dumps(row)[:600])
