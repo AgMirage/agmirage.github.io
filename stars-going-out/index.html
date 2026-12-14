@@ -151,7 +151,7 @@ nav a.hub:hover{border-color:var(--gold);color:var(--gold)}
 .tie{border:1px solid var(--line);border-radius:10px;padding:10px 12px;font-size:14px;cursor:pointer;background:rgba(11,13,26,.4);text-align:left}
 .tie b{display:block;color:var(--gold2);font-weight:700;font-size:13px}
 .tie span{filter:blur(5px);transition:filter .3s}
-.tie.on span{filter:none}
+.tie.on span,.rv .tie span{filter:none}
 
 /* dialog */
 dialog{border:0;padding:0;background:transparent;color:var(--bone);max-width:min(1080px,94vw);width:100%}
@@ -670,9 +670,10 @@ const drawMap=()=>{if(mapDrawn)return;mapDrawn=true;const R=26;
  mapsc.innerHTML=`<svg viewBox="0 0 900 660" role="img" aria-label="Who is tied to whom">${edges}${nodes}</svg>`;side()};
 const side=k=>{const sv=mapsc.querySelector('svg');sv.querySelectorAll('.ed').forEach(e=>{const t=ME[e.dataset.i];e.classList.toggle('on',!!k&&(t[0]===k||t[1]===k))});
  sv.querySelectorAll('.nd').forEach(n=>{const nk=n.dataset.k;n.classList.toggle('dim',!!k&&nk!==k&&!ME.some(t=>(t[0]===k&&t[1]===nk)||(t[1]===k&&t[0]===nk)))});
- if(!k){mapside.innerHTML=`<h3>Tap anyone</h3><p class="sub">${ME.length} ties between ${ids.length} people. Each tie stays blurred until you tap it, because most of them are secrets.</p>`;return}
+const rvT=e=>{const on=mapside.classList.toggle('rv');e.target.textContent=on?'Blur them again':'Reveal every tie'};
+ if(!k){mapside.innerHTML=`<h3>Tap anyone</h3><p class="sub">${ME.length} ties between ${ids.length} people. Each tie stays blurred until you tap it, because most of them are secrets.</p><button class="btn" type="button" id="rvAll" style="margin-top:12px">${mapside.classList.contains('rv')?'Blur them again':'Reveal every tie'}</button>`;$('rvAll').onclick=rvT;return}
  const T=ME.filter(t=>t[0]===k||t[1]===k);
- mapside.innerHTML=`<h3>${k==='you'?'You':esc(C.find(c=>c[0]===k)[1])}</h3><p class="sub">${k==='you'?'The First Fuser, reborn. Everyone here wants something from you.':esc(C.find(c=>c[0]===k)[3])}</p><div class="ties">${T.map(t=>{const o=t[0]===k?t[1]:t[0];return`<button type="button" class="tie"><b>${nm(o)}</b><span>${esc(t[2])}</span></button>`}).join('')}</div>${k!=='you'?`<button class="btn" type="button" id="openF" style="margin-top:12px">Open the file</button>`:''}<button class="btn" type="button" id="clrM" style="margin-top:12px">Back to the full web</button>`;
+ mapside.innerHTML=`<h3>${k==='you'?'You':esc(C.find(c=>c[0]===k)[1])}</h3><p class="sub">${k==='you'?'The First Fuser, reborn. Everyone here wants something from you.':esc(C.find(c=>c[0]===k)[3])}</p><div class="ties">${T.map(t=>{const o=t[0]===k?t[1]:t[0];return`<button type="button" class="tie"><b>${nm(o)}</b><span>${esc(t[2])}</span></button>`}).join('')}</div>${k!=='you'?`<button class="btn" type="button" id="openF" style="margin-top:12px">Open the file</button>`:''}<button class="btn" type="button" id="rvAll" style="margin-top:12px">${mapside.classList.contains('rv')?'Blur them again':'Reveal every tie'}</button><button class="btn" type="button" id="clrM" style="margin-top:12px">Back to the full web</button>`;$('rvAll').onclick=rvT;
  mapside.querySelectorAll('.tie').forEach(b=>b.onclick=()=>b.classList.add('on'));
  const of=$('openF');of&&(of.onclick=()=>show(C.find(c=>c[0]===k)));$('clrM').onclick=()=>side()};
 mapsc.addEventListener('click',e=>{const n=e.target.closest('.nd');if(n)side(n.dataset.k)});
