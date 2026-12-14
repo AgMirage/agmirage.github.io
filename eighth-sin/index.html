@@ -269,7 +269,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between}
       <span class="chip"><b>♀34 ♂14</b></span>
       <span class="chip v"><b>14</b> gods, all of them love interests</span>
       <span class="chip"><b>3</b> ways to play</span>
-      <span class="chip"><b>8</b> endings</span>
+      <span class="chip"><b>10</b> endings</span>
       <span class="chip r">18+</span>
     </div>
     <div class="cta">
@@ -416,7 +416,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between}
 <div class="page" data-page="endings" hidden>
 <section class="band">
   <div class="wrap">
-    <h2>Eight ways it can end</h2>
+    <h2>Ten ways it can end</h2>
     <p class="lede" style="margin-top:14px">The names are here. The pictures are only in the story, so nothing gets spoiled.</p>
     <div class="ends" id="ends"></div>
   </div>
@@ -549,7 +549,7 @@ const SC=[['the-eighth-sin','Main story','The Eighth Sin','You are the sealed Ei
 document.getElementById('scen').innerHTML=SC.map(([k,w,n,t,l])=>`<article class="sc panel"><div class="m"><video src="video/${k}.mp4" poster="video/${k}.jpg" autoplay muted loop playsinline></video></div><div class="in"><span class="k">${w}</span><h3>${n}</h3><p>${t}</p><p class="l">${l}</p></div></article>`).join('');
 
 // endings: names and hints only
-const E=[['The Quiet Eighth','Hide to the end. Graduate as a nobody who saved everyone in secret.'],['Lord of Sins','Take your place at the head of the seven and lead them out of the Abyss.'],['The Light\'s Weapon','Side with the Church and become its secret god-killer.'],['Erase Them All','Erase both sides\' gods. Humans finally live without them.'],['Resealed','The Church catches you. The seal closes again, and this time someone remembers you.'],['The Saintess\'s Choice','Cecily gives up her sainthood to stand with you.'],['Burned','Morwenna finds you first.'],['The Eighth Throne','Rebuild the old order with eight gods, and you on top.']];
+const E=[['The Quiet Eighth','Hide to the end. Graduate as a nobody who saved everyone in secret.'],['Lord of Sins','Take your place at the head of the seven and lead them out of the Abyss.'],['The Light\'s Weapon','Side with the Church and become its secret god-killer.'],['Erase Them All','Erase both sides\' gods. Humans finally live without them.'],['Resealed','The Church catches you. The seal closes again, and this time someone remembers you.'],['The Saintess\'s Choice','Cecily gives up her sainthood to stand with you.'],['Burned','Morwenna finds you first.'],['The Eighth Throne','Rebuild the old order with eight gods, and you on top.'],['Fallen Light','A Virtue gives up godhood to stay with you as a mortal.'],['The Masks Come Off','The Marked stand in the old burning courtyard, and nobody burns.']];
 document.getElementById('ends').innerHTML=E.map(([n,h],i)=>`<div class="end"><span class="lk">Sealed · ending ${String(i+1).padStart(2,'0')}</span><h3>${n}</h3><q>${h}</q></div>`).join('');
 
 // after hours
