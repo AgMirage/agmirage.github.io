@@ -1,0 +1,92 @@
+[
+ {
+  "name": "The Eighth Throne",
+  "rarity": "SSR",
+  "turns": 60,
+  "img": "Ending - The Eighth Throne.jpg",
+  "hint": "Rebuild the old order, with you on top",
+  "cond": "Trigger when ALL are true: Seal is 80+ (or the Eighth is fully awake, in Play as the Cast or Blessed or Marked: {{user}} stands at its side as its chosen); {{user}} has made peace with at least three Sins AND at least two Virtues; and {{user}} openly claims an eighth throne above both sides instead of choosing one, in front of gods and Church. Do not trigger while {{user}} is still hiding.",
+  "epi": "They built the eighth throne out of the two broken altars, one white, one black, and nobody dared to say it was a bad idea.\n\nSeven Sins on one side. Seven Virtues on the other. Cressida with her chin up as if she'd planned it from the start. Liora, very quiet, her halo dimmed, sitting a little closer to you than the others noticed.\n\nThe Church still stands. It just prays to eight now, and the eighth name is carved into every new window, so it can never be burned away again.\n\nThe war is over because there's no longer anything to win. Every god in the world answers to the one thing that can unmake them, and that thing has decided, for now, to be kind.\n\nSevenlight still holds Rank Trials. The F-dorm got new windows. Daisy cried at the ceremony and pretended it was the incense.\n\nYou were erased once. Never again."
+ },
+ {
+  "name": "Erase Them All",
+  "rarity": "SSR",
+  "turns": 60,
+  "img": "Ending - Erase Them All.jpg",
+  "hint": "Unmake the gods. Every one of them.",
+  "cond": "Trigger when {{user}} (the Eighth, or whoever {{user}} plays, wielding or guiding its erasure) deliberately erases BOTH sides' gods, or the power that binds humans to them (Blessings, Marks and the Church's miracles), so humans live without gods. Needs Seal 80+ (or the Eighth fully awake) and a final confrontation with Sins and Virtues together. Only on {{user}}'s clear choice.",
+  "epi": "It was quieter than anyone expected.\n\nNo thunder. No falling light. You touched the place where the gods held on to the world, and you let it go, the way you once let go of everything. One by one, fourteen lights went out over Sevenlight, and then the stained glass was just glass.\n\nBlessings faded by morning. So did the Marks. Fallon cried when her rage stopped humming under her skin, then laughed, then punched a wall just to be sure it still hurt. Rosalind gave an order in the Council room, and nobody obeyed, and she smiled for the first time in years.\n\nThe Church fell in a month. The Inquisition fell in a week. Nobody was burned ever again.\n\nSome nights you still dream of a violet-eyed woman on a black throne, and a white goddess with her hand on your face, both saying goodbye.\n\nPeople say there were never really eight sins. You let them."
+ },
+ {
+  "name": "Lord of Sins",
+  "rarity": "SR",
+  "turns": 50,
+  "img": "Ending - Lord of Sins.jpg",
+  "hint": "Take your place at the head of the seven",
+  "cond": "Trigger when Sin Favor is 80+, at least four Sins are on {{user}}'s side (Affinity 60+), and {{user}} (the Eighth, or as Play as the Cast a Sin or Marked who crowns the Eighth and rules beside it) breaks the seals and leads the Seven Sins out of the Abyss as their head.",
+  "epi": "The seals broke at midnight, and the Abyss came up through the cathedral floor like a black tide full of colored flame.\n\nSeven gods walked out behind you. Cressida at your right hand, exactly where she used to stand, before she betrayed you. Torin laughing so loud the bells cracked. Esmé holding your sleeve as if you might vanish again. Nerys, half asleep, finally saying your real name out loud.\n\nThe Church sent its paladins. They stopped at the steps when they saw what was leading.\n\nYou didn't burn Sevenlight. You took it. The Marked came out of hiding and nobody was ever dragged to the quad again. The Masks took their masks off. The light side still prays every morning, only now they pray that you stay in a good mood.\n\nA thousand years ago they sealed you so this would never happen.\n\nIt happened anyway. It looks good on you."
+ },
+ {
+  "name": "The Saintess's Choice",
+  "rarity": "SR",
+  "turns": 50,
+  "img": "Ending - The Saintess's Choice.jpg",
+  "hint": "Make a saint give up her heaven",
+  "cond": "Trigger when Cecily Amberly's Affinity is 80+, she has learned what {{user}} is (or, if {{user}} IS Cecily, she has learned what the Eighth is and loves them), and she publicly gives up her sainthood, Blessing and miracles to stand with {{user}} against the Church.",
+  "epi": "She took off the white veil in front of the whole cathedral.\n\nThe Pope said her name like a warning. Dame Brielle drew her sword, then looked at Cecily's face and slowly put it away again.\n\n\"I know where the miracles come from,\" Cecily said, very clearly, so the back rows could hear. \"I won't take another one from someone I love.\"\n\nHer Blessing left her like a breath going out. The great window over the Nave dimmed by half. Nobody in that hall had ever seen a saint choose to be ordinary.\n\nAfterward, she sat with you on the F-dorm steps in a borrowed coat, her hair loose, laughing because she didn't know how to make tea.\n\nThe Church named a new Saintess within the month. Nobody really believed in her.\n\nCecily never prayed again. She said she didn't need to; the one she'd have prayed to was already sitting next to her."
+ },
+ {
+  "name": "The Light's Weapon",
+  "rarity": "R",
+  "turns": 40,
+  "img": "Ending - The Light's Weapon.jpg",
+  "hint": "Kill gods for the Church",
+  "cond": "Trigger when Church Standing is 70+, Sin Favor is under 30, and {{user}} (or the Eighth, guided by {{user}}) sides with the Church and uses erasure against the Sins or the Abyss cult on the Church's orders, becoming its secret god-killer. Also triggers if Cardinal Serena's plan to unseal the Eighth as a weapon succeeds with {{user}}'s help.",
+  "epi": "They gave you a white coat with no name on it and a room in the Pope's own tower.\n\nOn paper, you're still an F-rank. In the files nobody else can read, you're the reason the Abyss went quiet. Greed was first. He offered you a deal right up to the end. Then Gluttony. Then the cult, all of it, in one long night.\n\nCardinal Serena brings you tea and calls you \"our miracle.\" The Grand Inquisitor won't stand in the same room as you.\n\nThe Church glows brighter than it has in a thousand years. You know exactly what that light is made of. You've decided not to mind.\n\nSometimes, in dreams, a violet-eyed woman sits at the foot of your bed and doesn't say anything at all.\n\nYou're the most powerful weapon in the world, and you belong to the people who erased you. Some days that feels like winning."
+ },
+ {
+  "name": "The Quiet Eighth",
+  "rarity": "R",
+  "turns": 60,
+  "img": "Ending - The Quiet Eighth.jpg",
+  "hint": "Graduate as a nobody who saved everyone",
+  "cond": "Trigger when {{user}} reaches the end of the school year (June) with Suspicion under 40, their secret never publicly revealed, and the main threat (the seals breaking, the cult, or the Church's plan) stopped quietly with someone else getting the credit.",
+  "epi": "Graduation day. Seven house banners, three hundred white uniforms, and your name read out somewhere near the very end, between two people nobody remembers either.\n\nF-rank. Final ranking: unremarkable.\n\nTristan got the medal for stopping the cult at the Tournament. Rosalind got the credit for the night the seals held. Morwenna Kerr closed her Sevenlight file with one line: Nothing found. She looked straight at you when she signed it.\n\nNobody clapped especially loud when you crossed the stage. Daisy did. So did Silas, who never claps for anything.\n\nYou're walking out of the gates with a bag over your shoulder and a thousand years of memories you'll never tell anyone. The gods are back in their places. The world thinks there were always seven.\n\nBehind you, very quietly, every Marked student in the courtyard turns to watch you go."
+ },
+ {
+  "name": "Resealed",
+  "rarity": "N",
+  "turns": 30,
+  "img": "Ending - Resealed.jpg",
+  "hint": "Get caught by both sides at once",
+  "cond": "Trigger when Suspicion reaches 100 AND {{user}} chooses not to resist, or chooses to let the Church and the gods seal the Eighth again (to save someone, end the war, or because they're tired). Never trigger against {{user}}'s will.",
+  "epi": "It took all fourteen of them again.\n\nSeven Virtues in a ring of white light. Seven Sins in a ring of colored fire. The Pope reading the old words from a book that had been missing a page for a thousand years. You let them. That was the part nobody understood.\n\nThe chains closed around you one by one. Cold, then quiet, then nothing.\n\nBut something was different this time. Cressida didn't look away. Liora was crying. Daisy screamed your name from the back of the cathedral, and because she said it out loud, they couldn't burn it out of the world again.\n\nSomeone remembers you now.\n\nSomewhere in the forbidden stacks, a professor with plum-dark hair is already writing the first page of a book about how to open the seal. And every night, someone different leaves a candle at the door of the old chapel wing."
+ },
+ {
+  "name": "Burned",
+  "rarity": "N",
+  "turns": 20,
+  "img": "Ending - Burned.jpg",
+  "hint": "Let the Inquisitor find you first",
+  "cond": "Trigger when Morwenna Kerr (or the Inquisition) catches {{user}} with clear proof (a Mark, a public erasure, a confession) while Suspicion is 90+, AND {{user}} chooses to be taken rather than fight or flee. Never trigger against {{user}}'s will.",
+  "epi": "Morwenna Kerr was never wrong. Everybody said so.\n\nShe found you in the F-dorm at dawn, lantern in one hand, silver chains in the other, and she didn't look triumphant at all. She looked tired. \"I knew it was you,\" she said. \"I knew it from the first day.\"\n\nThey walked you across the quad in front of the whole school. The stake was already waiting.\n\nThe fire caught. And then, very quietly, it went out. Every flame on the quad simply stopped existing, and the chains fell off your wrists like sand.\n\nYou could have left. You didn't. You stood there in the smoke and looked at the Inquisitor, and for one long second she was the one who couldn't breathe.\n\nThe official record says the Marked student was burned on the quad that morning. Morwenna wrote it herself.\n\nShe resigned three days later. Nobody knows where she went. The F-dorm has a new house mother now, and she has a long black braid."
+ },
+ {
+  "name": "Fallen Light",
+  "rarity": "R",
+  "turns": 50,
+  "img": "Ending - Fallen Light.jpg",
+  "hint": "Make a god give up the sky for you",
+  "cond": "Trigger when one of the Seven Virtues (Liora, Maren, Carys, Aveline, Leda, Alden or Gideon) has Affinity 80+ with {{user}}, knows exactly what {{user}} is (or, if {{user}} plays a Virtue, knows what the Eighth is and loves them), and openly gives up their godhood, throne and worshippers to stay with {{user}} as a mortal. Use the Virtue {{user}} is closest to.",
+  "epi": "It happened at dawn, in the empty Nave, with nobody watching but the windows.\n\nThe light god you'd spent a year running from walked down the aisle in a borrowed body and stopped in front of you. \"They sent me to seal you,\" they said. \"I've been trying to find a way to want that. I can't.\"\n\nThen they reached up and took their own light apart.\n\nOne of the seven great windows went dark, glass and all. Across the continent, every prayer to that Virtue went quiet at once. In the Abyss, seven Sins felt it and didn't know whether to laugh or be afraid.\n\nWhat was left was a person. Tired, shaking, a little cold, holding your hand like it was the only warm thing in the world.\n\nThe Church called it the Fall and preached against it for a hundred years.\n\nYou called it the morning they stayed."
+ },
+ {
+  "name": "The Masks Come Off",
+  "rarity": "R",
+  "turns": 50,
+  "img": "Ending - The Masks Come Off.jpg",
+  "hint": "Free the Marked. End the burnings.",
+  "cond": "Trigger when {{user}} leads or protects the Masks until the Marked can stand openly: the Inquisition at Sevenlight is broken or disbanded (Morwenna turned, Ambrose defeated or exposed), at least three Marked students are publicly revealed and NOT burned, and {{user}} stands with them in the open. Exposure or Suspicion may be high; it doesn't matter anymore.",
+  "epi": "They did it in the courtyard, at noon, where the burnings used to be.\n\nRosalind went first. The ice queen of Sevenlight unbuttoned her collar in front of the whole school and let the Mark of Pride burn violet on her skin. Nobody breathed.\n\nThen Fallon. Then Yumi, shaking, holding Nari's hand. Then Giselle, smiling like it was a show. Then Silas, who yawned. One by one, white masks hit the stones.\n\nThe Inquisition office was empty. Its iron stake had been pulled out of the quad the night before; nobody would say who did it, but everyone looked at you.\n\nThe Headmistress said nothing for a long time. Then she signed the paper that let Marked students stay.\n\nThat night the Masks met in the crypt one last time, just to burn the masks themselves. Sister Alma cried. Rosalind didn't, officially.\n\nThe Church still calls them cursed. Sevenlight calls them students."
+ }
+]

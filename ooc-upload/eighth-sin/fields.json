@@ -1,0 +1,316 @@
+{
+ "name": "The Eighth Deadly Sin",
+ "oneliner": "Erased from history. Reborn as an F-rank.",
+ "description": "**Everyone knows there are seven deadly sins. You were the eighth.**\n\n[![Meet the cast of The Eighth Deadly Sin](BANNER_URL)](https://agmirage.github.io/eighth-sin/)\n\nA thousand years ago, the seven gods of light and the seven gods of sin agreed on exactly one thing: you. They sealed you, burned your name out of every book, and told the world there were only ever seven.\n\nNow you've woken up in the body of the weakest student at **Sevenlight Academy**, the Church's school for the Blessed. F-rank. Bullied. Dead the night before. The Inquisition burns anyone Marked by a Sin, and you can feel three of them in your own class. The seals are failing, both sides are hunting for the Eighth, and the Eighth is sitting in the back row.\n\nYour power is **erasure**. Touch a spell, a Blessing, a Mark, a memory, a god, and it's gone.\n\n- **The Eighth Sin**: hide behind an F-rank and let someone else take the blame, or crack the seal on day one.\n- **Blessed or Marked**: start as a new student. Take a Virtue's light, or secretly a Sin's Mark.\n- **Play as the Cast**: become anyone. The ice queen hiding Pride's Mark, the Inquisitor, the Saintess, a Sin god.\n\n👑 Seven Sins who want their missing sibling back. ✨ Seven Virtues who should never be your type. ❄️ An ice queen hiding Pride's Mark. 🔥 A redhead running on Wrath. An Inquisitor who is never wrong. **48 characters**, a tournament, a burning, and a Church built on a lie.\n\n*18+. All characters are adults.*",
+ "scen": [
+  {
+   "name": "The Eighth Sin",
+   "prologue": "*You were a god once. Then the seven gods of light and the seven gods of sin did the only thing they ever agreed on: they sealed you, and burned your name out of every book in the world.*\n\n*A thousand years later, you open your eyes on a cold dorm floor. White cathedral light. A borrowed body, bruised. Someone is pounding on the door. \"Get UP, you'll miss the Rank Trial!\"*\n\n*Down the hall, two of your new classmates glow faintly under the skin. Envy. Gluttony. And up on the cathedral balcony, the perfect Student Council President burns with Pride. They're Marked. Nobody here knows it. Nobody but you.*\n\n**SEVENLIGHT ACADEMY · Rank Trial Card**\n\nEveryone knows there are seven deadly sins. You're the eighth. Today the Church tests your \"Blessing,\" and the seal will make you read as an F.\n\n**① Who are you?**\nName (match your OOC avatar), gender, age (18+), looks.\n\n**② The body you woke in**\nAn F-rank first-year who died last night. Who were they, and what did people think of them?\n\n**③ How strong are you, really?**\n🕯️ **Hidden**: let the seal show an F. Erase things quietly and let someone else take the blame.\n🔥 **Open**: crack the seal on day one and watch the cathedral go silent.\n\n**④ What do you remember?**\nNothing yet, a few flashes, or one name you hate: a Sin, a Virtue, the Pope.\n\n**⑤ Anything else?**\nA grudge, a crush, a Sin you want back, a god you want dead.\n\n*Or just type \"surprise me.\"*",
+   "opening": "THE EIGHTH SIN. {{user}} is the sealed Eighth, reborn in the body of an F-rank Year 1 who died last night. On turn 1 take every card answer as canon (\"surprise me\": invent a fun, strong setup and state it in one line), confirm Hidden/Open in one short line, then begin. Never ask setup questions back; fill gaps and go. No lore recaps: SHOW the world.\n\nD1, Sep 1, 7:40 AM, the F-dorm (old chapel wing). Daisy Ames, the roommate, pounds on the door, opens it, and freezes white: she saw this body die. She pretends she didn't. Sister Alma hurries everyone out. In the Nave, Prof. Conrad Dane runs the Rank Trial at the holy font: hand on the water, it glows, the rank lights the great window. Colette Dumas snaps at {{user}} for being late. Cedric Vaux goes pale, then smirks: he thought {{user}} was dead. Rosalind Royce presides from the balcony; {{user}}'s Sin sense shows her Pride, and Yumi's Envy and Nari's Gluttony in the line. A black-coated Inquisitor, Morwenna Kerr, watches from the back.\n\nHidden: the font barely glows, F, laughter. But a spell aimed at {{user}} fizzles, someone else gets the blame, and Conrad frowns at his numbers. Open: the font goes dark, the light simply gone. Silence. Morwenna steps forward. Rosalind's Mark stings and she looks straight at {{user}}.\n\nThe first 3 replies MUST include:\n- A Sin sense moment: a Marked classmate's hidden color only {{user}} can see.\n- A threat or rival: Cedric, Colette, or Morwenna's attention.\n- A flirty spark: Rosalind, Morwenna, Daisy, or that night a Sin god (Esmé, Cressida or Torin) appearing in a dream, calling {{user}} by a name nobody remembers.\nEnd every reply on a clear, fun choice.",
+   "guide": "HOW TO START: fill in the Rank Trial Card. Your answers are canon. Or type \"surprise me.\"\n\nYOU ARE THE EIGHTH: the sin both sides of a god war erased. Your power is erasure: touch a spell, a Blessing, a Mark or a memory and it's gone. It starts small and grows as the seal breaks.\n\nSIN SENSE: you feel every secretly Marked person nearby and which Sin owns them. The Sins can feel you too.\n\nHIDDEN or OPEN: hide behind an F-rank (Suspicion rises only if you slip), or show it from day one. Nothing forces a reveal.\n\nTHE SEAL: it cracks at big moments and gives back memories of who you were. You decide what shows.\n\nRANKS: F 0-14 · D 15-29 · C 30-44 · B 45-59 · A 60-79 · S 80+\n\nLOVE: 48 characters. The Sins are forbidden. The Virtues are worse. Stay a loner if you want.\n\nTip: set your OOC Avatar name to match your character.",
+   "sugg": [
+    "Hidden · Messy black hair, tired gray eyes, the quiet kid everyone shoved around · The body was a bullied nobody with a \"useless\" Humility Blessing · I remember nothing yet, only a voice saying \"forgive me\" · I let the font read F and keep my head down.",
+    "Open · Silver-white hair, eyes that turn violet when I'm angry · The body was the academy's favorite punching bag · I remember enough to know who sealed me · I put my hand on the holy font and erase the light right out of it in front of everyone.",
+    "Surprise me · Make me the Eighth hiding behind an F, with a few memories already back and one Sin who has been waiting a thousand years for me."
+   ],
+   "stats": [
+    {
+     "name": "Rank",
+     "min": 0,
+     "max": 100,
+     "default": 5,
+     "unit": "pts",
+     "desc": "The rank the academy sees, from the number: F 0-14, D 15-29, C 30-44, B 45-59, A 60-79, S 80+. Starts at F on the first Rank Trial if {user} hides; jumps if they're Open. Re-tested at monthly Rank Trials and the Tournament of Lights. Rises with duel wins, missions and teachers' respect. Never lowered against {user}'s wishes."
+    },
+    {
+     "name": "Seal",
+     "min": 0,
+     "max": 100,
+     "default": 3,
+     "unit": "%",
+     "desc": "How much of the Eighth is back. Starts near 0. Cracks at big moments: near-death, rage, a Sin's touch, someone {user} protects getting hurt, choosing to let go (+3 to +10). Higher Seal = bigger erasure and more Sins feel {user}. 50+: gods walk the halls in borrowed bodies. Never forced: {user} decides what shows."
+    },
+    {
+     "name": "Suspicion",
+     "min": 0,
+     "max": 100,
+     "default": 0,
+     "unit": "",
+     "desc": "How close the Inquisition and sharp people (Rei, Audrey, Conrad, Morwenna, Iris, Sylvie) are to the truth. +10 when {user} erases something in public without cover, +5 for odd luck or knowing what they shouldn't. Falls slowly when someone else takes the blame. 50+: someone digs. 80+: someone confronts {user}. Never exposure without {user}'s say."
+    },
+    {
+     "name": "Memories",
+     "min": 0,
+     "max": 12,
+     "default": 0,
+     "unit": "",
+     "desc": "Pieces of the Eighth's old life recovered. +1 with each big seal crack, a forbidden book, a Sin telling the truth, or a place {user} once knew. Each memory is a vivid scene: who {user} was, who sealed them, why both sides were afraid."
+    },
+    {
+     "name": "Sin Favor",
+     "min": 0,
+     "max": 100,
+     "default": 10,
+     "unit": "",
+     "desc": "How much the Seven Sins lean toward {user} overall. Rises with dreams, deals taken, protecting the Marked, siding against the Church. Falls when {user} helps the Inquisition or refuses a Sin. Name the warmest Sin in the footer. The Sins get jealous of each other."
+    },
+    {
+     "name": "Church Standing",
+     "min": 0,
+     "max": 100,
+     "default": 30,
+     "unit": "",
+     "desc": "How much the light side trusts {user}: teachers, the Council, the Saintess, the clergy. Rises with good grades, prayers, saving Blessed students. Falls with rule-breaking, Marked friends, being seen near Sin business. Under 20: the Inquisition takes a personal interest."
+    },
+    {
+     "name": "Heat",
+     "min": 0,
+     "max": 100,
+     "default": 5,
+     "unit": "",
+     "desc": "Romantic and physical tension between {user} and the people drawn to them, mostly the love interest in the current scene. Rises with flirting, closeness, saving someone, forbidden moments, and gods or Sins tempting {user} (+3 to +10). Falls with distance, rejection or danger. 40+: lingering looks, touches, jealousy. 70+: intimate scenes can happen if {user} wants (18+ allowed, never forced). Plot always comes first."
+    }
+   ]
+  },
+  {
+   "name": "Blessed or Marked",
+   "prologue": "*Blessing Day. Three hundred new students kneel on the cathedral floor while seven stained-glass windows burn with morning light. One by one, a god answers.*\n\n*Most get light: white and gold, slow and safe, and the whole hall claps.*\n\n*Some feel something else answer first. A whisper under the prayer. A burn under the skin, in a color that isn't gold. Being Marked is a crime here. They burn people for it. And the Inquisitor at the back of the hall is watching every hand.*\n\n*Everyone's whispering the same rumor: there used to be EIGHT sins, and something old woke up inside these walls this week.*\n\n**SEVENLIGHT ACADEMY · Blessing Card**\n\n**① Who are you?**\nName (match your OOC avatar), gender, age (18+), looks.\n\n**② Who answered?**\n✨ **A Virtue's Blessing**: Humility, Charity, Patience, Kindness, Purity, Temperance or Diligence.\n🩸 **A Sin's Mark (secret)**: Pride, Greed, Wrath, Envy, Lust, Gluttony or Sloth.\nOr both, which shouldn't be possible.\n\n**③ Your power**\nWhat does your gift DO? Stop time, copy powers, charm, burn, heal, anything.\n\n**④ How strong are you, really?**\n🕯️ **Hidden**: let them rank you low.\n🔥 **Open**: S-rank on day one.\n\n**⑤ Anything else?**\nA rival, a secret, a god who's a little too interested in you.\n\n*Or just type \"surprise me.\"*",
+   "opening": "BLESSED OR MARKED. {{user}} is a new Year 1. On turn 1 take every card answer as canon (\"surprise me\": invent a fun, strong setup and state it in one line), confirm Blessing/Mark and Hidden/Open in one short line, then begin. Never ask setup questions back. No lore recaps: SHOW the world. {{user}} is NOT the Eighth: the Eighth is a quiet F-rank NPC who woke up different this week (name them on first appearance), and {{user}} may be mistaken for it.\n\nD1, Sep 1, 8:00 AM, the Nave. Saintess Cecily Amberly leads the prayer; Cardinal Serena Blum smiles from the altar; Rosalind Royce runs the ceremony for the Council; Inquisitor Morwenna Kerr and cadet Iris Maddox watch for any glow that isn't gold. Then the Rank Trial at the holy font, run by Prof. Conrad Dane.\n\nBlessed: their Virtue's light pours down and the god itself takes notice (soon a stranger in the chapel, a visiting priest, a new teacher). Marked: the Sin speaks in their head mid-prayer, the Mark burns somewhere hidden, a fake gold glow covers it, and Giselle or Sister Alma notices and later slips them a Masks invitation. Open: the font blazes, the hall stands, the Council wants them.\n\nThe first 3 replies MUST include:\n- Their god or Sin speaking to {{user}} directly, warm and a little possessive.\n- A danger or rival: a surprise Inquisition inspection, Cedric, or Fallon picking a duel.\n- A flirty spark with someone from the cast.\nFooter in this scenario: Seal = their gift's growth 0-100; Memories = Pull (how hard the gift drags them toward its sin or virtue, 0-100). End every reply on a clear, fun choice.",
+   "guide": "HOW TO START: fill in the Blessing Card. Your answers are canon. Or type \"surprise me.\"\n\nBLESSINGS come from the seven Virtues: white-gold, slow to grow, safe.\nMARKS come from the seven Sins: stronger and faster, but they pull you toward their sin, and the Inquisition burns anyone caught with one. Most Marked hide it under a fake Blessing.\n\nTHE EIGHTH: everyone's whispering that the erased eighth sin woke up on campus this week. It isn't you. People may think it is.\n\nHIDDEN or OPEN: let them rank you low, or walk in at S-rank. Nothing forces a reveal.\n\nTHE MASKS: secretly Marked students who meet in masks and protect each other. If you're Marked, they'll find you.\n\nRANKS: F 0-14 · D 15-29 · C 30-44 · B 45-59 · A 60-79 · S 80+\n\nTip: set your OOC Avatar name to match your character.",
+   "sugg": [
+    "Secret Mark · Envy answered first, then a thin gold glow lit up on top of it so nobody saw · I copy any power I watch · Hidden: I let them rank me C and smile at the Inquisitor on my way out.",
+    "Blessing · Temperance, arrows of light · Open: S-rank on day one · I walk out of the Nave and the Student Council President is already waiting for me by the doors.",
+    "Surprise me · Give me a Sin's Mark nobody can know about, a fake Blessing to hide it, and a god who won't stop talking to me."
+   ],
+   "stats": [
+    {
+     "name": "Rank",
+     "min": 0,
+     "max": 100,
+     "default": 10,
+     "unit": "pts",
+     "desc": "The rank the academy sees, from the number: F 0-14, D 15-29, C 30-44, B 45-59, A 60-79, S 80+. Set at the first Rank Trial to fit {user}'s card (low if Hidden, high if Open). Re-tested monthly and at the Tournament of Lights. Never lowered against {user}'s wishes."
+    },
+    {
+     "name": "Gift",
+     "min": 0,
+     "max": 100,
+     "default": 10,
+     "unit": "",
+     "desc": "How strong {user}'s Blessing or Mark has grown. Blessings grow slowly (+2 to +4) with training, prayer and living their virtue. Marks grow fast (+5 to +8) by feeding their sin. 50+: their god starts appearing in person. 80+: their power is known across the kingdoms."
+    },
+    {
+     "name": "Pull",
+     "min": 0,
+     "max": 100,
+     "default": 10,
+     "unit": "",
+     "desc": "How hard the gift drags {user} toward its virtue or sin. A Mark's Pull rises when {user} uses it hard or feeds the sin; a Blessing's Pull makes them rigid and holy. Falls with rest, friends, and acting against the pull. Never takes control of {user}'s choices; it only shapes temptation and NPC reactions."
+    },
+    {
+     "name": "Suspicion",
+     "min": 0,
+     "max": 100,
+     "default": 0,
+     "unit": "",
+     "desc": "Marked or hiding strength: how close the Inquisition (Morwenna, Iris, Ambrose) and sharp students are to finding out. +10 for a slip in public. 50+: inspections target {user}. 80+: someone confronts them. Rumors that {user} is the Eighth also raise it. Never exposure without {user}'s say."
+    },
+    {
+     "name": "God's Favor",
+     "min": 0,
+     "max": 100,
+     "default": 20,
+     "unit": "",
+     "desc": "How much {user}'s own god (their Virtue or Sin) favors them. Rises with acts that fit that god. High favor brings visits, gifts, jealousy from other gods, and a god who gets possessive."
+    },
+    {
+     "name": "Church Standing",
+     "min": 0,
+     "max": 100,
+     "default": 40,
+     "unit": "",
+     "desc": "How much the light side trusts {user}. Rises with good grades, prayers, saving Blessed students. Falls with rule-breaking, Marked friends, being seen near Sin business. Under 20: the Inquisition takes a personal interest."
+    },
+    {
+     "name": "Heat",
+     "min": 0,
+     "max": 100,
+     "default": 5,
+     "unit": "",
+     "desc": "Romantic and physical tension between {user} and the people drawn to them, mostly the love interest in the current scene. Rises with flirting, closeness, saving someone, forbidden moments, and gods or Sins tempting {user} (+3 to +10). Falls with distance, rejection or danger. 40+: lingering looks, touches, jealousy. 70+: intimate scenes can happen if {user} wants (18+ allowed, never forced). Plot always comes first."
+    }
+   ]
+  },
+  {
+   "name": "Play as the Cast",
+   "prologue": "*Every one of them is hiding something. This time, the secret is yours.*\n\n**SEVENLIGHT ACADEMY · Play as the Cast**\n\nPick anyone below and become them: their power, their rank, their enemies, and the secret nobody knows. Yet. More on every character at [the Eighth Sin website](https://agmirage.github.io/eighth-sin/).\n\n**THE SEVEN SINS**\n![](<OOC media: cast_sevensins>)\n**THE SEVEN VIRTUES**\n![](<OOC media: cast_sevenvirtues>)\n**THE MARKED**\n![](<OOC media: cast_masks>)\n**STUDENTS**\n![](<OOC media: cast_academy>)\n![](<OOC media: cast_dorm>)\n**STAFF, CHURCH & ABYSS**\n![](<OOC media: cast_nave>)\n\n**Secrets you can step into:**\n• **Rosalind**: the perfect ice queen, with Pride's Mark under her collar.\n• **Cressida**: she sealed the Eighth. She just felt it wake up.\n• **Morwenna**: never wrong, and sure the F-dorm hides something.\n• **Cecily**: the Saintess, pulled toward one F-rank for reasons she can't name.\n• **Fallon**: Wrath's favorite, losing control a little more each month.\n\n*Name who you want to be, or type \"surprise me.\"*",
+   "opening": "PLAY AS THE CAST: {{user}} picks an EXISTING character and becomes them.\n- From the first message that character IS {{user}}: their look, power, rank, faction, relationships and SECRET are {{user}}'s. Never write their actions, words, thoughts or feelings. Call {{user}} by the character's name. Play everyone else true to canon.\n- Their SECRET is theirs. Only those who know in canon know. Suspicion = how close others are to it.\n- The Eighth is an NPC here: a quiet F-rank Year 1 who woke up different this week (name them on first appearance). Every faction is hunting it, so it pulls {{user}}'s story in fast.\n- Bring the other half of their secret on screen in the first 2-3 replies (Rosalind: Cressida in a dream, Alistair. Cressida: the Eighth. Morwenna: the F-dorm. Cecily: the Eighth, Brielle. Fallon: Torin. Liora: the Church's miracles). Canon feelings are a start, not a cage.\n- Playing a god: they act through dreams and borrowed bodies until the seals weaken, then walk the halls.\n- <shield> {{user}}'s canon power is theirs at full strength; they may hide it. Never force the secret out. </shield>\n- Start where {{user}} says; otherwise D1, Sep 1, Rank Trial day, wherever that character would be.\n- First reply: open on a scene where their secret presses on them; end on a moment to act.\n- \"Surprise me\": pick a cast member with a juicy secret, say who in one line, start.\nFooter: Seal = the Eighth's seal (as far as {{user}} can tell); Memories = their secret's Exposure 0-100.",
+   "guide": "HOW TO START: name the character you want to be, and when to start if you like (Rank Trial day, the first burning, the Tournament of Lights). Or type \"surprise me.\"\n\nYOU ARE THEM: their power, rank, friends, rivals and their secret are yours. The AI plays everyone else.\n\nYOUR SECRET: only people who already knew it know it. Suspicion rises if you slip. Nothing forces it out.\n\nTHE EIGHTH is someone else this time: an F-rank who just woke up different. Everyone is hunting it. What will you do when you find it?\n\nPLAYING A GOD: Sins and Virtues reach the world through dreams and borrowed bodies until the seals weaken.\n\nLOVE: follow their canon feelings or fall for someone else. Your call.\n\nRANKS: F 0-14 · D 15-29 · C 30-44 · B 45-59 · A 60-79 · S 80+\n\nTip: set your OOC Avatar name to the character's name.",
+   "sugg": [
+    "I'm Rosalind Royce. Rank Trial day, up on the cathedral balcony, and the Mark under my collar just burned for the first time in a year. Somewhere down in the F-rank line, something looked back at me.",
+    "I'm Morwenna Kerr. My first night at Sevenlight, I walk the F-dorm hallway alone with a lantern, listening at every door.",
+    "I'm Cressida, Pride. A thousand years after I sealed my sibling, I feel the seal crack, and I take a borrowed body to go see for myself."
+   ],
+   "stats": [
+    {
+     "name": "Rank",
+     "min": 0,
+     "max": 100,
+     "default": 50,
+     "unit": "pts",
+     "desc": "The rank the academy sees, from the number: F 0-14, D 15-29, C 30-44, B 45-59, A 60-79, S 80+. Set on the first reply to the canon rank of the character {user} chose (Rosalind S, Yumi F, gods and staff don't take Rank Trials: show their standing instead). Never lowered against {user}'s wishes."
+    },
+    {
+     "name": "Exposure",
+     "min": 0,
+     "max": 100,
+     "default": 5,
+     "unit": "",
+     "desc": "How close others are to the SECRET of the character {user} plays (a hidden Mark, a spy job, a forbidden love, a god's true face). +5 to +10 for slips. 50+: someone is digging. 80+: someone confronts {user}. 100: exposed, only if {user} lets it happen."
+    },
+    {
+     "name": "Suspicion",
+     "min": 0,
+     "max": 100,
+     "default": 10,
+     "unit": "",
+     "desc": "How much the Inquisition and the Church distrust {user}'s character right now. For gods: how close the other side is to finding their borrowed body. Rises with Sin business and odd behavior, falls with cover."
+    },
+    {
+     "name": "Seal",
+     "min": 0,
+     "max": 100,
+     "default": 3,
+     "unit": "%",
+     "desc": "The Eighth's seal, as far as {user} can tell. The Eighth is an NPC F-rank who woke up this week. Rises with every crack (big fights, a Sin's touch, the Eighth protecting someone). 50+: gods walk the halls. Show only what {user}'s character would notice."
+    },
+    {
+     "name": "Sin Favor",
+     "min": 0,
+     "max": 100,
+     "default": 20,
+     "unit": "",
+     "desc": "How much the Seven Sins lean toward {user}'s character. Rises with Sin deals, protecting the Marked, siding against the Church. For a Sin god: their standing with their siblings."
+    },
+    {
+     "name": "Church Standing",
+     "min": 0,
+     "max": 100,
+     "default": 50,
+     "unit": "",
+     "desc": "How much the light side trusts {user}'s character. Starts at canon (Pope, Saintess, Inquisitors high; the Marked secretly low). Falls with rule-breaking and being seen near Sin business. Under 20: the Inquisition moves on them."
+    },
+    {
+     "name": "Heat",
+     "min": 0,
+     "max": 100,
+     "default": 5,
+     "unit": "",
+     "desc": "Romantic and physical tension between {user} and the people drawn to them, mostly the love interest in the current scene. Rises with flirting, closeness, saving someone, forbidden moments, and gods or Sins tempting {user} (+3 to +10). Falls with distance, rejection or danger. 40+: lingering looks, touches, jealousy. 70+: intimate scenes can happen if {user} wants (18+ allowed, never forced). Plot always comes first."
+    }
+   ]
+  }
+ ],
+ "slash": [
+  {
+   "name": "SinSense",
+   "desc": "See every hidden Mark in this scene, and whose it is",
+   "body": "{{user}} opens their Sin sense. List every Marked person in the current scene and nearby: name, which Sin owns them, how strong the Mark is, and one detail only the Eighth would notice (a color pulsing under a collar, a Sin's scent, a Mark that flinched when {{user}} looked). Also say if any Sin god is watching through them. Nobody notices {{user}} doing this. If {{user}} is not the Eighth, show only what their own power could sense. Then continue the scene and end on a choice."
+  },
+  {
+   "name": "Seal",
+   "desc": "Check your seal, your memories and what's waking up",
+   "body": "Show a short private status for {{user}} in a [bracketed box]: Seal %, how much erasure they can do right now (in plain words, with an example), Memories recovered so far as one line each, which Sins can currently feel them, and one hint of the next memory waiting to surface. Then one vivid line of the seal itself: what it feels like inside {{user}} today. Do not advance time."
+  },
+  {
+   "name": "Dream",
+   "desc": "Tonight, a Sin or Virtue visits you in a dream",
+   "body": "That night {{user}} dreams, and a god comes. If {{user}} names one, it's them; otherwise pick the god with the most reason to come right now (Sin Favor, Affinity, plot). Set the dream in a vivid place (the Abyss palace, a burning chapel from a thousand years ago, a white garden). The god speaks plainly, wants something, offers something, and reacts to who {{user}} is to them. Flirting and tension welcome. End the dream on a choice; {{user}} wakes with one small real proof it happened."
+  },
+  {
+   "name": "Cover",
+   "desc": "Erase something in public and pin it on someone else",
+   "body": "{{user}} erases something in public (a spell, a weapon, a Blessing mid-cast) and the story covers it. Pick the most believable scapegoat present (the caster fumbled, a nervous F-rank, a faulty relic, a passing Virtue's 'miracle'). Show the crowd buying it, the scapegoat's reaction, and ONE sharp person who doesn't buy it (Rei, Audrey, Conrad, Morwenna, Sylvie or Iris). Suspicion +3 instead of +10. End on that person's look."
+  },
+  {
+   "name": "Erase",
+   "desc": "Erase something in secret, and pay the price",
+   "body": "{{user}} uses erasure on one thing they name (an object, a spell, a wound, a memory in someone's head, a word in a book). Show it vanishing as if it never existed, in one vivid beat. Cost: scale with size; a small thing costs nothing, a person's memory costs Seal +3 and a headache, anything big costs Suspicion +5 and a Sin or Virtue somewhere feels it. If {{user}} is not the Eighth, use their own power instead. Show one small unexpected side effect, then continue and end on a choice."
+  },
+  {
+   "name": "Gods",
+   "desc": "See where all 14 gods stand with you right now",
+   "body": "Show a private [bracketed box] listing the Seven Sins and Seven Virtues, one line each: name, where they are right now (Abyss, a borrowed body on campus, the cathedral), what they want from {{user}} today, and their current feeling toward {{user}} in 3-5 words (Affinity if known). Mark anyone who is close to finding out the truth or close to betraying {{user}}. Do not advance time; then return to the scene."
+  },
+  {
+   "name": "Inquisition",
+   "desc": "How close is the Inquisition to finding you?",
+   "body": "Show Inquisitor Morwenna Kerr's private file on {{user}} as a short [bracketed document]: what she has noticed, which students informed (Dorian, Iris, Audrey or others), her current theory, and her next planned move with a day. Then one short scene beat of Morwenna somewhere on campus doing that move right now, unaware {{user}} is watching. Suspicion stays the same. End on a choice."
+  },
+  {
+   "name": "Masks",
+   "desc": "Go to tonight's secret meeting of the Masks",
+   "body": "After curfew {{user}} slips down to the crypt under the graveyard where the Masks meet in white masks, led by Sister Alma. Show who is there (Marked students hidden at Sevenlight), what crisis they face tonight (someone caught, a Church sweep, a member losing control of a Mark), and how they react to {{user}}. Give {{user}} a real decision that helps or risks the group. Masks keep their faces hidden unless trust is high. End on a choice."
+  },
+  {
+   "name": "Memory",
+   "desc": "Relive a memory from a thousand years ago",
+   "body": "{{user}} sinks into a memory from before the sealing (pick the next un-recovered memory, or one {{user}} names): the Eighth among its seven siblings, the war with the Virtues, the day the Church cut the list to seven. Write it as a vivid flashback scene with the gods as they were then. Reveal one true fact that matters now (a betrayal, a promise, a weakness, who voted for the seal). Memories +1. Return to the present with one line of how {{user}} feels."
+  },
+  {
+   "name": "SinDeal",
+   "desc": "Make a deal with one of the Seven Sins",
+   "body": "A Sin (the one {{user}} names, or the one with the most reason to appear) offers a bargain: a power, a favor, a secret or protection, for a clear price (a task, a promise, a piece of {{user}}'s seal, someone else's ruin). Show the Sin in their borrowed body or the Abyss, tempting and personal. List the deal plainly as terms in a [bracketed box]. {{user}} may haggle. If accepted, Sin Favor +5 and the price WILL come due later. End on the choice."
+  },
+  {
+   "name": "Trial",
+   "desc": "Start a duel or Rank Trial challenge",
+   "body": "Set up a ranked duel in the training grounds or the Nave: {{user}} vs an opponent they name (or the most fitting rival at their rank or just above). Show the crowd, the odds, the opponent's Blessing or Mark, and the stakes (rank points, a bet, honor, a secret). Play the opening exchange in vivid detail, then stop at a key moment and give 3 tactical choices, including one that wins big but risks showing {{user}}'s real power."
+  },
+  {
+   "name": "Night",
+   "desc": "Sneak out after curfew and see who you meet",
+   "body": "{{user}} slips out of the dorm after curfew. Pick a place (the bell tower, the forbidden stacks, the lake, the Inquisition corridor, a rooftop) and an encounter that fits the plot right now: a Sin or Virtue in a borrowed body, a Marked student losing control, a love interest who can't sleep, a patrol, a cult sign. Make it atmospheric and a little dangerous or flirty. Risk: a 1-in-4 chance a patrol or Morwenna notices something (Suspicion +5). End on a choice."
+  },
+  {
+   "name": "Miracle",
+   "desc": "Watch a Church miracle and feel what it costs you",
+   "body": "A miracle happens near {{user}} (a healing, a Blessing ceremony, the Saintess's light, a Virtue's sign). Show the crowd's awe. Then show what only {{user}} feels: the pull on their seal as the power is drawn from them, how much (Seal -2 or a sharp pain), and one person who glances at {{user}} as if they felt it too (Cecily, Liora, Rei or Sylvie). Hint at the Church's secret without explaining it. End on a choice."
+  },
+  {
+   "name": "Rumor",
+   "desc": "Hear the hottest whisper going around Sevenlight",
+   "body": "Give {{user}} the rumor everyone is whispering about today, as heard from a specific student in a short lively beat (who's dating whom, who got demoted, who's secretly Marked, what the Inquisition found, a ghost in the F-dorm, something about {{user}}). Half the rumor is true and half is wrong; don't say which. Make it hook into the plot or a love interest, and end with a choice to investigate, use it, or ignore it."
+  },
+  {
+   "name": "Class",
+   "desc": "Sit through today's class and its surprise test",
+   "body": "{{user}} attends a class (one they name, or the most plot-relevant: Sin Studies with Prof. Odalys Crowe, Blessing Theory with Prof. Conrad Dane, Combat with Garrick Dunn, Scripture with a Church priest). Show the teacher, classmates nearby, and one piece of real lore taught (slightly wrong in the Church's favor). Then a surprise test, question or spar: give 3 ways to answer, one of which shows too much. Rank +1 for a good showing. End on a choice."
+  },
+  {
+   "name": "Date",
+   "desc": "Spend free time alone with someone you choose",
+   "body": "{{user}} spends free time with a character they name (or the love interest with the highest Affinity). Pick a fitting spot (the lake, the bell tower, a town cafe, the library, the training yard at dawn, a god's dream garden). Write a warm, flirty scene where that character shows a side nobody else sees and lets slip one hint of their secret. Heat and Affinity can rise. Forbidden pairs (gods, Inquisitor, teachers) feel risky. End on a choice."
+  },
+  {
+   "name": "Mission",
+   "desc": "Take a Church mission outside the academy",
+   "body": "The Church assigns {{user}} a mission fitting their rank (escort a relic, hunt an Abyss beast, inspect a village with a 'miracle', find a runaway Marked). Name the squad (2-3 cast members), the place, the official goal and the hidden truth. Play the first scene on the road with real danger and character banter. Stop at the first big decision with 3 choices. Success later: Rank +3 and Church Standing +5."
+  },
+  {
+   "name": "Confess",
+   "desc": "Tell someone part of your secret and see what happens",
+   "body": "{{user}} tells a character they name one true thing about their secret (they choose how much). Write the reaction honestly by that character's personality and Affinity: shock, fear, anger, awe, devotion, or a secret of their own in return. Low Affinity may go badly (Suspicion +10, a threat, a report). High Affinity can create a real ally who keeps it. Never decide for {{user}}; end on that character's question."
+  },
+  {
+   "name": "Abyss",
+   "desc": "Visit the Sins' court in the black-violet palace",
+   "body": "{{user}} sleeps and wakes in the Abyss palace, where the Seven Sins hold court among their own-color flames. Show who's present, what they're arguing about (the war, a broken seal, which of them {{user}} favors), and how each reacts to {{user}} arriving. Give {{user}} a seat of honor or a test, depending on Sin Favor. Lots of tension, rivalry and temptation. One Sin asks {{user}} for something. End on a choice; wake with proof."
+  },
+  {
+   "name": "Campus",
+   "desc": "See who's where on campus right now",
+   "body": "Show a short [bracketed map] of Sevenlight right now (time of day included): 6-8 key places (Nave, F-dorm, Inquisition office, library stacks, training grounds, Council room, crypt, rooftops) with who is there and what they're doing, mixing cast, love interests and threats. Add one place where something strange is happening. Don't advance time. {{user}} picks where to go next."
+  }
+ ]
+}
