@@ -37,7 +37,7 @@ function __abPump(){if(__abBusy||!__abQ.length)return;__abBusy=true;var it=__abQ
   .catch(function(e){it.no(e);setTimeout(function(){__abBusy=false;__abPump();},380);});}
 function abFetch(u){return new Promise(function(ok,no){__abQ.push({u:u,ok:ok,no:no});__abPump();});}
 try{localStorage.setItem('esOwner','1');}catch(e){}
-var NS='https://abacus.jasoncameron.dev/get/agmirage-eighth2/';
+var NS='https://abacus.jasoncameron.dev/get/agmirage-eighth3/';
 function get(k,cb){abFetch(NS+k).then(function(r){return r.ok?r.json():{value:0};}).then(function(j){cb((j&&j.value)||0);}).catch(function(){cb(0);});}
 ['visitors','visits'].forEach(function(k){get(k,function(v){document.getElementById(k).textContent=v;});});
 var F=[['ooc','OOC'],['discord','Discord'],['search','Search'],['other','Other sites'],['direct','No link info']];

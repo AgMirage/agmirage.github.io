@@ -611,7 +611,7 @@ requestAnimationFrame(tick);document.addEventListener('visibilitychange',()=>{if
 </script>
 <script>
 /* Visitor counter (abacus.jasoncameron.dev, no account). Kaia's own browser is skipped once she opens stats.html. */
-(function(){try{if(localStorage.getItem('esOwner'))return;var B='https://abacus.jasoncameron.dev/hit/agmirage-eighth2/';var hit=function(k){fetch(B+k).catch(function(){});};
+(function(){try{if(['esOwner','hubOwner','encOwner','czOwner'].some(function(k){return localStorage.getItem(k)})){try{localStorage.setItem('esOwner','1')}catch(e){}return;}var B='https://abacus.jasoncameron.dev/hit/agmirage-eighth3/';var hit=function(k){fetch(B+k).catch(function(){});};
 if(!sessionStorage.getItem('esV')){sessionStorage.setItem('esV','1');hit('visits');try{var __r=document.referrer||'',__h=__r?new URL(__r).hostname:'';if(!/agmirage\.github\.io$/.test(__h))hit('from-'+(!__h?'direct':/ooc\.ai$/.test(__h)?'ooc':/discord/.test(__h)?'discord':/google|bing|duckduckgo/.test(__h)?'search':'other'));}catch(e){}}
 if(!localStorage.getItem('esS')){localStorage.setItem('esS','1');hit('visitors');}var tab=function(){var h=(location.hash.slice(1)||'home').split(/[\/?]/)[0];var k='esT-'+h;if(h&&!sessionStorage.getItem(k)){sessionStorage.setItem(k,'1');hit('t-'+h);}};tab();addEventListener('hashchange',tab);}catch(e){}})();
 </script>
