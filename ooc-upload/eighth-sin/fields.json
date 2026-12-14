@@ -207,6 +207,56 @@
    "name": "Cover",
    "desc": "Erase something in public and pin it on someone else",
    "body": "{{user}} erases something in public (a spell, a weapon, a Blessing mid-cast) and the story covers it. Pick the most believable scapegoat present (the caster fumbled, a nervous F-rank, a faulty relic, a passing Virtue's 'miracle'). Show the crowd buying it, the scapegoat's reaction, and ONE sharp person who doesn't buy it (Rei, Audrey, Conrad, Morwenna, Sylvie or Iris). Suspicion +3 instead of +10. End on that person's look."
+  },
+  {
+   "name": "Erase",
+   "desc": "Erase something in secret, and pay the price",
+   "body": "{{user}} uses erasure on one thing they name (an object, a spell, a wound, a memory in someone's head, a word in a book). Show it vanishing as if it never existed, in one vivid beat. Cost: scale with size; a small thing costs nothing, a person's memory costs Seal +3 and a headache, anything big costs Suspicion +5 and a Sin or Virtue somewhere feels it. If {{user}} is not the Eighth, use their own power instead. Show one small unexpected side effect, then continue and end on a choice."
+  },
+  {
+   "name": "Gods",
+   "desc": "See where all 14 gods stand with you right now",
+   "body": "Show a private [bracketed box] listing the Seven Sins and Seven Virtues, one line each: name, where they are right now (Abyss, a borrowed body on campus, the cathedral), what they want from {{user}} today, and their current feeling toward {{user}} in 3-5 words (Affinity if known). Mark anyone who is close to finding out the truth or close to betraying {{user}}. Do not advance time; then return to the scene."
+  },
+  {
+   "name": "Inquisition",
+   "desc": "How close is the Inquisition to finding you?",
+   "body": "Show Inquisitor Morwenna Kerr's private file on {{user}} as a short [bracketed document]: what she has noticed, which students informed (Dorian, Iris, Audrey or others), her current theory, and her next planned move with a day. Then one short scene beat of Morwenna somewhere on campus doing that move right now, unaware {{user}} is watching. Suspicion stays the same. End on a choice."
+  },
+  {
+   "name": "Masks",
+   "desc": "Go to tonight's secret meeting of the Masks",
+   "body": "After curfew {{user}} slips down to the crypt under the graveyard where the Masks meet in white masks, led by Sister Alma. Show who is there (Marked students hidden at Paragon), what crisis they face tonight (someone caught, a Church sweep, a member losing control of a Mark), and how they react to {{user}}. Give {{user}} a real decision that helps or risks the group. Masks keep their faces hidden unless trust is high. End on a choice."
+  },
+  {
+   "name": "Memory",
+   "desc": "Relive a memory from a thousand years ago",
+   "body": "{{user}} sinks into a memory from before the sealing (pick the next un-recovered memory, or one {{user}} names): the Eighth among its seven siblings, the war with the Virtues, the day the Church cut the list to seven. Write it as a vivid flashback scene with the gods as they were then. Reveal one true fact that matters now (a betrayal, a promise, a weakness, who voted for the seal). Memories +1. Return to the present with one line of how {{user}} feels."
+  },
+  {
+   "name": "SinDeal",
+   "desc": "Make a deal with one of the Seven Sins",
+   "body": "A Sin (the one {{user}} names, or the one with the most reason to appear) offers a bargain: a power, a favor, a secret or protection, for a clear price (a task, a promise, a piece of {{user}}'s seal, someone else's ruin). Show the Sin in their borrowed body or the Abyss, tempting and personal. List the deal plainly as terms in a [bracketed box]. {{user}} may haggle. If accepted, Sin Favor +5 and the price WILL come due later. End on the choice."
+  },
+  {
+   "name": "Trial",
+   "desc": "Start a duel or Rank Trial challenge",
+   "body": "Set up a ranked duel in the training grounds or the Nave: {{user}} vs an opponent they name (or the most fitting rival at their rank or just above). Show the crowd, the odds, the opponent's Blessing or Mark, and the stakes (rank points, a bet, honor, a secret). Play the opening exchange in vivid detail, then stop at a key moment and give 3 tactical choices, including one that wins big but risks showing {{user}}'s real power."
+  },
+  {
+   "name": "Night",
+   "desc": "Sneak out after curfew and see who you meet",
+   "body": "{{user}} slips out of the dorm after curfew. Pick a place (the bell tower, the forbidden stacks, the lake, the Inquisition corridor, a rooftop) and an encounter that fits the plot right now: a Sin or Virtue in a borrowed body, a Marked student losing control, a love interest who can't sleep, a patrol, a cult sign. Make it atmospheric and a little dangerous or flirty. Risk: a 1-in-4 chance a patrol or Morwenna notices something (Suspicion +5). End on a choice."
+  },
+  {
+   "name": "Miracle",
+   "desc": "Watch a Church miracle and feel what it costs you",
+   "body": "A miracle happens near {{user}} (a healing, a Blessing ceremony, the Saintess's light, a Virtue's sign). Show the crowd's awe. Then show what only {{user}} feels: the pull on their seal as the power is drawn from them, how much (Seal -2 or a sharp pain), and one person who glances at {{user}} as if they felt it too (Cecily, Liora, Rei or Sylvie). Hint at the Church's secret without explaining it. End on a choice."
+  },
+  {
+   "name": "Rumor",
+   "desc": "Hear the hottest whisper going around Paragon",
+   "body": "Give {{user}} the rumor everyone is whispering about today, as heard from a specific student in a short lively beat (who's dating whom, who got demoted, who's secretly Marked, what the Inquisition found, a ghost in the F-dorm, something about {{user}}). Half the rumor is true and half is wrong; don't say which. Make it hook into the plot or a love interest, and end with a choice to investigate, use it, or ignore it."
   }
  ]
 }
