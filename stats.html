@@ -337,7 +337,7 @@ async function loadAll(){
   document.getElementById('upd').textContent='Loading...';
   document.getElementById('since').textContent=BASET?ago(BASET)+' ('+new Date(BASET).toLocaleString([], {month:'short',day:'numeric',hour:'numeric',minute:'2-digit'})+')':'your last look (this is your first, so no "new" marks yet)';
   route();
-  var o=loadOOC(),hp=loadHist();
+  var o=loadOOC(),hp=loadHist();Promise.all([o,hp]).then(function(){GRREADY=true;drawCur();});
   var first=[];
   S.forEach(function(s){if(!s.ns)return;first.push(want(s.ns,'visitors','all'),want(s.ns,'visits','all'));if(s.songs)first.push(want(s.ns,'plays','all'));});
   ['visitors','visits','plays'].forEach(function(k){first.push(want(HUB.ns,k,'all'));});
