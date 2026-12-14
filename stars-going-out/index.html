@@ -232,16 +232,13 @@ dialog::backdrop{background:rgba(5,6,14,.82);backdrop-filter:blur(4px)}
 .sgroup{margin-top:26px}
 .sgroup h3{font-size:22px;margin-bottom:4px}
 .slist{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:10px;margin-top:12px}
-.song{all:unset;cursor:pointer;display:grid;grid-template-columns:62px minmax(0,1fr) auto auto;gap:12px;align-items:center;padding:8px 12px 8px 8px;border-radius:12px;background:rgba(20,24,48,.7);border:1px solid var(--line)}
+.song{all:unset;cursor:pointer;display:grid;grid-template-columns:62px minmax(0,1fr) auto;gap:12px;align-items:center;padding:8px 12px 8px 8px;border-radius:12px;background:rgba(20,24,48,.7);border:1px solid var(--line)}
 .song:hover,.song:focus-visible{border-color:var(--gold)}
 .song.on{border-color:var(--vio);background:rgba(163,124,255,.14)}
 .song img{width:62px;height:62px;border-radius:8px;object-fit:cover}
 .song b{display:block;font:600 17px Fraunces,serif;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .song span{font-size:13px;color:var(--mute);display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .song em{font-style:normal;font-size:12px;color:var(--mute)}
-.song .sl{font-style:normal;font-size:20px;line-height:1;color:var(--mute);padding:6px 2px 6px 6px;cursor:pointer}
-.song .sl:hover,.song .sl.on{color:#ff7ab6}
-.lv.on{color:#ff7ab6}
 .pbar{position:fixed;left:0;right:0;bottom:0;z-index:30;display:none;grid-template-columns:auto minmax(0,1fr) auto;gap:12px;align-items:center;padding:10px max(3vw,12px);background:rgba(14,16,34,.96);backdrop-filter:blur(12px);border-top:1px solid var(--line)}
 .pbar.on{display:grid}
 .pbar .ar{display:flex;gap:10px;align-items:center;cursor:pointer;min-width:0}
@@ -555,11 +552,11 @@ footer.site .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:
 <div class="pbar" id="pbar">
   <div class="ar" id="pbArt" role="button" tabindex="0" aria-label="Open the lyrics"><img id="pbImg" alt=""><div style="min-width:0"><b id="pbT"></b><small id="pbS"></small></div></div>
   <div class="mid"><span class="t" id="pbC">0:00</span><input type="range" id="pbSeek" min="0" max="1000" value="0" aria-label="Seek"><span class="t" id="pbD">0:00</span></div>
-  <div class="ctl"><button type="button" id="pbPrev" aria-label="Previous">⏮</button><button type="button" class="pp" id="pbPP" aria-label="Play or pause">▶</button><button type="button" id="pbNext" aria-label="Next">⏭</button><button type="button" class="lv" id="pbLove" aria-label="Love this song (shows in the hub's Loved songs)" aria-pressed="false">♡</button><button type="button" class="ly" id="pbLy">Lyrics</button></div>
+  <div class="ctl"><button type="button" id="pbPrev" aria-label="Previous">⏮</button><button type="button" class="pp" id="pbPP" aria-label="Play or pause">▶</button><button type="button" id="pbNext" aria-label="Next">⏭</button><button type="button" class="ly" id="pbLy">Lyrics</button></div>
 </div>
 <div class="np" id="np" role="dialog" aria-label="Now playing">
   <div class="bgimg" id="npBg"></div>
-  <header><span class="mute" style="font-size:14px" id="npStory">The Stars Are Going Out</span><div style="display:flex;gap:8px"><button type="button" class="chipb lv" id="npLove" aria-label="Love this song (shows in the hub's Loved songs)" aria-pressed="false">♡</button><button type="button" class="chipb" id="npKara" aria-pressed="false">Karaoke fill</button><button type="button" id="npX">Close ✕</button></div></header>
+  <header><span class="mute" style="font-size:14px" id="npStory">The Stars Are Going Out</span><div style="display:flex;gap:8px"><button type="button" class="chipb" id="npKara" aria-pressed="false">Karaoke fill</button><button type="button" id="npX">Close ✕</button></div></header>
   <div class="body">
     <div class="left"><img id="npImg" alt=""><div><span class="who" id="npWho"></span><h2 id="npT"></h2><div class="gen" id="npG"></div></div><p class="feel" id="npF"></p><div class="secret" id="npSec" role="button" tabindex="0"><b>The secret in the bridge · tap</b><span id="npSecT"></span></div></div>
     <div class="lyrics" id="npL"></div>
@@ -798,24 +795,16 @@ async function loadSongs(){
  const site=await fetch('data/site.json',{cache:'no-cache'}).then(r=>r.json()).catch(()=>({songs:[]}));
  const hub=await fetch('/data/songs.json',{cache:'no-cache'}).then(r=>r.json()).catch(()=>({songs:[]}));
  const H={};(hub.songs||[]).forEach(s=>H[s.id]=s);
- SONGS=(site.songs||[]).map(s=>{const src=s.hub?H[s.hub]:s;if(!src)return null;return{key:s.id,hk:s.hub||'sgo-'+s.id,id:s.id,title:s.title||src.title,singer:s.singer,who:s.who,group:s.group,art:s.art,audio:s.hub?'/audio/'+s.hub+'.mp3':'audio/'+s.id+'.mp3',lines:src.lines||[],genre:s.genre||src.genre||'',feel:('feel' in s?s.feel:src.feel)||'',secret:('secret' in s?s.secret:src.secret)||'',dur:src.dur||s.dur||0}}).filter(Boolean);
+ SONGS=(site.songs||[]).map(s=>{const src=s.hub?H[s.hub]:s;if(!src)return null;return{key:s.id,id:s.id,title:s.title||src.title,singer:s.singer,who:s.who,group:s.group,art:s.art,audio:s.hub?'/audio/'+s.hub+'.mp3':'audio/'+s.id+'.mp3',lines:src.lines||[],genre:s.genre||src.genre||'',feel:('feel' in s?s.feel:src.feel)||'',secret:('secret' in s?s.secret:src.secret)||'',dur:src.dur||s.dur||0}}).filter(Boolean);
  $('songCount').textContent=SONGS.filter(s=>s.group!=='spare').length;
  $('mcount').textContent=SONGS.length+' songs';
- $('songs').innerHTML=GROUPS.map(([g,t,d])=>{const L=SONGS.filter(s=>s.group===g);if(!L.length)return'';return`<div class="sgroup"><h3>${t}</h3><p class="mute" style="font-size:14.5px;margin:0">${d}</p><div class="slist">${L.map(s=>`<button class="song" type="button" data-key="${s.key}"><img src="img/th/${s.art}.jpg" alt="" loading="lazy"><div style="min-width:0"><b>${esc(s.title)}</b><span>${esc(s.singer)}</span></div><em>${s.dur?fmt(s.dur):''}</em><i class="sl${isLoved(s)?' on':''}" role="button" tabindex="0" aria-label="Love ${esc(s.title)}" data-love="${s.key}">${isLoved(s)?'♥':'♡'}</i></button>`).join('')}</div></div>`}).join('');
+ $('songs').innerHTML=GROUPS.map(([g,t,d])=>{const L=SONGS.filter(s=>s.group===g);if(!L.length)return'';return`<div class="sgroup"><h3>${t}</h3><p class="mute" style="font-size:14.5px;margin:0">${d}</p><div class="slist">${L.map(s=>`<button class="song" type="button" data-key="${s.key}"><img src="img/th/${s.art}.jpg" alt="" loading="lazy"><div style="min-width:0"><b>${esc(s.title)}</b><span>${esc(s.singer)}</span></div><em>${s.dur?fmt(s.dur):''}</em></button>`).join('')}</div></div>`}).join('');
  if(pendingKey){const k=pendingKey;pendingKey=null;playKey(k)}
 }
 let pendingKey=null;
-/* hearts share the hub's Loved songs (same site, same storage) */
-const getLoved=()=>{try{return JSON.parse(localStorage.getItem('nqLoved')||'[]')}catch(e){return[]}};
-const isLoved=s=>!!s&&getLoved().includes(s.hk);
-function toggleLove(s){if(!s)return;let a=getLoved();a=a.includes(s.hk)?a.filter(k=>k!==s.hk):a.concat(s.hk);try{localStorage.setItem('nqLoved',JSON.stringify(a))}catch(e){}paintLove()}
-function paintLove(){document.querySelectorAll('[data-love]').forEach(el=>{const on=isLoved(byKey(el.dataset.love));el.classList.toggle('on',on);el.textContent=on?'♥':'♡'});const on=isLoved(curS);['pbLove','npLove'].forEach(id=>{const b=$(id);if(b){b.classList.toggle('on',on);b.textContent=on?'♥':'♡';b.setAttribute('aria-pressed',on)}})}
-document.addEventListener('click',e=>{const h=e.target.closest('[data-love]');if(h){e.stopPropagation();e.preventDefault();toggleLove(byKey(h.dataset.love))}},true);
-document.addEventListener('keydown',e=>{const h=e.target.closest&&e.target.closest('[data-love]');if(h&&(e.key==='Enter'||e.key===' ')){e.stopPropagation();e.preventDefault();toggleLove(byKey(h.dataset.love))}},true);
-addEventListener('storage',e=>{if(e.key==='nqLoved')paintLove()});
 const byKey=k=>SONGS.find(s=>s.key===k);
 function playKey(k,list){if(!SONGS.length){pendingKey=k;location.hash='#music';return}const s=byKey(k);if(!s)return;QU=(list||SONGS.filter(x=>x.group===s.group).concat(SONGS.filter(x=>x.group!==s.group))).map(x=>x.key);qp=QU.indexOf(k);load(s,true);openNP()}
-function load(s,play){curS=s;setTimeout(paintLove,0);au.src=s.audio;au.currentTime=0;lastLine=-1;
+function load(s,play){curS=s;au.src=s.audio;au.currentTime=0;lastLine=-1;
  document.body.classList.add('playing');$('pbar').classList.add('on');
  $('pbImg').src='img/th/'+s.art+'.jpg';$('pbT').textContent=s.title;$('pbS').textContent=s.singer;
  $('npImg').src='img/'+s.art+'.jpg';$('npBg').style.setProperty('--bg',`url('img/th/${s.art}.jpg')`);$('npT').textContent=s.title;$('npWho').textContent=s.singer;$('npG').textContent=s.genre;$('npF').textContent=s.feel?'The scene: '+s.feel:'';
@@ -835,7 +824,7 @@ const pp=()=>{if(!curS)return;if(au.paused){stopClips();au.play()}else au.pause(
 $('pbPP').onclick=$('npPP').onclick=pp;$('pbNext').onclick=$('npNext').onclick=()=>step(1);$('pbPrev').onclick=$('npPrev').onclick=()=>{if(au.currentTime>4)au.currentTime=0;else step(-1)};
 const openNP=()=>{$('np').classList.add('on');document.body.style.overflow='hidden';setTimeout(sync,50)};
 const closeNP=()=>{$('np').classList.remove('on');document.body.style.overflow=''};
-$('pbLy').onclick=openNP;$('pbLove').onclick=$('npLove').onclick=()=>toggleLove(curS);$('pbArt').onclick=openNP;$('pbArt').onkeydown=e=>{if(e.key==='Enter')openNP()};$('npX').onclick=closeNP;
+$('pbLy').onclick=openNP;$('pbArt').onclick=openNP;$('pbArt').onkeydown=e=>{if(e.key==='Enter')openNP()};$('npX').onclick=closeNP;
 addEventListener('keydown',e=>{if(e.key==='Escape'&&$('np').classList.contains('on'))closeNP()});
 $('npSec').onclick=()=>$('npSec').classList.add('on');
 $('npKara').onclick=()=>{const on=$('np').classList.toggle('kara');$('npKara').setAttribute('aria-pressed',on);localStorage.setItem('sgKara',on?'1':'')};
