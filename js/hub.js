@@ -4,7 +4,7 @@ const esc = x => String(x == null ? '' : x).replace(/[&<>"]/g, c => ({ '&': '&am
 const OWNER = (() => { try { return localStorage.getItem('hubOwner') === '1'; } catch (e) { return false; } })();
 const AB = 'https://abacus.jasoncameron.dev/hit/agmirage-hub/';
 const LIVE = location.hostname === 'agmirage.github.io';
-const hit = k => { if (LIVE && !OWNER) fetch(AB + k).catch(() => {}); };
+const hit = k => { if (LIVE && !OWNER) fetch(AB + k, { keepalive: true, mode: 'no-cors' }).catch(() => {}); };
 
 /* ---------- night sky ---------- */
 (function sky() {
