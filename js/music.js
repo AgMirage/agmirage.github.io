@@ -46,7 +46,8 @@ let LIB = [], BY = {};
 let PL = store.get('nqPlaylists', []);
 let LOVED = new Set(store.get('nqLoved', []));
 let DUR = store.get('nqDur', {});
-const V = { coll: 'start', q: '', sort: 'default', style: '', singer: '', takes: true, panel: 'queue' };
+const V = Object.assign({ coll: 'start', q: '', sort: 'default', style: '', singer: '', takes: true }, store.get('nqView', {}), { panel: 'queue' }); /* the list you were on survives a refresh */
+const saveV = () => store.set('nqView', { coll: V.coll, q: V.q, sort: V.sort, style: V.style, singer: V.singer, takes: V.takes });
 let Q = store.get('nqQueue', { list: [], base: [], pos: -1, shuffle: false, repeat: 'off', t: 0 });
 const savePL = () => store.set('nqPlaylists', PL);
 const saveQ = () => store.set('nqQueue', { ...Q, t: audio.currentTime || 0 });
@@ -85,7 +86,12 @@ async function loadLibrary() {
   Q.list = Q.list.filter(k => BY[k]); Q.base = (Q.base || []).filter(k => BY[k]);
   if (Q.pos >= Q.list.length) Q.pos = Q.list.length - 1;
   PL.forEach(p => p.songs = p.songs.filter(k => BY[k]));
-  fillSelects(); renderLib(); renderRows(); renderSide(); restore(); probeDurations();
+  fillSelects();
+  if (!(V.coll === 'start' || V.coll === 'all' || V.coll === 'liked' || COLLS.some(c => c.id === V.coll) || curPL())) V.coll = 'start';
+  if (V.style && ![...$('#style').options].some(o => o.value === V.style)) V.style = '';
+  if (V.singer && ![...$('#singer').options].some(o => o.value === V.singer)) V.singer = '';
+  $('#q').value = V.q; $('#sort').value = V.sort; $('#style').value = V.style; $('#singer').value = V.singer; $('#takes').checked = V.takes;
+  renderLib(); renderRows(); renderSide(); restore(); probeDurations();
 }
 
 /* durations for songs whose site doesn't list them: read the mp3 header, one at a time */
@@ -167,6 +173,7 @@ function renderHead() {
 }
 let lastRows = '';
 function renderRows(soft) {
+  saveV();
   renderHead();
   const L = visible(), pl = curPL(), cur = Q.list[Q.pos];
   const own = ownList(), drag = own && V.sort === 'default' && !V.q && !V.style && !V.singer;
