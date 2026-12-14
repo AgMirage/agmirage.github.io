@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Eighth Sin site stats</title>
+<style>
+body{margin:0;min-height:100vh;display:flex;align-items:center;justify-content:center;background:#09060f;color:#f3ecde;font-family:system-ui,-apple-system,sans-serif}
+.box{text-align:center;padding:32px;max-width:720px;width:100%}
+h1{font-size:18px;font-weight:600;opacity:.7;margin:0 0 24px}
+.row{display:flex;gap:16px;flex-wrap:wrap;justify-content:center}
+.c{background:#1a1228;border-radius:14px;padding:20px 28px;min-width:140px}
+.n{font-size:40px;font-weight:700}
+.l{font-size:14px;opacity:.7;margin-top:4px}
+#from,#tabs{margin-top:16px;font-size:14px;display:flex;gap:8px;flex-wrap:wrap;justify-content:center}
+#tabs span,#from span{background:#1a1228;border-radius:8px;padding:6px 10px}
+#tabs b,#from b{margin-left:6px;color:#e6c36a}
+p{font-size:13px;opacity:.55;margin-top:24px}
+</style>
+</head>
+<body>
+<div class="box">
+<h1>The Eighth Deadly Sin site stats</h1>
+<div class="row">
+<div class="c"><div class="n" id="visitors">…</div><div class="l">people (first visits)</div></div>
+<div class="c"><div class="n" id="visits">…</div><div class="l">visits</div></div>
+</div>
+<div id="from"></div>
+<div id="tabs"></div>
+<p>Counting started Dec 13, 2026. This browser is now marked as yours, so your own visits don't count.</p>
+</div>
+<script>
+var __abQ=[],__abBusy=false;
+function __abPump(){if(__abBusy||!__abQ.length)return;__abBusy=true;var it=__abQ.shift();
+  fetch(it.u).then(function(r){if(r.status===429){__abQ.unshift(it);setTimeout(function(){__abBusy=false;__abPump();},3000);return;}it.ok(r);setTimeout(function(){__abBusy=false;__abPump();},380);})
+  .catch(function(e){it.no(e);setTimeout(function(){__abBusy=false;__abPump();},380);});}
+function abFetch(u){return new Promise(function(ok,no){__abQ.push({u:u,ok:ok,no:no});__abPump();});}
+try{localStorage.setItem('esOwner','1');}catch(e){}
+var NS='https://abacus.jasoncameron.dev/get/agmirage-eighth/';
+function get(k,cb){abFetch(NS+k).then(function(r){return r.ok?r.json():{value:0};}).then(function(j){cb((j&&j.value)||0);}).catch(function(){cb(0);});}
+['visitors','visits'].forEach(function(k){get(k,function(v){document.getElementById(k).textContent=v;});});
+var F=[['ooc','OOC'],['discord','Discord'],['search','Search'],['other','Other sites'],['direct','No link info']];
+document.getElementById('from').innerHTML='<span style="background:none;opacity:.6">Came from</span>'+F.map(function(f){return '<span>'+f[1]+'<b id="f-'+f[0]+'">…</b></span>';}).join('');
+F.forEach(function(f){get('from-'+f[0],function(v){document.getElementById('f-'+f[0]).textContent=v;});});
+var T=[['home','Home'],['world','The world'],['cast','The cast'],['story','The story'],['play','How to play'],['endings','Endings'],['after','After hours']];
+document.getElementById('tabs').innerHTML='<span style="background:none;opacity:.6">Tab opens (once per visit)</span>'+T.map(function(t){return '<span>'+t[1]+'<b id="t-'+t[0]+'">…</b></span>';}).join('');
+T.forEach(function(t){get('t-'+t[0],function(v){document.getElementById('t-'+t[0]).textContent=v;});});
+</script>
+</body>
+</html>

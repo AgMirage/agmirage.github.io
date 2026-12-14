@@ -111,6 +111,32 @@
      "siteLabel": "Visit the site"
     }
    ]
+  },
+  {
+   "id": "eighth-sin",
+   "name": "The Eighth Deadly Sin",
+   "color": "#e6c36a",
+   "glow": "#7a3fd6",
+   "stories": [
+    {
+     "id": "eighth-sin",
+     "title": "The Eighth Deadly Sin",
+     "adult": true,
+     "soon": true,
+     "cover": "img/eighth-sin.jpg",
+     "hook": "Erased from history. Reborn as an F-rank.",
+     "line": "Seven light gods, seven dark gods, and you were the eighth sin they both buried. You just woke up in the weakest student at the light gods' academy.",
+     "facts": [
+      "18+",
+      "♀34 ♂14",
+      "14 gods as love interests",
+      "8 endings",
+      "3 ways to start"
+     ],
+     "site": "https://agmirage.github.io/eighth-sin/",
+     "siteLabel": "Visit the site"
+    }
+   ]
   }
  ]
 }

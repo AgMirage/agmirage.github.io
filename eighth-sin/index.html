@@ -1,0 +1,586 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The Eighth Deadly Sin · Paragon Academy</title>
+<meta name="description" content="Erased from history. Reborn as an F-rank. The world, the 48-strong cast and the endings of the 18+ OOC story The Eighth Deadly Sin.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="The Eighth Deadly Sin">
+<meta property="og:description" content="Erased from history. Reborn as an F-rank. Seven light gods, seven dark gods, and you were the one they both buried.">
+<meta property="og:image" content="https://agmirage.github.io/eighth-sin/img/group-the-seven-sins.jpg">
+<meta property="og:url" content="https://agmirage.github.io/eighth-sin/">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#09060f">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* IDEA: a reliquary page. Gold on one side (the Seven Lights), violet on the other (the Abyss), and a sealed eye
+   between them that belongs to neither. Cormorant for anything a priest would carve, Manrope for everything else. */
+:root{color-scheme:dark;--ink:#09060f;--ink2:#130d1f;--line:rgba(230,195,106,.16);--line2:rgba(155,92,255,.22);--bone:#f3ecde;--mute:#b3a9c2;--gold:#e6c36a;--gold2:#fbe6a6;--violet:#9b5cff;--violet2:#c9a4ff;--red:#ff5a7a}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--ink);color:var(--bone);font:400 17px/1.6 Manrope,system-ui,sans-serif;
+ background-image:radial-gradient(1100px 800px at -10% 10%,rgba(230,195,106,.13),transparent 60%),radial-gradient(1100px 800px at 110% 30%,rgba(155,92,255,.18),transparent 60%),radial-gradient(900px 600px at 50% 120%,rgba(155,92,255,.1),transparent 60%);background-attachment:fixed}
+body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:40;opacity:.07;mix-blend-mode:overlay;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+img,video{max-width:100%;display:block}
+h1,h2,h3,.cg{font-family:"Cormorant Garamond",Georgia,serif;font-weight:600;line-height:1.05;margin:0;letter-spacing:.005em}
+h2{font-size:clamp(34px,4.4vw,52px);text-wrap:balance}
+h3{font-size:24px}
+p{margin:0 0 12px}
+a{color:var(--gold)}
+button{font:inherit;color:inherit}
+.band{padding:clamp(36px,5.5vw,72px) max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.lede{font-size:18px;color:#ddd4e6;max-width:62ch}
+.mute{color:var(--mute)}
+.panel{background:rgba(19,13,31,.72);backdrop-filter:blur(8px);border:1px solid var(--line);border-radius:14px}
+.vio{border-color:var(--line2)}
+#fx{position:fixed;inset:0;width:100%;height:100%;z-index:0;pointer-events:none}
+.page{position:relative;z-index:1;min-height:calc(100svh - 150px)}
+.page[hidden]{display:none}
+
+/* nav */
+nav{position:sticky;top:0;z-index:20;display:flex;align-items:center;gap:14px;flex-wrap:wrap;padding:10px max(5vw,16px);background:rgba(9,6,15,.82);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+nav .brand{display:flex;align-items:center;gap:10px;font:700 20px "Cormorant Garamond",serif;color:var(--bone);text-decoration:none;margin-right:auto;white-space:nowrap}
+nav .brand i{width:26px;height:16px;border-radius:50% 50% 50% 50%/60% 60% 40% 40%;background:radial-gradient(circle at 50% 50%,#1a0b2e 0 22%,var(--violet) 23% 34%,#09060f 35% 46%,rgba(230,195,106,.9) 47% 60%,transparent 61%);box-shadow:0 0 14px rgba(155,92,255,.6)}
+nav .nl{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none}
+nav a.l{flex:none;color:var(--mute);text-decoration:none;font-size:15px;padding:8px 13px;border-radius:999px;white-space:nowrap}
+nav a.l:hover{color:var(--bone)}
+nav a.l[aria-current=page]{color:#140a05;background:var(--gold)}
+nav a.l.ahl[aria-current=page]{background:var(--violet);color:#fff}
+nav a.hub{font-size:13px;color:var(--mute);text-decoration:none;border:1px solid var(--line);border-radius:999px;padding:6px 12px;white-space:nowrap}
+nav a.hub:hover{border-color:var(--gold);color:var(--gold)}
+
+/* hero: the two covers (the sealed eye in the sky, the two goddesses) */
+.hero{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:clamp(24px,4vw,56px);align-items:center;max-width:1240px;margin:0 auto;padding:clamp(28px,5vw,64px) max(5vw,16px) 20px}
+.hero h1{font-size:clamp(50px,7.6vw,104px);line-height:.92;font-weight:700}
+.hero h1 small{display:block;font-size:.32em;font-weight:500;font-style:italic;color:var(--gold2);letter-spacing:.02em;margin-bottom:12px}
+.hero .sub{font-size:clamp(18px,2vw,22px);max-width:40ch;margin:22px 0 20px;color:#e7dff0}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{border:1px solid var(--line);background:rgba(19,13,31,.8);padding:6px 12px;border-radius:999px;font-size:14px}
+.chip b{color:var(--gold);font-weight:600}
+.chip.v{border-color:var(--line2)}.chip.v b{color:var(--violet2)}
+.chip.r{border-color:var(--red);color:#ffd0da}
+.cta{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+.btn{display:inline-flex;align-items:center;gap:8px;text-decoration:none;border-radius:999px;padding:12px 20px;font-weight:600;font-size:15px;border:1px solid var(--line);color:var(--bone);background:rgba(19,13,31,.8);cursor:pointer}
+.btn.gold{background:var(--gold);color:#140a05;border-color:var(--gold)}
+.btn.soon{opacity:.75;cursor:default}
+.reliq{position:relative;border-radius:18px;overflow:hidden;border:1px solid var(--line);box-shadow:0 30px 80px rgba(0,0,0,.6),0 0 60px rgba(155,92,255,.18);aspect-ratio:2/3;max-height:min(78svh,760px);justify-self:center;width:100%;max-width:480px}
+.reliq video,.reliq img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.reliq::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(9,6,15,.75),transparent 35%)}
+.reliq figcaption{position:absolute;left:18px;right:18px;bottom:14px;z-index:2;font-size:13px;color:var(--mute)}
+.reliq figcaption b{display:block;font:600 20px "Cormorant Garamond",serif;color:var(--bone)}
+.eye{position:absolute;top:10px;right:12px;z-index:2;font-size:12px;color:var(--gold2);background:rgba(9,6,15,.6);border:1px solid var(--line);border-radius:999px;padding:4px 10px}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:start}
+.quote{font:500 clamp(24px,2.7vw,32px)/1.25 "Cormorant Garamond",serif;border-left:3px solid var(--gold);padding-left:20px;margin:0 0 18px;font-style:italic}
+.list{display:grid;gap:10px;margin:0;padding:0;list-style:none}
+.list li{padding:14px 16px}
+.list b{color:var(--gold);font-weight:600;margin-right:6px}
+.go{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+.go a{display:block;text-decoration:none;color:var(--bone);padding:18px 18px 16px;transition:border-color .2s}
+.go a:hover{border-color:var(--gold)}
+.go b{font:600 23px "Cormorant Garamond",serif;display:block;margin-bottom:4px;color:var(--gold2)}
+.go span{color:var(--mute);font-size:15px}
+.sides{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px;margin-top:22px}
+.side{padding:20px 22px;position:relative;overflow:hidden}
+.side.light{background:linear-gradient(160deg,rgba(230,195,106,.14),rgba(19,13,31,.75) 60%)}
+.side.dark{background:linear-gradient(200deg,rgba(155,92,255,.2),rgba(19,13,31,.75) 60%);border-color:var(--line2)}
+.side h3{font-size:28px;margin-bottom:4px}
+.side.light h3{color:var(--gold2)}.side.dark h3{color:var(--violet2)}
+.side small{display:block;color:var(--mute);margin-bottom:10px;font-size:14px}
+.side p{font-size:15px;color:#ddd4e6}
+.seven{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.seven span{font-size:13px;border:1px solid var(--line);border-radius:6px;padding:3px 8px;color:var(--mute)}
+.side.dark .seven span{border-color:var(--line2)}
+.eighth{margin-top:14px;padding:22px 24px;border-color:rgba(255,90,122,.35);background:linear-gradient(90deg,rgba(230,195,106,.08),rgba(255,90,122,.08),rgba(155,92,255,.1))}
+.eighth h3{font-size:30px;color:var(--bone)}
+.eighth p{font-size:16px;color:#e7dff0;margin:8px 0 0}
+
+/* world */
+.places{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:22px}
+.places figure{margin:0;position:relative;border-radius:12px;overflow:hidden;border:1px solid var(--line);background:#120b1f}
+.places img{width:100%;aspect-ratio:16/9;object-fit:cover;transition:transform .6s,opacity .6s;opacity:0}
+.places img.in{opacity:1}
+.places figure:hover img{transform:scale(1.05)}
+.places figcaption{position:absolute;inset:auto 0 0 0;margin:0;padding:40px 12px 10px;background:linear-gradient(0deg,rgba(9,6,15,.95),transparent);font-size:13px;color:var(--mute)}
+.places figcaption b{display:block;font:600 19px "Cormorant Garamond",serif;color:var(--bone)}
+.facs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:20px}
+.fac{padding:16px 18px}
+.fac h3{font-size:22px;color:var(--gold2);margin-bottom:4px}
+.fac small{display:block;font-size:13px;color:var(--mute);margin-bottom:8px}
+.fac p{font-size:15px;color:#ddd4e6;margin:0}
+.fac.v h3{color:var(--violet2)}
+.powers{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:20px}
+.pow{padding:18px 20px}
+.pow h3{font-size:24px;margin-bottom:6px}
+.pow.l{border-top:3px solid var(--gold)}.pow.d{border-top:3px solid var(--violet)}.pow.e{border-top:3px solid var(--red)}
+.pow p{font-size:15px;color:#ddd4e6;margin:0 0 8px}
+.ranks{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));border:1px solid var(--line);border-radius:12px;overflow:hidden;margin:18px 0 6px}
+.ranks span{padding:10px 4px;text-align:center;font:600 24px "Cormorant Garamond",serif;border-right:1px solid var(--line)}
+.ranks span:last-child{border:0}
+.ranks small{display:block;font:400 12px Manrope,sans-serif;color:var(--mute)}
+.houses{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.houses span{display:inline-flex;align-items:center;gap:8px;font-size:14px;border:1px solid var(--line);border-radius:999px;padding:5px 12px 5px 7px}
+.houses i{width:14px;height:14px;border-radius:50%;background:var(--hc);box-shadow:0 0 10px var(--hc)}
+
+/* cast */
+.tabs{display:flex;flex-wrap:wrap;gap:8px;margin:22px 0}
+.tabs button{color:var(--mute);background:var(--ink2);border:1px solid var(--line);border-radius:999px;padding:9px 15px;min-height:42px;cursor:pointer;font-size:15px}
+.tabs button[aria-pressed=true]{color:#140a05;background:var(--gold);border-color:var(--gold)}
+.tabs button span{opacity:.6;font-size:13px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:14px}
+.card{all:unset;box-sizing:border-box;display:block;cursor:pointer;background:rgba(19,13,31,.72);border:1px solid var(--line);border-radius:14px;overflow:hidden;transition:border-color .2s;position:relative}
+.card:hover,.card:focus-visible{border-color:var(--gold)}
+.card:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+.card.d{border-color:var(--line2)}.card.d:hover{border-color:var(--violet)}
+.card .pic{position:relative;aspect-ratio:16/9;overflow:hidden;background:#120b1f}
+.card .pic img{width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .5s}
+.card .pic img.in{opacity:1}
+.card .tag{position:absolute;left:10px;top:10px;font:600 12px Manrope,sans-serif;background:rgba(9,6,15,.82);border:1px solid var(--line);border-radius:6px;padding:3px 8px}
+.card .fb{position:absolute;right:10px;top:10px;font:600 11px Manrope,sans-serif;letter-spacing:.04em;color:#fff;background:var(--red);border-radius:6px;padding:3px 8px}
+.card .mv{position:absolute;right:10px;bottom:10px;font:600 11px Manrope,sans-serif;color:#140a05;background:var(--gold);border-radius:6px;padding:3px 8px}
+.card .tx{padding:12px 15px 14px}
+.card h3{font-size:24px}
+.card .ab{color:var(--gold);font-size:14px;margin:2px 0 6px}
+.card.d .ab{color:var(--violet2)}
+.card .ln{font-size:14px;color:var(--mute);margin:0}
+dialog{width:min(1020px,calc(100vw - 24px));max-height:calc(100svh - 24px);padding:0;border:1px solid var(--line);border-radius:16px;background:var(--ink);color:var(--bone);overflow:auto}
+dialog::backdrop{background:rgba(4,2,8,.84)}
+.dz{position:relative;background:#120b1f}
+.dz>img,.dz>video{width:100%;aspect-ratio:16/9;object-fit:cover}
+.dz>video{aspect-ratio:auto;max-height:70svh;object-fit:contain;background:#000}
+.dz .x{position:absolute;right:12px;top:12px;width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:rgba(9,6,15,.8);color:var(--bone);font-size:22px;cursor:pointer}
+.dz .nv{position:absolute;top:50%;translate:0 -50%;width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:rgba(9,6,15,.75);color:var(--bone);font-size:24px;cursor:pointer}
+.dz .nv.p{left:12px}.dz .nv.n{right:12px}
+.views{display:flex;gap:6px;position:absolute;left:12px;bottom:12px}
+.views button{font-size:13px;border:1px solid var(--line);background:rgba(9,6,15,.8);color:var(--bone);border-radius:999px;padding:6px 12px;cursor:pointer}
+.views button[aria-pressed=true]{background:var(--gold);color:#140a05;border-color:var(--gold)}
+.views button.g[aria-pressed=true]{background:var(--violet);color:#fff;border-color:var(--violet)}
+.db{padding:22px clamp(16px,3vw,30px) 28px;display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:26px}
+.db h2{font-size:clamp(30px,3.8vw,44px)}
+.db .meta{color:var(--mute);font-size:14px;margin:6px 0 14px}
+.db .meta b{color:var(--gold);font-weight:600}
+.db p{font-size:16px}
+.traits{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.traits span{background:var(--ink2);border:1px solid var(--line);border-radius:999px;padding:4px 11px;font-size:14px}
+.facts{display:grid;gap:8px}
+.fact{background:var(--ink2);border:1px solid var(--line);border-radius:12px;padding:10px 14px}
+.fact small{display:block;color:var(--mute);font-size:12px}
+.fact b{font-weight:600;font-size:15px}
+.secret{border:1px dashed rgba(255,90,122,.5);background:rgba(255,90,122,.06);border-radius:12px;padding:12px 14px;cursor:pointer;text-align:left;width:100%}
+.secret small{display:block;color:var(--red);font-size:12px;font-weight:600}
+.secret .s{filter:blur(7px);transition:filter .35s;user-select:none}
+.secret[aria-pressed=true] .s{filter:none;user-select:text}
+.secret[aria-pressed=true]{cursor:default}
+
+/* the story */
+.arcs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:24px}
+.arc{overflow:hidden}
+.arc img{width:100%;aspect-ratio:16/9;object-fit:cover;opacity:0;transition:opacity .5s}
+.arc img.in{opacity:1}
+.arc .in{padding:16px 18px 18px}
+.arc .n{font-size:13px;color:var(--gold);font-weight:600}
+.arc h3{font-size:27px;margin:3px 0 8px}
+.arc p{font-size:15px;color:#ddd4e6;margin:0}
+.scen{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:22px}
+.sc{overflow:hidden;position:relative}
+.sc .m{position:relative;aspect-ratio:16/9;background:#120b1f}
+.sc video,.sc img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.sc .in{padding:16px 18px 18px}
+.sc .k{font-size:13px;color:var(--violet2);font-weight:600}
+.sc h3{font-size:27px;margin:3px 0 6px}
+.sc p{font-size:15px;color:#ddd4e6;margin:0 0 8px}
+.sc p.l{color:var(--mute);font-size:14px;margin:0}
+.stats{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:10px;margin-top:18px}
+.stat{padding:12px 14px}
+.stat b{font:600 22px "Cormorant Garamond",serif;display:block;color:var(--gold2)}
+.stat span{font-size:14px;color:var(--mute)}
+.cmds{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.cmds code{font:500 14px ui-monospace,Menlo,monospace;background:var(--ink2);border:1px solid var(--line);border-radius:6px;padding:4px 9px;color:var(--gold)}
+
+/* endings: sealed reliquary doors, names only */
+.ends{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:14px;margin-top:24px}
+.end{position:relative;aspect-ratio:3/4;border-radius:14px;overflow:hidden;border:1px solid var(--line);display:grid;align-content:end;padding:18px;background:
+ radial-gradient(60% 40% at 50% 38%,rgba(155,92,255,.18),transparent 70%),linear-gradient(180deg,#171024,#0d0816)}
+.end::before{content:"";position:absolute;left:50%;top:34%;translate:-50% -50%;width:68px;height:38px;border-radius:50%;border:2px solid rgba(230,195,106,.55);box-shadow:0 0 24px rgba(155,92,255,.4);background:radial-gradient(circle at 50% 50%,#09060f 0 12%,var(--violet) 13% 22%,transparent 23%)}
+.end::after{content:"";position:absolute;left:50%;top:34%;translate:-50% -50%;width:74px;height:4px;background:var(--gold);box-shadow:0 0 12px var(--gold);transition:transform .5s;transform-origin:center}
+.end:hover::after{transform:scaleX(1.2)}
+.end .lk{position:absolute;top:14px;left:14px;font-size:12px;color:var(--gold2);border:1px solid var(--line);border-radius:999px;padding:3px 9px;background:rgba(9,6,15,.6)}
+.end h3{font-size:26px;position:relative}
+.end q{display:block;font-style:italic;color:var(--mute);font-size:14px;margin-top:4px;position:relative}
+.end q::before,.end q::after{content:none}
+
+/* after hours */
+.gate{padding:28px;text-align:center;max-width:560px;margin:26px auto 0}
+.gate h3{font-size:30px;margin-bottom:8px}
+.gate p{color:var(--mute);font-size:15px}
+.gate .btn{margin:6px}
+.ah-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:14px;margin-top:22px}
+.ah{position:relative;border-radius:14px;overflow:hidden;border:1px solid var(--line2);background:#120b1f;cursor:pointer;aspect-ratio:16/9}
+.ah img{width:100%;height:100%;object-fit:cover;filter:blur(18px) brightness(.6);transform:scale(1.15);transition:filter .5s,transform .5s;opacity:0}
+.ah img.in{opacity:1}
+.ah.on img{filter:none;transform:none}
+.ah .t{position:absolute;left:0;right:0;bottom:0;padding:30px 12px 10px;background:linear-gradient(0deg,rgba(9,6,15,.9),transparent);font-size:14px}
+.ah .t b{display:block;font:600 20px "Cormorant Garamond",serif}
+.ah .tap{position:absolute;inset:0;display:grid;place-items:center;font-size:14px;color:var(--bone);background:rgba(9,6,15,.25)}
+.ah.on .tap{display:none}
+footer{position:relative;z-index:1;border-top:1px solid var(--line);color:var(--mute);font-size:14px}
+footer .wrap{display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between}
+
+@media(max-width:1000px){.places{grid-template-columns:repeat(2,minmax(0,1fr))}.go{grid-template-columns:repeat(2,minmax(0,1fr))}.arcs,.scen,.facs,.powers{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:860px){.hero,.two,.db,.sides{grid-template-columns:minmax(0,1fr)}.hero{padding-top:20px}.reliq{max-width:none;aspect-ratio:3/4;max-height:60svh;order:-1}.ranks{grid-template-columns:repeat(3,minmax(0,1fr))}.ranks span:nth-child(3){border-right:0}.ranks span:nth-child(-n+3){border-bottom:1px solid var(--line)}}
+@media(max-width:600px){nav{gap:6px}nav .brand{margin-right:0;width:100%}nav .nl{width:100%}nav a.hub{display:none}.places,.go{grid-template-columns:minmax(0,1fr)}}
+@media(prefers-reduced-motion:reduce){#fx{display:none}.places img,.card .pic img,.arc img,.ah img{transition:none}}
+</style>
+</head>
+<body>
+<canvas id="fx" aria-hidden="true"></canvas>
+<nav>
+  <a class="brand" href="#home"><i aria-hidden="true"></i>The Eighth Deadly Sin</a>
+  <div class="nl"><a class="l" href="#home">Home</a><a class="l" href="#world">The world</a><a class="l" href="#cast">The cast</a><a class="l" href="#story">The story</a><a class="l" href="#play">How to play</a><a class="l" href="#endings">Endings</a><a class="l ahl" href="#after">After hours</a></div>
+  <a class="hub" href="https://agmirage.github.io/">All my stories</a>
+</nav>
+
+<div class="page" data-page="home">
+<header class="hero">
+  <div>
+    <h1><small>Erased from history. Reborn as an F-rank.</small>The Eighth Deadly Sin</h1>
+    <p class="sub">Everyone knows there are seven deadly sins. A handful of people at the very top know there used to be eight. You were the eighth. Both sides of a thousand-year god war sealed you, erased your name, and you just woke up in the body of the weakest student at the light gods' own academy.</p>
+    <div class="chips">
+      <span class="chip"><b>48</b> in the cast</span>
+      <span class="chip"><b>♀34 ♂14</b></span>
+      <span class="chip v"><b>14</b> gods, all of them love interests</span>
+      <span class="chip"><b>3</b> ways to play</span>
+      <span class="chip"><b>8</b> endings</span>
+      <span class="chip r">18+</span>
+    </div>
+    <div class="cta">
+      <span class="btn gold soon" id="playBtn" title="Not on OOC yet">Coming to OOC soon</span>
+      <a class="btn" href="#cast">Meet the cast</a>
+      <a class="btn" href="#story">Read the story</a>
+    </div>
+  </div>
+  <figure class="reliq">
+    <video src="video/cover.mp4" poster="video/cover.jpg" autoplay muted loop playsinline aria-label="Pride, in a black gown wreathed in violet fire, and Purity, in white under a gold halo, standing side by side under a sealed eye"></video>
+    <span class="eye">The seal is cracking</span>
+    <figcaption><b>Pride and Purity</b>The dark queen who sealed you, and the light goddess whose miracles run on your seal.</figcaption>
+  </figure>
+</header>
+<section class="band" style="padding-top:10px">
+  <div class="wrap two">
+    <div>
+      <p class="quote">Blessings and Marks can't touch each other's gods. Only the Eighth could ever kill a god. That is the secret both sides are hiding.</p>
+      <p class="lede">Paragon Academy is where the Church of the Seven Lights trains the Blessed to fight the Sins. Three years, ranked F to S, seven houses, an Inquisition office on campus, and a handful of students secretly Marked by the dark gods, hiding inside the light's own school.</p>
+      <p class="lede">The academy's test read you as a near-empty F-rank Blessing. The seal is hiding everything else.</p>
+    </div>
+    <ul class="list">
+      <li class="panel"><b>Hide, or don't.</b>Nothing forces a reveal. Erase a spell in a duel and everyone thinks your opponent fumbled. Or crack the seal in front of the whole tournament.</li>
+      <li class="panel"><b>Both sides want you.</b>The Church wants you sealed forever, the Inquisition wants you burned, the Seven Sins want their missing sibling back, and the Abyss cults want you as a key.</li>
+      <li class="panel"><b>The gods are the forbidden ones.</b>Fourteen gods walk Paragon in borrowed bodies looking for the Eighth. Falling for a Sin is a crime. Falling for a Virtue is a sin on both sides.</li>
+      <li class="panel"><b>Adults only.</b>Every character is 18 or older. Plot first, romance as a side road, and it doesn't fade to black.</li>
+    </ul>
+  </div>
+</section>
+<section class="band" style="padding-top:0">
+  <div class="wrap go">
+    <a class="panel" href="#world"><b>The world</b><span>Seven light gods, seven dark gods, and the eighth one nobody is allowed to name.</span></a>
+    <a class="panel" href="#cast"><b>The cast</b><span>48 files. Tap a secret to break its seal.</span></a>
+    <a class="panel" href="#story"><b>The story</b><span>Six arcs from Wake Up F-Rank to The Seals Break.</span></a>
+    <a class="panel" href="#play"><b>How to play</b><span>Three scenarios, seven stats and the cover-up roll.</span></a>
+  </div>
+</section>
+</div>
+
+<div class="page" data-page="world" hidden>
+<section class="band">
+  <div class="wrap">
+    <h2>Two sets of gods, one war, one erased name</h2>
+    <p class="lede" style="margin-top:14px">For a thousand years the gods have fought through the humans they choose. A thousand years ago they did the one thing they have never done since: they worked together.</p>
+    <div class="sides">
+      <div class="side light panel"><h3>The Seven Virtues</h3><small>The light gods. Worshipped by the Church of the Seven Lights, which rules the human kingdoms.</small><p>A Virtue grants a Blessing to the people it chooses. Blessings grow slowly, through training, prayer and living the virtue, and they glow white and gold.</p><div class="seven"><span>Humility</span><span>Charity</span><span>Patience</span><span>Kindness</span><span>Purity</span><span>Temperance</span><span>Diligence</span></div></div>
+      <div class="side dark panel"><h3>The Seven Sins</h3><small>The dark gods. Cast down into the Abyss, never gone.</small><p>A Sin burns a Mark into the people it chooses. Marks grow fast and hit harder, but they feed on their sin, and the Church burns anyone caught wearing one. So the Marked hide.</p><div class="seven"><span>Pride</span><span>Greed</span><span>Wrath</span><span>Envy</span><span>Lust</span><span>Gluttony</span><span>Sloth</span></div></div>
+    </div>
+    <div class="eighth panel"><h3>The Eighth</h3><p>There were once eight sins. The Virtues and the Sins sealed the Eighth together, then erased its name from every book, prayer and statue. Commoners call it a fake legend. The Pope, the Grand Inquisitor, a few old gods and the seven Sins remember, and only in whispers. The oldest real-world list of deadly sins had eight too, and one was folded away later. Its lost name is Sorrow, the sin of loss, and its power is erasure: whatever it touches is gone. A spell, a memory, a Blessing, a Mark, a god.</p></div>
+  </div>
+</section>
+<section class="band" style="padding-top:0">
+  <div class="wrap">
+    <h2>Paragon Academy</h2>
+    <p class="lede" style="margin-top:12px">The Church's academy for the Blessed. Three years, ranked F to S. Your rank decides your dorm, your missions and who will even talk to you. Ranks change at the monthly Rank Trials and the yearly Tournament of Lights.</p>
+    <div class="ranks"><span style="color:var(--gold2)">S<small>a handful, treated like celebrities</small></span><span>A<small>the elite</small></span><span>B<small>solid</small></span><span>C<small>average</small></span><span>D<small>struggling</small></span><span style="color:var(--mute)">F<small>the leftover dorm, the leftover missions</small></span></div>
+    <p class="mute" style="font-size:15px">Every student belongs to the house of the Virtue that Blessed them. Weak F-ranks from every house get dumped together in a dorm nobody wants.</p>
+    <div class="houses"><span style="--hc:#ffb38a"><i></i>Kindness</span><span style="--hc:#3f9a5c"><i></i>Diligence</span><span style="--hc:#b9b6c4"><i></i>Humility</span><span style="--hc:#ff8fb0"><i></i>Charity</span><span style="--hc:#8cc6ff"><i></i>Patience</span><span style="--hc:#3fb8b0"><i></i>Temperance</span><span style="--hc:#e6c36a"><i></i>Purity</span></div>
+    <div class="places" id="places"></div>
+  </div>
+</section>
+<section class="band" style="padding-top:0">
+  <div class="wrap">
+    <h2>Who wants what</h2>
+    <div class="facs">
+      <div class="fac panel"><h3>The Church</h3><small>The Pope and the cardinals</small><p>Order, and the Eighth sealed forever. If they find out what you are, they are terrified.</p></div>
+      <div class="fac panel"><h3>The Inquisition</h3><small>Its own office on campus. Searches students without warning.</small><p>Every Marked burned. You would be the biggest catch in its history.</p></div>
+      <div class="fac panel"><h3>The Student Council</h3><small>Paragon's pride</small><p>Top ranks and a clean leaderboard. You are a stain on it.</p></div>
+      <div class="fac panel v"><h3>The Seven Sins</h3><small>Dreams, borrowed bodies, your room at night</small><p>To come back, and their missing sibling to lead them. Each one wants you, in their own way.</p></div>
+      <div class="fac panel v"><h3>The Abyss cults</h3><small>Led by the Black Abbess</small><p>Open every seal by force. You are the key, and they know it.</p></div>
+      <div class="fac panel v"><h3>The Masks</h3><small>Secretly Marked students who meet masked</small><p>They protect each other from the Inquisition. They could be your first allies, if you let them find you.</p></div>
+    </div>
+  </div>
+</section>
+<section class="band" style="padding-top:0">
+  <div class="wrap">
+    <h2>Powers in plain words</h2>
+    <div class="powers">
+      <div class="pow l panel"><h3>Blessings</h3><p>One gift that fits its virtue. Patience might stop time for a heartbeat, Diligence might make your body never tire, Purity might burn away curses.</p><p class="mute" style="font-size:14px">Grow slowly. Glow white and gold.</p></div>
+      <div class="pow d panel"><h3>Marks</h3><p>A sigil burned under the skin. Pride commands, Wrath turns rage into destruction, Envy copies what you look at, Lust charms, Greed takes, Gluttony devours power to grow, Sloth slows everything around you.</p><p class="mute" style="font-size:14px">Grow fast, feed on their sin, and start to own you if you lean on them.</p></div>
+      <div class="pow e panel"><h3>The Eighth</h3><p>Erasure: touch a spell, a Blessing, a Mark or a memory and make it gone. Sin sense: you feel every Marked person nearby and which Sin owns them, and the Sins feel you back. And the old memories, one piece per crack in the seal.</p><p class="mute" style="font-size:14px">The seal breaks through big moments. You decide how much anyone sees.</p></div>
+    </div>
+  </div>
+</section>
+</div>
+
+<div class="page" data-page="cast" hidden>
+<section class="band">
+  <div class="wrap">
+    <h2>48 files, most of them sealed</h2>
+    <p class="lede" style="margin-top:14px">Every file opens on its regular look. Each one hides a secret under a red seal: tap it if you want to know, leave it if you want to find out in the story. <b style="color:var(--red)">Forbidden</b> marks a love interest both sides would punish you for.</p>
+    <div class="tabs" id="tabs"></div>
+    <div class="grid" id="grid"></div>
+  </div>
+</section>
+</div>
+
+<div class="page" data-page="story" hidden>
+<section class="band">
+  <div class="wrap">
+    <h2>Six arcs, in the order the year brings them</h2>
+    <p class="lede" style="margin-top:14px">The seals on the seven Sins are failing, both sides are racing to find the Eighth, and the Eighth is sitting in the back row of an F-rank class. Skip, rush or wreck any arc you like.</p>
+    <div class="arcs" id="arcs"></div>
+    <p class="mute" style="margin-top:18px;font-size:15px">Running underneath all of it: who killed your body's original owner, the bullies who did it, the Masks being hunted one by one, the climb up the ranks, each Sin's personal story, and the love interests, never in the way of the plot.</p>
+  </div>
+</section>
+</div>
+
+<div class="page" data-page="play" hidden>
+<section class="band">
+  <div class="wrap">
+    <h2>Three ways in</h2>
+    <p class="lede" style="margin-top:14px">All three open the same way: a short in-world scene, then a numbered card you answer, so you are playing within a minute.</p>
+    <div class="scen" id="scen"></div>
+  </div>
+</section>
+<section class="band" style="padding-top:0">
+  <div class="wrap two">
+    <div>
+      <h2>Seven numbers in the footer</h2>
+      <div class="stats">
+        <div class="stat panel"><b>Rank</b><span>Your official rank, F to S.</span></div>
+        <div class="stat panel"><b>Seal</b><span>How much of the Eighth is back, 0 to 100%.</span></div>
+        <div class="stat panel"><b>Suspicion</b><span>How close the Inquisition and the sharp students are to figuring you out.</span></div>
+        <div class="stat panel"><b>Sin Favor</b><span>Which Sins lean toward you, and against each other.</span></div>
+        <div class="stat panel"><b>Church Standing</b><span>How much the light side trusts you.</span></div>
+        <div class="stat panel"><b>Memories</b><span>Pieces of your old life you have recovered.</span></div>
+        <div class="stat panel"><b>Bonds</b><span>Affinity with the cast. It grows fast.</span></div>
+      </div>
+    </div>
+    <div>
+      <h2>How a turn works</h2>
+      <ul class="list" style="margin-top:18px">
+        <li class="panel"><b>Sin sense.</b>Every hidden Marked in a scene is marked for you, and only for you.</li>
+        <li class="panel"><b>Big moments crack the seal.</b>Near-death, rage, a Sin's touch, someone you protect getting hurt, or choosing to let go. Seal goes up, and usually Suspicion with it.</li>
+        <li class="panel"><b>The cover-up roll.</b>Erase something in public and someone gets the blame, or someone notices.</li>
+        <li class="panel"><b>Every Sin offers you a deal</b> at least once. Every Virtue is drawn to you before they know what you are.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+</div>
+
+<div class="page" data-page="endings" hidden>
+<section class="band">
+  <div class="wrap">
+    <h2>Eight ways it can end</h2>
+    <p class="lede" style="margin-top:14px">The names are here. The pictures stay sealed until you earn them in the story.</p>
+    <div class="ends" id="ends"></div>
+  </div>
+</section>
+</div>
+
+<div class="page" data-page="after" hidden>
+<section class="band">
+  <div class="wrap">
+    <h2>After hours</h2>
+    <p class="lede" style="margin-top:14px">The cast off duty. Lingerie and robes, nothing more than that, and nothing here is in the story's first chapters. For adults only.</p>
+    <div class="gate panel" id="ahGate"><h3>Are you 18 or older?</h3><p>This tab shows the cast in lingerie. Nothing explicit, but it is not for minors.</p><button class="btn gold" type="button" id="ahYes">I'm 18 or older</button><a class="btn" href="#home">Take me back</a></div>
+    <div id="ahBody" hidden><div class="tabs" id="ahTabs"></div><div class="ah-grid" id="ahGrid"></div></div>
+  </div>
+</section>
+</div>
+
+<footer class="band" style="padding-block:22px"><div class="wrap"><span>The Eighth Deadly Sin · an 18+ story on OOC by NightQuill</span><a href="https://agmirage.github.io/">All my stories and songs</a></div></footer>
+
+<dialog id="dlg" aria-labelledby="dn"></dialog>
+
+<script>
+{
+// id, name, group, tag, role line, power, traits, blurb, secret, flags {f:forbidden, v:video, d:dark side}
+const C=[
+ // Sins
+ ['cressida','Cressida','sins','Pride','Goddess of Pride · looks 30','Command',['Regal','Cutting','Never asks'],'Platinum-gold hair in a high crown braid, violet eyes. She speaks and people obey. She does not raise her voice, because she has never needed to.','She is the one who sealed you. She regrets it.',{f:1,v:1,d:1}],
+ ['casimir','Casimir','sins','Greed','God of Greed · looks 32','Taking',['Smooth','Dealmaker','Everything has a price'],'Slicked black hair with one gold streak, amber eyes. Every conversation with him is a negotiation, and he is always a step ahead on the terms.','He has been selling the other Sins out to the Church.',{f:1,d:1}],
+ ['torin','Torin','sins','Wrath','God of Wrath · looks 30','Raw force',['Loud','Loyal','Fights first'],'Shaggy crimson-black hair, burning orange eyes. The only Sin who hugs. Also the only one who has levelled a cathedral by accident.','He loved you like a brother and never stopped looking for you.',{f:1,d:1}],
+ ['simone','Simone','sins','Envy','Goddess of Envy · looks 27','Copying',['Sweet smile','Sharp tongue','Watches you'],'Sleek emerald-green bob, pale green eyes. She compliments your outfit and means something else entirely.','She wants your power, and she wants to be you.',{f:1,d:1}],
+ ['esme','Esmé','sins','Lust','Goddess of Lust · looks 28','Charm',['Playful','Teasing','Sees through people'],'Long wavy rose-pink hair, magenta eyes. The one who turns up in your room at night, and the one who tells you to lock the door next time.','She is the only Sin who wants you to stay hidden, to keep you safe.',{f:1,d:1}],
+ ['cerise','Cerise','sins','Gluttony','Goddess of Gluttony · looks 22','Devouring',['Cheerful','Always snacking','Terrifying when hungry'],'Fluffy honey-blonde twin buns, caramel eyes. Carries sweets in every pocket and asks, politely, if she can have a bite of your Blessing.','She has been eating the seal from the inside.',{f:1,d:1}],
+ ['nerys','Nerys','sins','Sloth','Goddess of Sloth · looks 25','Slowing',['Sleepy','Lazy','Oddly wise'],'Very long messy lilac-gray hair, half-lidded gray-blue eyes. Asleep in the back pew more often than not. Knows more than the ones who are awake.','She remembers your real name and won\'t say it.',{f:1,d:1}],
+ // Virtues
+ ['liora','Liora','virtues','Purity','Goddess of Purity · looks 24','Miracles',['Serene','Untouchable','Drawn to you'],'Floor-length pure white hair, pale gold eyes. The whole academy prays to her. She walks its halls as a stranger in the chapel and nobody recognises her face.','The Church\'s miracles run on your seal, and she knows it.',{f:1,v:1}],
+ ['maren','Maren','virtues','Humility','Goddess of Humility · looks 35','Noticing',['Quiet','Kind','Misses nothing'],'Short plain brown hair under a veil, soft brown eyes. Arrives as a visiting nun and ends up knowing everyone\'s troubles by the end of the week.','She voted against sealing you.',{f:1}],
+ ['carys','Carys','virtues','Charity','Goddess of Charity · looks 30','Giving',['Generous','Motherly','Warm'],'Copper-auburn waves, warm hazel eyes. Feeds the F-dorm when nobody else will, and never asks why you don\'t pray.','She owes Greed a favor.',{f:1}],
+ ['aveline','Aveline','virtues','Kindness','Goddess of Kindness · looks 26','Healing',['Bubbly','Sincere','Cries easily'],'Peach-blonde curls, sky-blue eyes. The new chaplain\'s assistant who keeps bringing you tea you didn\'t ask for.','She Blessed your body\'s original owner.',{f:1}],
+ ['leda','Leda','virtues','Temperance','Goddess of Temperance · looks 33','Restraint',['Cold','Rule-bound','Exact'],'Ash-blonde sleek bun, steel-gray eyes. The visiting examiner. Her reports are never wrong, and she is writing one about you.','She wants you erased, not sealed.',{f:1}],
+ ['alden','Alden','virtues','Patience','God of Patience · looks 40','Waiting',['Calm','Slow to speak','Sure'],'Long silver hair tied back, pale blue eyes. A new teacher who never hurries, and who looks at you like he has seen you before.','He has been waiting for you to wake up.',{f:1}],
+ ['gideon','Gideon','virtues','Diligence','God of Diligence · looks 35','Endurance',['Stern','Hardworking','Soldier'],'Dark brown crew cut, deep green eyes. Runs drills on the training grounds as a visiting knight and expects you to keep up.','He leads the Virtues\' war council.',{f:1}],
+ // Marked
+ ['rosalind','Rosalind Royce','marked','Marked · Pride','Year 3 · S-rank · Student Council President · 22','Command (hidden as a Purity Blessing)',['Ice queen','Perfect','Cold'],'Long straight silver-blue hair with blunt bangs, ice-blue eyes. Untouchable, and the first name on every rankings board. Your Sin sense finds her on day one.','Pride\'s chosen, hiding it from the whole academy.',{v:1,d:1}],
+ ['fallon','Fallon Reid','marked','Marked · Wrath','Year 2 · A-rank · dueling queen · 20','Rage into force (hidden as Diligence)',['Hothead','Honest','Picks fights'],'Long fiery red high ponytail, gold eyes. Loses her temper, wins the duel, apologises afterwards. Every month it takes a little longer to come down.','Wrath\'s chosen, and Torin\'s favorite. Losing control more each month.',{d:1}],
+ ['yumi','Yumi Asano','marked','Marked · Envy','Year 1 · F-rank · your class · 18','Copies any power she watches',['Shy','Watchful','Careful'],'Short black hair with green inner dye, dark green eyes. Sits one row ahead of you and watches the top students very, very closely.','She has been copying the top students to survive.',{d:1}],
+ ['giselle','Giselle Lacroix','marked','Marked · Lust','Year 3 · A-rank · the academy\'s idol · 21','Charm',['Bubbly in public','Lonely in private','Loved by all'],'Big platinum-blonde curls, pink eyes. Half the school is in love with her and she is tired in a way nobody notices.','She uses her charm to keep the Inquisition off the Masks.',{d:1}],
+ ['coraline','Coraline Sutton','marked','Marked · Greed','Year 2 · B-rank · merchant heiress · 19','Takes things, even powers, for a while',['Charming','Transactional','Fair, for a price'],'Chestnut wavy shoulder-length hair, golden-yellow eyes. Can get you anything on campus by Thursday. Payment due Friday.','She runs the campus black market.',{d:1}],
+ ['nari','Nari Park','marked','Marked · Gluttony','Year 1 · F-rank · your class · 18','Eats power to grow',['Always hungry','Cheerful','Sorry'],'Pastel orange bob, brown eyes. Shares her lunch, eats yours, and is scared of what else she might eat.','She ate a C-rank\'s Blessing by accident.',{d:1}],
+ ['silas','Silas Morrow','marked','Marked · Sloth','Year 3 · "C-rank" · 22','Slows everything nearby',['Naps in class','Never tries','Unbothered'],'Messy dark navy hair, sleepy violet-gray eyes. Asleep through every lecture and somehow never late for anything that matters.','Quietly the strongest student at Paragon.',{d:1}],
+ // Students
+ ['daisy','Daisy Ames','students','Kindness','Year 1 · F-rank · your roommate · 18','Small heals',['Sunny','Loyal','Brave about it'],'Strawberry-blonde braids, light blue eyes. The first face you see when you wake up, and the one who insists you are going to be fine.','She saw your body die. She pretends she didn\'t.'],
+ ['colette','Colette Dumas','students','Diligence','Year 1 · F-rank class rep · 19','Never tires',['Tsundere','Hates losing','Organised'],'Dark brown twin tails, red-brown eyes. Runs the F-class like it is the S-class and glares at anyone who laughs.','She was ranked A before an "accident".'],
+ ['sylvie','Sylvie Graves','students','Humility','Year 1 · F-rank · goth girl · 18','Hides from notice',['Spooky','Deadpan','Obsessed'],'Choppy black hair with purple streaks, purple eyes. Keeps a notebook about the Eighth legend and reads it aloud to you at lunch.','Obsessed with the Eighth legend, right in front of you.'],
+ ['priya','Priya Nair','students','Charity','Year 1 · A-rank healer · 18','Shares her strength',['Sweet','Sharp','Writes things down'],'Long black hair in one braid, warm brown eyes. The nicest A-rank in your year, and the one who asks the most questions.','She is spying for the Church.'],
+ ['rei','Rei Kisaragi','students','Temperance','Year 1 · B-rank · 19','Arrows of light',['Quiet','Perceptive','Patient'],'Short white-teal hair, teal eyes. Says little. Hits what she aims at.','The first to ask you, plainly, "what are you?"'],
+ ['tristan','Tristan Wells','students','Purity','Year 1 · S-rank golden boy · 18','Holy fire',['Proud','Fair','Watched'],'Neat golden blond hair, bright blue eyes. The first-year everyone expects great things from, and he is trying to deserve it.','Chosen as the Church\'s next hero.'],
+ ['bruno','Bruno Halvard','students','Diligence','Year 1 · F-rank · 19','Iron body',['Gentle giant','Quiet','Steady'],'Light brown buzz cut, gray eyes. Carries everyone\'s books and never mentions it.','He protects Daisy, quietly.'],
+ ['cedric','Cedric Vaux','students','Humility, ironically','Year 2 · A-rank noble · 20','Noble bearing',['Bully','Entitled','Smiling'],'Slicked-back platinum blond hair, cold gray eyes. Humility\'s house, of all places. Treats the F-dorm as a sport.','He led the bullying that killed your body.'],
+ ['audrey','Audrey Doyle','students','Patience','Year 2 · Council treasurer · 20','Sees a few seconds ahead',['Perceptive','Dry','Thorough'],'Auburn bob, glasses, green-gray eyes. Balances the council\'s books and notices when numbers don\'t add up. You are a number that doesn\'t add up.','She keeps a file on you.'],
+ ['iris','Iris Maddox','students','Purity','Year 2 · Inquisition cadet · 19','Detects corruption',['Zealot','Intense','Grieving'],'Black pixie cut, silver eyes. The cadet who volunteers for every search of the F-dorm.','Her own sister was burned as Marked.'],
+ ['amandine','Amandine Roche','students','Charity','Year 2 · noble · 20','Shields',['Kind','Lonely','Trapped'],'Light brown waves with pearl clips, hazel-green eyes. Polite to everyone, close to no one, and engaged to the wrong man.','Engaged to Cedric against her will.'],
+ ['dorian','Dorian Fell','students','Purity','Year 2 · B-rank · 20','Light blades',['Flirt','Easygoing','Listening'],'Wavy dark auburn hair, green eyes. Charming, available, and always around when something interesting happens.','He is an Inquisition informant.'],
+ ['cecily','Cecily Amberly','students','Purity','The Saintess · Year 3 · 21','Miracles',['Gentle','Sad','Sheltered'],'Long pale gold hair under a white veil, blue-violet eyes. The Church\'s living miracle. Has never been alone in a room in her life.','She feels something wrong about you, and is drawn to it.'],
+ ['alistair','Alistair Grant','students','Diligence','Year 3 · Council VP · 22','Knight\'s shield',['Honorable','Stiff','Devoted'],'Short dark hair, steel-blue eyes. Second on the council and happy to be. Would take a blade for the president.','He loves Rosalind, and knows nothing.'],
+ ['frida','Frida Lund','students','Patience','Year 3 · duel champion · 22','Perfect counters',['Big-sister energy','Calm','Proud'],'Dark blonde braid, sharp gray eyes. Undefeated in the ring, officially.','She lost to Silas once and never told anyone.'],
+ ['ondine','Ondine Fairfax','students','Kindness','Year 3 · healer · 21','Deep healing',['Soft','Motherly','Brave'],'Seafoam-mint wavy hair, soft blue eyes. The infirmary\'s night shift, by choice.','She heals the Masks in secret.'],
+ // Staff and Church
+ ['morwenna','Morwenna Kerr','staff','Inquisitor','Assigned to Paragon · 27','The hunt',['Cold','Never wrong','Patient'],'Long black braid, crimson eyes. The Inquisition\'s sharpest hunter, and she has been given your academy. Falling for her would end very badly.','She is sure the F-dorm hides something. She\'s right.',{f:1,v:1}],
+ ['isabelle','Isabelle Lantier','staff','Headmistress','Paragon Academy · 45','Politics',['Graceful','Political','Unreadable'],'Elegant dark auburn updo, gray-green eyes. Runs the academy, the Church\'s expectations and the Inquisition\'s moods all at once.','She knows the Eighth is real.'],
+ ['odalys','Odalys Crowe','staff','Professor of Sin Studies','Faculty · 34','Forbidden books',['Curious','A little reckless','Delighted by you'],'Long dark plum hair, amber eyes. Teaches the one class the Church would rather not exist, and enjoys it far too much.','She has a forbidden book that names you.',{f:1}],
+ ['alma','Alma Vidal','staff','Sister, F-dorm house mother','Faculty · 29','Shelter',['Warm','Tired','Fierce'],'Curly dark brown hair under a veil, warm brown eyes. Keeps the worst dorm on campus fed, patched and out of trouble.','She secretly leads the Masks.'],
+ ['brielle','Brielle Navarre','staff','Dame, paladin captain','The Saintess\'s guard · 28','The sword',['Icy','Protective','Absolute'],'Short platinum hair, dark blue eyes. Never more than three steps from Cecily, and never further from a blade.','She would kill for Cecily, including you.'],
+ ['conrad','Conrad Dane','staff','Professor of Blessing Theory','Faculty · 41','Measurement',['Precise','Suspicious','Fair'],'Short brown hair, beard, dark brown eyes. Measures every student\'s Blessing to the decimal and keeps his notes.','Your Rank Trial result doesn\'t add up to him.'],
+ ['garrick','Garrick Dunn','staff','Combat instructor','Faculty · 38','Fists',['Gruff','Fair','Done with zealots'],'Shaved head, a scar, hazel eyes. Teaches you to hit things, and respects anyone who gets back up.','Ex-Inquisition. He quit in disgust.'],
+ ['serena','Serena Blum','staff','Cardinal','The Pope\'s right hand · 52','Influence',['Smiling','Scheming','Patient'],'Silver bob, dark eyes. Smiles at everyone, and has plans for most of them.','She wants to unseal you as a weapon.'],
+ ['ambrose','Ambrose Stroud','staff','Grand Inquisitor','Head of the Inquisition · 54','Fire',['Ruthless','Devout','Unbending'],'Gray hair, a scar, pale blue eyes. The reason nobody says the word Eighth out loud.','He burned the last person who said the Eighth\'s name.'],
+ ['gregorius','Gregorius','staff','The Pope','Head of the Church · 71','Doctrine',['Warm grandfather','Iron will','Remembers'],'White hair and beard, milky gold eyes. Kind to children, kind to you, and the keeper of the oldest secret in the world.','Named after the man who cut the list to seven.'],
+ // Abyss
+ ['salome','Salome','abyss','The Black Abbess','Abyss cult leader · 36','Unsealing',['Calm','Fanatic','Certain'],'Long black hair fading to red, one side shaved, one white eye and one red. Preaches to the Abyss and has been waiting for you longer than the Church has.','She wants to use you as the key to every seal.',{d:1}],
+];
+const G=[['all','Everyone'],['sins','The Seven Sins'],['virtues','The Seven Virtues'],['marked','The Marked'],['students','Students'],['staff','Staff and the Church'],['abyss','The Abyss']];
+const PIC=c=>'img/'+c[0]+'.jpg',TH=c=>'img/th/'+c[0]+'.jpg',GL=c=>'img/'+c[0]+'-glam.jpg';
+const hasGlam=c=>c[0]!=='gregorius';
+const tabs=document.getElementById('tabs'),grid=document.getElementById('grid'),dlg=document.getElementById('dlg');
+let cur='all',VIEW=[],idx=0;
+tabs.innerHTML=G.map(([k,l])=>`<button type="button" data-f="${k}" aria-pressed="${k===cur}">${l} <span>${k==='all'?C.length:C.filter(c=>c[2]===k).length}</span></button>`).join('');
+const fl=c=>c[9]||{};
+const draw=()=>{VIEW=C.filter(c=>cur==='all'||c[2]===cur);grid.innerHTML=VIEW.map(c=>`<button class="card${fl(c).d?' d':''}" type="button" data-k="${c[0]}" aria-label="Open ${c[1]}'s file"><div class="pic"><img src="${TH(c)}" alt="" loading="lazy"><span class="tag">${c[3]}</span>${fl(c).f?'<span class="fb">FORBIDDEN</span>':''}${fl(c).v?'<span class="mv">▶ animated</span>':''}</div><div class="tx"><h3>${c[1]}</h3><div class="ab">${c[5]}</div><p class="ln">${c[4]}</p></div></button>`).join('');fade(grid)};
+tabs.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;cur=b.dataset.f;tabs.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));draw()});
+const ok18=()=>localStorage.getItem('es18')==='1';
+const show=(c,view)=>{
+ idx=VIEW.indexOf(c);if(idx<0){VIEW=C.slice();idx=VIEW.indexOf(c)}
+ const f=fl(c);view=view||'portrait';
+ const media=view==='video'?`<video src="video/${c[0]}.mp4" poster="video/${c[0]}.jpg" autoplay muted loop playsinline></video>`:`<img src="${view==='glam'?GL(c):PIC(c)}" alt="${c[1]}">`;
+ const views=[`<button type="button" data-v="portrait" aria-pressed="${view==='portrait'}">Portrait</button>`,f.v?`<button type="button" data-v="video" aria-pressed="${view==='video'}">Animated</button>`:'',hasGlam(c)?`<button type="button" class="g" data-v="glam" aria-pressed="${view==='glam'}">After hours · 18+</button>`:''].join('');
+ dlg.innerHTML=`<div class="dz">${media}<button class="x" type="button" id="dx" aria-label="Close">×</button><button class="nv p" type="button" id="dp" aria-label="Previous">‹</button><button class="nv n" type="button" id="dnx" aria-label="Next">›</button><div class="views" id="views">${views}</div></div>
+ <div class="db"><div><h2 id="dn">${c[1]}</h2><div class="meta"><b>${c[3]}</b> · ${c[4]}</div><p>${c[7]}</p><div class="traits">${c[6].map(t=>`<span>${t}</span>`).join('')}</div>${f.f?'<p class="mute" style="margin-top:14px;font-size:14px"><b style="color:var(--red)">Forbidden.</b> A love interest both sides would punish you for. Slower to open, and worth it.</p>':''}</div>
+ <div class="facts"><div class="fact"><small>Power</small><b>${c[5]}</b></div><div class="fact"><small>Group</small><b>${G.find(g=>g[0]===c[2])[1]}</b></div><button class="secret" type="button" aria-pressed="false"><small>Secret · tap to break the seal</small><span class="s">${c[8]}</span></button></div></div>`;
+ if(!dlg.open)dlg.showModal();dlg.scrollTop=0;
+ document.getElementById('dx').onclick=()=>dlg.close();
+ document.getElementById('dp').onclick=()=>show(VIEW[(idx-1+VIEW.length)%VIEW.length]);
+ document.getElementById('dnx').onclick=()=>show(VIEW[(idx+1)%VIEW.length]);
+ dlg.querySelector('.secret').onclick=e=>e.currentTarget.setAttribute('aria-pressed','true');
+ document.getElementById('views').onclick=e=>{const b=e.target.closest('button');if(!b)return;const v=b.dataset.v;if(v==='glam'&&!ok18()){if(confirm('This view shows the character in lingerie. Are you 18 or older?'))localStorage.setItem('es18','1');else return}show(c,v)};
+};
+grid.addEventListener('click',e=>{const b=e.target.closest('.card');if(b)show(C.find(c=>c[0]===b.dataset.k))});
+dlg.addEventListener('click',e=>{if(e.target===dlg)dlg.close()});
+dlg.addEventListener('close',()=>{dlg.innerHTML=''});
+addEventListener('keydown',e=>{if(!dlg.open)return;if(e.key==='ArrowRight')show(VIEW[(idx+1)%VIEW.length]);if(e.key==='ArrowLeft')show(VIEW[(idx-1+VIEW.length)%VIEW.length])});
+let tx=0;dlg.addEventListener('touchstart',e=>{tx=e.touches[0].clientX},{passive:true});dlg.addEventListener('touchend',e=>{const d=e.changedTouches[0].clientX-tx;if(Math.abs(d)>60)show(VIEW[(idx+(d<0?1:-1)+VIEW.length)%VIEW.length])});
+draw();
+
+// places
+const PL=[['bg-academy','Paragon Academy','White towers, gold roofs, and a rankings board in the courtyard.'],['bg-cathedral-nave','The Great Nave','Where the Blessings are given, and where the Saintess prays.'],['bg-dorm','The F-dorm','The leftover dorm. Your bed is the one by the window.'],['bg-training-grounds','The training grounds','Rank Trials every month. Everyone is watching the top of the board.'],['bg-library','The old library','The one shelf nobody is allowed to read from.'],['bg-inquisition','The Inquisition office','On campus, by charter. No warrant needed.'],['bg-the-masks','The Masks\' chapel','A forgotten crypt under the academy, lit by Marks.'],['bg-abyss','The Abyss','Where the Sins were cast down, and where they are not staying.']];
+document.getElementById('places').innerHTML=PL.map(([k,n,t])=>`<figure><img src="img/th/${k}.jpg" alt="" loading="lazy"><figcaption><b>${n}</b>${t}</figcaption></figure>`).join('');
+
+// arcs
+const AR=[['group-blessing-day','Week one','Wake Up F-Rank','You wake in the body of a bullied F-rank first-year who died the night before. How, and who did it, is its own mystery. Day one is the Rank Trial, and your Sin sense lights up: three students in your own class are secretly Marked.'],
+ ['group-inspection','Month one','The Inquisition Comes','A student is dragged out of class and burned. The Inquisition\'s sharpest hunter is assigned to Paragon, and she is sure something in the F-dorm is wrong. The Masks try to recruit you.'],
+ ['group-the-seven-sins','Through the year','The Sins Come Calling','One by one the Sin gods feel you and come looking: in dreams, in borrowed bodies, in your room at night. Each wants their missing sibling back, and each wants you on their side against the other six.'],
+ ['group-tournament','Midyear','Tournament of Lights','The ranking tournament, broadcast across the kingdoms, with the Saintess presiding. An Abyss cult attacks during the finals, and you decide how much to show in front of everyone.'],
+ ['group-library','Late year','The Church\'s Secret','You start remembering why you were sealed. The Church\'s miracles run on power drained from your seal. The light side doesn\'t just fear you. It has been living off you for a thousand years.'],
+ ['group-the-seven-virtues','Finale','The Seals Break','The Sins break through and war comes to Paragon. The Eighth decides what the world looks like after: side with the light, lead the Sins, erase both, or walk away with the people you chose.']];
+document.getElementById('arcs').innerHTML=AR.map(([k,w,n,t])=>`<article class="arc panel"><img src="img/th/${k}.jpg" alt="" loading="lazy"><div class="in"><span class="n">${w}</span><h3>${n}</h3><p>${t}</p></div></article>`).join('');
+
+// scenarios
+const SC=[['the-eighth-sin','Main story','The Eighth Sin','You are the sealed Eighth, reborn in a dead F-rank\'s body. Hide what you are inside the light\'s own academy.','Replay lever: how much you reveal, who you trust, which side you end on.'],
+ ['blessed-or-marked','Second route','Blessed or Marked','You are a new first-year who walks in with a choice: take any Virtue\'s Blessing, or secretly take a Sin\'s Mark.','Replay lever: 14 gods to pick from, and the Eighth\'s rumors around you.'],
+ ['play-as-the-cast','Third route','Play as the Cast','Become any existing character and live their secret: the Saintess, Pride\'s ice queen, a Sin god, the Inquisitor.','Replay lever: every main character is a different story.']];
+document.getElementById('scen').innerHTML=SC.map(([k,w,n,t,l])=>`<article class="sc panel"><div class="m"><video src="video/${k}.mp4" poster="video/${k}.jpg" autoplay muted loop playsinline></video></div><div class="in"><span class="k">${w}</span><h3>${n}</h3><p>${t}</p><p class="l">${l}</p></div></article>`).join('');
+
+// endings: names and hints only
+const E=[['The Quiet Eighth','Hide to the end. Graduate as a nobody who saved everyone in secret.'],['Lord of Sins','Take your place at the head of the seven and lead them out of the Abyss.'],['The Light\'s Weapon','Side with the Church and become its secret god-killer.'],['Erase Them All','Erase both sides\' gods. Humans finally live without them.'],['Resealed','The Church catches you. The seal closes again, and this time someone remembers you.'],['The Saintess\'s Choice','Cecily gives up her sainthood to stand with you.'],['Burned','Morwenna finds you first.'],['The Eighth Throne','Rebuild the old order with eight gods, and you on top.']];
+document.getElementById('ends').innerHTML=E.map(([n,h],i)=>`<div class="end"><span class="lk">Sealed · ending ${String(i+1).padStart(2,'0')}</span><h3>${n}</h3><q>${h}</q></div>`).join('');
+
+// after hours
+const AHG=[['all','Everyone'],['f','Women'],['m','Men']],MEN=new Set(['casimir','torin','alden','gideon','silas','tristan','bruno','cedric','dorian','alistair','conrad','garrick','ambrose']);
+let ahCur='all';const ahTabs=document.getElementById('ahTabs'),ahGrid=document.getElementById('ahGrid'),gate=document.getElementById('ahGate'),ahBody=document.getElementById('ahBody');
+const ahDraw=()=>{const L=C.filter(c=>hasGlam(c)&&(ahCur==='all'||(ahCur==='m')===MEN.has(c[0])));ahTabs.innerHTML=AHG.map(([k,l])=>`<button type="button" data-f="${k}" aria-pressed="${k===ahCur}">${l}</button>`).join('');
+ ahGrid.innerHTML=L.map(c=>`<div class="ah" data-k="${c[0]}" role="button" tabindex="0" aria-label="Reveal ${c[1]}"><img src="img/th/${c[0]}-glam.jpg" alt="" loading="lazy"><span class="tap">Tap to reveal</span><div class="t"><b>${c[1]}</b>${c[3]}</div></div>`).join('');fade(ahGrid)};
+ahTabs.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;ahCur=b.dataset.f;ahDraw()});
+ahGrid.addEventListener('click',e=>{const a=e.target.closest('.ah');if(!a)return;if(!a.classList.contains('on')){a.classList.add('on');return}show(C.find(c=>c[0]===a.dataset.k),'glam')});
+ahGrid.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){const a=e.target.closest('.ah');if(a){e.preventDefault();a.click()}}});
+const openAH=()=>{gate.hidden=true;ahBody.hidden=false;ahDraw()};
+document.getElementById('ahYes').addEventListener('click',()=>{localStorage.setItem('es18','1');openAH()});
+if(ok18())openAH();
+
+// fade-in for pictures (no popping)
+function fade(root){root.querySelectorAll('img').forEach(im=>{if(im.complete&&im.naturalWidth)im.classList.add('in');else im.addEventListener('load',()=>im.classList.add('in'),{once:true})})}
+fade(document);
+
+// pages
+const pages=[...document.querySelectorAll('.page')],links=[...document.querySelectorAll('nav a.l')];
+const route=()=>{let h=location.hash.slice(1);if(!pages.some(p=>p.dataset.page===h))h='home';
+ pages.forEach(p=>p.hidden=p.dataset.page!==h);links.forEach(a=>a.getAttribute('href')==='#'+h?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
+ if(dlg.open)dlg.close();window.scrollTo(0,0);document.querySelectorAll('.page[hidden] video').forEach(v=>v.pause());document.querySelectorAll('.page:not([hidden]) video').forEach(v=>v.play().catch(()=>{}))};
+addEventListener('hashchange',route);route();
+
+/* background: gold motes rise on the left (the Lights), violet embers sink on the right (the Abyss); near the cursor the sealed eye's hairline cracks spread */
+const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+if(!RM){const cv=document.getElementById('fx'),x=cv.getContext('2d');let W,H;const D=Math.min(devicePixelRatio||1,2),M={x:-1e4,y:-1e4};
+const size=()=>{W=innerWidth;H=innerHeight;cv.width=W*D;cv.height=H*D;x.setTransform(D,0,0,D,0,0)};size();addEventListener('resize',size);
+addEventListener('pointermove',e=>{M.x=e.clientX;M.y=e.clientY});document.addEventListener('pointerleave',()=>{M.x=M.y=-1e4});
+const P=Array.from({length:Math.round(Math.min(110,W*H/14000))},()=>{const g=Math.random()<.5;const px=g?Math.random()*W*.6:W*.4+Math.random()*W*.6;return{x:px,y:Math.random()*H,g,vy:g?-.12-Math.random()*.35:.08+Math.random()*.25,vx:(Math.random()-.5)*.12,r:.6+Math.random()*1.6,a:.15+Math.random()*.45,t:Math.random()*6}});
+let F=[],last=0;
+const frac=(sx,sy)=>{const pts=[[sx,sy]];let a=Math.random()*6.28,px=sx,py=sy;for(let i=0;i<8;i++){a+=(Math.random()-.5)*1.4;const l=8+Math.random()*20;px+=Math.cos(a)*l;py+=Math.sin(a)*l;pts.push([px,py])}F.push({pts,t:0,life:60+Math.random()*50})};
+const tick=now=>{x.clearRect(0,0,W,H);
+ if(M.x>-1e3&&now-last>420&&F.length<12){frac(M.x+(Math.random()-.5)*50,M.y+(Math.random()-.5)*50);last=now}
+ F=F.filter(f=>++f.t<f.life);for(const f of F){const k=f.t/f.life,n=Math.max(2,Math.ceil(f.pts.length*Math.min(1,k*3))),al=k<.3?1:1-(k-.3)/.7;x.beginPath();f.pts.slice(0,n).forEach(([a,b],i)=>i?x.lineTo(a,b):x.moveTo(a,b));x.lineJoin='round';x.strokeStyle=`rgba(155,92,255,${al*.25})`;x.lineWidth=6;x.stroke();x.strokeStyle=`rgba(230,195,106,${al*.7})`;x.lineWidth=1;x.stroke()}
+ for(const p of P){p.vx*=.985;p.x+=p.vx;p.y+=p.vy;if(p.g&&p.y<-10){p.y=H+10;p.x=Math.random()*W*.6}if(!p.g&&p.y>H+10){p.y=-10;p.x=W*.4+Math.random()*W*.6}if(p.x<-10)p.x=W+10;if(p.x>W+10)p.x=-10;
+  p.t+=.04;const a=p.a*(.5+.5*Math.sin(p.t)),c=p.g?'230,195,106':'155,92,255';x.fillStyle=`rgba(${c},${a})`;x.shadowColor=`rgba(${c},${a})`;x.shadowBlur=9;x.beginPath();x.arc(p.x,p.y,p.r,0,6.28);x.fill()}
+ x.shadowBlur=0;if(!document.hidden)requestAnimationFrame(tick)};
+requestAnimationFrame(tick);document.addEventListener('visibilitychange',()=>{if(!document.hidden)requestAnimationFrame(tick)})}
+}
+</script>
+<script>
+/* Visitor counter (abacus.jasoncameron.dev, no account). Kaia's own browser is skipped once she opens stats.html. */
+(function(){try{if(localStorage.getItem('esOwner'))return;var B='https://abacus.jasoncameron.dev/hit/agmirage-eighth/';var hit=function(k){fetch(B+k).catch(function(){});};
+if(!sessionStorage.getItem('esV')){sessionStorage.setItem('esV','1');hit('visits');try{var __r=document.referrer||'',__h=__r?new URL(__r).hostname:'';if(!/agmirage\.github\.io$/.test(__h))hit('from-'+(!__h?'direct':/ooc\.ai$/.test(__h)?'ooc':/discord/.test(__h)?'discord':/google|bing|duckduckgo/.test(__h)?'search':'other'));}catch(e){}}
+if(!localStorage.getItem('esS')){localStorage.setItem('esS','1');hit('visitors');}var tab=function(){var h=(location.hash.slice(1)||'home').split(/[\/?]/)[0];var k='esT-'+h;if(h&&!sessionStorage.getItem(k)){sessionStorage.setItem(k,'1');hit('t-'+h);}};tab();addEventListener('hashchange',tab);}catch(e){}})();
+</script>
+</body>
+</html>
