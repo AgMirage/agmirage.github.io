@@ -304,17 +304,17 @@ function detailKeys(){
   S.forEach(function(s){if(!s.ns)return;var ks=((s.id==='eighth-sin'||s.id==='idol-gate'||s.id==='stars-going-out')?FROM:FROM.slice(1)).map(function(f){return 'from-'+f[0];}).concat(s.tabs.map(function(t){return 't-'+t[0];}));(s.extra||[]).forEach(function(g){g[1].forEach(function(t){ks.push(t[0]);});});L.push([s.id,s.ns,ks]);});
   return L;
 }
-async function songList(grp,ns,list,tbId,prId){
+async function songList(grp,ns,list,tbId,prId,my){
   var tb=document.getElementById(tbId),pr=document.getElementById(prId),out=[];
   function draw(){var o=out.slice().sort(function(a,b){return b.p-a.p||b.f-a.f;});
     tb.innerHTML=o.length?o.map(function(x,i){return '<tr><td class="sub">'+(i+1)+'</td><td>'+esc(x.t)+(x.tag?'<span class="tag">'+esc(x.tag)+'</span>':'')+(x.who?'<div class="sub">'+esc(x.who)+'</div>':'')+'</td><td>'+x.p+delta(ns+'/p-'+x.k,x.p)+'</td><td>'+x.f+'</td></tr>';}).join(''):'<tr><td colspan="4" class="sub">No song plays yet.</td></tr>';}
   for(var i=0;i<list.length;i++){var x=list[i];pr.textContent='Checking songs: '+(i+1)+' of '+list.length+'...';
-    x.p=await get(ns,'p-'+x.k,grp);if(x.p>0){x.f=await get(ns,'f-'+x.k,grp);out.push(x);draw();}}
+    if(my!==GEN)return;x.p=await get(ns,'p-'+x.k,grp);if(my!==GEN)return;if(x.p>0){x.f=await get(ns,'f-'+x.k,grp);if(my!==GEN)return;out.push(x);draw();}}
   if(!out.length)draw();
   pr.textContent='All '+list.length+' songs checked'+(out.length<list.length?' ('+(list.length-out.length)+' with no plays are hidden).':'.');
 }
 async function jget(u){try{var r=await fetch(u,{cache:'no-store'});return r.ok?await r.json():{};}catch(e){return {};}}
-async function loadSongs(){
+async function loadSongs(my){
   var enc=(await jget('/encore-academy/data/site.json')).songs||[],sp=(await jget('/encore-academy/data/spares.json')).songs||[];
   var encAll=enc.map(function(s){return {k:s.id,t:s.title,who:s.singer};}).concat(sp.map(function(s){return {k:s.id,t:s.title,who:s.singer,tag:'spare'};}));
   /* hub keys: same rules as the hub player */
@@ -327,11 +327,11 @@ async function loadSongs(){
   var sgo=((await jget('/stars-going-out/data/site.json')).songs||[]);sgo.forEach(function(x){if(!x.hub)H.push({k:'sgo-'+x.id,t:x.title,tag:'Stars Going Out'});});
   var sgAll=sgo.map(function(s){return {k:s.id,t:s.title,who:s.singer,tag:s.group==='spare'?'spare':''};});
   var jobs=[['idol-gate-songs','agmirage-idolgate',igAll,'sg-idol-gate','pr-idol-gate'],['stars-going-out-songs','agmirage-stars',sgAll,'sg-stars-going-out','pr-stars-going-out'],['hub-songs',HUB.ns,H,'sg-hub','pr-hub'],['encore-songs','agmirage-encore',encAll.map(function(x){return Object.assign({},x);}),'sg-encore','pr-encore'],['encore-v2-songs','agmirage-encorev2',encAll.map(function(x){return Object.assign({},x);}),'sg-encore-v2','pr-encore-v2']];
-  await Promise.all(jobs.map(function(j){return songList(j[0],j[1],j[2],j[3],j[4]);}));
+  await Promise.all(jobs.map(function(j){return songList(j[0],j[1],j[2],j[3],j[4],my);}));
 }
-var running=false;
+var GEN=0;
 async function loadAll(){
-  if(running)return;running=true;
+  var my=++GEN;
   Q=[];PEND={};V={};OO={};
   document.querySelectorAll('[data-k]').forEach(function(el){el.textContent='…';});
   document.getElementById('upd').textContent='Loading...';
@@ -344,15 +344,14 @@ async function loadAll(){
   var det=detailKeys().map(function(g){return Promise.all(g[2].map(function(k){return want(g[1],k,g[0]);}));});
   route();
   await Promise.all(first.concat([o]));
-  await hp;GRREADY=true;drawCur();
+  await hp;if(my!==GEN)return;GRREADY=true;drawCur();
   var t=new Date();document.getElementById('upd').textContent='Updated '+t.toLocaleTimeString([], {hour:'numeric',minute:'2-digit'})+' · song lists still loading in the background';
-  await Promise.all(det);
+  await Promise.all(det);if(my!==GEN)return;
   drawCur();
-  await loadSongs();
+  await loadSongs(my);if(my!==GEN)return;
   saveBase();
   document.getElementById('upd').textContent='Updated '+t.toLocaleTimeString([], {hour:'numeric',minute:'2-digit'})+' · everything loaded';
-  running=false;
 }
-document.getElementById('ref').onclick=function(){if(running)return;BASE=BASE;loadAll();};
+document.getElementById('ref').onclick=function(){loadAll();};
 loadAll();
 </script></body></html>
