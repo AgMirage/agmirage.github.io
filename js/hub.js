@@ -108,6 +108,7 @@ const SOURCES = [
   { key: 'ig', story: 'Idol Gate Academy', base: '/idol-gate-academy/', files: ['data/site.json'], color: '#ff8ad8' },
   { key: 'sf', story: 'Star Fusion (unreleased)', base: '', files: ['data/songs.json'], color: '#b9a3ff' },
   { key: 'es', story: 'The Eighth Deadly Sin (unreleased)', base: '', files: ['data/eighth-sin.json'], color: '#ff9a7a', thumb: 'img/es-th.jpg', full: 'img/eighth-sin.jpg' },
+  { key: 'sgo', story: 'The Stars Are Going Out', base: '/stars-going-out/', files: ['data/site.json'], color: '#cdb6ff' },
 ];
 /* Best songs first: the same "Begin here" picks as the Encore sites, so a new listener doesn't start on a weak track. */
 const STARTER = ['enc-come-and-take-it', 'sf-still-yours', 'enc-noon', 'enc-not-mine', 'enc-send', 'encx-spare-let-your-ego-breathe', 'enc-fight-me', 'v2-v2-day-fourteen', 'v2-v2-not-her', 'v2-v2-spoilers', 'v2-v2-hold-the-door', 'enc-day-off', 'enc-let-you-win', 'enc-born-for-the-crown', 'enc-rematch'];
@@ -121,6 +122,7 @@ const COLLS = [
   { id: 'ig', name: 'Idol Gate Academy' },
   { id: 'sf', name: 'Unreleased: Star Fusion' },
   { id: 'es', name: 'Unreleased: The Eighth Deadly Sin' },
+  { id: 'sgo', name: 'The Stars Are Going Out' },
   { id: 'liked', name: 'Loved songs' },
 ];
 const store = {
@@ -147,14 +149,14 @@ async function loadLibrary() {
       for (const f of src.files) {
         const d = await fetch(src.base + f, { cache: 'no-cache' }).then(r => { if (!r.ok) throw 0; return r.json(); });
         (d.songs || []).forEach((s, i) => {
-          if (s.after) return;
+          if (s.after || s.hub) return; /* s.hub = a song that already lives on this hub */
           if (src.base === '/encore-academy/' && !!s.v2 !== (src.only === 'v2')) return; /* V2 songs get their own collection */
           const key = src.base === '' ? s.id : `${src.key}-${s.id}`;
           let lines = s.lines;
           if (!lines && s.lyrics) lines = s.lyrics.split('\n').map(l => l.trim()).filter(Boolean).map(l => /^\[/.test(l) ? { tag: l.slice(1, l.indexOf(']')).split(' - ')[0] } : { l });
           out.push({
             key, id: s.id, title: s.title, singer: s.singer || '', genre: s.genre || '', styles: styleOf(s.genre),
-            coll: src.key, story: src.story, color: src.color, spare: !!src.spare, order: STARTER.includes(key) ? -1000 + STARTER.indexOf(key) : si * 1000 + i,
+            coll: src.key, story: src.story, color: src.color, spare: !!src.spare || s.group === 'spare', order: STARTER.includes(key) ? -1000 + STARTER.indexOf(key) : si * 1000 + i,
             audio: src.base + 'audio/' + s.id + '.mp3',
             thumb: src.thumb ? src.thumb : src.key === 'sf' ? (s.set === 'Star Fusion rework' ? 'img/sf-th-1.jpg' : 'img/sf-th-2.jpg') : `${src.base}img/th/${s.art}.jpg`,
             full: src.full ? src.full : src.key === 'sf' ? 'img/star-fusion.jpg' : `${src.base}img/${s.art}.jpg`,

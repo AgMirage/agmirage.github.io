@@ -138,6 +138,33 @@
      "siteLabel": "Visit the site"
     }
    ]
+  },
+  {
+   "id": "stars-going-out",
+   "name": "The Stars Are Going Out",
+   "color": "#cdb6ff",
+   "glow": "#6a3fd1",
+   "stories": [
+    {
+     "id": "stars-going-out",
+     "title": "The Stars Are Going Out",
+     "adult": true,
+     "isNew": true,
+     "play": "https://ooc.ai/story/6b1f9bd3596019bc4bb9b25a",
+     "cover": "img/stars-going-out.jpg",
+     "hook": "The stars are dying. She's still yours.",
+     "line": "The stars are going out, and the girl they blame for it is the only one who remembers you. You were the First Fuser, reborn with no memory.",
+     "facts": [
+      "18+",
+      "♀18 ♂7",
+      "Original soundtrack",
+      "10 endings",
+      "3 ways to start"
+     ],
+     "site": "https://agmirage.github.io/stars-going-out/",
+     "siteLabel": "Visit the site"
+    }
+   ]
   }
  ]
 }
