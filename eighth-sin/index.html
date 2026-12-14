@@ -203,7 +203,7 @@ dialog::backdrop{background:rgba(4,2,8,.84)}
 /* endings: sealed reliquary doors, names only */
 .ends{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:14px;margin-top:24px}
 .end{position:relative;aspect-ratio:3/4;border-radius:14px;overflow:hidden;border:1px solid var(--line);display:grid;align-content:end;padding:18px;background:
- radial-gradient(60% 40% at 50% 38%,rgba(155,92,255,.18),transparent 70%),linear-gradient(180deg,#171024,#0d0816)}
+ linear-gradient(0deg,rgba(9,6,15,.92) 8%,rgba(9,6,15,.25) 55%,rgba(9,6,15,.45)),var(--bg) center/cover,#120b1f}
 .end::before{content:"";position:absolute;left:50%;top:34%;translate:-50% -50%;width:68px;height:38px;border-radius:50%;border:2px solid rgba(230,195,106,.55);box-shadow:0 0 24px rgba(155,92,255,.4);background:radial-gradient(circle at 50% 50%,#09060f 0 12%,var(--violet) 13% 22%,transparent 23%)}
 .end::after{content:"";position:absolute;left:50%;top:34%;translate:-50% -50%;width:74px;height:4px;background:var(--gold);box-shadow:0 0 12px var(--gold);transition:transform .5s;transform-origin:center}
 .end:hover::after{transform:scaleX(1.2)}
@@ -417,7 +417,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between}
 <section class="band">
   <div class="wrap">
     <h2>Ten ways it can end</h2>
-    <p class="lede" style="margin-top:14px">The names are here. The pictures are only in the story, so nothing gets spoiled.</p>
+    <p class="lede" style="margin-top:14px">The pictures stay blurred here. You see them clearly when you reach the ending in the story.</p>
     <div class="ends" id="ends"></div>
   </div>
 </section>
@@ -550,7 +550,8 @@ document.getElementById('scen').innerHTML=SC.map(([k,w,n,t,l])=>`<article class=
 
 // endings: names and hints only
 const E=[['The Quiet Eighth','Hide to the end. Graduate as a nobody who saved everyone in secret.'],['Lord of Sins','Take your place at the head of the seven and lead them out of the Abyss.'],['The Light\'s Weapon','Side with the Church and become its secret god-killer.'],['Erase Them All','Erase both sides\' gods. Humans finally live without them.'],['Resealed','The Church catches you. The seal closes again, and this time someone remembers you.'],['The Saintess\'s Choice','Cecily gives up her sainthood to stand with you.'],['Burned','Morwenna finds you first.'],['The Eighth Throne','Rebuild the old order with eight gods, and you on top.'],['Fallen Light','A Virtue gives up godhood to stay with you as a mortal.'],['The Masks Come Off','The Marked stand in the old burning courtyard, and nobody burns.']];
-document.getElementById('ends').innerHTML=E.map(([n,h],i)=>`<div class="end"><span class="lk">Sealed · ending ${String(i+1).padStart(2,'0')}</span><h3>${n}</h3><q>${h}</q></div>`).join('');
+const ek=n=>n.toLowerCase().replace(/'/g,'').replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
+document.getElementById('ends').innerHTML=E.map(([n,h],i)=>`<div class="end" style="--bg:url('img/end/${ek(n)}.jpg')"><span class="lk">Sealed · ending ${String(i+1).padStart(2,'0')}</span><h3>${n}</h3><q>${h}</q></div>`).join('');
 
 // after hours
 const AHG=[['all','Everyone'],['f','Women'],['m','Men']],MEN=new Set(['casimir','torin','alden','gideon','silas','tristan','bruno','cedric','dorian','alistair','conrad','garrick','ambrose']);
