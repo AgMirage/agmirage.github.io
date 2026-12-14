@@ -52,7 +52,7 @@ T.forEach(function(t){get('t-'+t[0],function(v){document.getElementById('t-'+t[0
 function grp(id,label,L){document.getElementById(id).innerHTML='<span style="background:none;opacity:.6">'+label+'</span>'+L.map(function(t){return '<span>'+t[1]+'<b id="g-'+t[0]+'">…</b></span>';}).join('');L.forEach(function(t){get(t[0],function(v){document.getElementById('g-'+t[0]).textContent=v;});});}
 grp('quiz','Which Sin quiz',[['q-start','Started'],['q-pride','Pride'],['q-greed','Greed'],['q-wrath','Wrath'],['q-envy','Envy'],['q-lust','Lust'],['q-gluttony','Gluttony'],['q-sloth','Sloth'],['q-sorrow','The Eighth'],['q-share','Shared']]);
 grp('clips','After hours clip plays',[['c-cressida-and-liora','Cressida + Liora'],['c-rosalind-and-fallon','Rosalind + Fallon'],['c-cressida-and-liora-bath','The bath'],['c-cressida','Cressida'],['c-esme','Esmé'],['c-rosalind','Rosalind'],['c-fallon','Fallon']]);
-grp('more','Other clicks',[['map','Relationship map opened'],['pin','Campus map places tapped'],['play-quiz','Play button after the quiz'],['play','Play on OOC']]);
+grp('more','Other clicks',[['map','Relationship map opened'],['pin','Campus map places tapped'],['wpin','World map places tapped'],['play-quiz','Play button after the quiz'],['play','Play on OOC']]);
 </script>
 </body>
 </html>
