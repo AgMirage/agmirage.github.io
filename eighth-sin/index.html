@@ -588,7 +588,7 @@ fade(document);
 const pages=[...document.querySelectorAll('.page')],links=[...document.querySelectorAll('nav a.l')];
 const route=()=>{let h=location.hash.slice(1);if(!pages.some(p=>p.dataset.page===h))h='home';
  pages.forEach(p=>p.hidden=p.dataset.page!==h);links.forEach(a=>a.getAttribute('href')==='#'+h?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
- if(dlg.open)dlg.close();window.scrollTo(0,0);if(h!=='after')stopClips();document.querySelectorAll('.page[hidden] video').forEach(v=>v.pause());document.querySelectorAll('.page:not([hidden]) video').forEach(v=>v.play().catch(()=>{}))};
+ if(dlg.open)dlg.close();window.scrollTo(0,0);if(h!=='after')stopClips();document.querySelectorAll('.page[hidden] video').forEach(v=>v.pause());document.querySelectorAll('.page:not([hidden]) video[autoplay]').forEach(v=>v.play().catch(()=>{}))};
 addEventListener('hashchange',route);route();
 
 /* background: gold motes rise on the left (the Lights), violet embers sink on the right (the Abyss); near the cursor the sealed eye's hairline cracks spread */
