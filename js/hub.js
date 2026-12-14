@@ -668,6 +668,7 @@ function route() {
   if (!VIEWS.includes(id)) id = 'home';
   VIEWS.forEach(v => document.getElementById(v).classList.toggle('on', v === id));
   document.body.dataset.view = id;
+  try { const k = 'hubT-' + id; if (!sessionStorage.getItem(k)) { sessionStorage.setItem(k, '1'); hit('t-' + id); } } catch (e) {} /* tab opens, once per visit */
   document.querySelectorAll('.top nav a').forEach(a => a.classList.toggle('on', a.dataset.tab === id));
   const t = target && document.getElementById(target);
   if (t) t.scrollIntoView({ block: 'start' }); else scrollTo(0, 0);

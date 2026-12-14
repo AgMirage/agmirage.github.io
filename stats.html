@@ -150,6 +150,7 @@ var html='<section id="s-all">'+ov+'</section>';
 html+='<section id="s-hub"><div class="links"><a href="/" target="_blank" rel="noopener">Open my hub</a></div>'+
  '<div class="tiles">'+[['visitors','people (first visits)'],['visits','visits'],['plays','song plays']].map(function(k){return '<div class="tile"><div class="v">'+slot(HUB.ns+'/'+k[0])+'</div><div class="l">'+k[1]+'</div></div>';}).join('')+'</div>'+
  '<div class="grp"><h2>Where visits came from (since Dec 13)</h2><div class="chips">'+FROM.slice(1).map(function(f){return '<span class="chip">'+f[1]+'<b>'+slot(HUB.ns+'/from-'+f[0])+'</b></span>';}).join('')+'</div></div>'+
+ '<div class="grp"><h2>Tab opens (once per visit, since Dec 14)</h2><div class="chips">'+[['home','Home'],['stories','Stories'],['music','Music']].map(function(t){return '<span class="chip">'+t[1]+'<b>'+slot(HUB.ns+'/t-'+t[0])+'</b></span>';}).join('')+'</div></div>'+
  '<div class="grp"><h2>Clicks on each story from the hub</h2><div class="tw"><table><thead><tr><th>Story</th><th>Play on OOC</th><th>Story website</th></tr></thead><tbody>'+
  S.map(function(s){return '<tr><td>'+esc(s.t)+'</td><td>'+slot(HUB.ns+'/play-'+s.id)+'</td><td>'+slot(HUB.ns+'/site-'+s.id)+'</td></tr>';}).join('')+'</tbody></table></div></div>'+
  '<div class="grp"><h2>Songs played on the hub</h2><div class="tw songs"><table><thead><tr><th>#</th><th>Song</th><th>Started</th><th>Listened to the end</th></tr></thead><tbody id="sg-hub"><tr><td colspan="4" class="sub">Waiting...</td></tr></tbody></table></div><div class="note" id="pr-hub"></div></div></section>';
@@ -180,7 +181,7 @@ addEventListener('hashchange',route);
 /* ---------- loading order: overview first, then each tab's details, then song lists ---------- */
 function detailKeys(){
   var L=[];
-  L.push(['hub',HUB.ns,FROM.slice(1).map(function(f){return 'from-'+f[0];}).concat([].concat.apply([],S.map(function(s){return ['play-'+s.id,'site-'+s.id];})))]);
+  L.push(['hub',HUB.ns,FROM.slice(1).map(function(f){return 'from-'+f[0];}).concat(['t-home','t-stories','t-music']).concat([].concat.apply([],S.map(function(s){return ['play-'+s.id,'site-'+s.id];})))]);
   S.forEach(function(s){if(!s.ns)return;var ks=((s.id==='eighth-sin'||s.id==='idol-gate'||s.id==='stars-going-out')?FROM:FROM.slice(1)).map(function(f){return 'from-'+f[0];}).concat(s.tabs.map(function(t){return 't-'+t[0];}));(s.extra||[]).forEach(function(g){g[1].forEach(function(t){ks.push(t[0]);});});L.push([s.id,s.ns,ks]);});
   return L;
 }
