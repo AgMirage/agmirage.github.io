@@ -72,6 +72,7 @@ main{max-width:1180px;margin:0 auto;padding:0 clamp(18px,4vw,48px)}
 .badge{position:absolute;top:10px;left:10px;font:700 13px var(--sans);padding:3px 9px;border-radius:8px;background:rgba(15,10,30,.8);color:#fff}
 .badge.adult{background:#b3123a}
 .badge.soon{background:var(--quill);color:#2a1a05}
+.badge.new{top:auto;bottom:10px;background:#7a3fd6;color:#fff;box-shadow:0 0 14px rgba(155,92,255,.7)}
 .story h3{font-family:var(--serif);font-weight:600;font-size:clamp(26px,2.6vw,36px);line-height:1.1;margin:0 0 12px}
 .story .hook{font-family:var(--serif);font-style:italic;font-size:clamp(19px,1.7vw,23px);color:var(--c);margin:0 0 12px;line-height:1.35}
 .story .line{color:#d8d0f5;margin:0 0 16px;max-width:38em}

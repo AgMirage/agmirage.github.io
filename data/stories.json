@@ -123,6 +123,7 @@
      "title": "The Eighth Deadly Sin",
      "adult": true,
      "soon": true,
+     "isNew": true,
      "cover": "img/eighth-sin.jpg",
      "hook": "Erased from history. Reborn as an F-rank.",
      "line": "Seven light gods, seven dark gods, and you were the eighth sin they both buried. You just woke up in the weakest student at the light gods' academy.",

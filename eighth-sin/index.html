@@ -209,6 +209,7 @@ dialog::backdrop{background:rgba(4,2,8,.84)}
 .end:hover::after{transform:scaleX(1.2)}
 .end .lk{position:absolute;top:14px;left:14px;font-size:12px;color:var(--gold2);border:1px solid var(--line);border-radius:999px;padding:3px 9px;background:rgba(9,6,15,.6)}
 .end h3{font-size:26px;position:relative}
+.end{aspect-ratio:auto;min-height:400px;padding-top:150px}.end::before,.end::after{top:96px}
 .end q{display:block;font-style:italic;color:var(--mute);font-size:14px;margin-top:4px;position:relative}
 .end q::before,.end q::after{content:none}
 
@@ -242,6 +243,58 @@ dialog::backdrop{background:rgba(4,2,8,.84)}
 .clip.on .snd{display:block}
 .clip .ex{position:absolute;top:10px;left:10px;font-size:11px;letter-spacing:.06em;color:var(--violet2);border:1px solid var(--line2);border-radius:999px;padding:3px 9px;background:rgba(9,6,15,.6)}
 @media(max-width:860px){.clips{grid-template-columns:minmax(0,1fr)}}
+/* endings: how to get there */
+.end .hw{position:relative;font-size:13px;color:#e7dff0;margin:8px 0 0;padding-top:8px;border-top:1px solid var(--line)}
+.end .hw b{display:block;color:var(--gold2);font-size:11px;font-weight:600;letter-spacing:.04em}
+.end .lk i{font-style:normal;color:var(--violet2);margin-left:4px}
+
+/* quiz: one question at a time, like a confession booth */
+.qbox{max-width:760px;margin:24px auto 0;padding:clamp(20px,3vw,34px)}
+.qprog{display:flex;gap:6px;margin-bottom:18px}
+.qprog i{flex:1;height:4px;border-radius:4px;background:var(--ink2);border:1px solid var(--line)}
+.qprog i.on{background:var(--gold);border-color:var(--gold)}
+.qq{font:600 clamp(26px,3.2vw,36px)/1.15 "Cormorant Garamond",serif;margin:0 0 18px}
+.qopts{display:grid;gap:10px}
+.qopts button{text-align:left;background:var(--ink2);border:1px solid var(--line);border-radius:12px;padding:14px 16px;font-size:16px;cursor:pointer;min-height:52px}
+.qopts button:hover,.qopts button:focus-visible{border-color:var(--gold);outline:none}
+.qres{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:24px;align-items:start}
+.qres img{width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:12px;border:1px solid var(--line2)}
+.qres .k{color:var(--violet2);font-size:14px;font-weight:600}
+.qres h3{font-size:clamp(36px,4.6vw,54px);margin:2px 0 10px}
+.qres p{font-size:16px;color:#e7dff0}
+.qres .tie{font-size:14px;color:var(--mute)}
+.qres .tie button{all:unset;cursor:pointer;color:var(--gold);text-decoration:underline;text-underline-offset:3px}
+.qres .cta{margin-top:16px}
+.qres.e h3{color:var(--red)}
+@media(max-width:700px){.qres{grid-template-columns:minmax(0,1fr)}}
+
+/* relationship map */
+.cview{display:flex;gap:8px;margin:20px 0 0}
+.cview button{color:var(--mute);background:var(--ink2);border:1px solid var(--line);border-radius:999px;padding:9px 16px;min-height:42px;cursor:pointer;font-size:15px}
+.cview button[aria-pressed=true]{color:#fff;background:var(--violet);border-color:var(--violet)}
+.mapw{margin-top:18px;display:grid;grid-template-columns:minmax(0,1fr) 320px;gap:16px;align-items:start}
+.mapsc{overflow-x:auto;border-radius:14px}
+.mapsc svg{display:block;width:100%;min-width:760px;height:auto}
+.mapsc .nd{cursor:pointer}
+.mapsc .nd text{font:600 15px Manrope,sans-serif;fill:var(--bone);paint-order:stroke;stroke:#09060f;stroke-width:4px}
+.mapsc .nd circle.rg{fill:none;stroke-width:2.5}
+.mapsc .nd:focus{outline:none}.mapsc .nd:focus circle.rg{stroke-width:5}
+.mapsc .eg{fill:none;stroke-width:2;opacity:.55;transition:opacity .2s,stroke-width .2s}
+.mapsc.sel .eg{opacity:.07}.mapsc.sel .eg.hi{opacity:1;stroke-width:3.5}
+.mapsc.sel .nd{opacity:.3}.mapsc.sel .nd.hi{opacity:1}
+.mapside{padding:16px 18px;position:sticky;top:80px}
+.mapside h3{font-size:28px}
+.mapside .sub{color:var(--mute);font-size:14px;margin:2px 0 12px}
+.ties{display:grid;gap:8px}
+.tie2{border-radius:10px;padding:9px 12px;background:var(--ink2);border:1px solid var(--line);cursor:pointer;text-align:left;width:100%;font-size:14px}
+.tie2 small{display:flex;align-items:center;gap:6px;color:var(--mute);font-size:12px;font-weight:600}
+.tie2 small i{width:10px;height:10px;border-radius:50%;background:var(--c)}
+.tie2 .s{filter:blur(6px);transition:filter .3s;user-select:none}
+.tie2[aria-pressed=true] .s,.mapw.rv .tie2 .s{filter:none;user-select:text}
+.legend{display:flex;flex-wrap:wrap;gap:12px;font-size:14px;color:var(--mute);margin-top:12px}
+.legend span{display:inline-flex;align-items:center;gap:6px}
+.legend i{width:22px;height:3px;border-radius:3px;background:var(--c)}
+@media(max-width:1000px){.mapw{grid-template-columns:minmax(0,1fr)}.mapside{position:static}}
 footer{position:relative;z-index:1;border-top:1px solid var(--line);color:var(--mute);font-size:14px}
 footer .wrap{display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between}
 
@@ -255,7 +308,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between}
 <canvas id="fx" aria-hidden="true"></canvas>
 <nav>
   <a class="brand" href="#home"><i aria-hidden="true"></i>The Eighth Deadly Sin</a>
-  <div class="nl"><a class="l" href="#home">Home</a><a class="l" href="#world">The world</a><a class="l" href="#cast">The cast</a><a class="l" href="#story">The story</a><a class="l" href="#play">How to play</a><a class="l" href="#endings">Endings</a><a class="l ahl" href="#after">After hours</a></div>
+  <div class="nl"><a class="l" href="#home">Home</a><a class="l" href="#world">The world</a><a class="l" href="#cast">The cast</a><a class="l" href="#story">The story</a><a class="l" href="#play">How to play</a><a class="l" href="#endings">Endings</a><a class="l" href="#quiz">Which Sin?</a><a class="l ahl" href="#after">After hours</a></div>
   <a class="hub" href="https://agmirage.github.io/" target="_blank" rel="noopener">All my stories</a>
 </nav>
 
@@ -274,6 +327,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between}
     </div>
     <div class="cta">
       <span class="btn gold soon" id="playBtn" title="Not on OOC yet">Coming to OOC soon</span>
+      <a class="btn" href="#quiz">Which Sin are you?</a>
       <a class="btn" href="#cast">Meet the cast</a>
       <a class="btn" href="#story">Read the story</a>
     </div>
@@ -361,8 +415,14 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between}
   <div class="wrap">
     <h2>48 files, most of them sealed</h2>
     <p class="lede" style="margin-top:14px">Every file opens on its regular look. Each one hides a secret under a red seal: tap it if you want to know, leave it if you want to find out in the story. <b style="color:var(--red)">Forbidden</b> marks a love interest both sides would punish you for.</p>
-    <div class="tabs" id="tabs"></div>
-    <div class="grid" id="grid"></div>
+    <div class="cview" id="cview"><button type="button" data-v="files" aria-pressed="true">The files</button><button type="button" data-v="map" aria-pressed="false">Who's tied to whom</button></div>
+    <div id="filesV"><div class="tabs" id="tabs"></div>
+    <div class="grid" id="grid"></div></div>
+    <div id="mapV" hidden>
+      <p class="mute" style="font-size:15px;margin:14px 0 0;max-width:70ch">The core of the cast and the lines between them. Tap anyone to see their ties. Each tie is sealed like the secrets in the files: tap it to read it, or leave it for the story.</p>
+      <div class="legend" id="legend"></div>
+      <div class="mapw" id="mapw"><div class="mapsc panel" id="mapsc"></div><aside class="mapside panel" id="mapside"></aside></div>
+    </div>
   </div>
 </section>
 </div>
@@ -417,8 +477,18 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between}
 <section class="band">
   <div class="wrap">
     <h2>Ten ways it can end</h2>
-    <p class="lede" style="margin-top:14px">The pictures stay blurred here. You see them clearly when you reach the ending in the story.</p>
+    <p class="lede" style="margin-top:14px">The pictures stay blurred here. You see them clearly when you reach the ending in the story. Each one has a hint on how to get there, and a rarity, from N up to SSR.</p>
     <div class="ends" id="ends"></div>
+  </div>
+</section>
+</div>
+
+<div class="page" data-page="quiz" hidden>
+<section class="band">
+  <div class="wrap">
+    <h2>Which Sin are you?</h2>
+    <p class="lede" style="margin-top:14px">Eight questions. Seven Sins, and the one they erased. Pick the answer you'd really give, not the one that sounds best.</p>
+    <div class="qbox panel" id="quiz"></div>
   </div>
 </section>
 </div>
@@ -550,8 +620,9 @@ document.getElementById('scen').innerHTML=SC.map(([k,w,n,t,l])=>`<article class=
 
 // endings: names and hints only
 const E=[['The Quiet Eighth','Hide to the end. Graduate as a nobody who saved everyone in secret.'],['Lord of Sins','Take your place at the head of the seven and lead them out of the Abyss.'],['The Light\'s Weapon','Side with the Church and become its secret god-killer.'],['Erase Them All','Erase both sides\' gods. Humans finally live without them.'],['Resealed','The Church catches you. The seal closes again, and this time someone remembers you.'],['The Saintess\'s Choice','Cecily gives up her sainthood to stand with you.'],['Burned','Morwenna finds you first.'],['The Eighth Throne','Rebuild the old order with eight gods, and you on top.'],['Fallen Light','A Virtue gives up godhood to stay with you as a mortal.'],['The Masks Come Off','The Marked stand in the old burning courtyard, and nobody burns.']];
+const EH={'The Quiet Eighth':['R','Keep Suspicion low all year, and let someone else take the credit.'],'Lord of Sins':['SR','Win most of the Sins to your side and keep Sin Favor high.'],'The Light\'s Weapon':['R','Earn the Church\'s trust and keep the Sins at a distance.'],'Erase Them All':['SSR','Wake the Eighth almost all the way, then face both sides at once.'],'Resealed':['N','Let Suspicion hit the top, then stop fighting it.'],'The Saintess\'s Choice':['SR','Get very close to the Saintess, and let her learn the truth.'],'Burned':['N','Let the Inquisitor catch you red-handed, and don\'t run.'],'The Eighth Throne':['SSR','Crack the seal almost all the way, make friends on both sides, and stop hiding.'],'Fallen Light':['R','Get very close to one Virtue, and let them learn what you are.'],'The Masks Come Off':['R','Protect the Masks until the Inquisition at Sevenlight breaks.']};
 const ek=n=>n.toLowerCase().replace(/'/g,'').replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
-document.getElementById('ends').innerHTML=E.map(([n,h],i)=>`<div class="end" style="--bg:url('img/end/${ek(n)}.jpg')"><span class="lk">Sealed · ending ${String(i+1).padStart(2,'0')}</span><h3>${n}</h3><q>${h}</q></div>`).join('');
+document.getElementById('ends').innerHTML=E.map(([n,h],i)=>`<div class="end" style="--bg:url('img/end/${ek(n)}.jpg')"><span class="lk">Sealed · ending ${String(i+1).padStart(2,'0')}<i>${(EH[n]||[])[0]||''}</i></span><h3>${n}</h3><q>${h}</q>${EH[n]?`<p class="hw"><b>How to get there</b>${EH[n][1]}</p>`:''}</div>`).join('');
 
 // after hours
 const AHG=[['all','Everyone'],['f','Women'],['m','Men']],MEN=new Set(['casimir','torin','alden','gideon','silas','tristan','bruno','cedric','dorian','alistair','conrad','garrick','ambrose']);
@@ -569,7 +640,7 @@ const stopClips=ex=>document.querySelectorAll('.clip video').forEach(v=>{if(v!==
 const onClip=e=>{const c=e.target.closest('.clip');if(!c)return;const v=c.querySelector('video'),sb=c.querySelector('.snd');
  if(e.target.closest('.snd')){v.muted=!v.muted;sb.textContent=v.muted?'Sound off':'Sound on';sb.setAttribute('aria-pressed',String(!v.muted));return}
  if(c.classList.contains('on')){if(v.paused)v.play();else{v.pause();c.classList.remove('on')}return}
- stopClips(v);c.classList.add('on');v.muted=false;sb.textContent='Sound on';v.play().catch(()=>{v.muted=true;sb.textContent='Sound off';v.play().catch(()=>{})})};
+ stopClips(v);c.classList.add('on');esHit('c-'+c.dataset.k);v.muted=false;sb.textContent='Sound on';v.play().catch(()=>{v.muted=true;sb.textContent='Sound off';v.play().catch(()=>{})})};
 [clips,clipsPair].forEach(g=>{g.addEventListener('click',onClip);g.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){const c=e.target.closest('.clip');if(c){e.preventDefault();c.click()}}})});
 document.addEventListener('visibilitychange',()=>{if(document.hidden)stopClips()});
 const PS=[['pair-cressida-liora-bath','Cressida and Liora','The bath'],['pair-rosalind-fallon-towels','Rosalind and Fallon','Hot spring, towels only'],['pair-ondine-morwenna-lace','Ondine and Morwenna','The healer and the Inquisitor, in lace']];
@@ -581,6 +652,80 @@ const openAH=()=>{gate.hidden=true;ahBody.hidden=false;ahDraw()};
 document.getElementById('ahYes').addEventListener('click',()=>{localStorage.setItem('es18','1');openAH()});
 if(ok18())openAH();
 
+// counter helper (the real one lives in the last script; this just forwards)
+const esHit=k=>{try{window.esHit&&window.esHit(k)}catch(e){}};
+
+// quiz: which Sin are you?
+const QZ=[
+ ['Someone takes credit for your work in front of the class. You...',[['pride','Make sure everyone knows whose work it really was.'],['greed','Let it go, for now. They owe you, and you will collect.'],['wrath','Stand up and call them out, right there.'],['sorrow','Let it go. It was never worth holding on to.']]],
+ ['A free Friday night. Where are you?',[['lust','Somewhere with music, and someone to dance with.'],['gluttony','A long dinner, then dessert, then a second dessert.'],['sloth','Bed. Blanket. Nobody.'],['envy','Wherever the popular crowd is going.']]],
+ ['You find a locked door in the academy basement.',[['greed','Pick the lock. There might be something worth taking.'],['pride','Get the key from someone who has to give it to you.'],['sloth','It will still be there tomorrow.'],['sorrow','Leave it. Some things are locked for a reason.']]],
+ ['Your rival beats you in a duel.',[['wrath','Rematch. Right now.'],['envy','Study exactly how they did it.'],['lust','Tell them they looked good doing it, and watch them blush.'],['gluttony','Get a snack. Then another one.']]],
+ ['Pick a power.',[['pride','Everyone obeys when you speak.'],['greed','Take anything you touch.'],['envy','Copy anything you see.'],['sorrow','Make anything disappear.']]],
+ ['Your friend is about to be searched by the Inquisition.',[['wrath','Get between them and the Inquisitor.'],['lust','Charm the guard until he forgets why he came.'],['sloth','Slow the whole room down and walk her out.'],['gluttony','Eat the evidence.']]],
+ ['What do you want most?',[['pride','To be first.'],['lust','To be wanted.'],['greed','More.'],['sorrow','To be remembered.']]],
+ ['The last day of school. You are...',[['envy','Wondering why everyone else had it easier.'],['gluttony','At the party until they turn the lights off.'],['sloth','Already asleep.'],['wrath','Picking one last fight, for old times.']]]];
+const QR={
+ pride:['Pride','cressida','rosalind','You don\'t ask. You expect, and somehow it works. People stand up straighter when you walk in, and you have never once wondered why.'],
+ greed:['Greed','casimir','coraline','Everything has a price, and you always know it. You\'re not selfish, you just never walk away from a deal without something in your pocket.'],
+ wrath:['Wrath','torin','fallon','You feel everything at full volume. You fight first, apologise later, and you would level a cathedral for the people you love.'],
+ envy:['Envy','simone','yumi','You watch. You learn. You notice exactly what everyone else has, and you\'re already working out how to get it too.'],
+ lust:['Lust','esme','giselle','People fall for you without meaning to. Under all that charm, you\'re the one quietly keeping everyone safe.'],
+ gluttony:['Gluttony','cerise','nari','More. Of everything. The food, the fun, the last slice. You\'re the warmest person in the room, and a little scary when you\'re hungry.'],
+ sloth:['Sloth','nerys','silas','You\'ll get to it. You would rather nap than fight, and somehow you\'re the one who already knows how it all ends.'],
+ sorrow:['Sorrow','','','You\'re the Eighth, the sin they erased. You can let go of things other people would hold on to forever, and that is exactly why both sides are afraid of you.']};
+const qz=document.getElementById('quiz');let qi=0,qs={};
+const qShuf=a=>a.map(v=>[Math.random(),v]).sort((x,y)=>x[0]-y[0]).map(v=>v[1]);
+const qStart=()=>{qi=0;qs={};qDraw()};
+const qDraw=()=>{const [q,o]=QZ[qi];qz.innerHTML=`<div class="qprog" aria-label="Question ${qi+1} of ${QZ.length}">${QZ.map((_,i)=>`<i class="${i<=qi?'on':''}"></i>`).join('')}</div><p class="mute" style="font-size:14px;margin:0 0 6px">Question ${qi+1} of ${QZ.length}</p><h3 class="qq">${q}</h3><div class="qopts">${qShuf(o).map(([k,t])=>`<button type="button" data-k="${k}">${t}</button>`).join('')}</div>`;
+ const b=qz.querySelector('.qopts button');if(qi>0&&b)b.focus({preventScroll:true})};
+const playHTML=()=>{const p=document.getElementById('playBtn');if(!p)return'';const c=p.cloneNode(true);c.removeAttribute('id');c.dataset.hit='play-quiz';return c.outerHTML};
+const qEnd=()=>{const order=['sorrow','pride','greed','wrath','envy','lust','gluttony','sloth'];let best=order[0];order.forEach(k=>{if((qs[k]||0)>(qs[best]||0))best=k});
+ const [n,g,m,t]=QR[best],gc=C.find(c=>c[0]===g),mc=C.find(c=>c[0]===m);esHit('q-'+best);
+ qz.innerHTML=`<div class="qres${best==='sorrow'?' e':''}"><img src="${g?'img/'+g+'.jpg':'video/the-eighth-sin.jpg'}" alt=""><div><span class="k">${best==='sorrow'?'The one they erased':'Your Sin is'}</span><h3>${n}</h3><p>${t}</p>${gc?`<p class="tie">Your god: <button type="button" data-o="${g}">${gc[1]}</button>. Their chosen at Sevenlight: <button type="button" data-o="${m}">${mc[1]}</button>.</p>`:'<p class="tie">Nobody at Sevenlight shares your Sin. Nobody is supposed to remember it exists.</p>'}<div class="cta">${playHTML()}<button class="btn" type="button" id="qShare">Share the quiz</button><button class="btn" type="button" id="qAgain">Take it again</button></div></div></div>`};
+qz.addEventListener('click',e=>{const o=e.target.closest('.qopts button');if(o){qs[o.dataset.k]=(qs[o.dataset.k]||0)+1;if(qi===0)esHit('q-start');if(++qi<QZ.length)qDraw();else qEnd();return}
+ const t=e.target.closest('[data-o]');if(t){show(C.find(c=>c[0]===t.dataset.o));return}
+ if(e.target.closest('#qAgain')){qStart();return}
+ const sh=e.target.closest('#qShare');if(sh){const best=qz.querySelector('h3').textContent,u=location.origin+location.pathname+'#quiz',tx=best==='Sorrow'?'I got the Eighth, the sin they erased. Which Sin are you?':'I got '+best+'. Which Sin are you?';esHit('q-share');
+  if(navigator.share)navigator.share({title:'Which Sin are you?',text:tx,url:u}).catch(()=>{});else navigator.clipboard.writeText(tx+' '+u).then(()=>{sh.textContent='Link copied'},()=>{sh.textContent=u})}});
+qStart();
+
+// relationship map
+const MT={love:['#ff8fb0','Loves'],against:['#ff5a7a','Against'],secret:['#c9a4ff','Hiding something'],guard:['#e6c36a','Protects']};
+const pol=(r,d)=>[650+r*Math.cos(d*Math.PI/180),500-r*Math.sin(d*Math.PI/180)];
+const MN={you:[0,0]};
+['casimir','cressida','torin','simone','esme','cerise','nerys'].forEach((k,i)=>MN[k]=[300,125+i*110/6]);
+['coraline','rosalind','fallon','yumi','giselle','nari','silas'].forEach((k,i)=>MN[k]=[500,125+i*110/6]);
+['carys','maren','liora','alden','leda','aveline'].forEach((k,i)=>MN[k]=[300,55-i*22]);
+Object.assign(MN,{alistair:[610,150],alma:[600,207],ondine:[610,226],cecily:[480,5],brielle:[600,5],serena:[480,-20],priya:[480,32],daisy:[250,100],bruno:[420,100],cedric:[330,72],amandine:[440,68],morwenna:[260,270],iris:[440,263],dorian:[430,284],salome:[400,241]});
+const ME=[['cressida','you','secret','Sealed you. Regrets it.'],['torin','you','love','Loved you like a brother, and never stopped looking.'],['simone','you','against','Wants your power. Wants to be you.'],['esme','you','guard','Wants you hidden, to keep you safe.'],['cerise','you','secret','Has been eating your seal from the inside.'],['nerys','you','secret','Remembers your real name and won\'t say it.'],['casimir','cressida','against','Selling the other Sins out to the Church.'],
+ ['liora','you','secret','The Church\'s miracles run on your seal, and she knows it.'],['maren','you','guard','Voted against sealing you.'],['leda','you','against','Wants you erased, not sealed.'],['alden','you','secret','Has been waiting for you to wake up.'],['aveline','you','secret','Blessed your body\'s original owner.'],['carys','casimir','secret','Owes Greed a favor.'],
+ ['rosalind','cressida','secret','Pride\'s chosen, hiding it from the whole academy.'],['fallon','torin','secret','Wrath\'s chosen, and his favorite.'],['yumi','simone','secret','Envy\'s chosen. Copies the top students to survive.'],['giselle','esme','secret','Lust\'s chosen.'],['coraline','casimir','secret','Greed\'s chosen. Runs the black market.'],['nari','cerise','secret','Gluttony\'s chosen. Ate a Blessing by accident.'],['silas','nerys','secret','Sloth\'s chosen. Quietly the strongest student here.'],
+ ['alistair','rosalind','love','Loves her, and knows nothing.'],['alma','giselle','secret','Secretly leads the Masks.'],['ondine','alma','guard','Heals the Masks in secret.'],['giselle','morwenna','guard','Uses her charm to keep the Inquisition off the Masks.'],
+ ['morwenna','you','against','Sure the F-dorm hides something. She\'s right.'],['iris','morwenna','secret','Her cadet. Her own sister was burned as Marked.'],['dorian','morwenna','secret','Her informant.'],
+ ['cedric','you','against','Led the bullying that killed your body.'],['amandine','cedric','against','Engaged to him against her will.'],['daisy','you','secret','Saw your body die. Pretends she didn\'t.'],['bruno','daisy','guard','Protects her, quietly.'],
+ ['cecily','you','love','Feels something wrong about you, and is drawn to it.'],['brielle','cecily','guard','Would kill for her, including you.'],['serena','you','against','Wants to unseal you as a weapon.'],['priya','you','secret','Spying for the Church.'],['salome','you','against','Wants you as the key to every seal.']];
+const nm=k=>k==='you'?'You':C.find(c=>c[0]===k)[1].split(' ')[0];
+const rc=k=>{if(k==='you')return'#ff5a7a';const g=C.find(c=>c[0]===k)[2];return g==='sins'||g==='marked'||g==='abyss'?'#9b5cff':g==='virtues'?'#e6c36a':'#b3a9c2'};
+const mapsc=document.getElementById('mapsc'),mapside=document.getElementById('mapside'),mapw=document.getElementById('mapw');
+document.getElementById('legend').innerHTML=Object.values(MT).map(([c,l])=>`<span><i style="--c:${c}"></i>${l}</span>`).join('');
+let mapBuilt=false,mapSel=null;
+const mapBuild=()=>{if(mapBuilt)return;mapBuilt=true;const R=30;
+ const xy=k=>pol(...MN[k]);
+ const edges=ME.map(([a,b,t],i)=>{const [x1,y1]=xy(a),[x2,y2]=xy(b),mx=(x1+x2)/2,my=(y1+y2)/2,dx=x2-x1,dy=y2-y1,L=Math.hypot(dx,dy)||1,bend=L*.08;return`<path class="eg" data-i="${i}" data-a="${a}" data-b="${b}" stroke="${MT[t][0]}" d="M${x1.toFixed(1)},${y1.toFixed(1)} Q${(mx-dy/L*bend).toFixed(1)},${(my+dx/L*bend).toFixed(1)} ${x2.toFixed(1)},${y2.toFixed(1)}"/>`}).join('');
+ const nodes=Object.keys(MN).map(k=>{const [x,y]=xy(k),r=k==='you'?42:R;return`<g class="nd" data-k="${k}" tabindex="0" role="button" aria-label="${nm(k)}"><clipPath id="cp-${k}"><circle cx="${x}" cy="${y}" r="${r}"/></clipPath>${k==='you'?`<circle cx="${x}" cy="${y}" r="${r}" fill="#120b1f"/><image href="video/the-eighth-sin.jpg" x="${x-r*1.8}" y="${y-r}" width="${r*3.6}" height="${r*2}" preserveAspectRatio="xMidYMid slice" clip-path="url(#cp-${k})"/>`:`<image href="img/th/${k}.jpg" x="${x-r*1.78}" y="${y-r}" width="${r*3.56}" height="${r*2}" preserveAspectRatio="xMidYMid slice" clip-path="url(#cp-${k})"/>`}<circle class="rg" cx="${x}" cy="${y}" r="${r}" stroke="${rc(k)}"/><text x="${x}" y="${y+r+18}" text-anchor="middle">${nm(k)}</text></g>`}).join('');
+ mapsc.innerHTML=`<svg viewBox="0 0 1300 1010" role="img" aria-label="Relationship map of the core cast">${edges}${nodes}</svg>`;mapPick(null)};
+const mapPick=k=>{mapSel=k;mapsc.classList.toggle('sel',!!k);mapsc.querySelectorAll('.eg').forEach(e=>e.classList.toggle('hi',!!k&&(e.dataset.a===k||e.dataset.b===k)));
+ const near=new Set([k]);ME.forEach(([a,b])=>{if(a===k)near.add(b);if(b===k)near.add(a)});mapsc.querySelectorAll('.nd').forEach(n=>n.classList.toggle('hi',near.has(n.dataset.k)));
+ if(!k){mapside.innerHTML=`<h3>Tap anyone</h3><p class="sub">${ME.length} ties between ${Object.keys(MN).length} people, all of them sealed. Violet rings are the dark side, gold rings the light.</p><button class="btn" type="button" id="mapRv">Unseal every tie</button>`;return}
+ const T=ME.map((e,i)=>[e,i]).filter(([[a,b]])=>a===k||b===k);
+ mapside.innerHTML=`<h3>${k==='you'?'You':C.find(c=>c[0]===k)[1]}</h3><p class="sub">${k==='you'?'The Eighth. Everyone on this map wants something from you.':C.find(c=>c[0]===k)[4]}</p><div class="ties">${T.map(([[a,b,t,l]])=>`<button class="tie2" type="button" aria-pressed="false" style="--c:${MT[t][0]}"><small><i></i>${nm(a)} → ${nm(b)} · ${MT[t][1]}</small><span class="s">${l}</span></button>`).join('')}</div><div class="cta" style="margin-top:14px">${k!=='you'?`<button class="btn gold" type="button" data-o="${k}">Open the file</button>`:''}<button class="btn" type="button" id="mapClr">Show everyone</button></div>`};
+mapsc.addEventListener('click',e=>{const n=e.target.closest('.nd');mapPick(n&&n.dataset.k!==mapSel?n.dataset.k:null)});
+mapsc.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){const n=e.target.closest('.nd');if(n){e.preventDefault();mapPick(n.dataset.k)}}});
+mapside.addEventListener('click',e=>{const t=e.target.closest('.tie2');if(t){t.setAttribute('aria-pressed','true');return}const o=e.target.closest('[data-o]');if(o){show(C.find(c=>c[0]===o.dataset.o));return}if(e.target.closest('#mapClr')){mapPick(null);return}const rv=e.target.closest('#mapRv');if(rv){const on=mapw.classList.toggle('rv');rv.textContent=on?'Seal them again':'Unseal every tie'}});
+const cview=document.getElementById('cview'),filesV=document.getElementById('filesV'),mapV=document.getElementById('mapV');
+cview.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const m=b.dataset.v==='map';cview.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));filesV.hidden=m;mapV.hidden=!m;if(m){mapBuild();esHit('map')}});
+
 // fade-in for pictures (no popping)
 function fade(root){root.querySelectorAll('img').forEach(im=>{if(im.complete&&im.naturalWidth)im.classList.add('in');else im.addEventListener('load',()=>im.classList.add('in'),{once:true})})}
 fade(document);
@@ -591,6 +736,7 @@ const route=()=>{let h=location.hash.slice(1);if(!pages.some(p=>p.dataset.page==
  pages.forEach(p=>p.hidden=p.dataset.page!==h);links.forEach(a=>a.getAttribute('href')==='#'+h?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
  if(dlg.open)dlg.close();window.scrollTo(0,0);if(h!=='after')stopClips();document.querySelectorAll('.page[hidden] video').forEach(v=>v.pause());document.querySelectorAll('.page:not([hidden]) video[autoplay]').forEach(v=>v.play().catch(()=>{}))};
 addEventListener('hashchange',route);route();
+document.addEventListener('click',e=>{const h=e.target.closest('[data-hit]');if(h)esHit(h.dataset.hit)});
 
 /* background: gold motes rise on the left (the Lights), violet embers sink on the right (the Abyss); near the cursor the sealed eye's hairline cracks spread */
 const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -611,8 +757,8 @@ requestAnimationFrame(tick);document.addEventListener('visibilitychange',()=>{if
 </script>
 <script>
 /* Visitor counter (abacus.jasoncameron.dev, no account). Kaia's own browser is skipped once she opens stats.html. */
-(function(){try{if(['esOwner','hubOwner','encOwner','czOwner'].some(function(k){return localStorage.getItem(k)})){try{localStorage.setItem('esOwner','1')}catch(e){}return;}var B='https://abacus.jasoncameron.dev/hit/agmirage-eighth3/';var hit=function(k){fetch(B+k).catch(function(){});};
-if(!sessionStorage.getItem('esV')){sessionStorage.setItem('esV','1');hit('visits');try{var __r=document.referrer||'',__h=__r?new URL(__r).hostname:'';if(!/agmirage\.github\.io$/.test(__h))hit('from-'+(!__h?'direct':/ooc\.ai$/.test(__h)?'ooc':/discord/.test(__h)?'discord':/google|bing|duckduckgo/.test(__h)?'search':'other'));}catch(e){}}
+(function(){try{if(['esOwner','hubOwner','encOwner','czOwner'].some(function(k){return localStorage.getItem(k)})){try{localStorage.setItem('esOwner','1')}catch(e){}return;}var B='https://abacus.jasoncameron.dev/hit/agmirage-eighth3/';var hit=function(k){fetch(B+k).catch(function(){});};window.esHit=hit;
+if(!sessionStorage.getItem('esV')){sessionStorage.setItem('esV','1');hit('visits');try{var __r=document.referrer||'',__h=__r?new URL(__r).hostname:'';var __hub=/agmirage\.github\.io$/.test(__h);if(!(__hub&&/^\/eighth-sin\//.test(new URL(__r).pathname)))hit('from-'+(!__h?'direct':__hub?'hub':/ooc\.ai$/.test(__h)?'ooc':/discord/.test(__h)?'discord':/google|bing|duckduckgo/.test(__h)?'search':'other'));}catch(e){}}
 if(!localStorage.getItem('esS')){localStorage.setItem('esS','1');hit('visitors');}var tab=function(){var h=(location.hash.slice(1)||'home').split(/[\/?]/)[0];var k='esT-'+h;if(h&&!sessionStorage.getItem(k)){sessionStorage.setItem(k,'1');hit('t-'+h);}};tab();addEventListener('hashchange',tab);}catch(e){}})();
 </script>
 </body>

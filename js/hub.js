@@ -46,7 +46,7 @@ async function stories() {
       <h3 class="series-name">${esc(se.name)}</h3>
       ${se.stories.map(s => { all.push({ ...s, color: se.color, glow: se.glow }); return `
       <article class="story" id="s-${s.id}">
-        <div class="cover">${coverImg(s)}${s.soon ? '<span class="badge soon">Coming soon</span>' : (s.adult ? '<span class="badge adult">18+</span>' : '')}</div>
+        <div class="cover">${coverImg(s)}${s.soon ? '<span class="badge soon">Coming soon</span>' : (s.adult ? '<span class="badge adult">18+</span>' : '')}${s.isNew ? '<span class="badge new">New</span>' : ''}</div>
         <div class="info">
           <h3>${esc(s.title)}</h3>
           <p class="hook">${esc(s.hook)}</p>
