@@ -1,0 +1,3473 @@
+{
+ "songs": [
+  {
+   "id": "es-count-again",
+   "title": "Count Again",
+   "story": "The Eighth Deadly Sin",
+   "set": "Eighth Sin bonus takes",
+   "dur": 138,
+   "singer": "Main theme",
+   "genre": "Dark sleek cinematic pop-rock, synth bass and strings, guitars in the chorus",
+   "feel": "first class of the year, the teacher makes the F-rank in the back row recite the seven sins as a joke, and you say all seven, slowly, with a little smile nobody understands.",
+   "secret": "the Church's miracles, every candle and every healing glow, run on power drained from your seal. The light side doesn't just fear you. It has been living off you.",
+   "lyrics": "[Intro - instrumental, the staccato strings and the pulsing synth bass build up]\n[Verse 1 - low, cool, a smirk in the voice]\nChalk on the blackboard, seven in a line\nEvery kid can say them, every single time\nThe teacher calls on me in the very last seat\n\"Name them, little F-rank,\" and the whole room grins at me\nSo I say them nice and slow\nSeven sins, just like they know\nAnd I smile, 'cause it's funny\nWhat they'll never know\n[Pre-Chorus - rising]\n'Cause somebody tore a page out\nA thousand years ago\nAnd the one they tore away\nIs sitting in your last row\n[Chorus - big, powerful belt, the guitars come in]\nCount again\nThere were never only seven\nCount again\nThere's a hole in your heaven\nEvery saint in the window, every god on the wall\nCount again\nYou forgot the worst of all\n[Verse 2 - cooler, still smirking]\nThe dueling bell rings and they gather to see\nThe golden boy throwing his fire at me\nI lift one hand and the fire is gone\nAnd they all decide that he got it wrong\nThe Inquisitor writes something down\nThe Saintess slowly turns around\nLet them wonder, let them stare\nI was here before your prayer\n[Pre-Chorus - rising higher]\n'Cause somebody tore a page out\nAnd swore it'd stay that way\nBut the seal is getting thinner\nEvery single day\n[Chorus - bigger]\nCount again\nThere were never only seven\nCount again\nHear that crack in your heaven\nEvery Blessing you're given, every Mark that you hide\nCount again\nThere's an eighth one inside\n[Bridge - quiet, only the low bell, soft strings and her voice, half-sung]\nYou never wondered\nWhere the miracles come from\nWhy the light never runs out\nWhy the healing's never done\nEvery candle in your chapel\nEvery glow in every hand\nBurns on what you took from me\nAnd now I understand\n[Final Chorus - biggest of all, everything at full power]\nCount again\nThere were never only seven\nCount again\nI'm the hole in your heaven\nEvery light that you're holding was stolen from me\nCount again\nCount to eight with me\n[Outro - instrumental, the strings and the guitars ride it out]",
+   "lines": [
+    {
+     "tag": "Intro"
+    },
+    {
+     "tag": "Verse 1"
+    },
+    {
+     "l": "Chalk on the blackboard, seven in a line",
+     "t": 15.14,
+     "e": 16.9,
+     "w": [
+      15.14,
+      15.54,
+      15.68,
+      15.74,
+      16.24,
+      16.44,
+      16.6,
+      16.7
+     ],
+     "we": [
+      15.54,
+      15.68,
+      15.74,
+      16.14,
+      16.44,
+      16.6,
+      16.7,
+      16.9
+     ]
+    },
+    {
+     "l": "Every kid can say them, every single time",
+     "t": 17.0,
+     "e": 18.72,
+     "w": [
+      17.0,
+      17.1,
+      17.32,
+      17.5,
+      17.8,
+      18.0,
+      18.26,
+      18.48
+     ],
+     "we": [
+      17.1,
+      17.32,
+      17.5,
+      17.8,
+      18.0,
+      18.26,
+      18.48,
+      18.72
+     ]
+    },
+    {
+     "l": "The teacher calls on me in the very last seat",
+     "t": 18.72,
+     "e": 21.08,
+     "w": [
+      18.72,
+      18.92,
+      19.28,
+      19.72,
+      19.88,
+      20.14,
+      20.28,
+      20.36,
+      20.56,
+      20.8
+     ],
+     "we": [
+      18.92,
+      19.28,
+      19.72,
+      19.88,
+      20.12,
+      20.28,
+      20.36,
+      20.56,
+      20.8,
+      21.08
+     ]
+    },
+    {
+     "l": "\"Name them, little F-rank,\" and the whole room grins at me",
+     "t": 21.2,
+     "e": 23.8,
+     "w": [
+      21.2,
+      21.5,
+      21.74,
+      22.18,
+      22.5,
+      22.6,
+      22.68,
+      22.86,
+      23.1,
+      23.44,
+      23.56
+     ],
+     "we": [
+      21.5,
+      21.74,
+      22.18,
+      22.46,
+      22.56,
+      22.68,
+      22.86,
+      23.1,
+      23.44,
+      23.56,
+      23.8
+     ]
+    },
+    {
+     "l": "So I say them nice and slow",
+     "t": 24.06,
+     "e": 25.24,
+     "w": [
+      24.06,
+      24.16,
+      24.28,
+      24.42,
+      24.52,
+      24.78,
+      24.92
+     ],
+     "we": [
+      24.16,
+      24.28,
+      24.42,
+      24.52,
+      24.78,
+      24.92,
+      25.24
+     ]
+    },
+    {
+     "l": "Seven sins, just like they know",
+     "t": 25.24,
+     "e": 27.06,
+     "w": [
+      25.24,
+      25.7,
+      26.04,
+      26.3,
+      26.58,
+      26.74
+     ],
+     "we": [
+      25.7,
+      26.04,
+      26.3,
+      26.58,
+      26.74,
+      27.06
+     ]
+    },
+    {
+     "l": "And I smile, 'cause it's funny",
+     "t": 27.22,
+     "e": 28.46,
+     "w": [
+      27.22,
+      27.42,
+      27.5,
+      27.72,
+      27.9,
+      28.12
+     ],
+     "we": [
+      27.42,
+      27.5,
+      27.72,
+      27.9,
+      28.12,
+      28.46
+     ]
+    },
+    {
+     "l": "What they'll never know",
+     "t": 28.46,
+     "e": 29.88,
+     "w": [
+      28.46,
+      28.84,
+      29.1,
+      29.38
+     ],
+     "we": [
+      28.84,
+      29.1,
+      29.38,
+      29.88
+     ]
+    },
+    {
+     "tag": "Pre-Chorus"
+    },
+    {
+     "l": "'Cause somebody tore a page out",
+     "t": 29.88,
+     "e": 32.1,
+     "w": [
+      29.88,
+      30.42,
+      30.92,
+      31.2,
+      31.44,
+      31.76
+     ],
+     "we": [
+      30.42,
+      30.92,
+      31.2,
+      31.44,
+      31.76,
+      32.1
+     ]
+    },
+    {
+     "l": "A thousand years ago",
+     "t": 32.1,
+     "e": 33.56,
+     "w": [
+      32.1,
+      32.38,
+      32.72,
+      33.04
+     ],
+     "we": [
+      32.38,
+      32.72,
+      33.04,
+      33.56
+     ]
+    },
+    {
+     "l": "And the one they tore away",
+     "t": 33.56,
+     "e": 35.34,
+     "w": [
+      33.56,
+      34.1,
+      34.22,
+      34.4,
+      34.58,
+      34.94
+     ],
+     "we": [
+      34.1,
+      34.22,
+      34.4,
+      34.58,
+      34.94,
+      35.34
+     ]
+    },
+    {
+     "l": "Is sitting in your last row",
+     "t": 35.34,
+     "e": 37.26,
+     "w": [
+      35.34,
+      35.6,
+      35.9,
+      36.24,
+      36.42,
+      36.92
+     ],
+     "we": [
+      35.6,
+      35.9,
+      36.24,
+      36.42,
+      36.92,
+      37.26
+     ]
+    },
+    {
+     "tag": "Chorus"
+    },
+    {
+     "l": "Count again",
+     "t": 37.26,
+     "e": 38.66,
+     "w": [
+      37.26,
+      37.96
+     ],
+     "we": [
+      37.96,
+      38.66
+     ]
+    },
+    {
+     "l": "There were never only seven",
+     "t": 38.8,
+     "e": 40.76,
+     "w": [
+      38.8,
+      39.04,
+      39.22,
+      39.64,
+      40.06
+     ],
+     "we": [
+      39.04,
+      39.22,
+      39.64,
+      40.06,
+      40.76
+     ]
+    },
+    {
+     "l": "Count again",
+     "t": 40.76,
+     "e": 42.54,
+     "w": [
+      40.76,
+      41.64
+     ],
+     "we": [
+      41.64,
+      42.54
+     ]
+    },
+    {
+     "l": "There's a hole in your heaven",
+     "t": 43.36,
+     "e": 45.46,
+     "w": [
+      43.36,
+      43.74,
+      43.86,
+      44.22,
+      44.42,
+      44.66
+     ],
+     "we": [
+      43.74,
+      43.86,
+      44.22,
+      44.42,
+      44.66,
+      45.46
+     ]
+    },
+    {
+     "l": "Every saint in the window, every god on the wall",
+     "t": 45.46,
+     "e": 49.75,
+     "w": [
+      45.46,
+      46.54,
+      46.92,
+      47.18,
+      47.32,
+      47.9,
+      48.59,
+      48.88,
+      49.32,
+      49.48
+     ],
+     "we": [
+      46.54,
+      46.92,
+      47.18,
+      47.32,
+      47.88,
+      48.44,
+      48.85,
+      49.14,
+      49.48,
+      49.75
+     ]
+    },
+    {
+     "l": "Count again",
+     "t": 51.0,
+     "e": 52.12,
+     "w": [
+      51.0,
+      51.56
+     ],
+     "we": [
+      51.56,
+      52.12
+     ]
+    },
+    {
+     "l": "You forgot the worst of all",
+     "t": 51.82,
+     "e": 53.32,
+     "w": [
+      51.82,
+      52.12,
+      52.58,
+      52.7,
+      52.92,
+      53.1
+     ],
+     "we": [
+      52.09,
+      52.58,
+      52.7,
+      52.92,
+      53.1,
+      53.32
+     ]
+    },
+    {
+     "tag": "Verse 2"
+    },
+    {
+     "l": "The dueling bell rings and they gather to see",
+     "t": 53.52,
+     "e": 55.12,
+     "w": [
+      53.52,
+      53.6,
+      53.78,
+      54.02,
+      54.32,
+      54.44,
+      54.52,
+      54.74,
+      54.88
+     ],
+     "we": [
+      53.6,
+      53.78,
+      54.02,
+      54.32,
+      54.44,
+      54.52,
+      54.74,
+      54.88,
+      55.12
+     ]
+    },
+    {
+     "l": "The golden boy throwing his fire at me",
+     "t": 55.12,
+     "e": 57.38,
+     "w": [
+      55.12,
+      55.9,
+      56.1,
+      56.3,
+      56.58,
+      56.8,
+      57.08,
+      57.24
+     ],
+     "we": [
+      55.9,
+      56.1,
+      56.3,
+      56.58,
+      56.8,
+      57.08,
+      57.24,
+      57.38
+     ]
+    },
+    {
+     "l": "I lift one hand and the fire is gone",
+     "t": 57.38,
+     "e": 59.34,
+     "w": [
+      57.38,
+      57.66,
+      57.96,
+      58.18,
+      58.42,
+      58.58,
+      58.68,
+      58.96,
+      59.12
+     ],
+     "we": [
+      57.66,
+      57.96,
+      58.18,
+      58.42,
+      58.58,
+      58.68,
+      58.96,
+      59.12,
+      59.34
+     ]
+    },
+    {
+     "l": "And they all decide that he got it wrong",
+     "t": 59.34,
+     "e": 61.08,
+     "w": [
+      59.34,
+      59.52,
+      59.62,
+      59.8,
+      60.18,
+      60.42,
+      60.5,
+      60.72,
+      60.84
+     ],
+     "we": [
+      59.52,
+      59.62,
+      59.8,
+      60.18,
+      60.42,
+      60.5,
+      60.72,
+      60.84,
+      61.08
+     ]
+    },
+    {
+     "l": "The Inquisitor writes something down",
+     "t": 61.08,
+     "e": 62.98,
+     "w": [
+      61.08,
+      61.36,
+      62.0,
+      62.34,
+      62.66
+     ],
+     "we": [
+      61.36,
+      62.0,
+      62.34,
+      62.66,
+      62.98
+     ]
+    },
+    {
+     "l": "The Saintess slowly turns around",
+     "t": 62.98,
+     "e": 64.84,
+     "w": [
+      62.98,
+      63.24,
+      63.7,
+      64.1,
+      64.44
+     ],
+     "we": [
+      63.24,
+      63.52,
+      64.1,
+      64.44,
+      64.84
+     ]
+    },
+    {
+     "l": "Let them wonder, let them stare",
+     "t": 64.84,
+     "e": 66.38,
+     "w": [
+      64.84,
+      65.04,
+      65.18,
+      65.48,
+      65.78,
+      65.94
+     ],
+     "we": [
+      65.04,
+      65.18,
+      65.36,
+      65.78,
+      65.94,
+      66.38
+     ]
+    },
+    {
+     "l": "I was here before your prayer",
+     "t": 66.38,
+     "e": 68.62,
+     "w": [
+      66.38,
+      67.3,
+      67.48,
+      67.66,
+      68.06,
+      68.32
+     ],
+     "we": [
+      67.3,
+      67.48,
+      67.66,
+      68.06,
+      68.32,
+      68.62
+     ]
+    },
+    {
+     "tag": "Pre-Chorus"
+    },
+    {
+     "l": "'Cause somebody tore a page out",
+     "t": 68.62,
+     "e": 70.62,
+     "w": [
+      68.62,
+      68.76,
+      69.22,
+      69.5,
+      69.74,
+      70.24
+     ],
+     "we": [
+      68.76,
+      69.22,
+      69.5,
+      69.74,
+      70.24,
+      70.62
+     ]
+    },
+    {
+     "l": "And swore it'd stay that way",
+     "t": 70.62,
+     "e": 72.24,
+     "w": [
+      70.62,
+      71.02,
+      71.38,
+      71.6,
+      71.78,
+      72.0
+     ],
+     "we": [
+      71.02,
+      71.38,
+      71.6,
+      71.78,
+      72.0,
+      72.24
+     ]
+    },
+    {
+     "l": "But the seal is getting thinner",
+     "t": 72.24,
+     "e": 73.74,
+     "w": [
+      72.24,
+      72.4,
+      72.58,
+      72.8,
+      72.96,
+      73.28
+     ],
+     "we": [
+      72.4,
+      72.58,
+      72.8,
+      72.96,
+      73.28,
+      73.74
+     ]
+    },
+    {
+     "l": "Every single day",
+     "t": 73.74,
+     "e": 74.83,
+     "w": [
+      73.74,
+      74.26,
+      74.56
+     ],
+     "we": [
+      74.26,
+      74.53,
+      74.83
+     ]
+    },
+    {
+     "tag": "Chorus"
+    },
+    {
+     "l": "Count again",
+     "t": 74.6,
+     "e": 75.64,
+     "w": [
+      74.6,
+      75.08
+     ],
+     "we": [
+      75.08,
+      75.64
+     ]
+    },
+    {
+     "l": "There were never only seven",
+     "t": 75.82,
+     "e": 77.66,
+     "w": [
+      75.82,
+      75.96,
+      76.14,
+      76.56,
+      77.02
+     ],
+     "we": [
+      75.96,
+      76.14,
+      76.56,
+      77.02,
+      77.66
+     ]
+    },
+    {
+     "l": "Count again",
+     "t": 77.66,
+     "e": 79.52,
+     "w": [
+      77.66,
+      78.56
+     ],
+     "we": [
+      78.56,
+      79.52
+     ]
+    },
+    {
+     "l": "Hear that crack in your heaven",
+     "t": 79.52,
+     "e": 82.4,
+     "w": [
+      79.52,
+      80.56,
+      80.78,
+      81.04,
+      81.32,
+      81.6
+     ],
+     "we": [
+      80.56,
+      80.78,
+      81.04,
+      81.32,
+      81.6,
+      82.4
+     ]
+    },
+    {
+     "l": "Every Blessing you're given, every Mark that you hide",
+     "t": 82.4,
+     "e": 86.9,
+     "w": [
+      82.4,
+      83.48,
+      83.92,
+      84.46,
+      85.04,
+      85.36,
+      85.84,
+      86.1,
+      86.38
+     ],
+     "we": [
+      83.48,
+      83.92,
+      84.46,
+      84.76,
+      85.36,
+      85.84,
+      86.1,
+      86.38,
+      86.9
+     ]
+    },
+    {
+     "l": "Count again",
+     "t": 88.86,
+     "e": 90.46,
+     "w": [
+      88.86,
+      89.66
+     ],
+     "we": [
+      89.66,
+      90.46
+     ]
+    },
+    {
+     "l": "There's an eighth one inside",
+     "t": 91.86,
+     "e": 94.0,
+     "w": [
+      91.86,
+      92.66,
+      92.8,
+      93.16,
+      93.48
+     ],
+     "we": [
+      92.66,
+      92.8,
+      93.16,
+      93.48,
+      94.0
+     ]
+    },
+    {
+     "tag": "Bridge"
+    },
+    {
+     "l": "You never wondered",
+     "t": 95.14,
+     "e": 96.9,
+     "w": [
+      95.14,
+      95.94,
+      96.34
+     ],
+     "we": [
+      95.94,
+      96.34,
+      96.9
+     ]
+    },
+    {
+     "l": "Where the miracles come from",
+     "t": 96.9,
+     "e": 98.78,
+     "w": [
+      96.9,
+      97.18,
+      97.38,
+      97.96,
+      98.56
+     ],
+     "we": [
+      97.18,
+      97.38,
+      97.96,
+      98.56,
+      98.78
+     ]
+    },
+    {
+     "l": "Why the light never runs out",
+     "t": 98.78,
+     "e": 101.16,
+     "w": [
+      98.78,
+      99.04,
+      99.22,
+      99.66,
+      100.08,
+      100.68
+     ],
+     "we": [
+      99.04,
+      99.22,
+      99.66,
+      100.08,
+      100.68,
+      101.16
+     ]
+    },
+    {
+     "l": "Why the healing's never done",
+     "t": 101.16,
+     "e": 103.28,
+     "w": [
+      101.16,
+      101.78,
+      101.98,
+      102.56,
+      102.84
+     ],
+     "we": [
+      101.78,
+      101.98,
+      102.56,
+      102.84,
+      103.28
+     ]
+    },
+    {
+     "l": "Every candle in your chapel",
+     "t": 103.28,
+     "e": 105.18,
+     "w": [
+      103.28,
+      103.8,
+      104.3,
+      104.58,
+      104.74
+     ],
+     "we": [
+      103.8,
+      104.3,
+      104.58,
+      104.74,
+      105.18
+     ]
+    },
+    {
+     "l": "Every glow in every hand",
+     "t": 105.18,
+     "e": 107.12,
+     "w": [
+      105.18,
+      105.6,
+      106.0,
+      106.24,
+      106.58
+     ],
+     "we": [
+      105.6,
+      106.0,
+      106.24,
+      106.58,
+      107.12
+     ]
+    },
+    {
+     "l": "Burns on what you took from me",
+     "t": 107.12,
+     "e": 109.18,
+     "w": [
+      107.12,
+      107.88,
+      108.06,
+      108.28,
+      108.42,
+      108.72,
+      108.94
+     ],
+     "we": [
+      107.88,
+      108.06,
+      108.28,
+      108.42,
+      108.72,
+      108.94,
+      109.18
+     ]
+    },
+    {
+     "l": "And now I understand",
+     "t": 109.18,
+     "e": 110.6,
+     "w": [
+      109.18,
+      109.38,
+      109.64,
+      109.9
+     ],
+     "we": [
+      109.38,
+      109.64,
+      109.9,
+      110.6
+     ]
+    },
+    {
+     "tag": "Final Chorus"
+    },
+    {
+     "l": "Count again",
+     "t": 110.6,
+     "e": 112.54,
+     "w": [
+      110.6,
+      111.72
+     ],
+     "we": [
+      111.72,
+      112.54
+     ]
+    },
+    {
+     "l": "There were never only seven",
+     "t": 112.62,
+     "e": 114.6,
+     "w": [
+      112.62,
+      112.92,
+      113.22,
+      113.76,
+      113.88
+     ],
+     "we": [
+      112.89,
+      113.19,
+      113.48,
+      113.88,
+      114.6
+     ]
+    },
+    {
+     "l": "Count again",
+     "t": 114.6,
+     "e": 116.44,
+     "w": [
+      114.6,
+      115.56
+     ],
+     "we": [
+      115.56,
+      116.44
+     ]
+    },
+    {
+     "l": "I'm the hole in your heaven",
+     "t": 116.44,
+     "e": 119.36,
+     "w": [
+      116.44,
+      117.52,
+      117.64,
+      118.04,
+      118.22,
+      118.56
+     ],
+     "we": [
+      117.52,
+      117.64,
+      118.04,
+      118.22,
+      118.56,
+      119.36
+     ]
+    },
+    {
+     "l": "Every light that you're holding was stolen from me",
+     "t": 119.36,
+     "e": 122.88,
+     "w": [
+      119.36,
+      120.52,
+      120.76,
+      120.96,
+      121.2,
+      121.87,
+      122.0,
+      122.14,
+      122.34
+     ],
+     "we": [
+      120.44,
+      120.66,
+      120.96,
+      121.2,
+      121.8,
+      121.99,
+      122.12,
+      122.26,
+      122.88
+     ]
+    },
+    {
+     "l": "Count again",
+     "t": 123.28,
+     "e": 124.14,
+     "w": [
+      123.28,
+      123.73
+     ],
+     "we": [
+      123.69,
+      124.14
+     ]
+    },
+    {
+     "l": "Count to eight with me",
+     "t": 124.38,
+     "e": 126.34,
+     "w": [
+      124.38,
+      124.68,
+      124.98,
+      125.28,
+      125.86
+     ],
+     "we": [
+      124.65,
+      124.95,
+      125.25,
+      125.86,
+      126.34
+     ]
+    },
+    {
+     "tag": "Outro"
+    }
+   ],
+   "synced": true
+  },
+  {
+   "id": "es-forgive-me",
+   "title": "Forgive Me",
+   "story": "The Eighth Deadly Sin",
+   "set": "Eighth Sin bonus takes",
+   "dur": 170,
+   "singer": "Cecily Amberly, the Saintess",
+   "genre": "Moody breathy propulsive dark pop",
+   "feel": "morning service, a hundred students kneeling, and the Saintess at the altar staring past all of them at the one in the last row who doesn't kneel.",
+   "secret": "the light in her hands went quiet when you passed her, and she knows what that means. Every week she's supposed to confess to the Inquisitor. Your name has never once come out of her mouth, and she's stopped going.",
+   "lyrics": "[Intro - the pulsing beat and the snaps]\n[Verse 1 - breathless, close]\nMorning light through the chapel glass\nA hundred people kneeling, and I'm looking past\nTo the very last row, to the one who doesn't kneel\nHands in your pockets like none of this is real\nI'm the Saintess, I'm the light, I'm the one they trust\nAnd I lost my place in the prayer because of you\n[Pre-Chorus - the beat tightens]\nAnd I know what you're not\nAnd I know what I am\nAnd I know every word I'm supposed to say\nAnd I'm saying it anyway\n[Chorus - punchy, aching, big held note on \"forgive me\"]\nForgive me\nI know exactly what I'm doing\nForgive me\nI'm the one who's supposed to be good\nYou're the dark, and I'm the light\nAnd I'm looking anyway\nForgive me\nForgive me\n[Verse 2 - faster, guilty]\nThey put a crown of white on me when I was ten\nSaid, \"You belong to heaven,\" and I said amen\nNever held a hand that wasn't sick\nNever wanted anything, never got the trick\nOf closing my eyes and meaning it\nThen you looked back\nThen you looked back\n[Pre-Chorus]\nAnd I know what you are\nI've known since the yard\nThe light in my hands went quiet when you passed\nLike it finally found what it was looking for\n[Chorus]\nForgive me\nI know exactly what I'm doing\nForgive me\nI'm the one who's supposed to be good\nYou're the dark, and I'm the light\nAnd I'm looking anyway\nForgive me\nForgive me\n[Bridge - quiet, just synth and her voice]\nEvery Sunday I'm supposed to kneel\nAnd tell the Inquisitor everything I've seen\nI haven't been in three weeks\nYour name has never left my mouth\nAnd she's starting to ask\nAnd I'm starting to lie\n[Final Chorus - stripped down at first, then everything slams back in]\nForgive me\nI know exactly what I'm doing\nForgive me\nI'm not asking them anymore\nYou're the dark, and I'm the light\nAnd I'm walking your way tonight\nForgive me\nI'm not sorry\n[Outro - instrumental, the pulsing beat and the airy synths ride it out]",
+   "lines": [
+    {
+     "tag": "Intro"
+    },
+    {
+     "tag": "Verse 1"
+    },
+    {
+     "l": "Morning light through the chapel glass",
+     "t": 7.8,
+     "e": 10.62,
+     "w": [
+      7.8,
+      8.48,
+      8.98,
+      9.32,
+      9.52,
+      9.96
+     ],
+     "we": [
+      8.48,
+      8.98,
+      9.32,
+      9.52,
+      9.96,
+      10.62
+     ]
+    },
+    {
+     "l": "A hundred people kneeling, and I'm looking past",
+     "t": 10.62,
+     "e": 14.88,
+     "w": [
+      10.62,
+      11.92,
+      12.3,
+      12.86,
+      13.38,
+      13.7,
+      13.98,
+      14.3
+     ],
+     "we": [
+      11.92,
+      12.3,
+      12.86,
+      13.38,
+      13.7,
+      13.98,
+      14.3,
+      14.88
+     ]
+    },
+    {
+     "l": "To the very last row, to the one who doesn't kneel",
+     "t": 14.88,
+     "e": 18.82,
+     "w": [
+      14.88,
+      15.18,
+      15.4,
+      15.82,
+      16.5,
+      16.96,
+      17.12,
+      17.32,
+      17.66,
+      17.92,
+      18.4
+     ],
+     "we": [
+      15.18,
+      15.4,
+      15.82,
+      16.34,
+      16.78,
+      17.12,
+      17.32,
+      17.66,
+      17.92,
+      18.4,
+      18.82
+     ]
+    },
+    {
+     "l": "Hands in your pockets like none of this is real",
+     "t": 18.82,
+     "e": 22.64,
+     "w": [
+      18.82,
+      19.82,
+      20.06,
+      20.22,
+      20.7,
+      21.5,
+      21.7,
+      21.82,
+      21.98,
+      22.16
+     ],
+     "we": [
+      19.82,
+      20.06,
+      20.22,
+      20.7,
+      21.18,
+      21.66,
+      21.77,
+      21.98,
+      22.16,
+      22.64
+     ]
+    },
+    {
+     "l": "I'm the Saintess, I'm the light, I'm the one they trust",
+     "t": 22.64,
+     "e": 26.48,
+     "w": [
+      22.64,
+      23.02,
+      23.38,
+      24.04,
+      24.44,
+      24.62,
+      25.0,
+      25.38,
+      25.54,
+      25.8,
+      26.0
+     ],
+     "we": [
+      23.02,
+      23.16,
+      23.78,
+      24.44,
+      24.62,
+      24.98,
+      25.38,
+      25.54,
+      25.8,
+      26.0,
+      26.48
+     ]
+    },
+    {
+     "l": "And I lost my place in the prayer because of you",
+     "t": 26.0,
+     "e": 30.22,
+     "w": [
+      26.0,
+      26.18,
+      26.48,
+      27.58,
+      27.88,
+      28.26,
+      28.48,
+      28.66,
+      29.06,
+      29.54,
+      29.94
+     ],
+     "we": [
+      26.15,
+      26.45,
+      27.58,
+      27.88,
+      28.26,
+      28.48,
+      28.66,
+      29.06,
+      29.54,
+      29.94,
+      30.22
+     ]
+    },
+    {
+     "tag": "Pre-Chorus"
+    },
+    {
+     "l": "And I know what you're not",
+     "t": 30.22,
+     "e": 32.12,
+     "w": [
+      30.22,
+      30.64,
+      30.76,
+      31.08,
+      31.44,
+      31.8
+     ],
+     "we": [
+      30.64,
+      30.76,
+      31.08,
+      31.44,
+      31.8,
+      32.12
+     ]
+    },
+    {
+     "l": "And I know what I am",
+     "t": 32.12,
+     "e": 34.12,
+     "w": [
+      32.12,
+      32.62,
+      32.74,
+      33.0,
+      33.5,
+      33.7
+     ],
+     "we": [
+      32.62,
+      32.74,
+      33.0,
+      33.5,
+      33.7,
+      34.12
+     ]
+    },
+    {
+     "l": "And I know every word I'm supposed to say",
+     "t": 34.12,
+     "e": 37.8,
+     "w": [
+      34.12,
+      34.4,
+      34.58,
+      34.92,
+      35.46,
+      35.96,
+      36.28,
+      36.88,
+      37.24
+     ],
+     "we": [
+      34.4,
+      34.58,
+      34.92,
+      35.46,
+      35.96,
+      36.28,
+      36.88,
+      37.24,
+      37.8
+     ]
+    },
+    {
+     "l": "And I'm saying it anyway",
+     "t": 37.8,
+     "e": 39.98,
+     "w": [
+      37.8,
+      38.22,
+      38.38,
+      38.9,
+      39.42
+     ],
+     "we": [
+      38.22,
+      38.38,
+      38.9,
+      39.42,
+      39.98
+     ]
+    },
+    {
+     "tag": "Chorus"
+    },
+    {
+     "l": "Forgive me",
+     "t": 41.78,
+     "e": 43.26,
+     "w": [
+      41.78,
+      42.52
+     ],
+     "we": [
+      42.52,
+      43.26
+     ]
+    },
+    {
+     "l": "I know exactly what I'm doing",
+     "t": 43.26,
+     "e": 46.6,
+     "w": [
+      43.26,
+      44.68,
+      44.96,
+      45.58,
+      46.02,
+      46.2
+     ],
+     "we": [
+      44.68,
+      44.96,
+      45.58,
+      46.02,
+      46.2,
+      46.6
+     ]
+    },
+    {
+     "l": "Forgive me",
+     "t": 48.14,
+     "e": 49.62,
+     "w": [
+      48.14,
+      48.88
+     ],
+     "we": [
+      48.88,
+      49.62
+     ]
+    },
+    {
+     "l": "I'm the one who's supposed to be good",
+     "t": 49.62,
+     "e": 52.08,
+     "w": [
+      49.62,
+      50.36,
+      50.52,
+      50.86,
+      51.04,
+      51.22,
+      51.46,
+      51.68
+     ],
+     "we": [
+      50.36,
+      50.52,
+      50.8,
+      50.97,
+      51.22,
+      51.46,
+      51.68,
+      52.08
+     ]
+    },
+    {
+     "l": "You're the dark, and I'm the light",
+     "t": 52.08,
+     "e": 54.52,
+     "w": [
+      52.08,
+      52.5,
+      52.66,
+      53.08,
+      53.36,
+      53.62,
+      53.74
+     ],
+     "we": [
+      52.5,
+      52.66,
+      53.08,
+      53.36,
+      53.62,
+      53.74,
+      54.52
+     ]
+    },
+    {
+     "l": "And I'm looking anyway",
+     "t": 54.52,
+     "e": 57.36,
+     "w": [
+      54.52,
+      55.28,
+      55.5,
+      56.16
+     ],
+     "we": [
+      55.28,
+      55.5,
+      56.16,
+      57.36
+     ]
+    },
+    {
+     "l": "Forgive me",
+     "t": 61.02,
+     "e": 62.46,
+     "w": [
+      61.02,
+      61.74
+     ],
+     "we": [
+      61.74,
+      62.46
+     ]
+    },
+    {
+     "l": "Forgive me",
+     "t": 62.54,
+     "e": 64.86,
+     "w": [
+      62.54,
+      63.52
+     ],
+     "we": [
+      63.52,
+      64.86
+     ]
+    },
+    {
+     "tag": "Verse 2"
+    },
+    {
+     "l": "They put a crown of white on me when I was ten",
+     "t": 68.4,
+     "e": 72.36,
+     "w": [
+      68.4,
+      69.12,
+      69.84,
+      70.08,
+      70.32,
+      70.62,
+      70.82,
+      71.02,
+      71.24,
+      71.52,
+      71.76,
+      72.0
+     ],
+     "we": [
+      69.12,
+      69.84,
+      70.08,
+      70.32,
+      70.62,
+      70.82,
+      71.02,
+      71.24,
+      71.52,
+      71.76,
+      72.0,
+      72.36
+     ]
+    },
+    {
+     "l": "Said, \"You belong to heaven,\" and I said amen",
+     "t": 72.36,
+     "e": 76.2,
+     "w": [
+      72.36,
+      73.42,
+      73.68,
+      74.18,
+      74.5,
+      74.86,
+      75.26,
+      75.46,
+      75.86
+     ],
+     "we": [
+      73.42,
+      73.68,
+      74.18,
+      74.5,
+      74.86,
+      75.26,
+      75.46,
+      75.86,
+      76.2
+     ]
+    },
+    {
+     "l": "Never held a hand that wasn't sick",
+     "t": 76.2,
+     "e": 76.25,
+     "w": [
+      76.2,
+      76.21,
+      76.21,
+      76.22,
+      76.23,
+      76.23,
+      76.24
+     ],
+     "we": [
+      76.21,
+      76.22,
+      76.22,
+      76.23,
+      76.24,
+      76.24,
+      76.25
+     ]
+    },
+    {
+     "l": "Never wanted anything, never got the trick",
+     "t": 76.24,
+     "e": 80.2,
+     "w": [
+      76.24,
+      76.78,
+      77.58,
+      78.78,
+      79.16,
+      79.52,
+      79.7
+     ],
+     "we": [
+      76.78,
+      77.58,
+      78.56,
+      79.16,
+      79.52,
+      79.7,
+      80.2
+     ]
+    },
+    {
+     "l": "Of closing my eyes and meaning it",
+     "t": 80.2,
+     "e": 83.96,
+     "w": [
+      80.2,
+      80.72,
+      81.58,
+      82.28,
+      83.02,
+      83.22,
+      83.5
+     ],
+     "we": [
+      80.72,
+      81.58,
+      82.28,
+      82.96,
+      83.14,
+      83.5,
+      83.96
+     ]
+    },
+    {
+     "l": "Then you looked back",
+     "t": 83.96,
+     "e": 85.96,
+     "w": [
+      83.96,
+      84.46,
+      84.8,
+      85.34
+     ],
+     "we": [
+      84.46,
+      84.8,
+      85.34,
+      85.96
+     ]
+    },
+    {
+     "l": "Then you looked back",
+     "t": 86.08,
+     "e": 87.72,
+     "w": [
+      86.08,
+      86.34,
+      86.68,
+      87.24
+     ],
+     "we": [
+      86.34,
+      86.68,
+      87.24,
+      87.72
+     ]
+    },
+    {
+     "tag": "Pre-Chorus"
+    },
+    {
+     "l": "And I know what you are",
+     "t": 87.72,
+     "e": 89.74,
+     "w": [
+      87.72,
+      88.1,
+      88.26,
+      88.58,
+      88.96,
+      89.22
+     ],
+     "we": [
+      88.1,
+      88.26,
+      88.58,
+      88.96,
+      89.22,
+      89.74
+     ]
+    },
+    {
+     "l": "I've known since the yard",
+     "t": 90.08,
+     "e": 91.68,
+     "w": [
+      90.08,
+      90.28,
+      90.5,
+      90.98,
+      91.24
+     ],
+     "we": [
+      90.28,
+      90.5,
+      90.98,
+      91.24,
+      91.68
+     ]
+    },
+    {
+     "l": "The light in my hands went quiet when you passed",
+     "t": 91.68,
+     "e": 95.52,
+     "w": [
+      91.68,
+      92.12,
+      92.56,
+      92.88,
+      93.08,
+      93.6,
+      93.9,
+      94.48,
+      94.8,
+      94.98
+     ],
+     "we": [
+      92.12,
+      92.56,
+      92.88,
+      93.08,
+      93.6,
+      93.9,
+      94.48,
+      94.8,
+      94.98,
+      95.52
+     ]
+    },
+    {
+     "l": "Like it finally found what it was looking for",
+     "t": 95.52,
+     "e": 99.08,
+     "w": [
+      95.52,
+      95.86,
+      96.0,
+      96.66,
+      97.14,
+      97.52,
+      97.76,
+      98.06,
+      98.38
+     ],
+     "we": [
+      95.86,
+      96.0,
+      96.66,
+      97.14,
+      97.52,
+      97.76,
+      98.06,
+      98.38,
+      99.08
+     ]
+    },
+    {
+     "tag": "Chorus"
+    },
+    {
+     "l": "Forgive me",
+     "t": 99.08,
+     "e": 101.54,
+     "w": [
+      99.08,
+      100.22
+     ],
+     "we": [
+      100.22,
+      101.54
+     ]
+    },
+    {
+     "l": "I know exactly what I'm doing",
+     "t": 101.54,
+     "e": 101.65,
+     "w": [
+      101.54,
+      101.56,
+      101.57,
+      101.59,
+      101.61,
+      101.63
+     ],
+     "we": [
+      101.56,
+      101.58,
+      101.59,
+      101.61,
+      101.63,
+      101.65
+     ]
+    },
+    {
+     "l": "Forgive me",
+     "t": 101.66,
+     "e": 103.44,
+     "w": [
+      101.66,
+      102.7
+     ],
+     "we": [
+      102.7,
+      103.44
+     ]
+    },
+    {
+     "l": "I'm the one who's supposed to be good",
+     "t": 103.44,
+     "e": 105.82,
+     "w": [
+      103.44,
+      104.12,
+      104.28,
+      104.56,
+      104.8,
+      105.0,
+      105.24,
+      105.44
+     ],
+     "we": [
+      104.12,
+      104.28,
+      104.56,
+      104.8,
+      105.0,
+      105.24,
+      105.44,
+      105.82
+     ]
+    },
+    {
+     "l": "You're the dark, and I'm the light",
+     "t": 105.92,
+     "e": 108.34,
+     "w": [
+      105.92,
+      106.22,
+      106.46,
+      106.97,
+      107.14,
+      107.4,
+      107.56
+     ],
+     "we": [
+      106.19,
+      106.46,
+      106.88,
+      107.13,
+      107.3,
+      107.56,
+      108.34
+     ]
+    },
+    {
+     "l": "And I'm looking anyway",
+     "t": 108.34,
+     "e": 111.3,
+     "w": [
+      108.34,
+      109.0,
+      109.38,
+      109.94
+     ],
+     "we": [
+      109.0,
+      109.38,
+      109.94,
+      111.3
+     ]
+    },
+    {
+     "l": "Forgive me",
+     "t": 114.64,
+     "e": 116.28,
+     "w": [
+      114.64,
+      115.46
+     ],
+     "we": [
+      115.46,
+      116.28
+     ]
+    },
+    {
+     "l": "Forgive me",
+     "t": 116.28,
+     "e": 119.38,
+     "w": [
+      116.28,
+      117.24
+     ],
+     "we": [
+      117.24,
+      119.38
+     ]
+    },
+    {
+     "tag": "Bridge"
+    },
+    {
+     "l": "Every Sunday I'm supposed to kneel",
+     "t": 122.76,
+     "e": 126.32,
+     "w": [
+      122.76,
+      123.58,
+      124.4,
+      125.1,
+      125.52,
+      125.78
+     ],
+     "we": [
+      123.58,
+      124.4,
+      125.1,
+      125.52,
+      125.78,
+      126.32
+     ]
+    },
+    {
+     "l": "And tell the Inquisitor everything I've seen",
+     "t": 126.32,
+     "e": 129.86,
+     "w": [
+      126.32,
+      126.74,
+      127.02,
+      127.36,
+      128.4,
+      129.2,
+      129.58
+     ],
+     "we": [
+      126.74,
+      127.02,
+      127.36,
+      128.4,
+      129.2,
+      129.58,
+      129.86
+     ]
+    },
+    {
+     "l": "I haven't been in three weeks",
+     "t": 129.86,
+     "e": 131.75,
+     "w": [
+      129.86,
+      130.14,
+      130.54,
+      130.92,
+      131.18,
+      131.48
+     ],
+     "we": [
+      130.14,
+      130.54,
+      130.92,
+      131.18,
+      131.45,
+      131.75
+     ]
+    },
+    {
+     "l": "Your name has never left my mouth",
+     "t": 131.48,
+     "e": 133.64,
+     "w": [
+      131.48,
+      131.58,
+      131.9,
+      132.1,
+      132.44,
+      132.82,
+      133.1
+     ],
+     "we": [
+      131.58,
+      131.9,
+      132.1,
+      132.44,
+      132.82,
+      133.1,
+      133.64
+     ]
+    },
+    {
+     "l": "And she's starting to ask",
+     "t": 133.64,
+     "e": 135.74,
+     "w": [
+      133.64,
+      133.96,
+      134.38,
+      134.82,
+      135.14
+     ],
+     "we": [
+      133.96,
+      134.38,
+      134.82,
+      135.14,
+      135.74
+     ]
+    },
+    {
+     "l": "And I'm starting to lie",
+     "t": 135.76,
+     "e": 137.31,
+     "w": [
+      135.76,
+      136.06,
+      136.12,
+      136.7,
+      137.04
+     ],
+     "we": [
+      136.03,
+      136.12,
+      136.7,
+      137.04,
+      137.31
+     ]
+    },
+    {
+     "tag": "Final Chorus"
+    },
+    {
+     "l": "Forgive me",
+     "t": 137.58,
+     "e": 139.16,
+     "w": [
+      137.58,
+      138.44
+     ],
+     "we": [
+      138.44,
+      139.16
+     ]
+    },
+    {
+     "l": "I know exactly what I'm doing",
+     "t": 140.06,
+     "e": 142.7,
+     "w": [
+      140.06,
+      140.54,
+      140.88,
+      141.52,
+      141.96,
+      142.14
+     ],
+     "we": [
+      140.54,
+      140.88,
+      141.52,
+      141.96,
+      142.14,
+      142.7
+     ]
+    },
+    {
+     "l": "Forgive me",
+     "t": 145.26,
+     "e": 146.78,
+     "w": [
+      145.26,
+      146.1
+     ],
+     "we": [
+      146.1,
+      146.78
+     ]
+    },
+    {
+     "l": "I'm not asking them anymore",
+     "t": 146.78,
+     "e": 148.89,
+     "w": [
+      146.78,
+      147.38,
+      147.68,
+      148.32,
+      148.62
+     ],
+     "we": [
+      147.38,
+      147.68,
+      148.32,
+      148.62,
+      148.89
+     ]
+    },
+    {
+     "l": "You're the dark, and I'm the light",
+     "t": 150.06,
+     "e": 152.14,
+     "w": [
+      150.06,
+      150.54,
+      150.7,
+      151.06,
+      151.28,
+      151.5,
+      151.74
+     ],
+     "we": [
+      150.54,
+      150.7,
+      151.06,
+      151.28,
+      151.5,
+      151.74,
+      152.14
+     ]
+    },
+    {
+     "l": "And I'm walking your way tonight",
+     "t": 152.14,
+     "e": 154.58,
+     "w": [
+      152.14,
+      152.44,
+      152.68,
+      153.02,
+      153.42,
+      153.84
+     ],
+     "we": [
+      152.44,
+      152.68,
+      153.02,
+      153.42,
+      153.84,
+      154.58
+     ]
+    },
+    {
+     "l": "Forgive me",
+     "t": 158.18,
+     "e": 159.03,
+     "w": [
+      158.18,
+      158.63
+     ],
+     "we": [
+      158.59,
+      159.03
+     ]
+    },
+    {
+     "l": "I'm not sorry",
+     "t": 159.28,
+     "e": 160.78,
+     "w": [
+      159.28,
+      160.12,
+      160.32
+     ],
+     "we": [
+      160.12,
+      160.32,
+      160.78
+     ]
+    },
+    {
+     "tag": "Outro"
+    }
+   ],
+   "synced": true
+  },
+  {
+   "id": "es-take-it-back",
+   "title": "Take It Back",
+   "story": "The Eighth Deadly Sin",
+   "set": "Eighth Sin bonus takes",
+   "dur": 159,
+   "singer": "Cressida, Sin of Pride",
+   "genre": "Dark fierce stomping cinematic war-drum anthem",
+   "feel": "the queen of the Abyss alone on a black throne, legs crossed, perfectly calm, while the one she had sealed a thousand years ago walks up the hall toward her, and she's smiling.",
+   "secret": "the sealing was her idea, and she has spent a thousand years sitting in your empty chair at the end of the table, pouring a second cup every night, with your name scratched under the armrest. When you finally walk in, she dares you to take it all back, and Pride ends up on her knees.",
+   "lyrics": "[Intro - a single huge drum hit, a beat of silence, then the war drums and bass slam in at full power]\n[Verse 1 - calm, cold, half-sung, just bass and drums under her, much quieter than the chorus]\nA long table\nEvery chair filled\nExcept the end\nNobody will\nI sit in yours\nEvery night\nPour your cup\nDrink mine\nScratched your name\nUnder the arm\nWhere the gold is\nWhere it's warm\nThey say \"Queen\nYou've won it all\"\nI say \"Yes\"\nAnd I watch the door\n[Pre-Chorus - everything drops to the bass and a ticking hi-hat]\nAnd tonight\nTonight\nSomebody finally knocked\n[Chorus - the drums explode, full belt]\nTake it back\nCome up here and take it back\nYour chair, your cup, your name in the gold\nI was only keeping it warm\nTake it back\nI'm not going to make it hard\nYou walked all this way to this door\nSo take it back\n[Verse 2 - colder, closer, still stripped back and quiet]\nI said the word\nThey said amen\nEvery hand up\nAnd you went in\nThey gave me\nYour crown to hold\nI put it on\nIt felt cold\nFor ages\nI wore it right\nThen I started\nTaking it off at night\nAnd I'd sit there\nIn your chair\nAnd I'd say your name\nTo nobody there\n[Pre-Chorus]\nAnd tonight\nTonight\nYou didn't even knock\n[Chorus - bigger, guitars join the belt]\nTake it back\nCome up here and take it back\nYour chair, your cup, your name in the gold\nI was only keeping it warm\nTake it back\nI kept the second cup poured\nAll this time and it never went cold\nSo take it back\n[Bridge - almost silence, just a low synth, quiet and honest]\nI'm the Sin of Pride\nI don't say sorry\nI don't say please\nSo here's the crown\nOn the floor\nAnd here's me\nOn my knees\n[Final Chorus - the drums and guitars at full power, the biggest belt]\nTake it back\nI'm not getting up till you do\nYour chair, your cup, your name in the gold\nAnd whatever's left of me too\nTake it back\nTake the whole black throne\nAnd if you need someone at your right hand\nYou know where I've been sitting\nSo take it back\n[Outro - instrumental, the war drums and the low strings ride it out]",
+   "lines": [
+    {
+     "tag": "Intro"
+    },
+    {
+     "tag": "Verse 1"
+    },
+    {
+     "l": "A long table",
+     "t": 18.8,
+     "e": 20.62,
+     "w": [
+      18.8,
+      19.44,
+      20.08
+     ],
+     "we": [
+      19.44,
+      20.08,
+      20.62
+     ]
+    },
+    {
+     "l": "Every chair filled",
+     "t": 20.94,
+     "e": 22.02,
+     "w": [
+      20.94,
+      21.26,
+      21.56
+     ],
+     "we": [
+      21.26,
+      21.56,
+      22.02
+     ]
+    },
+    {
+     "l": "Except the end",
+     "t": 22.1,
+     "e": 23.08,
+     "w": [
+      22.1,
+      22.44,
+      22.7
+     ],
+     "we": [
+      22.44,
+      22.7,
+      23.08
+     ]
+    },
+    {
+     "l": "Nobody will",
+     "t": 23.08,
+     "e": 24.24,
+     "w": [
+      23.08,
+      23.68
+     ],
+     "we": [
+      23.68,
+      24.24
+     ]
+    },
+    {
+     "l": "I sit in yours",
+     "t": 24.38,
+     "e": 25.54,
+     "w": [
+      24.38,
+      24.66,
+      24.88,
+      25.04
+     ],
+     "we": [
+      24.66,
+      24.88,
+      25.04,
+      25.54
+     ]
+    },
+    {
+     "l": "Every night",
+     "t": 25.54,
+     "e": 26.6,
+     "w": [
+      25.54,
+      26.2
+     ],
+     "we": [
+      26.2,
+      26.6
+     ]
+    },
+    {
+     "l": "Pour your cup",
+     "t": 26.6,
+     "e": 27.54,
+     "w": [
+      26.6,
+      26.94,
+      27.16
+     ],
+     "we": [
+      26.94,
+      27.16,
+      27.54
+     ]
+    },
+    {
+     "l": "Drink mine",
+     "t": 27.72,
+     "e": 28.14,
+     "w": [
+      27.72,
+      27.86
+     ],
+     "we": [
+      27.86,
+      28.14
+     ]
+    },
+    {
+     "l": "Scratched your name",
+     "t": 28.2,
+     "e": 29.14,
+     "w": [
+      28.2,
+      28.46,
+      28.74
+     ],
+     "we": [
+      28.46,
+      28.74,
+      29.14
+     ]
+    },
+    {
+     "l": "Under the arm",
+     "t": 29.14,
+     "e": 30.44,
+     "w": [
+      29.14,
+      29.76,
+      30.06
+     ],
+     "we": [
+      29.76,
+      30.06,
+      30.44
+     ]
+    },
+    {
+     "l": "Where the gold is",
+     "t": 30.7,
+     "e": 31.66,
+     "w": [
+      30.7,
+      30.8,
+      30.94,
+      31.26
+     ],
+     "we": [
+      30.8,
+      30.94,
+      31.26,
+      31.66
+     ]
+    },
+    {
+     "l": "Where it's warm",
+     "t": 31.78,
+     "e": 32.75,
+     "w": [
+      31.78,
+      32.12,
+      32.48
+     ],
+     "we": [
+      32.12,
+      32.48,
+      32.75
+     ]
+    },
+    {
+     "l": "They say \"Queen",
+     "t": 32.82,
+     "e": 33.92,
+     "w": [
+      32.82,
+      33.24,
+      33.68
+     ],
+     "we": [
+      33.24,
+      33.58,
+      33.92
+     ]
+    },
+    {
+     "l": "You've won it all\"",
+     "t": 34.14,
+     "e": 35.06,
+     "w": [
+      34.14,
+      34.38,
+      34.54,
+      34.68
+     ],
+     "we": [
+      34.38,
+      34.54,
+      34.68,
+      35.06
+     ]
+    },
+    {
+     "l": "I say \"Yes\"",
+     "t": 35.06,
+     "e": 36.44,
+     "w": [
+      35.06,
+      35.58,
+      35.96
+     ],
+     "we": [
+      35.58,
+      35.96,
+      36.44
+     ]
+    },
+    {
+     "l": "And I watch the door",
+     "t": 36.58,
+     "e": 37.62,
+     "w": [
+      36.58,
+      36.68,
+      36.8,
+      37.08,
+      37.24
+     ],
+     "we": [
+      36.68,
+      36.8,
+      37.08,
+      37.24,
+      37.62
+     ]
+    },
+    {
+     "tag": "Pre-Chorus"
+    },
+    {
+     "l": "And tonight",
+     "t": 37.62,
+     "e": 38.84,
+     "w": [
+      37.62,
+      38.14
+     ],
+     "we": [
+      38.14,
+      38.84
+     ]
+    },
+    {
+     "l": "Tonight",
+     "t": 39.22,
+     "e": 41.04,
+     "w": [
+      39.22
+     ],
+     "we": [
+      41.04
+     ]
+    },
+    {
+     "l": "Somebody finally knocked",
+     "t": 41.04,
+     "e": 42.6,
+     "w": [
+      41.04,
+      41.96,
+      42.36
+     ],
+     "we": [
+      41.96,
+      42.36,
+      42.6
+     ]
+    },
+    {
+     "tag": "Chorus"
+    },
+    {
+     "l": "Take it back",
+     "t": 42.6,
+     "e": 43.94,
+     "w": [
+      42.6,
+      42.94,
+      43.18
+     ],
+     "we": [
+      42.94,
+      43.18,
+      43.94
+     ]
+    },
+    {
+     "l": "Come up here and take it back",
+     "t": 45.52,
+     "e": 47.6,
+     "w": [
+      45.52,
+      45.92,
+      46.16,
+      46.5,
+      46.66,
+      47.06,
+      47.26
+     ],
+     "we": [
+      45.92,
+      46.16,
+      46.5,
+      46.66,
+      47.06,
+      47.26,
+      47.6
+     ]
+    },
+    {
+     "l": "Your chair, your cup, your name in the gold",
+     "t": 47.6,
+     "e": 50.04,
+     "w": [
+      47.6,
+      47.96,
+      48.46,
+      48.66,
+      49.04,
+      49.2,
+      49.52,
+      49.6,
+      49.7
+     ],
+     "we": [
+      47.96,
+      48.3,
+      48.66,
+      48.94,
+      49.2,
+      49.5,
+      49.57,
+      49.7,
+      50.04
+     ]
+    },
+    {
+     "l": "I was only keeping it warm",
+     "t": 50.04,
+     "e": 52.06,
+     "w": [
+      50.04,
+      50.34,
+      50.5,
+      50.86,
+      51.26,
+      51.62
+     ],
+     "we": [
+      50.34,
+      50.5,
+      50.86,
+      51.26,
+      51.62,
+      52.06
+     ]
+    },
+    {
+     "l": "Take it back",
+     "t": 52.06,
+     "e": 53.26,
+     "w": [
+      52.06,
+      52.46,
+      52.76
+     ],
+     "we": [
+      52.46,
+      52.76,
+      53.26
+     ]
+    },
+    {
+     "l": "I'm not going to make it hard",
+     "t": 54.2,
+     "e": 56.94,
+     "w": [
+      54.2,
+      54.42,
+      54.64,
+      55.0,
+      55.0,
+      55.88,
+      56.18
+     ],
+     "we": [
+      54.42,
+      54.64,
+      55.0,
+      55.0,
+      55.88,
+      56.18,
+      56.94
+     ]
+    },
+    {
+     "l": "You walked all this way to this door",
+     "t": 56.94,
+     "e": 60.11,
+     "w": [
+      56.94,
+      57.42,
+      58.14,
+      58.44,
+      58.82,
+      59.2,
+      59.54,
+      59.84
+     ],
+     "we": [
+      57.42,
+      58.14,
+      58.44,
+      58.82,
+      59.2,
+      59.54,
+      59.81,
+      60.11
+     ]
+    },
+    {
+     "l": "So take it back",
+     "t": 61.2,
+     "e": 62.8,
+     "w": [
+      61.2,
+      61.68,
+      62.18,
+      62.36
+     ],
+     "we": [
+      61.68,
+      62.18,
+      62.36,
+      62.8
+     ]
+    },
+    {
+     "tag": "Verse 2"
+    },
+    {
+     "l": "I said the word",
+     "t": 63.12,
+     "e": 64.0,
+     "w": [
+      63.12,
+      63.18,
+      63.44,
+      63.62
+     ],
+     "we": [
+      63.18,
+      63.44,
+      63.62,
+      64.0
+     ]
+    },
+    {
+     "l": "They said amen",
+     "t": 64.0,
+     "e": 65.02,
+     "w": [
+      64.0,
+      64.36,
+      64.6
+     ],
+     "we": [
+      64.36,
+      64.6,
+      65.02
+     ]
+    },
+    {
+     "l": "Every hand up",
+     "t": 65.38,
+     "e": 66.34,
+     "w": [
+      65.38,
+      65.7,
+      66.04
+     ],
+     "we": [
+      65.7,
+      66.04,
+      66.34
+     ]
+    },
+    {
+     "l": "And you went in",
+     "t": 66.34,
+     "e": 67.5,
+     "w": [
+      66.34,
+      66.66,
+      66.86,
+      67.1
+     ],
+     "we": [
+      66.66,
+      66.86,
+      67.1,
+      67.5
+     ]
+    },
+    {
+     "l": "They gave me",
+     "t": 67.74,
+     "e": 68.62,
+     "w": [
+      67.74,
+      68.0,
+      68.26
+     ],
+     "we": [
+      68.0,
+      68.26,
+      68.62
+     ]
+    },
+    {
+     "l": "Your crown to hold",
+     "t": 68.7,
+     "e": 69.82,
+     "w": [
+      68.7,
+      69.0,
+      69.3,
+      69.5
+     ],
+     "we": [
+      68.97,
+      69.3,
+      69.5,
+      69.82
+     ]
+    },
+    {
+     "l": "I put it on",
+     "t": 69.92,
+     "e": 71.0,
+     "w": [
+      69.92,
+      70.14,
+      70.42,
+      70.64
+     ],
+     "we": [
+      70.14,
+      70.42,
+      70.64,
+      71.0
+     ]
+    },
+    {
+     "l": "It felt cold",
+     "t": 71.0,
+     "e": 71.62,
+     "w": [
+      71.0,
+      71.16,
+      71.34
+     ],
+     "we": [
+      71.16,
+      71.34,
+      71.62
+     ]
+    },
+    {
+     "l": "For ages",
+     "t": 71.62,
+     "e": 72.22,
+     "w": [
+      71.62,
+      71.76
+     ],
+     "we": [
+      71.76,
+      72.22
+     ]
+    },
+    {
+     "l": "I wore it right",
+     "t": 72.22,
+     "e": 73.5,
+     "w": [
+      72.22,
+      72.78,
+      73.1,
+      73.3
+     ],
+     "we": [
+      72.78,
+      73.1,
+      73.3,
+      73.5
+     ]
+    },
+    {
+     "l": "Then I started",
+     "t": 73.5,
+     "e": 74.28,
+     "w": [
+      73.5,
+      73.7,
+      73.84
+     ],
+     "we": [
+      73.7,
+      73.84,
+      74.28
+     ]
+    },
+    {
+     "l": "Taking it off at night",
+     "t": 74.28,
+     "e": 75.84,
+     "w": [
+      74.28,
+      74.68,
+      74.94,
+      75.18,
+      75.48
+     ],
+     "we": [
+      74.68,
+      74.94,
+      75.18,
+      75.48,
+      75.84
+     ]
+    },
+    {
+     "l": "And I'd sit there",
+     "t": 75.84,
+     "e": 77.2,
+     "w": [
+      75.84,
+      76.26,
+      76.56,
+      76.76
+     ],
+     "we": [
+      76.26,
+      76.56,
+      76.76,
+      77.2
+     ]
+    },
+    {
+     "l": "In your chair",
+     "t": 77.2,
+     "e": 78.2,
+     "w": [
+      77.2,
+      77.62,
+      77.78
+     ],
+     "we": [
+      77.62,
+      77.78,
+      78.2
+     ]
+    },
+    {
+     "l": "And I'd say your name",
+     "t": 78.2,
+     "e": 79.52,
+     "w": [
+      78.2,
+      78.5,
+      78.7,
+      78.94,
+      79.16
+     ],
+     "we": [
+      78.5,
+      78.7,
+      78.94,
+      79.16,
+      79.52
+     ]
+    },
+    {
+     "l": "To nobody there",
+     "t": 79.52,
+     "e": 80.66,
+     "w": [
+      79.52,
+      79.84,
+      80.22
+     ],
+     "we": [
+      79.84,
+      80.22,
+      80.66
+     ]
+    },
+    {
+     "tag": "Pre-Chorus"
+    },
+    {
+     "l": "And tonight",
+     "t": 80.66,
+     "e": 82.06,
+     "w": [
+      80.66,
+      81.36
+     ],
+     "we": [
+      81.36,
+      82.06
+     ]
+    },
+    {
+     "l": "Tonight",
+     "t": 82.32,
+     "e": 84.28,
+     "w": [
+      82.32
+     ],
+     "we": [
+      84.28
+     ]
+    },
+    {
+     "l": "You didn't even knock",
+     "t": 84.28,
+     "e": 85.78,
+     "w": [
+      84.28,
+      84.94,
+      85.28,
+      85.5
+     ],
+     "we": [
+      84.94,
+      85.28,
+      85.5,
+      85.78
+     ]
+    },
+    {
+     "tag": "Chorus"
+    },
+    {
+     "l": "Take it back",
+     "t": 85.78,
+     "e": 87.2,
+     "w": [
+      85.78,
+      86.2,
+      86.4
+     ],
+     "we": [
+      86.2,
+      86.4,
+      87.2
+     ]
+    },
+    {
+     "l": "Come up here and take it back",
+     "t": 87.94,
+     "e": 90.86,
+     "w": [
+      87.94,
+      89.1,
+      89.36,
+      89.66,
+      89.9,
+      90.28,
+      90.5
+     ],
+     "we": [
+      89.1,
+      89.36,
+      89.66,
+      89.9,
+      90.28,
+      90.5,
+      90.86
+     ]
+    },
+    {
+     "l": "Your chair, your cup, your name in the gold",
+     "t": 90.86,
+     "e": 93.28,
+     "w": [
+      90.86,
+      91.16,
+      91.82,
+      91.93,
+      92.26,
+      92.38,
+      92.7,
+      92.8,
+      92.9
+     ],
+     "we": [
+      91.16,
+      91.52,
+      91.82,
+      92.13,
+      92.38,
+      92.7,
+      92.8,
+      92.9,
+      93.28
+     ]
+    },
+    {
+     "l": "I was only keeping it warm",
+     "t": 93.28,
+     "e": 95.26,
+     "w": [
+      93.28,
+      93.54,
+      93.72,
+      94.06,
+      94.46,
+      94.78
+     ],
+     "we": [
+      93.54,
+      93.72,
+      94.06,
+      94.46,
+      94.78,
+      95.26
+     ]
+    },
+    {
+     "l": "Take it back",
+     "t": 95.3,
+     "e": 96.5,
+     "w": [
+      95.3,
+      95.72,
+      95.98
+     ],
+     "we": [
+      95.72,
+      95.98,
+      96.5
+     ]
+    },
+    {
+     "l": "I kept the second cup poured",
+     "t": 96.5,
+     "e": 98.81,
+     "w": [
+      96.5,
+      97.12,
+      97.58,
+      97.8,
+      98.24,
+      98.54
+     ],
+     "we": [
+      97.12,
+      97.58,
+      97.8,
+      98.24,
+      98.51,
+      98.81
+     ]
+    },
+    {
+     "l": "All this time and it never went cold",
+     "t": 99.4,
+     "e": 104.36,
+     "w": [
+      99.4,
+      100.16,
+      100.7,
+      101.34,
+      101.62,
+      101.96,
+      102.6,
+      103.16
+     ],
+     "we": [
+      100.16,
+      100.7,
+      101.34,
+      101.62,
+      101.96,
+      102.6,
+      103.16,
+      104.36
+     ]
+    },
+    {
+     "l": "So take it back",
+     "t": 104.86,
+     "e": 106.2,
+     "w": [
+      104.86,
+      104.94,
+      105.42,
+      105.64
+     ],
+     "we": [
+      104.94,
+      105.42,
+      105.64,
+      106.2
+     ]
+    },
+    {
+     "tag": "Bridge"
+    },
+    {
+     "l": "I'm the Sin of Pride",
+     "t": 107.06,
+     "e": 109.44,
+     "w": [
+      107.06,
+      107.74,
+      107.98,
+      108.46,
+      109.02
+     ],
+     "we": [
+      107.74,
+      107.98,
+      108.46,
+      109.02,
+      109.44
+     ]
+    },
+    {
+     "l": "I don't say sorry",
+     "t": 109.44,
+     "e": 110.76,
+     "w": [
+      109.44,
+      109.68,
+      110.02,
+      110.3
+     ],
+     "we": [
+      109.68,
+      110.02,
+      110.3,
+      110.76
+     ]
+    },
+    {
+     "l": "I don't say please",
+     "t": 110.76,
+     "e": 111.88,
+     "w": [
+      110.76,
+      111.02,
+      111.28,
+      111.54
+     ],
+     "we": [
+      111.02,
+      111.28,
+      111.54,
+      111.88
+     ]
+    },
+    {
+     "l": "So here's the crown",
+     "t": 112.18,
+     "e": 113.1,
+     "w": [
+      112.18,
+      112.26,
+      112.58,
+      112.7
+     ],
+     "we": [
+      112.26,
+      112.58,
+      112.7,
+      113.1
+     ]
+    },
+    {
+     "l": "On the floor",
+     "t": 113.1,
+     "e": 114.38,
+     "w": [
+      113.1,
+      113.7,
+      113.92
+     ],
+     "we": [
+      113.7,
+      113.92,
+      114.38
+     ]
+    },
+    {
+     "l": "And here's me",
+     "t": 114.38,
+     "e": 115.58,
+     "w": [
+      114.38,
+      114.74,
+      115.24
+     ],
+     "we": [
+      114.74,
+      115.24,
+      115.58
+     ]
+    },
+    {
+     "l": "On my knees",
+     "t": 115.58,
+     "e": 116.92,
+     "w": [
+      115.58,
+      116.1,
+      116.38
+     ],
+     "we": [
+      116.1,
+      116.38,
+      116.92
+     ]
+    },
+    {
+     "tag": "Final Chorus"
+    },
+    {
+     "l": "Take it back",
+     "t": 116.92,
+     "e": 118.1,
+     "w": [
+      116.92,
+      117.24,
+      117.58
+     ],
+     "we": [
+      117.24,
+      117.58,
+      118.1
+     ]
+    },
+    {
+     "l": "I'm not getting up till you do",
+     "t": 119.62,
+     "e": 122.0,
+     "w": [
+      119.62,
+      120.3,
+      120.48,
+      120.86,
+      121.16,
+      121.42,
+      121.66
+     ],
+     "we": [
+      120.3,
+      120.48,
+      120.86,
+      121.16,
+      121.42,
+      121.66,
+      122.0
+     ]
+    },
+    {
+     "l": "Your chair, your cup, your name in the gold",
+     "t": 122.0,
+     "e": 124.48,
+     "w": [
+      122.0,
+      122.32,
+      122.88,
+      122.98,
+      123.42,
+      123.56,
+      123.88,
+      123.98,
+      124.06
+     ],
+     "we": [
+      122.32,
+      122.7,
+      122.98,
+      123.3,
+      123.56,
+      123.84,
+      123.94,
+      124.06,
+      124.48
+     ]
+    },
+    {
+     "l": "And whatever's left of me too",
+     "t": 124.48,
+     "e": 126.34,
+     "w": [
+      124.48,
+      124.7,
+      125.3,
+      125.6,
+      125.76,
+      126.0
+     ],
+     "we": [
+      124.7,
+      125.3,
+      125.6,
+      125.76,
+      126.0,
+      126.34
+     ]
+    },
+    {
+     "l": "Take it back",
+     "t": 126.34,
+     "e": 127.82,
+     "w": [
+      126.34,
+      126.84,
+      127.2
+     ],
+     "we": [
+      126.84,
+      127.2,
+      127.82
+     ]
+    },
+    {
+     "l": "Take the whole black throne",
+     "t": 127.82,
+     "e": 129.36,
+     "w": [
+      127.82,
+      128.28,
+      128.44,
+      128.68,
+      129.0
+     ],
+     "we": [
+      128.28,
+      128.44,
+      128.68,
+      129.0,
+      129.36
+     ]
+    },
+    {
+     "l": "And if you need someone at your right hand",
+     "t": 129.36,
+     "e": 132.44,
+     "w": [
+      129.36,
+      129.64,
+      129.98,
+      130.12,
+      130.34,
+      130.68,
+      131.1,
+      131.34,
+      132.0
+     ],
+     "we": [
+      129.64,
+      129.98,
+      130.12,
+      130.34,
+      130.68,
+      131.1,
+      131.34,
+      132.0,
+      132.44
+     ]
+    },
+    {
+     "l": "You know where I've been sitting",
+     "t": 132.44,
+     "e": 135.06,
+     "w": [
+      132.44,
+      132.68,
+      133.08,
+      133.62,
+      134.1,
+      134.5
+     ],
+     "we": [
+      132.68,
+      133.08,
+      133.62,
+      134.1,
+      134.5,
+      135.06
+     ]
+    },
+    {
+     "l": "So take it back",
+     "t": 135.06,
+     "e": 154.8,
+     "w": [
+      135.06,
+      136.1,
+      136.58,
+      154.78
+     ],
+     "we": [
+      136.1,
+      136.58,
+      136.78,
+      154.8
+     ]
+    },
+    {
+     "tag": "Outro"
+    }
+   ],
+   "synced": true
+  }
+ ]
+}
