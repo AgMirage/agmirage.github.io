@@ -75,7 +75,7 @@ nav a.hub:hover{border-color:var(--gold);color:var(--gold)}
 .btn.vio{background:var(--vio);border-color:var(--vio);color:#fff}
 .btn small{font-weight:600;opacity:.75;font-size:12px}
 .frame{position:relative;border-radius:16px;overflow:hidden;box-shadow:0 30px 80px rgba(0,0,0,.55),0 0 0 10px var(--paper),0 0 0 11px rgba(0,0,0,.25);aspect-ratio:2/3;max-height:min(76svh,740px);justify-self:center;width:100%;max-width:450px;margin:12px}
-.frame img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.frame img,.frame video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(22px,4vw,52px);align-items:center}
 .quote{font:italic 400 clamp(24px,2.6vw,32px)/1.28 Fraunces,serif;border-left:3px solid var(--vio);padding-left:20px;margin:0 0 16px}
 .clipbox{position:relative;border-radius:14px;overflow:hidden;aspect-ratio:16/9;box-shadow:0 20px 60px rgba(0,0,0,.5)}
@@ -385,7 +385,7 @@ footer.site .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:
       <a class="btn" href="#cast">Meet the cast</a>
     </div>
   </div>
-  <figure class="frame" style="margin:12px auto"><img src="img/cover.jpg" alt="Kalista and the First Fuser on a cliff edge, holding a glowing card between them under a sky of dying stars"></figure>
+  <figure class="frame" style="margin:12px auto"><video src="video/cover.mp4" poster="img/cover.jpg" autoplay muted loop playsinline aria-label="Kalista and the First Fuser on a cliff edge, holding a glowing card between them under a sky of dying stars"></video></figure>
 </header>
 <section class="band" style="padding-top:18px">
   <div class="wrap two">
