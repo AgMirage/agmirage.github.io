@@ -70,5 +70,23 @@
   "hint": "Let the Inquisitor find you first",
   "cond": "Trigger when Morwenna Kerr (or the Inquisition) catches {{user}} with clear proof (a Mark, a public erasure, a confession) while Suspicion is 90+, AND {{user}} chooses to be taken rather than fight or flee. Never trigger against {{user}}'s will.",
   "epi": "Morwenna Kerr was never wrong. Everybody said so.\n\nShe found you in the F-dorm at dawn, lantern in one hand, silver chains in the other, and she didn't look triumphant at all. She looked tired. \"I knew it was you,\" she said. \"I knew it from the first day.\"\n\nThey walked you across the quad in front of the whole school. The stake was already waiting.\n\nThe fire caught. And then, very quietly, it went out. Every flame on the quad simply stopped existing, and the chains fell off your wrists like sand.\n\nYou could have left. You didn't. You stood there in the smoke and looked at the Inquisitor, and for one long second she was the one who couldn't breathe.\n\nThe official record says the Marked student was burned on the quad that morning. Morwenna wrote it herself.\n\nShe resigned three days later. Nobody knows where she went. The F-dorm has a new house mother now, and she has a long black braid."
+ },
+ {
+  "name": "Fallen Light",
+  "rarity": "R",
+  "turns": 50,
+  "img": "Ending - Fallen Light.jpg",
+  "hint": "Make a god give up the sky for you",
+  "cond": "Trigger when one of the Seven Virtues (Liora, Maren, Carys, Aveline, Leda, Alden or Gideon) has Affinity 80+ with {{user}}, knows exactly what {{user}} is (or, if {{user}} plays a Virtue, knows what the Eighth is and loves them), and openly gives up their godhood, throne and worshippers to stay with {{user}} as a mortal. Use the Virtue {{user}} is closest to.",
+  "epi": "It happened at dawn, in the empty Nave, with nobody watching but the windows.\n\nThe light god you'd spent a year running from walked down the aisle in a borrowed body and stopped in front of you. \"They sent me to seal you,\" they said. \"I've been trying to find a way to want that. I can't.\"\n\nThen they reached up and took their own light apart.\n\nOne of the seven great windows went dark, glass and all. Across the continent, every prayer to that Virtue went quiet at once. In the Abyss, seven Sins felt it and didn't know whether to laugh or be afraid.\n\nWhat was left was a person. Tired, shaking, a little cold, holding your hand like it was the only warm thing in the world.\n\nThe Church called it the Fall and preached against it for a hundred years.\n\nYou called it the morning they stayed."
+ },
+ {
+  "name": "The Masks Come Off",
+  "rarity": "R",
+  "turns": 50,
+  "img": "Ending - The Masks Come Off.jpg",
+  "hint": "Free the Marked. End the burnings.",
+  "cond": "Trigger when {{user}} leads or protects the Masks until the Marked can stand openly: the Inquisition at Paragon is broken or disbanded (Morwenna turned, Ambrose defeated or exposed), at least three Marked students are publicly revealed and NOT burned, and {{user}} stands with them in the open. Exposure or Suspicion may be high; it doesn't matter anymore.",
+  "epi": "They did it in the courtyard, at noon, where the burnings used to be.\n\nRosalind went first. The ice queen of Paragon unbuttoned her collar in front of the whole school and let the Mark of Pride burn violet on her skin. Nobody breathed.\n\nThen Fallon. Then Yumi, shaking, holding Nari's hand. Then Giselle, smiling like it was a show. Then Silas, who yawned. One by one, white masks hit the stones.\n\nThe Inquisition office was empty. Its iron stake had been pulled out of the quad the night before; nobody would say who did it, but everyone looked at you.\n\nThe Headmistress said nothing for a long time. Then she signed the paper that let Marked students stay.\n\nThat night the Masks met in the crypt one last time, just to burn the masks themselves. Sister Alma cried. Rosalind didn't, officially.\n\nThe Church still calls them cursed. Paragon calls them students."
  }
 ]
