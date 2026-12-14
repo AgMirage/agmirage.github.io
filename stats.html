@@ -50,6 +50,20 @@ td .st{font-weight:600;white-space:normal}
 .links{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:6px}
 .links a{text-decoration:none;background:var(--card2);padding:7px 12px;border-radius:8px;font-weight:600;font-size:14px}
 .links a:hover{background:#33296a}
+.gbox{position:relative;background:var(--card);border-radius:12px;padding:8px 4px 2px;min-height:60px}
+.gbox svg{display:block}
+.gg{stroke:var(--line);stroke-width:1}.gt{fill:var(--mist);font-size:11px;font-variant-numeric:tabular-nums}
+.gx{stroke:var(--mist);stroke-width:1;stroke-dasharray:2 3}
+.gtip{position:absolute;pointer-events:none;background:#0d0a22;border:1px solid var(--line);border-radius:8px;padding:6px 9px;font-size:12px;white-space:nowrap;z-index:3}
+.gtip .gth{color:var(--mist);margin-bottom:3px}.gtip i,.gl i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:6px;vertical-align:-1px}
+.gtip b{font-variant-numeric:tabular-nums}
+.gctl{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:8px}
+.gc{font-size:13px;padding:5px 10px;background:var(--card);color:var(--mist)}.gc.on{background:#3a2f7a;color:var(--moon)}
+.gleg{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:8px}
+.gl{font-size:12px;padding:4px 9px;background:var(--card)}.gl.off{opacity:.4;text-decoration:line-through}
+.gsmall{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:12px}
+.gsh{font-size:13px;font-weight:600;margin:0 0 6px 2px}.gsd{color:var(--up);font-weight:600;margin-left:8px;font-size:12px}
+.gempty{display:flex;align-items:center;justify-content:center;color:var(--mist);font-size:13px;text-align:center;padding:0 16px}
 </style></head><body>
 <header>
   <div class="hrow"><h1>NightQuill stats</h1><span id="upd">Loading...</span><button id="ref">Refresh</button></div>
@@ -128,6 +142,108 @@ function loadOOC(){return Promise.all(S.map(function(s){return fetch(OOC+s.ooc,{
     document.querySelectorAll('[data-vis="'+s.id+'"]').forEach(function(el){el.textContent=d?(d.visibility==='public'?'Public':'Private (not live yet)')+(d.isAdult?' · 18+':''):'';});
   });});}
 
+/* ---------- graphs over time ----------
+   A GitHub job saves a snapshot of every number every 30 min to the stats-data branch
+   (tools/stats/collect.py). The page adds the live numbers as the newest point. */
+var HIST=null,GR={metric:'o0',range:'all',cmp:3,hide:{}};
+var COL=['#338ced','#e76624','#00a888','#d28e05','#e24d8b','#0aac23','#9887ef','#eb6263'];
+var LIVE_AT={'eighth-sin':'2026-12-14T06:23:00Z','encore-v2':'2026-12-13T10:50:00Z'}; /* known "went public" times; others use OOC's publish date */
+var MET=[['o0','Players'],['o1','Chats'],['o2','Messages'],['o3','Likes'],['a0','Site people'],['a1','Site visits'],['a2','Song plays']];
+function colOf(id){var i=S.findIndex(function(s){return s.id===id;});return COL[(i<0?0:i)%COL.length];}
+async function loadHist(){try{var r=await fetch('https://raw.githubusercontent.com/AgMirage/agmirage.github.io/stats-data/history.json?t='+Math.floor(Date.now()/60000));HIST=r.ok?await r.json():null;}catch(e){HIST=null;}}
+function liveRow(){var r={t:Date.now()/1000,o:{},a:{}};
+  S.forEach(function(s){var d=OO[s.ooc];if(d)r.o[s.id]=[d.chatUserCount,d.chatCount,d.totalMessageCount,d.likeCount,d.commentCount];
+    if(s.ns)r.a[s.id]=[V[s.ns+'/visitors'],V[s.ns+'/visits'],s.songs?V[s.ns+'/plays']:null];});
+  r.a.hub=[V[HUB.ns+'/visitors'],V[HUB.ns+'/visits'],V[HUB.ns+'/plays']];return r;}
+function launchOf(s){if(LIVE_AT[s.id])return Date.parse(LIVE_AT[s.id]);var d=OO[s.ooc]||{},m=(HIST&&HIST.meta&&HIST.meta[s.id])||{};var c=d.createdAt||m.createdAt;return c?Date.parse(c):null;}
+/* points [time ms, value, gapBefore] for one story + metric */
+function pts(id,met){var g=met[0],i=+met[1],rows=((HIST&&HIST.rows)||[]).concat([liveRow()]),out=[];
+  rows.forEach(function(r){var v=((r[g]||{})[id]||[])[i];if(v==null)return;var t=r.t*1000;
+    var gap=out.length&&t-out[out.length-1][0]>3*3600e3;out.push([t,v,gap]);});
+  var s=S.find(function(x){return x.id===id;});
+  if(g==='o'&&s){var L=launchOf(s);if(L&&(!out.length||L<out[0][0])){if(out.length)out[0][2]=out[0][0]-L>3*3600e3;out.unshift([L,0,false]);}}
+  return out;}
+function niceStep(m){var raw=Math.max(m,1)/4,p=Math.pow(10,Math.floor(Math.log10(raw))),st=[1,2,5,10].map(function(x){return x*p;}).find(function(x){return x>=raw;});return Math.max(1,st);}
+function fmtN(v){return v>=10000?(Math.round(v/100)/10)+'k':String(Math.round(v));}
+function tLabel(t,full){var d=new Date(t);return full?d.toLocaleString([], {month:'short',day:'numeric',hour:'numeric',minute:'2-digit'}):d.toLocaleString([], {month:'short',day:'numeric'});}
+function xTicks(a,b,days){var R=b-a,out=[];
+  if(days){var H=3600e3,steps=[3*H,6*H,12*H,24*H,48*H,7*24*H],st=steps.find(function(x){return R/x<=6;})||steps[5];for(var t=0;t<=b+1;t+=st)if(t>=a)out.push([t,st<24*H?(t/H)+'h':'Day '+(t/(24*H))]);return out;}
+  var H=3600e3,steps=[H,3*H,6*H,12*H,24*H,48*H,7*24*H],st=steps.find(function(x){return R/x<=6;})||steps[6];
+  var d=new Date(a);d.setMinutes(0,0,0);if(st>=24*H)d.setHours(0);else d.setHours(Math.ceil(d.getHours()/(st/H))*(st/H));
+  for(var t=d.getTime();t<=b;t+=st){if(t<a)continue;var x=new Date(t);out.push([t,(st>=24*H||(x.getHours()===0))?x.toLocaleString([], {month:'short',day:'numeric'}):x.toLocaleString([], {hour:'numeric'})]);}
+  return out;}
+/* ser: [{n,c,p:[[x,y,gap]]}] ; o:{days,h,x0,x1,empty} */
+function chart(el,ser,o){o=o||{};var W=Math.max(260,el.clientWidth||600),Hh=o.h||220,ml=44,mr=14,mt=10,mb=26,pw=W-ml-mr,ph=Hh-mt-mb;
+  ser=ser.filter(function(s){return s.p.length;});
+  if(!ser.length){el.innerHTML='<div class="gempty" style="height:'+Hh+'px">'+(o.empty||'No numbers yet.')+'</div>';return;}
+  var xs=[],ys=[];ser.forEach(function(s){s.p.forEach(function(q){xs.push(q[0]);});});
+  var x0=o.x0!=null?o.x0:Math.min.apply(null,xs),x1=o.x1!=null?o.x1:Math.max.apply(null,xs);if(x1-x0<3600e3)x0=x1-3600e3;
+  ser.forEach(function(s){s.v=s.p.filter(function(q,i){var nx=s.p[i+1];return q[0]>=x0&&q[0]<=x1||(q[0]<x0&&nx&&nx[0]>=x0);});s.v.forEach(function(q){ys.push(q[1]);});});
+  var st=niceStep(Math.max.apply(null,ys.concat([0]))),ymax=st*Math.max(1,Math.ceil(Math.max.apply(null,ys.concat([0]))/st));
+  var X=function(t){return ml+(t-x0)/(x1-x0)*pw;},Y=function(v){return mt+ph-v/ymax*ph;};
+  var cid='cl'+Math.random().toString(36).slice(2,8),h='<svg width="'+W+'" height="'+Hh+'" role="img"><defs><clipPath id="'+cid+'"><rect x="'+ml+'" y="0" width="'+pw+'" height="'+(Hh)+'"/></clipPath></defs>';
+  for(var v=0;v<=ymax+1e-9;v+=st)h+='<line class="gg" x1="'+ml+'" x2="'+(W-mr)+'" y1="'+Y(v)+'" y2="'+Y(v)+'"/><text class="gt" x="'+(ml-6)+'" y="'+(Y(v)+4)+'" text-anchor="end">'+fmtN(v)+'</text>';
+  xTicks(x0,x1,o.days).forEach(function(t){h+='<text class="gt" x="'+X(t[0])+'" y="'+(Hh-6)+'" text-anchor="middle">'+t[1]+'</text>';});
+  h+='<g clip-path="url(#'+cid+')">';
+  ser.forEach(function(s){var solid='',dash='';s.v.forEach(function(q,i){if(!i)return;var a=s.v[i-1],seg='M'+X(a[0]).toFixed(1)+','+Y(a[1]).toFixed(1)+'L'+X(q[0]).toFixed(1)+','+Y(q[1]).toFixed(1);if(q[2])dash+=seg;else solid+=seg;});
+    if(dash)h+='<path d="'+dash+'" fill="none" stroke="'+s.c+'" stroke-width="2" stroke-dasharray="4 4" opacity=".7"/>';
+    if(solid)h+='<path d="'+solid+'" fill="none" stroke="'+s.c+'" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>';
+    var last=s.v[s.v.length-1];if(last&&last[0]<=x1)h+='<circle cx="'+X(last[0])+'" cy="'+Y(last[1])+'" r="4" fill="'+s.c+'" stroke="var(--card)" stroke-width="2"/>';});
+  h+='</g><line class="gx" x1="0" x2="0" y1="'+mt+'" y2="'+(mt+ph)+'" visibility="hidden"/><rect x="'+ml+'" y="0" width="'+pw+'" height="'+Hh+'" fill="transparent" class="ghit"/></svg><div class="gtip" hidden></div>';
+  el.innerHTML=h;
+  var svg=el.querySelector('svg'),hit=el.querySelector('.ghit'),cx=el.querySelector('.gx'),tip=el.querySelector('.gtip');
+  function move(e){var b=svg.getBoundingClientRect(),px=e.clientX-b.left,t=x0+(px-ml)/pw*(x1-x0),best=null;
+    ser.forEach(function(s){s.v.forEach(function(q){if(q[0]<x0||q[0]>x1)return;if(best==null||Math.abs(q[0]-t)<Math.abs(best-t))best=q[0];});});
+    if(best==null)return;cx.setAttribute('x1',X(best));cx.setAttribute('x2',X(best));cx.setAttribute('visibility','visible');
+    var rows=ser.map(function(s){var at=null;s.v.forEach(function(q){if(q[0]<=best)at=q;});return at?[s,at[1]]:null;}).filter(Boolean).sort(function(a,b){return b[1]-a[1];});
+    tip.innerHTML='<div class="gth">'+(o.days?(best<48*3600e3?(Math.round(best/3600e3*10)/10)+' h after launch':(Math.round(best/864e5*10)/10)+' days after launch'):tLabel(best,true))+'</div>'+rows.map(function(r){return '<div><i style="background:'+r[0].c+'"></i>'+(ser.length>1?esc(r[0].n)+' ':'')+'<b>'+r[1]+'</b></div>';}).join('');
+    tip.hidden=false;var tx=X(best)+12;if(tx+tip.offsetWidth>W)tx=X(best)-12-tip.offsetWidth;tip.style.left=tx+'px';tip.style.top='8px';}
+  hit.addEventListener('pointermove',move);hit.addEventListener('pointerdown',move);
+  hit.addEventListener('pointerleave',function(){tip.hidden=true;cx.setAttribute('visibility','hidden');});
+}
+function chips(name,list,cur){return list.map(function(m){return '<button class="gc'+(m[0]===cur?' on':'')+'" data-'+name+'="'+m[0]+'">'+m[1]+'</button>';}).join('');}
+function grow(p,ms){if(!p.length)return null;var last=p[p.length-1],t=last[0]-ms,b=null;p.forEach(function(q){if(q[0]<=t&&!q[2]&&q[0]>=t-2*3600e3)b=q;});return b?last[1]-b[1]:null;}
+function rangeX(){var now=Date.now();return GR.range==='24h'?[now-864e5,now]:GR.range==='7d'?[now-7*864e5,now]:[null,null];}
+function drawGraphs(){
+  var m=GR.metric,met=[m[0],m[1]],lbl=MET.find(function(x){return x[0]===m;})[1],rx=rangeX();
+  var all=S.map(function(s){return {id:s.id,n:s.t,c:colOf(s.id),p:pts(s.id,met)};}).filter(function(s){return s.p.some(function(q){return q[1]>0;})||s.p.length>1;});
+  document.getElementById('g-leg').innerHTML=all.map(function(s){return '<button class="gl'+(GR.hide[s.id]?' off':'')+'" data-hide="'+s.id+'"><i style="background:'+s.c+'"></i>'+esc(s.n)+'</button>';}).join('');
+  var vis=all.filter(function(s){return !GR.hide[s.id];});
+  document.getElementById('g-t1').textContent=lbl+' over time';
+  chart(document.getElementById('g-time'),vis,{x0:rx[0],x1:rx[1],h:260});
+  var cmpBox=document.getElementById('g-cmp');
+  if(m[0]!=='o'){cmpBox.innerHTML='<div class="gempty" style="height:120px">Launch comparison uses OOC numbers. Pick Players, Chats, Messages or Likes.</div>';return;}
+  var lim=GR.cmp*864e5,cs=vis.map(function(s){var st=S.find(function(x){return x.id===s.id;}),L=launchOf(st);if(!L)return {p:[]};
+    var p=s.p.map(function(q){return [q[0]-L,q[1],q[2]];}).filter(function(q){return q[0]>=0&&q[0]<=lim+3600e3;});
+    if(p.length>1&&p[1][2]&&p[1][0]>lim/2)p=[];/* launched before tracking: no real early data */
+    return {n:s.n,c:s.c,p:p};});
+  var now=Math.max.apply(null,cs.map(function(s){return s.p.length?s.p[s.p.length-1][0]:0;}));
+  chart(cmpBox,cs,{days:true,x0:0,x1:Math.min(lim,Math.max(now,3*3600e3)),h:240,empty:'No story has numbers from its first '+(GR.cmp===1?'day':GR.cmp+' days')+' yet.'});
+  var miss=vis.filter(function(s,i){return !cs[i].p.length;}).map(function(s){return s.n;});
+  document.getElementById('g-cmpnote').textContent=miss.length?'Not shown (launched before tracking started on Dec 14, so their early hours weren\'t recorded): '+miss.join(', ')+'.':'';
+}
+function drawStory(s){var box=document.getElementById('gs-'+s.id);if(!box)return;var rx=rangeX();
+  var list=[['o0','Players'],['o1','Chats'],['o2','Messages'],['o3','Likes']].concat(s.ns?[['a0','Site people'],['a1','Site visits']].concat(s.songs?[['a2','Song plays']]:[]):[]);
+  box.innerHTML=list.map(function(m){return '<div class="gsm"><div class="gsh">'+m[1]+'<span class="gsd" id="gd-'+s.id+'-'+m[0]+'"></span></div><div class="gbox" id="gc-'+s.id+'-'+m[0]+'"></div></div>';}).join('');
+  list.forEach(function(m){var p=pts(s.id,[m[0][0],m[0][1]]),el=document.getElementById('gc-'+s.id+'-'+m[0]);chart(el,[{n:m[1],c:colOf(s.id),p:p}],{h:150,x0:rx[0],x1:rx[1]});
+    var g=grow(p,864e5);document.getElementById('gd-'+s.id+'-'+m[0]).textContent=g!=null?'+'+g+' in 24h':'';});}
+function drawHub(){var box=document.getElementById('gs-hub');if(!box)return;var rx=rangeX(),list=[['a0','People'],['a1','Visits'],['a2','Song plays']];
+  box.innerHTML=list.map(function(m){return '<div class="gsm"><div class="gsh">'+m[1]+'<span class="gsd" id="gd-hub-'+m[0]+'"></span></div><div class="gbox" id="gc-hub-'+m[0]+'"></div></div>';}).join('');
+  list.forEach(function(m){var p=pts('hub',['a',m[0][1]]);chart(document.getElementById('gc-hub-'+m[0]),[{n:m[1],c:COL[0],p:p}],{h:150,x0:rx[0],x1:rx[1]});var g=grow(p,864e5);document.getElementById('gd-hub-'+m[0]).textContent=g!=null?'+'+g+' in 24h':'';});}
+function drawCur(){var t=(location.hash||'#all').slice(1);if(t==='all'||!document.getElementById('s-'+t))drawGraphs();else if(t==='hub')drawHub();else{var s=S.find(function(x){return x.id===t;});if(s)drawStory(s);}
+  var n=(HIST&&HIST.rows||[]).length,first=n?HIST.rows[0].t*1000:null;
+  document.querySelectorAll('.gnote').forEach(function(el){el.textContent=n?'Saved every 30 min since '+tLabel(first,true)+' ('+n+' snapshots) plus right now. Dashed line = no snapshots in between (e.g. launch day to when tracking started).':'Snapshots start every 30 min from now on; for now the graph shows launch and right now.';});
+  document.querySelectorAll('[data-range]').forEach(function(b){b.classList.toggle('on',b.dataset.range===GR.range);});}
+document.addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;
+  if(b.dataset.metric){GR.metric=b.dataset.metric;document.querySelectorAll('[data-metric]').forEach(function(x){x.classList.toggle('on',x===b);});drawGraphs();}
+  else if(b.dataset.cmp){GR.cmp=+b.dataset.cmp;document.querySelectorAll('[data-cmp]').forEach(function(x){x.classList.toggle('on',x===b);});drawGraphs();}
+  else if(b.dataset.hide){GR.hide[b.dataset.hide]=!GR.hide[b.dataset.hide];drawGraphs();}
+  else if(b.dataset.range){GR.range=b.dataset.range;drawCur();}});
+var rT;addEventListener('resize',function(){clearTimeout(rT);rT=setTimeout(function(){if(GRREADY)drawCur();},150);});
+var GRREADY=false;
+var RANGES=[['24h','Last 24 hours'],['7d','Last 7 days'],['all','Since launch']];
+function graphBlock(id){return '<div class="grp"><h2>Over time</h2><div class="gctl">'+chips('range',RANGES,GR.range)+'</div><div class="gsmall" id="gs-'+id+'"><div class="gempty" style="height:120px">Loading graphs...</div></div><p class="note gnote"></p></div>';}
+
 /* ---------- build the page ---------- */
 var nav=document.getElementById('nav'),main=document.getElementById('main');
 var TABS=[['all','All sites']].concat([['hub','My hub']]).concat(S.map(function(s){return [s.id,s.t];}));
@@ -144,12 +260,15 @@ S.forEach(function(s){
 ov+='<tr class="tot"><td><div class="st">My hub (all-stories site)</div><div class="lk"><a href="/" target="_blank" rel="noopener">Website</a></div></td><td colspan="5"></td><td>'+slot(HUB.ns+'/visitors')+'</td><td>'+slot(HUB.ns+'/visits')+'</td><td>'+slot(HUB.ns+'/plays')+'</td></tr>';
 ov+='</tbody></table></div><p class="note">Green "+N new" = growth since <span id="since">your last look</span>. OOC players = different people who started a chat; chats = chats started; messages = all messages sent in them. Site people = first-time visitors; visits = sessions. Your own browser is never counted on any site.</p>';
 
+var CMP=[['1','First day'],['3','First 3 days'],['7','First week']];
+ov+='<div class="grp"><h2 id="g-t1">Players over time</h2><div class="gctl">'+chips('metric',MET,GR.metric)+'</div><div class="gctl">'+chips('range',RANGES,GR.range)+'</div><div class="gleg" id="g-leg"></div><div class="gbox" id="g-time"><div class="gempty" style="height:260px">Loading graphs...</div></div></div>'+
+ '<div class="grp"><h2>First days after launch, compared</h2><div class="gctl">'+chips('cmp',CMP,String(GR.cmp))+'</div><div class="gbox" id="g-cmp"></div><p class="note" id="g-cmpnote"></p></div><p class="note gnote"></p>';
 var html='<section id="s-all">'+ov+'</section>';
 
 /* Hub tab */
 html+='<section id="s-hub"><div class="links"><a href="/" target="_blank" rel="noopener">Open my hub</a></div>'+
  '<div class="tiles">'+[['visitors','people (first visits)'],['visits','visits'],['plays','song plays']].map(function(k){return '<div class="tile"><div class="v">'+slot(HUB.ns+'/'+k[0])+'</div><div class="l">'+k[1]+'</div></div>';}).join('')+'</div>'+
- '<div class="grp"><h2>Where visits came from (since Dec 13)</h2><div class="chips">'+FROM.slice(1).map(function(f){return '<span class="chip">'+f[1]+'<b>'+slot(HUB.ns+'/from-'+f[0])+'</b></span>';}).join('')+'</div></div>'+
+ graphBlock('hub')+'<div class="grp"><h2>Where visits came from (since Dec 13)</h2><div class="chips">'+FROM.slice(1).map(function(f){return '<span class="chip">'+f[1]+'<b>'+slot(HUB.ns+'/from-'+f[0])+'</b></span>';}).join('')+'</div></div>'+
  '<div class="grp"><h2>Tab opens (once per visit, since Dec 14)</h2><div class="chips">'+[['home','Home'],['stories','Stories'],['music','Music']].map(function(t){return '<span class="chip">'+t[1]+'<b>'+slot(HUB.ns+'/t-'+t[0])+'</b></span>';}).join('')+'</div></div>'+
  '<div class="grp"><h2>Clicks on each story from the hub</h2><div class="tw"><table><thead><tr><th>Story</th><th>Play on OOC</th><th>Story website</th></tr></thead><tbody>'+
  S.map(function(s){return '<tr><td>'+esc(s.t)+'</td><td>'+slot(HUB.ns+'/play-'+s.id)+'</td><td>'+slot(HUB.ns+'/site-'+s.id)+'</td></tr>';}).join('')+'</tbody></table></div></div>'+
@@ -158,7 +277,7 @@ html+='<section id="s-hub"><div class="links"><a href="/" target="_blank" rel="n
 /* Story tabs */
 S.forEach(function(s){
   var h='<section id="s-'+s.id+'"><div class="links">'+links(s).replace(/<a /g,'<a ')+'</div><div class="sub" data-vis="'+s.id+'" style="margin-bottom:12px"></div>';
-  h+='<div class="grp" style="margin-top:0"><h2>On OOC</h2><div class="tiles">'+[['chatUserCount','players'],['chatCount','chats started'],['totalMessageCount','messages'],['likeCount','likes'],['commentCount','comments']].map(function(f){return '<div class="tile"><div class="v">'+slot('ooc/'+s.ooc+'/'+f[0])+'</div><div class="l">'+f[1]+'</div></div>';}).join('')+'</div></div>';
+  h+='<div class="grp" style="margin-top:0"><h2>On OOC</h2><div class="tiles">'+[['chatUserCount','players'],['chatCount','chats started'],['totalMessageCount','messages'],['likeCount','likes'],['commentCount','comments']].map(function(f){return '<div class="tile"><div class="v">'+slot('ooc/'+s.ooc+'/'+f[0])+'</div><div class="l">'+f[1]+'</div></div>';}).join('')+'</div></div>'+graphBlock(s.id);
   h+='<div class="grp"><h2>From my hub</h2><div class="chips"><span class="chip">Play on OOC clicks<b>'+slot(HUB.ns+'/play-'+s.id)+'</b></span><span class="chip">Website clicks<b>'+slot(HUB.ns+'/site-'+s.id)+'</b></span></div></div>';
   if(!s.ns){h+='<p class="note">This story\'s website doesn\'t have a visitor counter, so only the OOC numbers are here.</p></section>';html+=h;return;}
   h+='<div class="grp"><h2>Website</h2><div class="tiles">'+[['visitors','people (first visits)'],['visits','visits']].concat(s.songs?[['plays','song plays']]:[]).map(function(k){return '<div class="tile"><div class="v">'+slot(s.ns+'/'+k[0])+'</div><div class="l">'+k[1]+'</div></div>';}).join('')+'</div></div>';
@@ -175,7 +294,7 @@ main.innerHTML=html;
 function route(){var t=(location.hash||'#all').slice(1);if(!document.getElementById('s-'+t))t='all';
   document.querySelectorAll('section').forEach(function(x){x.classList.toggle('on',x.id==='s-'+t);});
   document.querySelectorAll('nav a').forEach(function(a){a.classList.toggle('on',a.dataset.t===t);});
-  front(t);front(t+'-songs');}
+  front(t);front(t+'-songs');if(GRREADY)drawCur();}
 addEventListener('hashchange',route);
 
 /* ---------- loading order: overview first, then each tab's details, then song lists ---------- */
@@ -218,15 +337,17 @@ async function loadAll(){
   document.getElementById('upd').textContent='Loading...';
   document.getElementById('since').textContent=BASET?ago(BASET)+' ('+new Date(BASET).toLocaleString([], {month:'short',day:'numeric',hour:'numeric',minute:'2-digit'})+')':'your last look (this is your first, so no "new" marks yet)';
   route();
-  var o=loadOOC();
+  var o=loadOOC(),hp=loadHist();
   var first=[];
   S.forEach(function(s){if(!s.ns)return;first.push(want(s.ns,'visitors','all'),want(s.ns,'visits','all'));if(s.songs)first.push(want(s.ns,'plays','all'));});
   ['visitors','visits','plays'].forEach(function(k){first.push(want(HUB.ns,k,'all'));});
   var det=detailKeys().map(function(g){return Promise.all(g[2].map(function(k){return want(g[1],k,g[0]);}));});
   route();
   await Promise.all(first.concat([o]));
+  await hp;GRREADY=true;drawCur();
   var t=new Date();document.getElementById('upd').textContent='Updated '+t.toLocaleTimeString([], {hour:'numeric',minute:'2-digit'})+' · song lists still loading in the background';
   await Promise.all(det);
+  drawCur();
   await loadSongs();
   saveBase();
   document.getElementById('upd').textContent='Updated '+t.toLocaleTimeString([], {hour:'numeric',minute:'2-digit'})+' · everything loaded';

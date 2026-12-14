@@ -16,7 +16,7 @@ def get(url):
             with urllib.request.urlopen(req, timeout=20) as r:
                 return json.loads(r.read().decode())
         except urllib.error.HTTPError as e:
-            if e.code == 404: return None
+            if e.code == 404: return {'_404': True}
             time.sleep(3 + i * 3)
         except Exception:
             time.sleep(3 + i * 3)
@@ -28,7 +28,7 @@ except Exception: H = {'meta': {}, 'rows': []}
 row = {'t': int(time.time()), 'o': {}, 'a': {}}
 for sid, title, ooc, ns, songs in stories:
     j = get('https://api.ooc.ai/ooc-api/stories/' + ooc)
-    d = (j or {}).get('data') or {}
+    d = (j or {}).get('data') or {}  # a 404 here means the story is gone
     if d:
         row['o'][sid] = [d.get(f) for f in F]
         m = H['meta'].setdefault(sid, {})
@@ -43,6 +43,7 @@ for sid, title, ooc, ns, songs in stories:
 
 def ab(ns, k):
     j = get('https://abacus.jasoncameron.dev/get/%s/%s' % (ns, k)); time.sleep(0.45)
+    if j and j.get('_404'): return 0  # counter never clicked yet = 0, same as the stats page
     return (j or {}).get('value')
 
 for sid, title, ooc, ns, songs in stories:
