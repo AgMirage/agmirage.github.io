@@ -410,7 +410,7 @@ function fillQueue(body) {
     <p class="qhint">Drag ⠿ to change the order. Tap a song to jump to it.</p>`;
   if (!cur) return;
   const rs = body.querySelector('.q-reshuf'), qc = body.querySelector('.q-clear');
-  if (rs) rs.onclick = () => { Q.list = Q.list.slice(0, Q.pos + 1).concat(smartShuffle(Q.list.slice(Q.pos + 1), cur)); saveQ(); renderSide(); };
+  if (rs) rs.onclick = () => { setShuffle(true); toast('Reshuffled the whole playlist'); }; /* songs already played go back in the mix too */
   if (qc) qc.onclick = () => { Q.list = Q.list.slice(0, Q.pos + 1); saveQ(); renderSide(); };
   const ql = body.querySelector('.qlist');
   ql.onclick = e => {
