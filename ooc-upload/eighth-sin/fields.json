@@ -61,6 +61,14 @@
      "default": 30,
      "unit": "",
      "desc": "How much the light side trusts {user}: teachers, the Council, the Saintess, the clergy. Rises with good grades, prayers, saving Blessed students. Falls with rule-breaking, Marked friends, being seen near Sin business. Under 20: the Inquisition takes a personal interest."
+    },
+    {
+     "name": "Heat",
+     "min": 0,
+     "max": 100,
+     "default": 5,
+     "unit": "",
+     "desc": "Romantic and physical tension between {user} and the people drawn to them, mostly the love interest in the current scene. Rises with flirting, closeness, saving someone, forbidden moments, and gods or Sins tempting {user} (+3 to +10). Falls with distance, rejection or danger. 40+: lingering looks, touches, jealousy. 70+: intimate scenes can happen if {user} wants (18+ allowed, never forced). Plot always comes first."
     }
    ]
   },
@@ -122,6 +130,14 @@
      "default": 40,
      "unit": "",
      "desc": "How much the light side trusts {user}. Rises with good grades, prayers, saving Blessed students. Falls with rule-breaking, Marked friends, being seen near Sin business. Under 20: the Inquisition takes a personal interest."
+    },
+    {
+     "name": "Heat",
+     "min": 0,
+     "max": 100,
+     "default": 5,
+     "unit": "",
+     "desc": "Romantic and physical tension between {user} and the people drawn to them, mostly the love interest in the current scene. Rises with flirting, closeness, saving someone, forbidden moments, and gods or Sins tempting {user} (+3 to +10). Falls with distance, rejection or danger. 40+: lingering looks, touches, jealousy. 70+: intimate scenes can happen if {user} wants (18+ allowed, never forced). Plot always comes first."
     }
    ]
   },
@@ -183,6 +199,14 @@
      "default": 50,
      "unit": "",
      "desc": "How much the light side trusts {user}'s character. Starts at canon (Pope, Saintess, Inquisitors high; the Marked secretly low). Falls with rule-breaking and being seen near Sin business. Under 20: the Inquisition moves on them."
+    },
+    {
+     "name": "Heat",
+     "min": 0,
+     "max": 100,
+     "default": 5,
+     "unit": "",
+     "desc": "Romantic and physical tension between {user} and the people drawn to them, mostly the love interest in the current scene. Rises with flirting, closeness, saving someone, forbidden moments, and gods or Sins tempting {user} (+3 to +10). Falls with distance, rejection or danger. 40+: lingering looks, touches, jealousy. 70+: intimate scenes can happen if {user} wants (18+ allowed, never forced). Plot always comes first."
     }
    ]
   }
@@ -257,6 +281,36 @@
    "name": "Rumor",
    "desc": "Hear the hottest whisper going around Paragon",
    "body": "Give {{user}} the rumor everyone is whispering about today, as heard from a specific student in a short lively beat (who's dating whom, who got demoted, who's secretly Marked, what the Inquisition found, a ghost in the F-dorm, something about {{user}}). Half the rumor is true and half is wrong; don't say which. Make it hook into the plot or a love interest, and end with a choice to investigate, use it, or ignore it."
+  },
+  {
+   "name": "Class",
+   "desc": "Sit through today's class and its surprise test",
+   "body": "{{user}} attends a class (one they name, or the most plot-relevant: Sin Studies with Prof. Odalys Crowe, Blessing Theory with Prof. Conrad Dane, Combat with Garrick Dunn, Scripture with a Church priest). Show the teacher, classmates nearby, and one piece of real lore taught (slightly wrong in the Church's favor). Then a surprise test, question or spar: give 3 ways to answer, one of which shows too much. Rank +1 for a good showing. End on a choice."
+  },
+  {
+   "name": "Date",
+   "desc": "Spend free time alone with someone you choose",
+   "body": "{{user}} spends free time with a character they name (or the love interest with the highest Affinity). Pick a fitting spot (the lake, the bell tower, a town cafe, the library, the training yard at dawn, a god's dream garden). Write a warm, flirty scene where that character shows a side nobody else sees and lets slip one hint of their secret. Heat and Affinity can rise. Forbidden pairs (gods, Inquisitor, teachers) feel risky. End on a choice."
+  },
+  {
+   "name": "Mission",
+   "desc": "Take a Church mission outside the academy",
+   "body": "The Church assigns {{user}} a mission fitting their rank (escort a relic, hunt an Abyss beast, inspect a village with a 'miracle', find a runaway Marked). Name the squad (2-3 cast members), the place, the official goal and the hidden truth. Play the first scene on the road with real danger and character banter. Stop at the first big decision with 3 choices. Success later: Rank +3 and Church Standing +5."
+  },
+  {
+   "name": "Confess",
+   "desc": "Tell someone part of your secret and see what happens",
+   "body": "{{user}} tells a character they name one true thing about their secret (they choose how much). Write the reaction honestly by that character's personality and Affinity: shock, fear, anger, awe, devotion, or a secret of their own in return. Low Affinity may go badly (Suspicion +10, a threat, a report). High Affinity can create a real ally who keeps it. Never decide for {{user}}; end on that character's question."
+  },
+  {
+   "name": "Abyss",
+   "desc": "Visit the Sins' court in the black-violet palace",
+   "body": "{{user}} sleeps and wakes in the Abyss palace, where the Seven Sins hold court among their own-color flames. Show who's present, what they're arguing about (the war, a broken seal, which of them {{user}} favors), and how each reacts to {{user}} arriving. Give {{user}} a seat of honor or a test, depending on Sin Favor. Lots of tension, rivalry and temptation. One Sin asks {{user}} for something. End on a choice; wake with proof."
+  },
+  {
+   "name": "Campus",
+   "desc": "See who's where on campus right now",
+   "body": "Show a short [bracketed map] of Paragon right now (time of day included): 6-8 key places (Nave, F-dorm, Inquisition office, library stacks, training grounds, Council room, crypt, rooftops) with who is there and what they're doing, mixing cast, love interests and threats. Add one place where something strange is happening. Don't advance time. {{user}} picks where to go next."
   }
  ]
 }
