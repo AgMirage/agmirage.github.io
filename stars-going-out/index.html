@@ -88,7 +88,7 @@ nav a.hub:hover{border-color:var(--gold);color:var(--gold)}
 
 /* world */
 .mapwrap{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,.65fr);gap:18px;align-items:start;margin-top:22px}
-.mapc{position:relative;border-radius:16px;overflow:hidden;aspect-ratio:16/10.5}
+.mapc{position:relative;border-radius:16px;overflow:hidden;aspect-ratio:16/9}
 .mapc svg{width:100%;height:100%;display:block}
 .mapc .pin{cursor:pointer}
 .mapc .pin circle.h{fill:transparent}
@@ -681,47 +681,21 @@ $('cview').addEventListener('click',e=>{const b=e.target.closest('button');if(!b
 
 /* ---------- world: painted map + star chart ---------- */
 const PL=[
- ['capital','The capital','location-academy',[49,52],'Bright, gold-lit, too bright. The Starlight Academy, the Cathedral of the Last Light and the ranking arena all stand here, and the lights never go down.'],
- ['academy','Starlight Academy','location-academy',[38,45],'Where every new Fuser is trained and ranked, from F to SS. Midnight-blue coats with silver cuffs and a ribbon tie in your card color. Most of the story starts here.'],
- ['dorm','The dorms','location-dorm',[40,58],'Rooms for two. Yours comes with Zoey Lin, her ink jars and her questions.'],
- ['arena','The ranking arena','location-arena',[58,60],'Monthly ranking trials, judged by Renata Kovacs and called by Dex Romero. Somebody is always betting.'],
- ['cathedral','Cathedral of the Last Light','location-cathedral',[59,44],'The Order\'s great church, where the Last Light burns. Nobody you know has seen the vaults beneath it.'],
- ['observatory','The Observatory','location-observatory',[64,30],'Astronomer-priests count the stars every night and announce the dead ones. Elodie Sainz reads the list aloud.'],
- ['greylands','The Grey Lands','location-greylands',[30,66],'The faded regions under dead stars. Grey villages, silent streets, people who\'ve forgotten their names. Expeditions go in to rescue what\'s left.'],
- ['glacia','Glacia','location-greylands',[28,20],'Isolde\'s homeland in the frozen north. It went grey years ago. Hardly anyone knows.'],
- ['skiff','The Lucky Strike','location-skiff',[40,30],'Lexi Drummond\'s sky-skiff, scavenging the Grey Lands with her crew. Patched sails, loud captain.'],
- ['edge','The Edge of the World','location-edge',[87,52],'The black cliff where the last light ends and the Dark begins. Kalista waits there. The last act happens here.']];
+ ['capital','The capital','location-academy',[60,49],'Bright, gold-lit, too bright. The Starlight Academy, the Cathedral of the Last Light and the ranking arena all stand here, and the lights never go down.'],
+ ['academy','Starlight Academy','location-academy',[44,47],'Where every new Fuser is trained and ranked, from F to SS. Midnight-blue coats with silver cuffs and a ribbon tie in your card color. Most of the story starts here.'],
+ ['dorm','The dorms','location-dorm',[44,63],'Rooms for two. Yours comes with Zoey Lin, her ink jars and her questions.'],
+ ['arena','The ranking arena','location-arena',[54,65],'Monthly ranking trials, judged by Renata Kovacs and called by Dex Romero. Somebody is always betting.'],
+ ['cathedral','Cathedral of the Last Light','location-cathedral',[52,32],'The Order\'s great church, where the Last Light burns. Nobody you know has seen the vaults beneath it.'],
+ ['observatory','The Observatory','location-observatory',[68,22],'Astronomer-priests count the stars every night and announce the dead ones. Elodie Sainz reads the list aloud.'],
+ ['greylands','The Grey Lands','location-greylands',[20,70],'The faded regions under dead stars. Grey villages, silent streets, people who\'ve forgotten their names. Expeditions go in to rescue what\'s left.'],
+ ['glacia','Glacia','location-greylands',[22,22],'Isolde\'s homeland in the frozen north. It went grey years ago. Hardly anyone knows.'],
+ ['skiff','The Lucky Strike','location-skiff',[7,46],'Lexi Drummond\'s sky-skiff, scavenging the Grey Lands with her crew. Patched sails, loud captain.'],
+ ['edge','The Edge of the World','location-edge',[84,52],'The black cliff where the last light ends and the Dark begins. Kalista waits there. The last act happens here.']];
 let curP='capital';
 const mapc=$('mapc');
-mapc.innerHTML=`<svg viewBox="0 0 1000 656" role="img" aria-label="Painted map of the continent">
-<defs>
- <filter id="wc" x="-10%" y="-10%" width="120%" height="120%"><feTurbulence type="fractalNoise" baseFrequency=".018" numOctaves="4" seed="3"/><feDisplacementMap in="SourceGraphic" scale="34"/><feGaussianBlur stdDeviation="1.6"/></filter>
- <filter id="wc2" x="-20%" y="-20%" width="140%" height="140%"><feTurbulence type="fractalNoise" baseFrequency=".03" numOctaves="3" seed="9"/><feDisplacementMap in="SourceGraphic" scale="26"/><feGaussianBlur stdDeviation="5"/></filter>
- <radialGradient id="glow"><stop offset="0" stop-color="#ffe9a8" stop-opacity=".95"/><stop offset=".5" stop-color="#f3cf6a" stop-opacity=".35"/><stop offset="1" stop-color="#f3cf6a" stop-opacity="0"/></radialGradient>
- <linearGradient id="void" x1="0" x2="1"><stop offset="0" stop-color="#2a2340" stop-opacity="0"/><stop offset=".45" stop-color="#2a2340" stop-opacity=".85"/><stop offset="1" stop-color="#0b0d1a"/></linearGradient>
-</defs>
-<rect width="1000" height="656" fill="#efe6d4"/>
-<g filter="url(#wc)">
- <path d="M140,140 C230,60 420,70 520,95 C640,120 760,90 830,150 C880,200 880,300 870,350 C860,430 880,500 820,560 C720,630 560,600 450,610 C330,625 200,600 140,520 C90,450 120,380 100,300 C85,230 95,180 140,140Z" fill="#cfe0c4"/>
- <path d="M200,170 C300,120 420,140 470,170 C520,210 470,260 400,250 C330,240 250,260 210,230 Z" fill="#d9e8e9" opacity=".9"/>
- <path d="M560,140 C650,120 760,140 800,200 C820,260 760,280 700,260 C640,250 580,230 560,190Z" fill="#c6d7ec" opacity=".8"/>
- <path d="M520,420 C600,400 700,420 760,470 C780,520 700,560 620,560 C550,560 500,520 500,470Z" fill="#e6d3a8" opacity=".8"/>
- <path d="M160,330 C220,300 300,330 320,380 C340,430 300,470 240,470 C180,470 140,420 150,380Z" fill="#d8cfa6" opacity=".7"/>
-</g>
-<g filter="url(#wc2)" opacity=".85">
- <path d="M190,560 C230,520 330,560 360,600 C330,640 250,640 200,620Z" fill="#a7a6aa"/>
- <path d="M170,620 C260,580 380,600 420,650 L160,656Z" fill="#9c9ba1"/>
- <path d="M200,120 C260,90 340,100 360,150 C350,200 270,210 220,190 C190,170 180,140 200,120Z" fill="#b9bcc4"/>
- <path d="M410,600 C450,580 500,590 510,620 C490,650 430,650 410,630Z" fill="#a9a8ad"/>
-</g>
-<rect x="760" y="0" width="240" height="656" fill="url(#void)"/>
-<g filter="url(#wc)" opacity=".9"><path d="M880,110 C860,200 900,280 870,360 C850,440 900,520 870,600 L1000,656 L1000,0 L900,0Z" fill="#14112a"/></g>
-<circle cx="490" cy="340" r="110" fill="url(#glow)"/>
-<g font-family="Fraunces,serif" font-style="italic" fill="#5a4c62" font-size="15" opacity=".8"><text x="300" y="190">the frozen north</text><text x="905" y="40" fill="#cdb6ff" font-size="14">the Dark</text></g>
-<g id="pins"></g>
-</svg>`;
+mapc.innerHTML=`<svg viewBox="0 0 1600 900" role="img" aria-label="Painted map of the continent"><image href="img/map.jpg" width="1600" height="900"/><g id="pins"></g></svg>`;
 const pins=mapc.querySelector('#pins');
-pins.innerHTML=PL.map(([k,n,,p])=>{const x=p[0]*10,y=p[1]*6.56,ev=k==='edge',dk=k==='glacia'||k==='greylands';return`<g class="pin" data-k="${k}" tabindex="0" role="button" aria-label="${n}"><circle class="h" cx="${x}" cy="${y}" r="22"/><circle class="dot" cx="${x}" cy="${y}" r="8" fill="${ev?'#a37cff':dk?'#6f6e76':'#b8862a'}" stroke="#fff" stroke-width="2.5"/><text x="${x}" y="${y-14}" text-anchor="middle" font-family="Fraunces,serif" font-size="15" font-weight="600" fill="${ev?'#e8dcff':'#2b2433'}" paint-order="stroke" stroke="${ev?'#14112a':'#efe6d4'}" stroke-width="4">${n}</text></g>`}).join('');
+pins.innerHTML=PL.map(([k,n,,p])=>{const x=p[0]*16,y=p[1]*9,ev=k==='edge',dk=k==='glacia'||k==='greylands';return`<g class="pin" data-k="${k}" tabindex="0" role="button" aria-label="${n}"><circle class="h" cx="${x}" cy="${y}" r="34"/><circle class="dot" cx="${x}" cy="${y}" r="12" fill="${ev?'#a37cff':dk?'#6f6e76':'#b8862a'}" stroke="#fff" stroke-width="3.5"/><text x="${x}" y="${y-22}" text-anchor="middle" font-family="Fraunces,serif" font-size="25" font-weight="600" fill="${ev?'#e8dcff':'#2b2433'}" paint-order="stroke" stroke="${ev?'#14112a':'#f3ecdf'}" stroke-width="6">${n}</text></g>`}).join('');
 const placeSel=$('placeSel'),place=$('place');
 const setP=k=>{curP=k;const p=PL.find(x=>x[0]===k);place.innerHTML=`<img src="img/${p[2]}.jpg" alt=""><div class="tx"><h3>${p[1]}</h3><p style="margin:0">${p[4]}</p></div>`;pins.querySelectorAll('.pin').forEach(g=>g.classList.toggle('on',g.dataset.k===k));placeSel.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.k===k))};
 placeSel.innerHTML=PL.map(([k,n])=>`<button type="button" data-k="${k}">${n}</button>`).join('');
