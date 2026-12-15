@@ -441,7 +441,7 @@ footer.site .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:
 <section class="band">
   <div class="wrap">
     <h2>The worlds</h2>
-    <p class="lede" style="margin-top:14px">The Academy of Worlds floats on a hub world where the gates to eight worlds meet. Every world sends its best young people here to study the legend who saved it. Time runs differently in each one, so a legend from 900 years ago and one from five years ago both have living witnesses. Tap a gate.</p>
+    <p class="lede" style="margin-top:14px">The Academy of Worlds floats on a hub world where the gates to eight worlds meet. Every world sends its best young people here to study the legend who saved it. Time runs differently in each one, so a legend from 900 years ago and one from five years ago both have living witnesses. Tap a world.</p>
     <div class="mapwrap">
       <div class="mapc" id="mapc"></div>
       <div>
@@ -753,19 +753,19 @@ $('nine').onclick=()=>{$('nine').classList.add('on');$('ninth').classList.add('o
 
 /* ---------- worlds: the gates map (pins sit on the gates painted in the Academy art) ---------- */
 const WP=[
- ['frost',[11,22],'location-frost','An ice kingdom of frozen cathedrals and frost magic. The Silent Saint froze a plague here for a hundred years.'],
- ['redmoon',[30,21],'location-redmoon','A demon abyss under a red moon. The Witch held its throne for one year and turned the demon tide back.'],
- ['skyisles',[50,15],'location-skyisles','A floating-island empire of airships and sky-glass. The Masked Duke unmasked its tyrant emperor.'],
- ['sunempire',[68,21],'location-sunempire','A desert empire of sun-fire. The Nameless Sword won the duel nobody could win, against the Sun Tyrant.'],
- ['neoncity',[87,20],'location-neoncity','A tech-magic city that never turns its lights off. Zero broke the network that was controlling its people\'s minds.'],
- ['fleet',[89,49],'location-fleet','A world of starships that run on star magic. The Last Pilot flew the burning flagship into the void so everyone else could jump home.'],
- ['deepwood',[80,74],'location-deepwood','A living forest of spirits and beasts. The Spirit Bride married its angry god to stop his rage.'],
- ['tide',[13,70],'location-tide','A sea world of sunken cities and tide magic. Five years ago the Drowned Star raised its capital out of the water.'],
- ['hub',[50,58],'location-academy','The Academy of Worlds itself, floating on the hub world where all eight gates meet. Ranks go from F to S, and the ranking board updates every week.']];
+ ['frost',[50,16],'location-frost','An ice kingdom of frozen cathedrals and frost magic. The Silent Saint froze a plague here for a hundred years.'],
+ ['redmoon',[75,18],'location-redmoon','A demon abyss under a red moon. The Witch held its throne for one year and turned the demon tide back.'],
+ ['skyisles',[85,46],'location-skyisles','A floating-island empire of airships and sky-glass. The Masked Duke unmasked its tyrant emperor.'],
+ ['sunempire',[79,78],'location-sunempire','A desert empire of sun-fire. The Nameless Sword won the duel nobody could win, against the Sun Tyrant.'],
+ ['neoncity',[24,16],'location-neoncity','A tech-magic city that never turns its lights off. Zero broke the network that was controlling its people\'s minds.'],
+ ['fleet',[14,44],'location-fleet','A world of starships that run on star magic. The Last Pilot flew the burning flagship into the void so everyone else could jump home.'],
+ ['deepwood',[21,74],'location-deepwood','A living forest of spirits and beasts. The Spirit Bride married its angry god to stop his rage.'],
+ ['tide',[50,83],'location-tide','A sea world of sunken cities and tide magic. Five years ago the Drowned Star raised its capital out of the water.'],
+ ['hub',[50,48],'location-academy','The Academy of Worlds itself, floating on the hub world where all eight gates meet. Ranks go from F to S, and the ranking board updates every week.']];
 const mapc=$('mapc');
-mapc.innerHTML=`<svg viewBox="0 0 1600 900" role="img" aria-label="The Academy of Worlds and its eight gates"><image href="img/location-academy.jpg" width="1600" height="900"/><g id="pins"></g></svg>`;
+mapc.innerHTML=`<svg viewBox="0 0 1600 900" role="img" aria-label="Map of the Academy of Worlds and the eight worlds"><image href="img/world-map.jpg" width="1600" height="900"/><g id="pins"></g></svg>`;
 const pins=mapc.querySelector('#pins');
-pins.innerHTML=WP.map(([k,p])=>{const x=p[0]*16,y=p[1]*9,n=k==='hub'?'The Academy':WN(k),c=W[k][1];return`<g class="pin" data-k="${k}" tabindex="0" role="button" aria-label="${n}"><circle class="ring" cx="${x}" cy="${y}" r="${k==='hub'?70:118}" stroke="${c}"/><circle cx="${x}" cy="${y}" r="70" fill="transparent"/><text x="${x}" y="${y+(k==='hub'?8:150)}" text-anchor="middle" font-family="Cinzel,serif" font-size="30" font-weight="700" fill="#fff" paint-order="stroke" stroke="#0a0d1f" stroke-width="7">${n}</text></g>`}).join('');
+pins.innerHTML=WP.map(([k,p])=>{const x=p[0]*16,y=p[1]*9,n=k==='hub'?'The Academy':WN(k),c=W[k][1];return`<g class="pin" data-k="${k}" tabindex="0" role="button" aria-label="${n}"><circle class="ring" cx="${x}" cy="${y}" r="${k==='hub'?150:130}" stroke="${c}"/><circle cx="${x}" cy="${y}" r="${k==='hub'?150:120}" fill="transparent"/></g>`}).join('');
 const placeSel=$('placeSel'),place=$('place');
 const setP=k=>{const p=WP.find(x=>x[0]===k),L=LG.find(l=>l[2]===k),who=C.filter(c=>c[3]===k);
  place.innerHTML=`<img src="img/${p[2]}.jpg" alt=""><div class="tx"><h3 style="color:${W[k][1]}">${k==='hub'?'The Academy of Worlds':WN(k)}</h3><p style="margin:0">${p[3]}</p>${L?`<p class="mute" style="font-size:14px;margin:8px 0 0">Its legend: <a href="#legends" data-goleg="${L[0]}">${esc(L[1])}</a></p>`:''}${who.length?`<div class="from"><span class="mute">${k==='hub'?'Born on the hub, or here for other reasons':'From here'}:</span><br>${who.map(c=>`<button type="button" data-who="${c[0]}">${esc(c[1])}</button>`).join('')}</div>`:''}</div>`;
