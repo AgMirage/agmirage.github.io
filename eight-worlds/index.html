@@ -276,8 +276,8 @@ dialog::backdrop{background:rgba(4,6,14,.84);backdrop-filter:blur(4px)}
 .song:hover,.song:focus-visible{border-color:var(--gold)}
 .song.on{border-color:var(--vio);background:rgba(143,123,255,.14)}
 .song img{width:62px;height:62px;border-radius:8px;object-fit:cover}
-.song b{display:block;font:600 16px Cinzel,serif;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.song span{font-size:13px;color:var(--mute);display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.song b{display:block;font:600 16px/1.25 Cinzel,serif}
+.song span{font-size:13px;color:var(--mute);display:block}
 .song em{font-style:normal;font-size:12px;color:var(--mute)}
 .song b .star{font-style:normal;color:var(--gold)}
 .pbar{position:fixed;left:0;right:0;bottom:0;z-index:30;display:none;grid-template-columns:auto minmax(0,1fr) auto;gap:12px;align-items:center;padding:10px max(3vw,12px);background:rgba(13,16,34,.96);backdrop-filter:blur(12px);border-top:1px solid var(--line)}
@@ -322,7 +322,7 @@ body.playing .page{padding-bottom:80px}
 .np .up button{all:unset;cursor:pointer;display:grid;grid-template-columns:40px minmax(0,1fr);gap:8px;align-items:center;padding:5px;border-radius:8px}
 .np .up button:hover{background:rgba(255,255,255,.06)}
 .np .up img{width:40px;height:40px;border-radius:6px;object-fit:cover}
-.np .up b{font-size:14px;display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.np .up b{font-size:14px;display:block;line-height:1.25}
 .np .up span{font-size:12px;color:var(--mute)}
 .np footer{padding:10px max(3vw,14px) 16px;display:grid;grid-template-columns:minmax(0,1fr);gap:6px}
 .np footer .row{display:flex;align-items:center;gap:12px;justify-content:center}
