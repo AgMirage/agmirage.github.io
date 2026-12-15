@@ -130,6 +130,11 @@ try{var lc=JSON.parse(localStorage.getItem('statsCache')||'null');if(lc&&lc.v){C
 async function loadCache(){if(DUMP)return;try{var r=await fetch('https://raw.githubusercontent.com/AgMirage/agmirage.github.io/stats-data/counts.json?t='+Math.floor(Date.now()/60000));if(!r.ok)return;var j=await r.json();
   if(j&&j.v&&j.t>CT){C=j.v;CT=j.t;}}catch(e){}}
 function prefill(){Object.keys(C).forEach(function(k){if(V[k]!=null)return;document.querySelectorAll('[data-k="'+k.replace(/"/g,'')+'"]').forEach(function(el){if(el.textContent==='…')el.innerHTML=C[k]+delta(k,C[k]);});});}
+/* LAZY: the saved copy is fresh, so only what's on screen is fetched live; other tabs go live when opened. Refresh = everything. */
+var LAZY=false,FORCE=false,LIVEG={},DET={},JOBS={};
+function liveTab(t,my){if(!LAZY)return;
+  if(DET[t]&&!LIVEG[t]){LIVEG[t]=1;var d=DET[t];d[1].forEach(function(k){want(d[0],k,t);});}
+  var g=t+'-songs';if(JOBS[g]&&!LIVEG[g]){LIVEG[g]=1;var j=JOBS[g];delete JOBS[g];songList.apply(null,j);}}
 var saveT=0;function saveCache(){if(DUMP)return;clearTimeout(saveT);saveT=setTimeout(function(){var v=Object.assign({},C,V);try{localStorage.setItem('statsCache',JSON.stringify({t:Date.now(),v:v}));}catch(e){}},1500);}
 var OO={};     // ooc id -> story data
 var esc=function(x){return String(x==null?'':x).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});};
@@ -139,7 +144,7 @@ var BASE={},BASET=0;
 try{var bb=JSON.parse(localStorage.getItem('dashBase')||'null');if(bb){BASE=bb.v||{};BASET=bb.t||0;}}catch(e){}
 function delta(key,val){var b=BASE[key];if(b==null||val==null||val<=b)return '';return '<span class="d">+'+(val-b)+' new</span>';}
 function saveBase(){ /* a refresh within 30 min keeps the same "since" point */
-  var cur={};Object.keys(V).forEach(function(k){cur[k]=V[k];});Object.keys(OO).forEach(function(id){var d=OO[id];['chatUserCount','chatCount','totalMessageCount','likeCount','commentCount'].forEach(function(f){cur['ooc/'+id+'/'+f]=d[f];});});
+  var cur={};Object.keys(C).forEach(function(k){cur[k]=C[k];});Object.keys(V).forEach(function(k){cur[k]=V[k];});Object.keys(OO).forEach(function(id){var d=OO[id];['chatUserCount','chatCount','totalMessageCount','likeCount','commentCount'].forEach(function(f){cur['ooc/'+id+'/'+f]=d[f];});});
   if(!BASET||Date.now()-BASET>30*60e3){try{localStorage.setItem('dashBase',JSON.stringify({t:Date.now(),v:cur}));}catch(e){}}
 }
 function ago(t){var m=Math.round((Date.now()-t)/60000);if(m<60)return m+' min ago';var h=Math.round(m/60);if(h<48)return h+' h ago';return Math.round(h/24)+' days ago';}
@@ -384,7 +389,7 @@ main.innerHTML=html;
 function route(){var t=(location.hash||'#all').slice(1);if(!document.getElementById('s-'+t))t='all';
   document.querySelectorAll('section').forEach(function(x){x.classList.toggle('on',x.id==='s-'+t);});
   document.querySelectorAll('nav a').forEach(function(a){a.classList.toggle('on',a.dataset.t===t);});
-  front(t);front(t+'-songs');if(GRREADY)drawCur();}
+  front(t);front(t+'-songs');liveTab(t,GEN);if(GRREADY)drawCur();}
 addEventListener('hashchange',route);
 
 /* ---------- loading order: overview first, then each tab's details, then song lists ---------- */
@@ -395,10 +400,11 @@ function detailKeys(){
   return L;
 }
 async function songList(grp,ns,list,tbId,prId,my){
-  var tb=document.getElementById(tbId),pr=document.getElementById(prId),out=[];
+  var tb=document.getElementById(tbId),pr=document.getElementById(prId),out=[],args=[].slice.call(arguments);
   function draw(){var o=out.slice().sort(function(a,b){return b.p-a.p||b.f-a.f;});
     tb.innerHTML=o.length?o.map(function(x,i){return '<tr><td class="sub">'+(i+1)+'</td><td>'+esc(x.t)+(x.tag?'<span class="tag">'+esc(x.tag)+'</span>':'')+(x.who?'<div class="sub">'+esc(x.who)+'</div>':'')+'</td><td>'+x.p+delta(ns+'/p-'+x.k,x.p)+'</td><td>'+x.f+'</td><td>'+(x.p?Math.min(100,Math.round(x.f/x.p*100))+'%':'-')+'</td></tr>';}).join(''):'<tr><td colspan="5" class="sub">No song plays yet.</td></tr>';}
-  list.forEach(function(x){var cp=C[ns+'/p-'+x.k];if(cp>0){x.p=cp;x.f=C[ns+'/f-'+x.k]||0;out.push(x);}});if(out.length)draw();
+  list.forEach(function(x){var cp=C[ns+'/p-'+x.k];if(cp>0){x.p=cp;x.f=C[ns+'/f-'+x.k]||0;out.push(x);}});draw();
+  if(LAZY&&!LIVEG[grp]){JOBS[grp]=args;pr.textContent='Saved '+ago(CT)+'. Updates live when this tab is open.';var t=(location.hash||'#all').slice(1);if(grp===t+'-songs')liveTab(t,my);return;}
   for(var i=0;i<list.length;i++){var x=list[i];pr.textContent='Updating live: '+(i+1)+' of '+list.length+' songs...';
     if(my!==GEN)return;var lp=await get(ns,'p-'+x.k,grp);if(my!==GEN)return;var had=out.indexOf(x)>=0;
     if(lp>0){x.p=lp;x.f=await get(ns,'f-'+x.k,grp);if(my!==GEN)return;if(!had)out.push(x);draw();saveCache();}else if(had){out.splice(out.indexOf(x),1);draw();}}
@@ -430,13 +436,17 @@ async function loadAll(){
   document.querySelectorAll('[data-k]').forEach(function(el){el.textContent='…';});
   document.getElementById('upd').textContent='Loading...';
   document.getElementById('since').textContent=BASET?ago(BASET)+' ('+new Date(BASET).toLocaleString([], {month:'short',day:'numeric',hour:'numeric',minute:'2-digit'})+')':'your last look (this is your first, so no "new" marks yet)';
+  prefill();pcts();
+  await Promise.race([loadCache(),new Promise(function(r){setTimeout(r,3000);})]);if(my!==GEN)return;
+  LAZY=!DUMP&&!FORCE&&CT&&Date.now()-CT<45*60000;FORCE=false;LIVEG={};JOBS={};DET={};
+  prefill();pcts();if(CT)document.getElementById('upd').textContent='Showing numbers saved '+ago(CT)+' · updating live...';
   route();
-  prefill();pcts();loadCache().then(function(){if(my!==GEN)return;prefill();pcts();if(CT)document.getElementById('upd').textContent='Showing numbers saved '+ago(CT)+' · updating live...';});
   HP=loadHist();var hp=HP,o=loadOOC();Promise.all([o,hp]).then(function(){GRREADY=true;drawCur();});
   var first=[];
   S.forEach(function(s){if(!s.ns)return;first.push(want(s.ns,'visitors','all'),want(s.ns,'visits','all'));if(s.songs)first.push(want(s.ns,'plays','all'));});
   ['visitors','visits','plays'].forEach(function(k){first.push(want(HUB.ns,k,'all'));});
-  var det=detailKeys().map(function(g){return Promise.all(g[2].map(function(k){return want(g[1],k,g[0]);}));});
+  var det=LAZY?[]:detailKeys().map(function(g){return Promise.all(g[2].map(function(k){return want(g[1],k,g[0]);}));});
+  if(LAZY){detailKeys().forEach(function(g){DET[g[0]]=[g[1],g[2]];});liveTab((location.hash||'#all').slice(1),my);}
   var songsP=loadSongs(my); /* draws saved song tables right away; their live checks queue after the numbers above */
   route();
   await Promise.all(first.concat([o]));
@@ -446,9 +456,9 @@ async function loadAll(){
   drawCur();
   await songsP;if(my!==GEN)return;
   if(!DUMP)saveBase();
-  document.getElementById('upd').textContent='Updated '+t.toLocaleTimeString([], {hour:'numeric',minute:'2-digit'})+' · everything loaded';
+  document.getElementById('upd').textContent=LAZY?'Top numbers live as of '+t.toLocaleTimeString([], {hour:'numeric',minute:'2-digit'})+' · details saved '+ago(CT)+' (each tab updates live when opened; Refresh = all live)':'Updated '+t.toLocaleTimeString([], {hour:'numeric',minute:'2-digit'})+' · everything loaded';
   window.STATS_DONE=true;
 }
-document.getElementById('ref').onclick=function(){loadAll();};
+document.getElementById('ref').onclick=function(){FORCE=true;loadAll();};
 loadAll();
 </script></body></html>
