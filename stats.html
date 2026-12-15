@@ -119,7 +119,15 @@ var S=[
          ['Other clicks',[['map','Relationship map opened'],['pin','World gates tapped'],['truth','Textbook truths revealed'],['ninth','Ninth statue tapped'],['ah-yes','After hours 18+ yes'],['play-quiz','Play button after the quiz'],['play','Play on OOC']]]]}
 ];
 var HUB={ns:'agmirage-hub'};
-var V={};      // key "ns/k" -> number
+var V={};      // key "ns/k" -> number (live)
+/* Saved copy of every counter, so the page shows numbers instantly: the snapshot job saves one every 30 min
+   (stats-data/counts.json) and this browser keeps its own last full load. Live numbers replace them as they arrive. */
+var DUMP=/[?&]dump=1/.test(location.search),C={},CT=0;
+try{var lc=JSON.parse(localStorage.getItem('statsCache')||'null');if(lc&&lc.v){C=lc.v;CT=lc.t;}}catch(e){}
+async function loadCache(){if(DUMP)return;try{var r=await fetch('https://raw.githubusercontent.com/AgMirage/agmirage.github.io/stats-data/counts.json?t='+Math.floor(Date.now()/60000));if(!r.ok)return;var j=await r.json();
+  if(j&&j.v&&j.t>CT){C=j.v;CT=j.t;}}catch(e){}}
+function prefill(){Object.keys(C).forEach(function(k){if(V[k]!=null)return;document.querySelectorAll('[data-k="'+k.replace(/"/g,'')+'"]').forEach(function(el){if(el.textContent==='…')el.innerHTML=C[k]+delta(k,C[k]);});});}
+var saveT=0;function saveCache(){if(DUMP)return;clearTimeout(saveT);saveT=setTimeout(function(){var v=Object.assign({},C,V);try{localStorage.setItem('statsCache',JSON.stringify({t:Date.now(),v:v}));}catch(e){}},1500);}
 var OO={};     // ooc id -> story data
 var esc=function(x){return String(x==null?'':x).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});};
 
@@ -151,7 +159,7 @@ function front(grp){var a=[],b=[];Q.forEach(function(it){(it.g===grp?a:b).push(i
 /* number cell helpers: fills every element with data-k when the value lands */
 function slot(key,cls){return '<span data-k="'+esc(key)+'" class="'+(cls||'')+'">…</span>';}
 function fill(key,v,withDelta){document.querySelectorAll('[data-k="'+key.replace(/"/g,'')+'"]').forEach(function(el){el.innerHTML=v==null?'<span class="n0">-</span>':(v+(withDelta?delta(key,v):''));});}
-function want(ns,k,grp){var key=ns+'/'+k;return get(ns,k,grp).then(function(v){fill(key,v,true);pcts();return v;});}
+function want(ns,k,grp){var key=ns+'/'+k;return get(ns,k,grp).then(function(v){fill(key,v,true);pcts();saveCache();return v;});}
 /* Detail counters from /js/nq-detail.js (every site, from Dec 14 evening) */
 var DEV=[['d-phone','Phone'],['d-tablet','Tablet'],['d-computer','Computer']];
 var REG=[['r-na','US + Canada'],['r-latam','Latin America'],['r-europe','Europe'],['r-asia','Asia'],['r-oceania','Australia + Pacific'],['r-africa','Africa'],['r-other','Unknown']];
@@ -167,9 +175,10 @@ function detailBlock(ns){var dv=DEV.map(function(d){return ns+'/'+d[0];}).join('
    '<div class="sub" style="margin:12px 0 6px">Coming back</div><div class="chips">'+BACK.map(function(t){return '<span class="chip">'+t[1]+'<b>'+slot(ns+'/'+t[0])+'</b></span>';}).join('')+'</div></div>';}
 /* adds "NN%" next to every number in a .pg group once all of its numbers are in */
 function pcts(){document.querySelectorAll('.pg').forEach(function(g){var els=[].slice.call(g.querySelectorAll('[data-k]')),ks=els.map(function(e){return e.dataset.k;});
-  var dk=g.dataset.of?g.dataset.of.split(','):ks;if(dk.concat(ks).some(function(k){return V[k]==null;}))return;
-  var den=dk.reduce(function(a,k){return a+(V[k]||0);},0);
-  els.forEach(function(e){var p=e.parentNode.querySelector('.pc');if(!p){p=document.createElement('span');p.className='pc';e.parentNode.appendChild(p);}p.textContent=den?Math.round(V[e.dataset.k]/den*100)+'%':'';});});}
+  var val=function(k){return V[k]!=null?V[k]:C[k];};
+  var dk=g.dataset.of?g.dataset.of.split(','):ks;if(dk.concat(ks).some(function(k){return val(k)==null;}))return;
+  var den=dk.reduce(function(a,k){return a+(val(k)||0);},0);
+  els.forEach(function(e){var p=e.parentNode.querySelector('.pc');if(!p){p=document.createElement('span');p.className='pc';e.parentNode.appendChild(p);}p.textContent=den?Math.round(val(e.dataset.k)/den*100)+'%':'';});});}
 
 /* ---------- OOC (public numbers, no sign-in) ---------- */
 /* Kaia's own test chats are taken out of every OOC number. While a story is private, all of its chats are hers;
@@ -386,8 +395,10 @@ async function songList(grp,ns,list,tbId,prId,my){
   var tb=document.getElementById(tbId),pr=document.getElementById(prId),out=[];
   function draw(){var o=out.slice().sort(function(a,b){return b.p-a.p||b.f-a.f;});
     tb.innerHTML=o.length?o.map(function(x,i){return '<tr><td class="sub">'+(i+1)+'</td><td>'+esc(x.t)+(x.tag?'<span class="tag">'+esc(x.tag)+'</span>':'')+(x.who?'<div class="sub">'+esc(x.who)+'</div>':'')+'</td><td>'+x.p+delta(ns+'/p-'+x.k,x.p)+'</td><td>'+x.f+'</td><td>'+(x.p?Math.min(100,Math.round(x.f/x.p*100))+'%':'-')+'</td></tr>';}).join(''):'<tr><td colspan="5" class="sub">No song plays yet.</td></tr>';}
-  for(var i=0;i<list.length;i++){var x=list[i];pr.textContent='Checking songs: '+(i+1)+' of '+list.length+'...';
-    if(my!==GEN)return;x.p=await get(ns,'p-'+x.k,grp);if(my!==GEN)return;if(x.p>0){x.f=await get(ns,'f-'+x.k,grp);if(my!==GEN)return;out.push(x);draw();}}
+  list.forEach(function(x){var cp=C[ns+'/p-'+x.k];if(cp>0){x.p=cp;x.f=C[ns+'/f-'+x.k]||0;out.push(x);}});if(out.length)draw();
+  for(var i=0;i<list.length;i++){var x=list[i];pr.textContent='Updating live: '+(i+1)+' of '+list.length+' songs...';
+    if(my!==GEN)return;var lp=await get(ns,'p-'+x.k,grp);if(my!==GEN)return;var had=out.indexOf(x)>=0;
+    if(lp>0){x.p=lp;x.f=await get(ns,'f-'+x.k,grp);if(my!==GEN)return;if(!had)out.push(x);draw();saveCache();}else if(had){out.splice(out.indexOf(x),1);draw();}}
   if(!out.length)draw();
   pr.textContent='All '+list.length+' songs checked'+(out.length<list.length?' ('+(list.length-out.length)+' with no plays are hidden).':'.');
 }
@@ -417,20 +428,23 @@ async function loadAll(){
   document.getElementById('upd').textContent='Loading...';
   document.getElementById('since').textContent=BASET?ago(BASET)+' ('+new Date(BASET).toLocaleString([], {month:'short',day:'numeric',hour:'numeric',minute:'2-digit'})+')':'your last look (this is your first, so no "new" marks yet)';
   route();
+  prefill();pcts();loadCache().then(function(){if(my!==GEN)return;prefill();pcts();if(CT)document.getElementById('upd').textContent='Showing numbers saved '+ago(CT)+' · updating live...';});
   HP=loadHist();var hp=HP,o=loadOOC();Promise.all([o,hp]).then(function(){GRREADY=true;drawCur();});
   var first=[];
   S.forEach(function(s){if(!s.ns)return;first.push(want(s.ns,'visitors','all'),want(s.ns,'visits','all'));if(s.songs)first.push(want(s.ns,'plays','all'));});
   ['visitors','visits','plays'].forEach(function(k){first.push(want(HUB.ns,k,'all'));});
   var det=detailKeys().map(function(g){return Promise.all(g[2].map(function(k){return want(g[1],k,g[0]);}));});
+  var songsP=loadSongs(my); /* draws saved song tables right away; their live checks queue after the numbers above */
   route();
   await Promise.all(first.concat([o]));
   await hp;if(my!==GEN)return;GRREADY=true;drawCur();
-  var t=new Date();document.getElementById('upd').textContent='Updated '+t.toLocaleTimeString([], {hour:'numeric',minute:'2-digit'})+' · song lists still loading in the background';
+  var t=new Date();document.getElementById('upd').textContent='Top numbers live as of '+t.toLocaleTimeString([], {hour:'numeric',minute:'2-digit'})+' · the rest updating in the background';
   await Promise.all(det);if(my!==GEN)return;
   drawCur();
-  await loadSongs(my);if(my!==GEN)return;
-  saveBase();
+  await songsP;if(my!==GEN)return;
+  if(!DUMP)saveBase();
   document.getElementById('upd').textContent='Updated '+t.toLocaleTimeString([], {hour:'numeric',minute:'2-digit'})+' · everything loaded';
+  window.STATS_DONE=true;
 }
 document.getElementById('ref').onclick=function(){loadAll();};
 loadAll();
