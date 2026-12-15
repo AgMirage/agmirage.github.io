@@ -174,7 +174,7 @@ function pcts(){document.querySelectorAll('.pg').forEach(function(g){var els=[].
 /* Kaia's own test chats are taken out of every OOC number. While a story is private, all of its chats are hers;
    the snapshot job freezes that count (meta.own) when it goes public. OWN_FIX = extra own chats added by hand. */
 var OF=['chatUserCount','chatCount','totalMessageCount','likeCount','commentCount'];
-var OWN_FIX={'eight-worlds':[1,7,0,0,0]}; /* Dec 14 8:30 PM PT: Kaia says all 7 Eight Worlds chats are her tests; OOC counts 2 players, so only 1 player (her) is removed */
+var OWN_FIX={'eight-worlds':[1,6,0,0,0]}; /* Kaia's Eight Worlds tests: snapshots showed 1 player/6 chats at 8:08 PM PT; the 2nd player arrived with the 7th chat */
 /* All of a story's chats count as Kaia's while it's private OR while she's still its only player (1 player).
    Once a real player shows up, her last count stays frozen (snapshot meta.own) and keeps being subtracted. */
 function ownOf(s,d){var m=(HIST&&HIST.meta&&HIST.meta[s.id])||{},fr=m.own||[0,0,0,0,0],x=OWN_FIX[s.id]||[];
