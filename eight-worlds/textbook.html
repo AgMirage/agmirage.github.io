@@ -463,7 +463,7 @@ function drawToc(cur){
 function cover(){
  return `<div class="cover"><div class="seal">L</div><span class="ch-k">ACADEMY OF WORLDS · FIRST YEAR</span><h1>Legend Studies</h1><p class="by">An introduction to the eight legends, by Professor Irina Voss</p><div class="dots">${Object.values(W).map(x=>`<i style="background:${x[1]};color:${x[1]}"></i>`).join('')}</div><span class="req">Required reading</span>
  <p style="margin:18px auto 0;text-align:center">Eight worlds were saved by eight legends, each under a different name and a different face. This is what the Academy teaches about them.</p>
- <div><a class="startb" href="#intro">Start reading →</a><a class="startb alt" href="#exam">Skip to the final exam</a></div></div>
+ <p class="egghint" style="margin:14px 0 6px;color:#a23446">Score 5 or more and Professor Voss leaves something in red ink on your paper. Score higher and she leaves more.</p><div><a class="startb" href="#intro">Start reading →</a><a class="startb alt" href="#exam">Skip to the final exam</a></div></div>
  <ol class="toc2">${CH.map(c=>`<li><a href="#${c.k}"><span class="no">${c.k==='intro'?'Intro':c.k==='exam'?'✎':c.no}</span><span class="tt">${esc(c.title)}</span><span class="sub">${esc(c.sub||'')} · ${c.min} min</span></a></li>`).join('')}</ol>`;
 }
 function chapter(i){
