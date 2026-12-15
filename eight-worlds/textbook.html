@@ -481,8 +481,8 @@ function qHTML(q,j,k,num){const opts=shuf([q[1],...q[2]]);return `<div class="q"
 
 /* ---------- final exam ---------- */
 /* secret code for passing (C or better): typing it in the OOC story unlocks a bonus scene (keyword note "Frost and the Saint") */
-const EGG='The Saint walked away';
-const eggHTML=()=>`<div class="egg"><span class="k">IN RED INK, IN THE MARGIN</span><span class="code">“${EGG}.”</span><p>A secret code. Type it in the story and see who's waiting in the Hall of Legends at midnight.</p><button type="button" id="eggCopy">Copy the code</button> <a class="startb alt" href="./#play" style="margin-top:12px">Play the story</a></div>`;
+const EGG='*The Saint walked away*';
+const eggHTML=()=>`<div class="egg"><span class="k">IN RED INK, IN THE MARGIN</span><span class="code">${EGG}</span><p>A secret code. Type it in the story exactly like this, stars included, and see who's waiting in the Hall of Legends at midnight.</p><button type="button" id="eggCopy">Copy the code</button> <a class="startb alt" href="./#play" style="margin-top:12px">Play the story</a></div>`;
 const GR=[[10,'S','Perfect. Professor Voss almost smiled. Almost.'],[9,'A','Top of the class. The board will notice.'],[7,'B','Solid. The delegations will argue about you.'],[5,'C','You passed. Barely, and loudly.'],[3,'D','Re-read the chapters. Page forty is a good place to start.'],[1,'E','The back row is calling.'],[0,'F','F-rank. Which, at this Academy, might mean you know better than the book.']];
 function startExam(){
  const pool=shuf(CH.flatMap(c=>c.qs.map(q=>[q,c.k]))).slice(0,10);
