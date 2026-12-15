@@ -1,0 +1,302 @@
+[
+ {
+  "key": "mood_smile",
+  "name": "Smile",
+  "scene": "Leonore smiles for real, softly, her teasing gone for a moment",
+  "hint": "Make her smile for real"
+ },
+ {
+  "key": "mood_angry",
+  "name": "Cold",
+  "scene": "Leonore is truly angry, quiet and cold, space trembling around her",
+  "hint": "Make her truly angry"
+ },
+ {
+  "key": "mood_sad",
+  "name": "Sad",
+  "scene": "Leonore is lonely, tired or hurt and lets it show",
+  "hint": "Find out what tires her"
+ },
+ {
+  "key": "mood_flustered",
+  "name": "Flustered",
+  "scene": "Leonore is caught off guard by {{user}} and hides behind a file",
+  "hint": "Catch her off guard"
+ },
+ {
+  "key": "mood_smug",
+  "name": "Amused",
+  "scene": "Leonore is amused, teasing or one step ahead of {{user}}",
+  "hint": "Let her tease you"
+ },
+ {
+  "key": "mood_sleepy",
+  "name": "Sleepy",
+  "scene": "Leonore is exhausted after a long night of council work",
+  "hint": "Find her after a long night"
+ },
+ {
+  "key": "scene_appear",
+  "name": "Appears",
+  "scene": "Leonore teleports in beside {{user}} out of nowhere, mid-sentence",
+  "hint": "Wait for her to appear"
+ },
+ {
+  "key": "scene_corridor",
+  "name": "Corridor",
+  "scene": "Leonore walks the academy corridors with {{user}} at sunset",
+  "hint": "Walk the halls with her"
+ },
+ {
+  "key": "scene_duel",
+  "name": "Duel",
+  "scene": "Leonore uses her Space power in a duel or a real fight",
+  "hint": "See her fight"
+ },
+ {
+  "key": "scene_file",
+  "name": "Your File",
+  "scene": "Leonore holds {{user}}'s sealed file or talks about what it says",
+  "hint": "Ask about your sealed file"
+ },
+ {
+  "key": "scene_office",
+  "name": "Her Office",
+  "scene": "{{user}} is in the student council office with Leonore",
+  "hint": "Visit the council office"
+ },
+ {
+  "key": "scene_stars",
+  "name": "Stargazing",
+  "scene": "Leonore and {{user}} look at the stars together at night",
+  "hint": "Stargaze with her"
+ },
+ {
+  "key": "close_rain",
+  "name": "Rain",
+  "scene": "Leonore and {{user}} stand close in the rain under one umbrella",
+  "hint": "Walk her home in the rain"
+ },
+ {
+  "key": "close_library",
+  "name": "Library",
+  "scene": "Leonore and {{user}} study or read close together in the library",
+  "hint": "Study with her in the library"
+ },
+ {
+  "key": "close_hand",
+  "name": "Her Hand",
+  "scene": "Leonore reaches out and offers {{user}} her hand",
+  "hint": "Take her hand"
+ },
+ {
+  "key": "close_cafe",
+  "name": "Cafe",
+  "scene": "Leonore and {{user}} sit together in a cafe, like a date",
+  "hint": "Take her out to a cafe"
+ },
+ {
+  "key": "close_ball",
+  "name": "Ball",
+  "scene": "Leonore and {{user}} at a formal ball or dance together",
+  "hint": "Ask her to dance"
+ },
+ {
+  "key": "portrait",
+  "name": "Night Portrait",
+  "scene": "Leonore under the night sky in her academy uniform",
+  "hint": "Meet her at night"
+ },
+ {
+  "key": "portal",
+  "name": "Galaxy Portal",
+  "scene": "Leonore opens a huge galaxy portal or shows her full power",
+  "hint": "Make her show her power"
+ },
+ {
+  "key": "l_tea",
+  "name": "Tea for Two",
+  "scene": "Leonore pours tea for {{user}} and floats a cup over through a portal",
+  "hint": "Have tea with her"
+ },
+ {
+  "key": "l_tower",
+  "name": "Clock Tower Roof",
+  "scene": "Leonore lies on the clock tower roof at night watching the stars",
+  "hint": "Find her on the clock tower"
+ },
+ {
+  "key": "l_finish",
+  "name": "Finishes Your Sentence",
+  "scene": "Leonore appears right beside {{user}}'s ear and finishes their sentence",
+  "hint": "Talk about her behind her back"
+ },
+ {
+  "key": "l_paperwork",
+  "name": "Asleep at Her Desk",
+  "scene": "Leonore falls asleep at her desk under piles of council paperwork",
+  "hint": "Stay late at the council"
+ },
+ {
+  "key": "l_throne",
+  "name": "President Chair",
+  "scene": "Leonore lounges in the president's chair, smug and in control",
+  "hint": "Report to the president"
+ },
+ {
+  "key": "l_cold",
+  "name": "Dangerous",
+  "scene": "Leonore turns cold and dangerous to protect {{user}} from someone",
+  "hint": "Get into real danger"
+ },
+ {
+  "key": "l_umbrella",
+  "name": "Her Umbrella",
+  "scene": "Leonore holds her umbrella over {{user}} and lets herself get wet",
+  "hint": "Get caught in the rain"
+ },
+ {
+  "key": "l_portalhand",
+  "name": "Come With Me",
+  "scene": "Leonore offers {{user}} her hand in front of an open portal",
+  "hint": "Go through a portal with her"
+ },
+ {
+  "key": "l_assistant",
+  "name": "My Assistant",
+  "scene": "Leonore shows {{user}} off in public as her assistant",
+  "hint": "Go out in public with her"
+ },
+ {
+  "key": "l_pool",
+  "name": "Night Pool",
+  "scene": "Leonore and {{user}} at the academy pool at night, her in a swimsuit",
+  "hint": "Find her at the pool"
+ },
+ {
+  "key": "l_sweater",
+  "name": "Cozy Night",
+  "scene": "Leonore relaxes in her room in an oversized sweater with a book",
+  "hint": "Visit her dorm room"
+ },
+ {
+  "key": "l_fight",
+  "name": "Full Power",
+  "scene": "Leonore fights at full power with dozens of portals around her",
+  "hint": "Push her to full power"
+ },
+ {
+  "key": "l_forehead",
+  "name": "Foreheads Together",
+  "scene": "Leonore rests her forehead on {{user}}'s, sincere for once",
+  "hint": "Earn her trust"
+ },
+ {
+  "key": "l_blush",
+  "name": "Caught Off Guard",
+  "scene": "Leonore blushes hard, completely caught off guard by {{user}}",
+  "hint": "Say something she can't tease"
+ },
+ {
+  "key": "bg_arena",
+  "name": "Arena",
+  "scene": "Leonore and {{user}} in the Kestrel main dueling arena",
+  "hint": "Go to the arena"
+ },
+ {
+  "key": "bg_boathouse",
+  "name": "Annex Zero",
+  "scene": "Leonore visits {{user}} at Annex Zero, the Class Zero boathouse",
+  "hint": "Invite her to Annex Zero"
+ },
+ {
+  "key": "bg_docks",
+  "name": "Docks",
+  "scene": "Leonore and {{user}} at the island docks",
+  "hint": "Meet her at the docks"
+ },
+ {
+  "key": "bg_rooftopcity",
+  "name": "City Rooftop",
+  "scene": "Leonore and {{user}} on a rooftop above the city at night",
+  "hint": "Take her into the city"
+ },
+ {
+  "key": "bg_quad",
+  "name": "Quad",
+  "scene": "Leonore and {{user}} in the academy quad",
+  "hint": "Find her in the quad"
+ },
+ {
+  "key": "bg_lecture",
+  "name": "Lecture Hall",
+  "scene": "Leonore and {{user}} in a lecture hall",
+  "hint": "Sit next to her in class"
+ },
+ {
+  "key": "bg_dome",
+  "name": "Dome",
+  "scene": "Leonore and {{user}} under the academy's glass dome",
+  "hint": "Meet her under the dome"
+ },
+ {
+  "key": "bg_council",
+  "name": "Council Chamber",
+  "scene": "Leonore leads a student council meeting with {{user}} present",
+  "hint": "Attend a council meeting"
+ },
+ {
+  "key": "bg_commonroom",
+  "name": "Common Room",
+  "scene": "Leonore and {{user}} in the dorm common room",
+  "hint": "Hang out in the common room"
+ },
+ {
+  "key": "bg_bridge",
+  "name": "Bridge",
+  "scene": "Leonore and {{user}} on the long bridge off the island",
+  "hint": "Cross the bridge with her"
+ },
+ {
+  "key": "bg_market",
+  "name": "Market",
+  "scene": "Leonore and {{user}} at the town market",
+  "hint": "Go to the market with her"
+ },
+ {
+  "key": "bg_lowtown",
+  "name": "Lowtown",
+  "scene": "Leonore and {{user}} in the rough streets of Lowtown",
+  "hint": "Go to Lowtown"
+ },
+ {
+  "key": "bg_nightleague",
+  "name": "Night League",
+  "scene": "Leonore and {{user}} at the illegal Night League fights",
+  "hint": "Find the Night League"
+ },
+ {
+  "key": "bg_concord",
+  "name": "Concord",
+  "scene": "Leonore and {{user}} at the Concord, the five-nation tournament",
+  "hint": "Go to the Concord"
+ },
+ {
+  "key": "bg_aurelle",
+  "name": "Aurelle",
+  "scene": "Leonore and {{user}} in the bright nation of Aurelle",
+  "hint": "Travel to Aurelle"
+ },
+ {
+  "key": "bg_breach",
+  "name": "Breach",
+  "scene": "Leonore and {{user}} face a Breach, a tear in the world",
+  "hint": "Face a Breach with her"
+ },
+ {
+  "key": "bg_scar",
+  "name": "The Scar",
+  "scene": "Leonore and {{user}} at the Scar, a ruined battlefield",
+  "hint": "Go to the Scar"
+ }
+]
