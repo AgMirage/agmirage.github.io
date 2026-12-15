@@ -97,9 +97,13 @@ nav a.on{background:linear-gradient(135deg,#6d4fe0,#9b5bd8);border-color:transpa
 .shead{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:4px}
 .shead .dot{width:12px;height:12px;border-radius:50%}
 .shead h3{margin:0;font-size:20px}
+.clocks{display:flex;flex-wrap:wrap;gap:5px;overflow-x:auto;padding:8px 0 2px;scrollbar-width:none}.clocks::-webkit-scrollbar{display:none}
+.clk{flex:0 0 auto;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:3px 8px;font-size:12px;color:var(--mist);white-space:nowrap}
+.clk b{color:var(--moon);font-size:14px;margin-left:4px;font-variant-numeric:tabular-nums}.clk.eve{border-color:rgba(242,201,125,.55)}.clk.eve b{color:var(--gold)}.clk.zz{opacity:.55}@media(max-width:700px){.clocks{flex-wrap:nowrap}}
 </style></head><body>
 <header>
   <div class="hrow"><h1>NightQuill <span>stats</span></h1><span id="upd">Loading...</span><button id="ref">Refresh</button></div>
+  <div class="clocks" id="clocks" title="☀ daytime · 🌙 evening (prime play time) · 💤 most people asleep"></div>
   <nav id="nav"></nav>
 </header>
 <main id="main"></main>
@@ -561,4 +565,9 @@ async function loadAll(){
 }
 document.getElementById('ref').onclick=function(){FORCE=true;loadAll();};
 loadAll();
+/* World clocks: where it's day, evening (prime play time) or night right now */
+(function(){var Z=[['US West','America/Los_Angeles'],['US East','America/New_York'],['Brazil','America/Sao_Paulo'],['UK','Europe/London'],['Europe','Europe/Berlin'],['India','Asia/Kolkata'],['Philippines','Asia/Manila'],['Japan / Korea','Asia/Tokyo'],['Australia','Australia/Sydney']];
+ var el=document.getElementById('clocks');if(!el)return;
+ function tick(){var n=new Date();el.innerHTML=Z.map(function(z){var h=+new Intl.DateTimeFormat('en-US',{timeZone:z[1],hour:'numeric',hourCycle:'h23'}).format(n),t=n.toLocaleTimeString('en-US',{timeZone:z[1],hour:'numeric',minute:'2-digit'}),c=h>=18?'eve':h<7?'zz':'',i=h>=18?'🌙':h<7?'💤':'☀';return '<span class="clk '+c+'">'+i+' '+z[0]+'<b>'+t+'</b></span>';}).join('');}
+ tick();setInterval(tick,30000);})();
 </script></body></html>
