@@ -106,6 +106,9 @@ dl.kv dd{margin:0}
 .review{margin-top:34px;border-top:3px double rgba(138,117,64,.6);padding-top:18px}
 .review h3{border:0;margin-top:0}
 .q{margin:14px 0 18px}
+.q .peek{margin-top:8px;border:0;background:none;padding:2px 0;cursor:pointer;font:italic 600 15px "Cormorant Garamond",serif;color:#8a7540;text-decoration:underline dotted}.q.done .peek{display:none}
+.q .pk{margin-top:6px;padding:8px 12px;background:#fff6c9;border-left:3px solid #e2c55a;font:italic 500 16px/1.4 "Cormorant Garamond",serif;color:#4a3d22;transform:rotate(-.4deg)}
+.q .opts button.nope{text-decoration:line-through;opacity:.45}
 .q .qt{font:600 19px/1.4 "Cormorant Garamond",serif;color:#231d2d;margin-bottom:8px}
 .q .qt i{font:700 12px "Nunito Sans";color:#8a7540;font-style:normal;margin-right:6px}
 .q .opts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
@@ -477,7 +480,7 @@ function chapter(i){
  return run+head+hero+c.body()+ext+rev+`<div class="endmark" id="endmark">✦ END OF ${c.k==='exam'?'EXAM':c.k==='glossary'||c.k==='ninth'?'APPENDIX':c.k==='intro'?'INTRODUCTION':'CHAPTER'} ✦</div>`+pager;
 }
 const shuf=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
-function qHTML(q,j,k,num){const opts=shuf([q[1],...q[2]]);return `<div class="q" data-a="${esc(q[1])}" data-k="${k}"><div class="qt"><i>${num||j+1}.</i>${esc(q[0])}</div><div class="opts">${opts.map(o=>`<button type="button">${esc(o)}</button>`).join('')}</div><div class="why" hidden></div></div>`}
+function qHTML(q,j,k,num){const opts=shuf([q[1],...q[2]]);return `<div class="q" data-a="${esc(q[1])}" data-k="${k}"><div class="qt"><i>${num||j+1}.</i>${esc(q[0])}</div><div class="opts">${opts.map(o=>`<button type="button">${esc(o)}</button>`).join('')}</div>${num?`<button type="button" class="peek">👀 Peek at Penny's notes</button><div class="pk" hidden></div>`:''}<div class="why" hidden></div></div>`}
 
 /* ---------- final exam ---------- */
 /* secret codes by score (5+, 8+, 10): typed after /Code in the OOC story they unlock bonus scenes (defined in the /Code slash command) */
@@ -522,6 +525,7 @@ function route(){
 addEventListener('hashchange',route);
 
 $('sheet').addEventListener('click',e=>{
+ const pb=e.target.closest('.q .peek');if(pb){const q=pb.closest('.q'),pk=q.querySelector('.pk');if(pk.hidden){const c=CH.find(x=>x.k===q.dataset.k),wr=[...q.querySelectorAll('.opts button')].filter(b=>b.textContent!==q.dataset.a),w=wr[Math.floor(Math.random()*wr.length)];if(w)w.classList.add('nope');pk.textContent=`Penny's scribble: "It's in ${c?c.title:'the textbook'}! And it's definitely NOT '${w?w.textContent:''}', trust me." ♡`;pk.hidden=false;pb.style.display='none';hit('tb-peek')}return}
  const m=e.target.closest('.margin');if(m&&!m.classList.contains('on')){m.classList.add('on');hit('tb-margin')}
  const b=e.target.closest('.q .opts button');if(!b)return;const q=b.closest('.q');if(q.classList.contains('done'))return;
  q.classList.add('done');const ok=b.textContent===q.dataset.a;
