@@ -1,0 +1,302 @@
+[
+ {
+  "key": "mood_smile",
+  "name": "Grin",
+  "scene": "Zora grins wide, gold tooth showing, genuinely happy",
+  "hint": "Make her laugh"
+ },
+ {
+  "key": "mood_angry",
+  "name": "Furious",
+  "scene": "Zora is furious, fists glowing red, ready to fight",
+  "hint": "Make her truly angry"
+ },
+ {
+  "key": "mood_sad",
+  "name": "Sad",
+  "scene": "Zora is hurt or worried and lets it show for once",
+  "hint": "Find out what scares her"
+ },
+ {
+  "key": "mood_flustered",
+  "name": "Flustered",
+  "scene": "Zora is caught off guard by {{user}} and blushes hard",
+  "hint": "Make her blush"
+ },
+ {
+  "key": "mood_smug",
+  "name": "Smug",
+  "scene": "Zora is cocky, teasing or one step ahead of {{user}}",
+  "hint": "Let her win a bet"
+ },
+ {
+  "key": "mood_sleepy",
+  "name": "Sleepy",
+  "scene": "Zora is exhausted after a long fight night",
+  "hint": "Find her after a long night"
+ },
+ {
+  "key": "scene_ring",
+  "name": "The Ring",
+  "scene": "Zora stands in the Night League cage as champion, crowd roaring",
+  "hint": "Watch her in the ring"
+ },
+ {
+  "key": "scene_champion",
+  "name": "Champion",
+  "scene": "Zora drops into the ring or shows off as the undefeated champion",
+  "hint": "Meet the champion"
+ },
+ {
+  "key": "scene_corner",
+  "name": "Her Corner",
+  "scene": "Zora wraps {{user}}'s hands or coaches them in her corner",
+  "hint": "Join her corner"
+ },
+ {
+  "key": "scene_bets",
+  "name": "Bets",
+  "scene": "Zora counts her winnings or places a bet on herself",
+  "hint": "Bet on her"
+ },
+ {
+  "key": "scene_hand",
+  "name": "The Hand",
+  "scene": "Zora faces down Hollow Hand men and refuses their offer",
+  "hint": "Stand with her against the Hand"
+ },
+ {
+  "key": "scene_gym",
+  "name": "Training",
+  "scene": "Zora trains with {{user}} at a gritty gym at dawn",
+  "hint": "Train with her at dawn"
+ },
+ {
+  "key": "close_rain",
+  "name": "Rain",
+  "scene": "Zora and {{user}} stand close in the rain under one jacket",
+  "hint": "Walk her home in the rain"
+ },
+ {
+  "key": "close_noodles",
+  "name": "Noodles",
+  "scene": "Zora and {{user}} eat at the late-night noodle stall",
+  "hint": "Get noodles after a fight"
+ },
+ {
+  "key": "close_hand",
+  "name": "Her Hand",
+  "scene": "Zora reaches out and offers {{user}} her wrapped hand",
+  "hint": "Take her hand"
+ },
+ {
+  "key": "close_patch",
+  "name": "Patched Up",
+  "scene": "Zora patches up {{user}}'s cuts after a fight",
+  "hint": "Let her patch you up"
+ },
+ {
+  "key": "close_dress",
+  "name": "Dressed Up",
+  "scene": "Zora in a fancy dress for a night out with {{user}}",
+  "hint": "Take her somewhere fancy"
+ },
+ {
+  "key": "portrait",
+  "name": "Night League",
+  "scene": "Zora in the Night League with Impact glowing around her fist",
+  "hint": "See her power"
+ },
+ {
+  "key": "z_walkout",
+  "name": "Walkout",
+  "scene": "Zora walks out to the ring, hood up, crowd screaming her name",
+  "hint": "Watch her walk out"
+ },
+ {
+  "key": "z_ko",
+  "name": "Knockout",
+  "scene": "Zora lands a knockout punch with a huge red shockwave",
+  "hint": "See her knockout punch"
+ },
+ {
+  "key": "z_tape",
+  "name": "Wrapping Up",
+  "scene": "Zora wraps her own hands before a fight, tape in her teeth",
+  "hint": "Watch her get ready"
+ },
+ {
+  "key": "z_motorcycle",
+  "name": "Motorcycle",
+  "scene": "Zora rides or leans on her motorcycle and offers {{user}} a ride",
+  "hint": "Take a ride with her"
+ },
+ {
+  "key": "z_tattoo",
+  "name": "New Tattoo",
+  "scene": "Zora shows off a new tattoo or talks about her tattoos",
+  "hint": "Ask about her tattoos"
+ },
+ {
+  "key": "z_arcade",
+  "name": "Arcade",
+  "scene": "Zora punches the arcade strength machine for a high score",
+  "hint": "Take her to the arcade"
+ },
+ {
+  "key": "z_couch",
+  "name": "Crashed",
+  "scene": "Zora falls asleep on a couch with an ice pack",
+  "hint": "Find her asleep"
+ },
+ {
+  "key": "z_mask",
+  "name": "Your Mask",
+  "scene": "Zora hands {{user}} a fight mask or picks their ring name",
+  "hint": "Get your ring name"
+ },
+ {
+  "key": "z_beach",
+  "name": "Beach Night",
+  "scene": "Zora at the beach at night by a bonfire with {{user}}",
+  "hint": "Go to the beach with her"
+ },
+ {
+  "key": "z_belt",
+  "name": "Title Belt",
+  "scene": "Zora shows off her champion belt over her shoulder",
+  "hint": "Ask about her title"
+ },
+ {
+  "key": "z_bruised",
+  "name": "After the Fight",
+  "scene": "Zora sits bandaged and tired after a hard fight",
+  "hint": "Check on her after a fight"
+ },
+ {
+  "key": "z_jacket",
+  "name": "Her Jacket",
+  "scene": "Zora puts her leather jacket on {{user}}'s shoulders",
+  "hint": "Get cold around her"
+ },
+ {
+  "key": "z_gala",
+  "name": "Hand Gala",
+  "scene": "Zora at a fancy Hollow Hand party, out of place and annoyed",
+  "hint": "Go undercover with her"
+ },
+ {
+  "key": "z_cheer",
+  "name": "Ringside",
+  "scene": "Zora yells and cheers for {{user}} from ringside",
+  "hint": "Fight while she watches"
+ },
+ {
+  "key": "z_fence",
+  "name": "Pinned",
+  "scene": "Zora pins {{user}} against the cage fence, grinning, close",
+  "hint": "Lose a sparring round"
+ },
+ {
+  "key": "bg_arena",
+  "name": "Arena",
+  "scene": "Kestrel's main dueling arena",
+  "hint": "Visit the arena"
+ },
+ {
+  "key": "bg_boathouse",
+  "name": "Annex Zero",
+  "scene": "Annex Zero, the Class Zero boathouse",
+  "hint": "Show her Annex Zero"
+ },
+ {
+  "key": "bg_docks",
+  "name": "Old Docks",
+  "scene": "Ashford's Old Docks at night, Hollow Hand turf",
+  "hint": "Go to the Old Docks"
+ },
+ {
+  "key": "bg_rooftopcity",
+  "name": "City Rooftop",
+  "scene": "A rooftop over Ashford at night",
+  "hint": "Find her on a rooftop"
+ },
+ {
+  "key": "bg_quad",
+  "name": "Kestrel Quad",
+  "scene": "Kestrel Academy's main quad",
+  "hint": "Bring her to Kestrel"
+ },
+ {
+  "key": "bg_lecture",
+  "name": "Lecture Hall",
+  "scene": "A Kestrel lecture hall",
+  "hint": "Sneak her into class"
+ },
+ {
+  "key": "bg_dome",
+  "name": "Training Dome",
+  "scene": "Kestrel's training dome",
+  "hint": "Show her where you train"
+ },
+ {
+  "key": "bg_council",
+  "name": "Council Room",
+  "scene": "Kestrel's student council room",
+  "hint": "Get called to the council"
+ },
+ {
+  "key": "bg_commonroom",
+  "name": "Common Room",
+  "scene": "The Class Zero common room",
+  "hint": "Hang out in the common room"
+ },
+ {
+  "key": "bg_bridge",
+  "name": "The Bridge",
+  "scene": "The bridge between Kestrel and Ashford",
+  "hint": "Cross the bridge"
+ },
+ {
+  "key": "bg_market",
+  "name": "Night Market",
+  "scene": "A busy Ashford night market",
+  "hint": "Walk the night market"
+ },
+ {
+  "key": "bg_lowtown",
+  "name": "Lowtown",
+  "scene": "Lowtown, where Zora grew up",
+  "hint": "Visit Lowtown"
+ },
+ {
+  "key": "bg_nightleague",
+  "name": "League Depot",
+  "scene": "The Night League depot",
+  "hint": "Go to the League"
+ },
+ {
+  "key": "bg_concord",
+  "name": "Concord",
+  "scene": "The Concord tournament stadium",
+  "hint": "Talk about the Concord"
+ },
+ {
+  "key": "bg_aurelle",
+  "name": "Aurelle",
+  "scene": "Aurelle's bright coastal city",
+  "hint": "Dream of a trip"
+ },
+ {
+  "key": "bg_breach",
+  "name": "Breach",
+  "scene": "A Breach tearing open the sky",
+  "hint": "Face a Breach"
+ },
+ {
+  "key": "bg_scar",
+  "name": "The Scar",
+  "scene": "The Scar, the walled First Breach crater",
+  "hint": "Look at the Scar"
+ }
+]
