@@ -514,6 +514,8 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between}
   <div class="wrap">
     <h2>Which Sin are you?</h2>
     <p class="lede" style="margin-top:14px">Eight questions. Seven Sins, and the one they erased. Pick the answer you'd really give, not the one that sounds best.</p>
+    <p class="keyhint">🗝 Every result hides a secret code for the story. Find four Sins for a bonus code, and all eight for one more.</p>
+    <div id="qCodes"></div>
     <div class="qbox panel" id="quiz"></div>
   </div>
 </section>
@@ -713,18 +715,25 @@ const QR={
  sorrow:['Sorrow','','','You\'re the Eighth, the sin they erased. You can let go of things other people would hold on to forever, and that is exactly why both sides are afraid of you.']};
 /* easter eggs: each quiz result, every tie opened by hand, and the songs on the hub give /Code codes for the OOC story */
 const EGG={pride:['Pride bows once','Cressida'],greed:['Everything has a price','Casimir'],wrath:['I never stopped looking','Torin'],envy:['I want what you have','Simone'],lust:['Lock the door next time','Esmé'],gluttony:['Just one bite','Cerise'],sloth:['I remember your name','Nerys'],sorrow:['The eighth chair is empty','']};
-const EGG_TIES='The tie nobody drew';
+const EGG_Q_ALL='There were never only seven',EGG_TIES='The tie nobody drew',EGG_TIES_HALF='The file has your name',EGG_Q_HALF='Half the court remembers';
 const eggTest=/[?&]eggtest\b/.test(location.search)&&!!localStorage.getItem('esOwner');
 const eggGet=k=>{try{return JSON.parse(localStorage.getItem(k)||'null')}catch(e){return null}};
 const eggSet=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
 const eggOnce=k=>{if(eggTest)return;const g=eggGet('esEggHits')||{};if(g[k])return;g[k]=1;eggSet('esEggHits',g);esHit(k)};
 const eggCopy=(b,code)=>{esHit('egg-copy');try{navigator.clipboard.writeText(code).then(()=>{b.textContent='Copied'},()=>{b.textContent=code})}catch(e){b.textContent=code}};
 document.addEventListener('click',e=>{const b=e.target.closest('[data-eggcopy]');if(b)eggCopy(b,b.dataset.eggcopy)});
-const eggBox=(label,code,text,extra)=>`<div class="egg got"><span class="k">${label}</span><span class="code">${code}</span><p>${text}</p><button class="btn" type="button" data-eggcopy="${code.replace(/"/g,'&quot;')}">Copy the code</button>${extra||''}</div>`;
+const eggBox=(label,code,text,extra)=>`<div class="egg got"><span class="k">${label}</span><span class="code">${code}</span><p>${text} It plays best on the Superb model.</p><button class="btn" type="button" data-eggcopy="${code.replace(/"/g,'&quot;')}">Copy the code</button>${extra||''}</div>`;
 const qEgg=best=>{const [code,who]=EGG[best],got=eggGet('esSins')||{};got[best]=1;eggSet('esSins',got);eggOnce('egg-q-'+best);
  const n=Object.keys(EGG).filter(k=>got[k]).length;if(n===8)eggOnce('egg-q-all');
  const txt=who?`In the story, pick /Code from the command menu, type this after it, and ${who} comes to see you, alone.`:'In the story, pick /Code from the command menu, type this after it, and see the place that was built for you.';
- return eggBox('🗝 A SECRET CODE',code,txt,`<p style="margin-top:10px">Codes found: <b>${n} / 8</b>.${n<8?' Every Sin has its own. Take the quiz again to find another.':' You found every Sin.'}</p>`)};
+ let half='';if(n>=4){eggOnce('egg-q-half');half=`<span class="k" style="margin-top:16px">🗝 HALF THE SINS FOUND</span><span class="code">${EGG_Q_HALF}</span><p>A bonus code for finding four or more. Use it the same way and listen in on the Sins' court.</p><button class="btn" type="button" data-eggcopy="${EGG_Q_HALF}">Copy the code</button>`}
+ if(n===8)half+=`<span class="k" style="margin-top:16px">🗝 ALL EIGHT FOUND</span><span class="code">${EGG_Q_ALL}</span><p>Use it the same way. Pride starts to suspect who you really are, and it keeps going until you walk away from it.</p><button class="btn" type="button" data-eggcopy="${EGG_Q_ALL}">Copy the code</button>`;
+ return eggBox('🗝 A SECRET CODE',code,txt,`<p style="margin-top:10px">Codes found: <b>${n} / 8</b>.${n<8?' Every Sin has its own. Take the quiz again to find another.'+(n<4?' Find four for a bonus code.':''):' You found every Sin.'}</p>${half}`)};
+/* every quiz code found so far stays listed above the quiz, across retakes and refreshes */
+const qCodesDraw=()=>{const el=document.getElementById('qCodes');if(!el)return;const got=eggTest?Object.fromEntries(Object.keys(EGG).map(k=>[k,1])):(eggGet('esSins')||{});const ks=Object.keys(EGG).filter(k=>got[k]);if(!ks.length){el.innerHTML='';return}
+ const L=ks.map(k=>EGG[k][0]);if(ks.length>=4)L.push(EGG_Q_HALF);if(ks.length===8)L.push(EGG_Q_ALL);
+ el.innerHTML=`<div class="egg got"><span class="k">🗝 YOUR CODES SO FAR (${ks.length} / 8 SINS)</span><p style="margin-top:8px">${L.map(c=>`<button class="btn" type="button" data-eggcopy="${c}" style="margin:4px 6px 0 0">${c}</button>`).join('')}</p><p>Tap one to copy it. In the story, pick /Code from the command menu and type it after it. It plays best on the Superb model.</p></div>`};
+qCodesDraw();
 const qz=document.getElementById('quiz');let qi=0,qs={};
 const qShuf=a=>a.map(v=>[Math.random(),v]).sort((x,y)=>x[0]-y[0]).map(v=>v[1]);
 const qStart=()=>{qi=0;qs={};qDraw()};
@@ -733,7 +742,7 @@ const qDraw=()=>{const [q,o]=QZ[qi];qz.innerHTML=`<div class="qprog" aria-label=
 const playHTML=()=>{const p=document.getElementById('playBtn');if(!p)return'';const c=p.cloneNode(true);c.removeAttribute('id');c.dataset.hit='play-quiz';return c.outerHTML};
 const qEnd=()=>{const order=['sorrow','pride','greed','wrath','envy','lust','gluttony','sloth'];let best=order[0];order.forEach(k=>{if((qs[k]||0)>(qs[best]||0))best=k});
  const [n,g,m,t]=QR[best],gc=C.find(c=>c[0]===g),mc=C.find(c=>c[0]===m);esHit('q-'+best);
- qz.innerHTML=`<div class="qres${best==='sorrow'?' e':''}"><img src="${g?'img/'+g+'.jpg':'video/the-eighth-sin.jpg'}" alt=""><div><span class="k">${best==='sorrow'?'The one they erased':'Your Sin is'}</span><h3>${n}</h3><p>${t}</p>${gc?`<p class="tie">Your god: <button type="button" data-o="${g}">${gc[1]}</button>. Their chosen at Sevenlight: <button type="button" data-o="${m}">${mc[1]}</button>.</p>`:'<p class="tie">Nobody at Sevenlight shares your Sin. Nobody is supposed to remember it exists.</p>'}<div class="cta">${playHTML()}<button class="btn" type="button" id="qShare">Share the quiz</button><button class="btn" type="button" id="qAgain">Take it again</button></div>${qEgg(best)}</div></div>`};
+ qz.innerHTML=`<div class="qres${best==='sorrow'?' e':''}"><img src="${g?'img/'+g+'.jpg':'video/the-eighth-sin.jpg'}" alt=""><div><span class="k">${best==='sorrow'?'The one they erased':'Your Sin is'}</span><h3>${n}</h3><p>${t}</p>${gc?`<p class="tie">Your god: <button type="button" data-o="${g}">${gc[1]}</button>. Their chosen at Sevenlight: <button type="button" data-o="${m}">${mc[1]}</button>.</p>`:'<p class="tie">Nobody at Sevenlight shares your Sin. Nobody is supposed to remember it exists.</p>'}<div class="cta">${playHTML()}<button class="btn" type="button" id="qShare">Share the quiz</button><button class="btn" type="button" id="qAgain">Take it again</button></div>${qEgg(best)}</div></div>`;qCodesDraw()};
 qz.addEventListener('click',e=>{const o=e.target.closest('.qopts button');if(o){qs[o.dataset.k]=(qs[o.dataset.k]||0)+1;if(qi===0)esHit('q-start');if(++qi<QZ.length)qDraw();else qEnd();return}
  const t=e.target.closest('[data-o]');if(t){show(C.find(c=>c[0]===t.dataset.o));return}
  if(e.target.closest('#qAgain')){qStart();return}
@@ -768,8 +777,9 @@ const mapBuild=()=>{if(mapBuilt)return;mapBuilt=true;const R=30;
  mapsc.innerHTML=`<svg viewBox="0 0 1300 1010" role="img" aria-label="Relationship map of the core cast">${edges}${nodes}</svg>`;mapPick(null)};
 const tieSeen=eggGet('esTies')||{};
 const tieN=()=>eggTest?ME.length:ME.filter((_,i)=>tieSeen[i]).length;
-const tieEgg=()=>{const n=tieN();if(n<ME.length)return`<div class="egg"><span class="k">🗝 SEALED TIES</span><div class="bar"><i style="width:${n/ME.length*100}%"></i></div><p>Ties opened by hand: <b>${n} / ${ME.length}</b>. Open every one yourself, and the web gives up one more. Unsealing them all at once doesn't count.</p></div>`;
- eggOnce('egg-ties');return eggBox('🗝 THE TIE NOBODY DREW',EGG_TIES,'There is one more tie, and it isn\'t on this map. In the story, pick /Code from the command menu and type this after it.')};
+const tieEgg=()=>{const n=tieN(),H=Math.ceil(ME.length/2);if(n<ME.length){let half='';if(n>=H){eggOnce('egg-ties-half');half=`<span class="k" style="margin-top:14px">🗝 HALFWAY</span><span class="code">${EGG_TIES_HALF}</span><p>Someone else has been mapping these ties too. In the story, pick /Code and type this after it. It plays best on the Superb model.</p><button class="btn" type="button" data-eggcopy="${EGG_TIES_HALF}">Copy the code</button>`}
+ return`<div class="egg${half?' got':''}"><span class="k">🗝 SEALED TIES</span><div class="bar"><i style="width:${n/ME.length*100}%"></i></div><p>Ties opened by hand: <b>${n} / ${ME.length}</b>. ${n<H?`Open ${H} for a code, and every one for one more.`:'Open every one for one more code.'} Unsealing them all at once doesn't count.</p>${half}</div>`}
+ eggOnce('egg-ties');return eggBox('🗝 THE TIE NOBODY DREW',EGG_TIES,'There is one more tie, and it isn\'t on this map. In the story, pick /Code from the command menu and type this after it. It keeps going until you walk away from it.')};
 const mapPick=k=>{mapSel=k;mapsc.classList.toggle('sel',!!k);mapsc.querySelectorAll('.eg').forEach(e=>e.classList.toggle('hi',!!k&&(e.dataset.a===k||e.dataset.b===k)));
  const near=new Set([k]);ME.forEach(([a,b])=>{if(a===k)near.add(b);if(b===k)near.add(a)});mapsc.querySelectorAll('.nd').forEach(n=>n.classList.toggle('hi',near.has(n.dataset.k)));
  if(!k){mapside.innerHTML=`<h3>Tap anyone</h3><p class="sub">${ME.length} ties between ${Object.keys(MN).length} people, all of them sealed. Violet rings are the dark side, gold rings the light.</p><button class="btn" type="button" id="mapRv">Unseal every tie</button>${tieEgg()}`;return}

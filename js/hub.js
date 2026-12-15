@@ -426,7 +426,7 @@ function paintToggles() {
 }
 
 /* ---------- Eighth Sin easter egg: hear every Eighth Sin song all the way through (real listening, seeking doesn't count) -> /Code code for the OOC story ---------- */
-const ES_EGG = 'Hope, I\'m sorry';
+const ES_EGG = 'Hope, I\'m sorry', ES_EGG1 = 'Count again';
 let esHeard = store.get('esHeard', {}), esLis = 0, esLast = -1;
 const esTest = /[?&]eggtest\b/.test(location.search) && OWNER;
 const esSongs = () => LIB.filter(x => x.coll === 'es').map(x => x.key);
@@ -434,10 +434,10 @@ const esHit = k => { if (LIVE && !OWNER) fetch('https://abacus.jasoncameron.dev/
 function esEggHTML() {
   const L = esSongs(), n = L.filter(k => esHeard[k]).length;
   if (!L.length) return '';
-  if (esTest || n >= L.length) return `<div class="egg got"><span class="k">🗝 YOU HEARD THEM ALL</span><span class="code">${esc(ES_EGG)}</span><p>A secret code for The Eighth Deadly Sin. In the story, pick /Code from the command menu, type this after it, and remember someone you were never supposed to remember.</p><button class="btn ghost small" type="button" id="esCopy">Copy the code</button></div>`;
-  return `<div class="egg"><span class="k">🗝 SEALED</span><div class="bar"><i style="width:${n / L.length * 100}%"></i></div><p>Songs heard all the way through: <b>${n} / ${L.length}</b>. Hear every one for a secret code.</p></div>`;
+  if (esTest || n >= L.length) return `<div class="egg got"><span class="k">🗝 YOU HEARD THEM ALL</span><span class="code">${esc(ES_EGG)}</span><p>A secret code for The Eighth Deadly Sin. In the story, pick /Code from the command menu, type this after it, and remember someone you were never supposed to remember. It keeps going until you leave it, and plays best on the Superb model.</p><button class="btn ghost small" type="button" id="esCopy">Copy the code</button></div>`;
+  return `<div class="egg${n ? ' got' : ''}"><span class="k">🗝 SEALED</span><div class="bar"><i style="width:${n / L.length * 100}%"></i></div><p>Songs heard all the way through: <b>${n} / ${L.length}</b>. ${n ? 'Hear every one for one more code.' : 'Hear one all the way through for a secret code, and every one for another.'}</p>${n ? `<span class="code">${esc(ES_EGG1)}</span><p>A secret code for The Eighth Deadly Sin. In the story, pick /Code from the command menu and type this after it. It plays best on the Superb model.</p><button class="btn ghost small" type="button" id="esCopy1">Copy the code</button>` : ''}</div>`;
 }
-document.addEventListener('click', e => { const b = e.target.closest('#esCopy'); if (!b) return; esHit('egg-copy'); try { navigator.clipboard.writeText(ES_EGG).then(() => { b.textContent = 'Copied'; }, () => { b.textContent = ES_EGG; }); } catch (er) { b.textContent = ES_EGG; } });
+document.addEventListener('click', e => { const b1 = e.target.closest('#esCopy1'); if (b1) { esHit('egg-copy'); try { navigator.clipboard.writeText(ES_EGG1).then(() => { b1.textContent = 'Copied'; }, () => { b1.textContent = ES_EGG1; }); } catch (er) { b1.textContent = ES_EGG1; } return; } const b = e.target.closest('#esCopy'); if (!b) return; esHit('egg-copy'); try { navigator.clipboard.writeText(ES_EGG).then(() => { b.textContent = 'Copied'; }, () => { b.textContent = ES_EGG; }); } catch (er) { b.textContent = ES_EGG; } });
 function esTrack(t, d) {
   const k = Q.list[Q.pos];
   if (!k || !k.startsWith('es-') || esHeard[k]) { esLast = t; return; }
@@ -446,6 +446,7 @@ function esTrack(t, d) {
   if (d && esLis >= d * .85) {
     esHeard[k] = 1; store.set('esHeard', esHeard);
     const L = esSongs();
+    if (!store.get('esEggSongs1', 0)) { store.set('esEggSongs1', 1); esHit('egg-songs-1'); }
     if (L.every(x => esHeard[x]) && !store.get('esEggSongs', 0)) { store.set('esEggSongs', 1); esHit('egg-songs'); }
     if (V.coll === 'es') renderHead();
   }
