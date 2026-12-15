@@ -134,7 +134,8 @@ function prefill(){Object.keys(C).forEach(function(k){if(V[k]!=null)return;docum
 var LAZY=false,FORCE=false,LIVEG={},DET={},JOBS={};
 function liveTab(t,my){if(!LAZY)return;
   if(DET[t]&&!LIVEG[t]){LIVEG[t]=1;var d=DET[t];d[1].forEach(function(k){want(d[0],k,t);});}
-  var g=t+'-songs';if(JOBS[g]&&!LIVEG[g]){LIVEG[g]=1;var j=JOBS[g];delete JOBS[g];songList.apply(null,j);}}
+  var g=t+'-songs';if(JOBS[g]&&!LIVEG[g]){LIVEG[g]=1;var j=JOBS[g];delete JOBS[g];songList.apply(null,j);}
+  front(t+'-songs');front(t);} /* the open tab's numbers jump the queue */
 var saveT=0;function saveCache(){if(DUMP)return;clearTimeout(saveT);saveT=setTimeout(function(){var v=Object.assign({},C,V);try{localStorage.setItem('statsCache',JSON.stringify({t:Date.now(),v:v}));}catch(e){}},1500);}
 var OO={};     // ooc id -> story data
 var esc=function(x){return String(x==null?'':x).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});};
