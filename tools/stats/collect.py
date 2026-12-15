@@ -38,7 +38,7 @@ for sid, title, ooc, ns, songs in stories:
         if d.get('visibility') != 'public' or (d.get('chatUserCount') or 0) <= 1:
             # while private, or while Kaia is still the only player, every chat is her own testing;
             # frozen as soon as a second player shows up
-            m['own'] = [max(d.get(f) or 0, (m.get('own') or [0] * 5)[i] or 0) for i, f in enumerate(F)]
+            m['own'] = [max(d.get(f) or 0, (m.get('own') or [0] * 5)[i] or 0) if i < 3 else 0 for i, f in enumerate(F)]  # likes/comments never assumed hers
         for k in ('publishedAt', 'publishTime', 'firstPublishedAt', 'createdAt', 'createTime', 'updatedAt'):
             if d.get(k) and k not in m: m[k] = d.get(k)
         if '--keys' in sys.argv:
