@@ -480,18 +480,28 @@ function chapter(i){
  return run+head+hero+c.body()+ext+rev+`<div class="endmark" id="endmark">✦ END OF ${c.k==='exam'?'EXAM':c.k==='glossary'||c.k==='ninth'?'APPENDIX':c.k==='intro'?'INTRODUCTION':'CHAPTER'} ✦</div>`+pager;
 }
 const shuf=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
-function qHTML(q,j,k,num){const opts=shuf([q[1],...q[2]]);return `<div class="q" data-a="${esc(q[1])}" data-k="${k}"><div class="qt"><i>${num||j+1}.</i>${esc(q[0])}</div><div class="opts">${opts.map(o=>`<button type="button">${esc(o)}</button>`).join('')}</div>${num?`<button type="button" class="peek">👀 Peek at Penny's notes</button><div class="pk" hidden></div>`:''}<div class="why" hidden></div></div>`}
+function qHTML(q,j,k,num,oIn){const opts=oIn||shuf([q[1],...q[2]]);return `<div class="q" data-a="${esc(q[1])}" data-k="${k}"><div class="qt"><i>${num||j+1}.</i>${esc(q[0])}</div><div class="opts">${opts.map(o=>`<button type="button">${esc(o)}</button>`).join('')}</div>${num?`<button type="button" class="peek">👀 Peek at Penny's notes</button><div class="pk" hidden></div>`:''}<div class="why" hidden></div></div>`}
 
 /* ---------- final exam ---------- */
 /* secret codes by score (5+, 8+, 10): typed after /Code in the OOC story they unlock bonus scenes (defined in the /Code slash command) */
 const EGGS=[[5,'*The Saint walked away*',"and see who's waiting in the Hall of Legends at midnight."],[8,'*Irina, look again*','and Professor Voss starts to wonder who you really are.'],[10,'*Nine statues, not eight*','and stand where the ninth statue should be.']];
 const eggHTML=sc=>{const got=EGGS.filter(x=>sc>=x[0]),next=EGGS.find(x=>sc<x[0]);return `<div class="egg"><span class="k">IN RED INK, IN THE MARGIN</span>${got.map((x,i)=>`<span class="code">${x[1]}</span><p>${x[0]===5?'In the story, pick the /Code command and type this after it exactly, stars included, '+x[2]:(x[0]===10?'Perfect score. ':'Scored 8 or more. ')+'Use it the same way, '+x[2]}</p><button type="button" class="eggCopy" data-c="${esc(x[1])}">Copy the code</button>`).join('<hr style="border:0;border-top:1px dashed #d9c7a0;margin:14px 0">')}<p style="margin-top:12px">${next?'Score '+next[0]+(next[0]===10?' out of 10':' or more')+' and she writes something else.':''} It plays best on the Superb model.</p><a class="startb alt" href="./#play" style="margin-top:8px">Play the story</a></div>`};
 const GR=[[10,'S','Perfect. Professor Voss almost smiled. Almost.'],[9,'A','Top of the class. The board will notice.'],[7,'B','Solid. The delegations will argue about you.'],[5,'C','You passed. Barely, and loudly.'],[3,'D','Re-read the chapters. Page forty is a good place to start.'],[1,'E','The back row is calling.'],[0,'F','F-rank. Which, at this Academy, might mean you know better than the book.']];
-function startExam(){
- const pool=shuf(CH.flatMap(c=>c.qs.map(q=>[q,c.k]))).slice(0,10);
- $('exam').innerHTML=pool.map(([q,k],j)=>qHTML(q,j,k,j+1)).join('')+`<div id="grade"></div>`;
+/* exam state is kept in localStorage (ewExamS) so a refresh or a trip to a chapter keeps the same questions, order and answers; only "Take it again" deals a new set */
+let EXS=null,REPLAY=false;
+const saveEx=()=>{if(REPLAY||!EXS)return;try{localStorage.setItem('ewExamS',JSON.stringify(EXS))}catch(e){}};
+function doPeek(q,wt){const pk=q.querySelector('.pk'),pb=q.querySelector('.peek');if(!pk||!pk.hidden)return null;const c=CH.find(x=>x.k===q.dataset.k),wr=[...q.querySelectorAll('.opts button')].filter(b=>b.textContent!==q.dataset.a),w=wt!=null?wr.find(b=>b.textContent===wt):wr[Math.floor(Math.random()*wr.length)];if(w)w.classList.add('nope');pk.textContent=`Penny's scribble: "It's in ${c?c.title:'the textbook'}! And it's definitely NOT '${w?w.textContent:''}', trust me." ♡`;pk.hidden=false;if(pb)pb.style.display='none';return w?w.textContent:''}
+function startExam(fresh){
+ const all=CH.flatMap(c=>c.qs.map(q=>[q,c.k]));let S=null,pool=null;
+ if(!fresh){try{S=JSON.parse(localStorage.getItem('ewExamS')||'null')}catch(e){}if(S&&Array.isArray(S.q)&&S.q.length===10){pool=S.q.map(t=>all.find(x=>x[0][0]===t));if(pool.some(x=>!x)){pool=null;S=null}}else S=null}
+ if(!pool){pool=shuf(all).slice(0,10);S=null}
+ $('exam').innerHTML=pool.map(([q,k],j)=>qHTML(q,j,k,j+1,S&&S.o&&S.o[j])).join('')+`<div id="grade"></div>`;
  let best=0;try{best=+localStorage.getItem('ewEggExam')||0}catch(e){}if(best===1)best=5; if(best>=5){const w=document.createElement('div');w.innerHTML=`<p class="egghint" style="margin-top:10px">Your best score so far: ${best} / 10. The codes you've earned stay here.</p>`+eggHTML(best);$('exam').prepend(w);w.querySelectorAll('.eggCopy').forEach(cb=>cb.onclick=()=>{hit('egg-copy');try{navigator.clipboard.writeText(cb.dataset.c).then(()=>{cb.textContent='Copied'})}catch(e){}})}
  $('exam').dataset.n=0;$('exam').dataset.ok=0;
+ const qs=[...$('exam').querySelectorAll(':scope > .q')];
+ EXS={q:pool.map(x=>x[0][0]),o:qs.map(q=>[...q.querySelectorAll('.opts button')].map(b=>b.textContent)),p:S&&S.p||Array(10).fill(null),k:S&&S.k||Array(10).fill(null)};
+ if(S){REPLAY=true;qs.forEach((q,j)=>{if(EXS.k[j]!=null)doPeek(q,EXS.k[j]);if(EXS.p[j]!=null){const b=[...q.querySelectorAll('.opts button')].find(x=>x.textContent===EXS.p[j]);b&&b.click()}});REPLAY=false}
+ saveEx();
 }
 
 /* ---------- reading tracker: chapter opens, chapters read to the end, minutes reading, review answers ---------- */
@@ -525,10 +535,10 @@ function route(){
 addEventListener('hashchange',route);
 
 $('sheet').addEventListener('click',e=>{
- const pb=e.target.closest('.q .peek');if(pb){const q=pb.closest('.q'),pk=q.querySelector('.pk');if(pk.hidden){const c=CH.find(x=>x.k===q.dataset.k),wr=[...q.querySelectorAll('.opts button')].filter(b=>b.textContent!==q.dataset.a),w=wr[Math.floor(Math.random()*wr.length)];if(w)w.classList.add('nope');pk.textContent=`Penny's scribble: "It's in ${c?c.title:'the textbook'}! And it's definitely NOT '${w?w.textContent:''}', trust me." ♡`;pk.hidden=false;pb.style.display='none';hit('tb-peek')}return}
+ const pb=e.target.closest('.q .peek');if(pb){const q=pb.closest('.q'),w=doPeek(q);if(w!=null){hit('tb-peek');const ex=$('exam'),j=[...ex.querySelectorAll(':scope > .q')].indexOf(q);if(EXS&&j>=0){EXS.k[j]=w;saveEx()}}return}
  const m=e.target.closest('.margin');if(m&&!m.classList.contains('on')){m.classList.add('on');hit('tb-margin')}
  const b=e.target.closest('.q .opts button');if(!b)return;const q=b.closest('.q');if(q.classList.contains('done'))return;
- q.classList.add('done');const ok=b.textContent===q.dataset.a;
+ q.classList.add('done');const ok=b.textContent===q.dataset.a;{const ex=$('exam'),j=ex?[...ex.querySelectorAll(':scope > .q')].indexOf(q):-1;if(EXS&&j>=0){EXS.p[j]=b.textContent;saveEx()}}
  q.querySelectorAll('.opts button').forEach(x=>{if(x.textContent===q.dataset.a)x.classList.add('ok')});if(!ok)b.classList.add('no');
  const why=q.querySelector('.why');why.hidden=false;why.textContent=ok?'Correct, according to the textbook.':'The textbook says: '+q.dataset.a+'.';
  once('tb-q');
@@ -537,7 +547,7 @@ $('sheet').addEventListener('click',e=>{
   if(+ex.dataset.n===10){const s=+ex.dataset.ok,g=GR.find(x=>s>=x[0]);once('tb-xd');if(s===10)once('tb-x10');
    $('grade').innerHTML=`<div class="grade"><span class="ch-k">YOUR SCORE · ${s} / 10</span><br><br><span class="big">${g[1]}</span><p>${esc(g[2])}</p><a class="startb" href="#exam" id="again">Take it again</a><a class="startb alt" href="./#legends">Back to the site</a></div>`+(s>=5?eggHTML(s):'');
    if(s>=5){once('egg-exam');if(s>=8)once('egg-exam8');if(s>=10)once('egg-exam10');try{localStorage.setItem('ewEggExam',String(Math.max(s,+localStorage.getItem('ewEggExam')||0)))}catch(e){}$('grade').querySelectorAll('.eggCopy').forEach(cb=>cb.onclick=()=>{hit('egg-copy');try{navigator.clipboard.writeText(cb.dataset.c).then(()=>{cb.textContent='Copied'})}catch(e){}})}
-   $('again').onclick=e=>{e.preventDefault();startExam();scrollTo({top:0,behavior:'smooth'})};
+   $('again').onclick=e=>{e.preventDefault();startExam(true);scrollTo({top:0,behavior:'smooth'})};
    $('grade').scrollIntoView({behavior:'smooth',block:'center'})}
  }
 });
