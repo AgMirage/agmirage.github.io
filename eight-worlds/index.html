@@ -270,6 +270,12 @@ dialog::backdrop{background:rgba(4,6,14,.84);backdrop-filter:blur(4px)}
 /* music */
 .mtop{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;margin-top:14px}
 .sgroup{margin-top:26px}
+.egg{margin-top:30px;padding:16px 18px;border:1px dashed rgba(47,208,200,.45);border-radius:14px;background:linear-gradient(135deg,rgba(47,208,200,.08),rgba(143,123,255,.06))}
+.egg .k{font:600 12px Cinzel,serif;letter-spacing:.14em;color:#7fe6df}
+.egg .bar{height:6px;border-radius:9px;background:rgba(238,240,247,.1);margin:10px 0 6px;overflow:hidden}.egg .bar i{display:block;height:100%;background:linear-gradient(90deg,#2fd0c8,#8f7bff);border-radius:9px}
+.egg .code{display:block;margin:10px 0 6px;font:italic 600 26px/1.2 Cinzel,serif;color:#9ff3ec}
+.egg p{margin:4px 0 0;font-size:15px;color:var(--mute)}
+.egg.got{border-style:solid;box-shadow:0 0 30px rgba(47,208,200,.18)}
 .sgroup h3{font-size:20px;margin-bottom:4px}
 .slist{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:10px;margin-top:12px}
 .song{all:unset;cursor:pointer;display:grid;grid-template-columns:62px minmax(0,1fr) auto;gap:12px;align-items:center;padding:8px 12px 8px 8px;border-radius:12px;background:rgba(18,23,47,.72);border:1px solid var(--line)}
@@ -522,6 +528,7 @@ footer.site .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:
     <p class="lede" style="margin-top:14px">Every song belongs to someone in the story, and every one hides a secret in its bridge. OOC can't play music, so it lives here. Lyrics scroll along as they're sung.</p>
     <div class="mtop"><div class="chips"><button class="btn gold" type="button" id="playAll">▶ Play all</button><button class="btn" type="button" id="shuf">Shuffle</button></div><span class="mute" style="font-size:14px" id="mcount"></span></div>
     <div id="songs"></div>
+    <div class="egg" id="egg" hidden></div>
   </div>
 </section>
 </div>
@@ -855,14 +862,14 @@ async function loadSongs(){
  const site=await fetch('data/site.json',{cache:'no-cache'}).then(r=>r.json()).catch(()=>({songs:[]}));
  SONGS=(site.songs||[]).map(s=>({key:s.id,id:s.id,title:s.title,singer:s.singer,who:s.who,group:s.group,art:s.art,audio:'audio/'+s.id+'.mp3',lines:s.lines||[],genre:s.genre||'',feel:s.feel||'',secret:s.secret||'',dur:s.dur||0}));
  $('songCount').textContent=SONGS.filter(s=>s.group!=='spare').length;
- $('mcount').textContent=SONGS.length+' songs';
+ $('mcount').textContent=SONGS.length+' songs';drawEgg();
  $('songs').innerHTML=GROUPS.map(([g,t,d])=>{const L=SONGS.filter(s=>s.group===g);if(!L.length)return'';return`<div class="sgroup"><h3>${t}</h3><p class="mute" style="font-size:14.5px;margin:0">${d}</p><div class="slist">${L.map(s=>`<button class="song" type="button" data-key="${s.key}"><img src="img/th/${s.art}.jpg" alt="" loading="lazy"><div style="min-width:0"><b>${s.id==='every-legend-is-me'?'<i class="star" aria-label="Main theme">★</i> ':''}${esc(s.title)}</b><span>${esc(s.singer)}</span></div><em>${s.dur?fmt(s.dur):''}</em></button>`).join('')}</div></div>`}).join('');
  if(pendingKey){const k=pendingKey;pendingKey=null;playKey(k)}
 }
 let pendingKey=null;
 const byKey=k=>SONGS.find(s=>s.key===k);
 function playKey(k,list){if(!SONGS.length){pendingKey=k;location.hash='#music';return}const s=byKey(k);if(!s)return;QU=(list||SONGS.filter(x=>x.group===s.group).concat(SONGS.filter(x=>x.group!==s.group))).map(x=>x.key);qp=QU.indexOf(k);load(s,true);openNP()}
-function load(s,play){curS=s;au.src=s.audio;au.currentTime=0;lastLine=-1;
+function load(s,play){curS=s;au.src=s.audio;au.currentTime=0;lastLine=-1;lis=0;lisT=0;
  document.body.classList.add('playing');$('pbar').classList.add('on');
  $('pbImg').src='img/th/'+s.art+'.jpg';$('pbT').textContent=s.title;$('pbS').textContent=s.singer;
  $('npImg').src='img/'+s.art+'.jpg';$('npBg').style.setProperty('--bg',`url('img/th/${s.art}.jpg')`);$('npT').textContent=s.title;$('npWho').textContent=s.singer;$('npG').textContent=s.genre;$('npF').textContent=s.feel?'The scene: '+s.feel:'';
@@ -876,6 +883,18 @@ function drawUp(){const up=[];for(let i=1;i<=QU.length-1&&up.length<8;i++){const
 $('npUp').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;qp=QU.indexOf(b.dataset.key);load(byKey(b.dataset.key),true)});
 const step=d=>{if(!QU.length)return;qp=(qp+d+QU.length)%QU.length;load(byKey(QU[qp]),true)};
 au.addEventListener('timeupdate',()=>{if(curS&&!finished[curS.key]&&au.duration&&au.currentTime/au.duration>.8){finished[curS.key]=1;hit('f-'+curS.key)}});
+/* easter egg: hear every soundtrack song (not the other takes) all the way through -> secret code for the OOC story (keyword note "Tide and the Star"). Only real listening counts, skipping ahead doesn't. */
+const EGG='Thalia, sing it one more time';
+let heard={},lis=0,lisT=0;try{heard=JSON.parse(localStorage.getItem('ewHeard')||'{}')||{}}catch(e){}
+const eggTest=/[?&]eggtest\b/.test(location.search)&&!!localStorage.getItem('ewOwner');
+function drawEgg(){const el=$('egg');if(!el)return;const L=SONGS.filter(x=>x.group!=='spare');if(!L.length)return;
+ const n=L.filter(x=>heard[x.key]).length,all=eggTest||n>=L.length;el.hidden=false;el.classList.toggle('got',all);
+ if(!all){el.innerHTML=`<span class="k">A SECRET IN THE SOUNDTRACK</span><div class="bar"><i style="width:${n/L.length*100}%"></i></div><p>Songs heard all the way through: <b>${n} / ${L.length}</b>. Hear every one and a secret code turns up right here.</p>`;return}
+ el.innerHTML=`<span class="k">YOU HEARD EVERY SONG</span><span class="code">“${esc(EGG)}”</span><p>A secret code. Type it in the story and someone sings for you, the song she once sang the Drowned Star to sleep with.</p><div class="chips" style="margin-top:12px"><button class="btn" type="button" id="eggCopy">Copy the code</button></div>`;
+ $('eggCopy').onclick=()=>{hit('egg-copy');try{navigator.clipboard.writeText(EGG).then(()=>{$('eggCopy').textContent='Copied'})}catch(e){}};
+ if(!eggTest&&!localStorage.getItem('ewEggSongs')){try{localStorage.setItem('ewEggSongs','1')}catch(e){}hit('egg-songs')}}
+au.addEventListener('timeupdate',()=>{const t=au.currentTime,dt=t-lisT;lisT=t;if(dt>0&&dt<1.5)lis+=dt;
+ if(curS&&curS.group!=='spare'&&!heard[curS.key]&&au.duration&&lis>=au.duration*.85){heard[curS.key]=1;try{localStorage.setItem('ewHeard',JSON.stringify(heard))}catch(e){}drawEgg()}});
 au.addEventListener('ended',()=>step(1));
 au.addEventListener('play',()=>{$('pbPP').textContent=$('npPP').textContent='❚❚'});
 au.addEventListener('pause',()=>{$('pbPP').textContent=$('npPP').textContent='▶'});

@@ -154,6 +154,12 @@ dl.gl dd{margin:2px 0 0;font:500 19px/1.45 "Cormorant Garamond",serif;color:#2c2
 .grade{text-align:center;margin:20px 0 6px}
 .grade .big{display:inline-grid;place-items:center;width:110px;height:110px;border-radius:16px;border:4px solid #a23446;color:#a23446;font:700 64px Cinzel,serif;transform:rotate(-6deg)}
 .grade p{margin:14px auto 0;text-align:center}
+.egg{position:relative;max-width:440px;margin:26px auto 4px;padding:18px 20px 16px;background:#fbf3df;border:1px solid #d9c7a0;border-radius:4px;box-shadow:0 6px 18px rgba(40,25,10,.18);transform:rotate(-1.2deg);text-align:center}
+.egg .k{font:600 12px Cinzel,serif;letter-spacing:.14em;color:#7a6a52}
+.egg .code{display:block;margin:10px 0 8px;font:italic 700 30px/1.15 "Cormorant Garamond",serif;color:#a23446}
+.egg p{margin:6px auto 0;font:500 17px/1.4 "Cormorant Garamond",serif;color:#2c2534;max-width:36ch}
+.egg button{margin-top:12px;border:1px solid #a23446;background:transparent;color:#a23446;border-radius:999px;padding:6px 14px;font:600 13px "Nunito Sans",sans-serif;cursor:pointer}
+.egghint{text-align:center;font:italic 500 17px "Cormorant Garamond",serif;color:#7a6a52;margin:0 0 14px}
 .ninthfig{display:grid;place-items:center;height:240px;border-radius:6px;background:radial-gradient(circle at 50% 40%,#d9ccb0,#b9a985 70%);margin:18px 0}
 .ninthfig b{font:700 96px Cinzel,serif;color:rgba(60,48,30,.45)}
 
@@ -440,7 +446,7 @@ ${margin('It\'s the one legend even you don\'t remember.')}`,qs:[]},
 <dt>The Unmaking</dt><dd>The erasure of the saved worlds, oldest first. See Chapter 9.</dd>
 </dl>`,qs:[]},
 
-{k:'exam',no:'✎',title:'Final Exam',sub:'First-year Legend Studies',dek:'Ten questions. Answer the way the textbook would. Your grade is a rank, F to S.',body:()=>`<div id="exam"></div>`,qs:[]}
+{k:'exam',no:'✎',title:'Final Exam',sub:'First-year Legend Studies',dek:'Ten questions. Answer the way the textbook would. Your grade is a rank, F to S.',body:()=>`<p class="egghint">Pass, and Professor Voss may leave something in red ink on your paper.</p><div id="exam"></div>`,qs:[]}
 ];
 const IDX={};CH.forEach((c,i)=>IDX[c.k]=i);
 const words=c=>((c.sum||[]).concat(c.disc||[]).join(' ').split(/\s+/).length)+(c.body().replace(/<[^>]+>/g,' ').split(/\s+/).filter(Boolean).length)+c.qs.length*12;
@@ -474,6 +480,9 @@ const shuf=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.random()*(
 function qHTML(q,j,k,num){const opts=shuf([q[1],...q[2]]);return `<div class="q" data-a="${esc(q[1])}" data-k="${k}"><div class="qt"><i>${num||j+1}.</i>${esc(q[0])}</div><div class="opts">${opts.map(o=>`<button type="button">${esc(o)}</button>`).join('')}</div><div class="why" hidden></div></div>`}
 
 /* ---------- final exam ---------- */
+/* secret code for passing (C or better): typing it in the OOC story unlocks a bonus scene (keyword note "Frost and the Saint") */
+const EGG='The Saint walked away';
+const eggHTML=()=>`<div class="egg"><span class="k">IN RED INK, IN THE MARGIN</span><span class="code">“${EGG}.”</span><p>A secret code. Type it in the story and see who's waiting in the Hall of Legends at midnight.</p><button type="button" id="eggCopy">Copy the code</button> <a class="startb alt" href="./#play" style="margin-top:12px">Play the story</a></div>`;
 const GR=[[10,'S','Perfect. Professor Voss almost smiled. Almost.'],[9,'A','Top of the class. The board will notice.'],[7,'B','Solid. The delegations will argue about you.'],[5,'C','You passed. Barely, and loudly.'],[3,'D','Re-read the chapters. Page forty is a good place to start.'],[1,'E','The back row is calling.'],[0,'F','F-rank. Which, at this Academy, might mean you know better than the book.']];
 function startExam(){
  const pool=shuf(CH.flatMap(c=>c.qs.map(q=>[q,c.k]))).slice(0,10);
@@ -521,7 +530,8 @@ $('sheet').addEventListener('click',e=>{
  const ex=$('exam');if(ex&&ex.contains(q)){
   ex.dataset.n=+ex.dataset.n+1;if(ok)ex.dataset.ok=+ex.dataset.ok+1;
   if(+ex.dataset.n===10){const s=+ex.dataset.ok,g=GR.find(x=>s>=x[0]);once('tb-xd');if(s===10)once('tb-x10');
-   $('grade').innerHTML=`<div class="grade"><span class="ch-k">YOUR SCORE · ${s} / 10</span><br><br><span class="big">${g[1]}</span><p>${esc(g[2])}</p><a class="startb" href="#exam" id="again">Take it again</a><a class="startb alt" href="./#legends">Back to the site</a></div>`;
+   $('grade').innerHTML=`<div class="grade"><span class="ch-k">YOUR SCORE · ${s} / 10</span><br><br><span class="big">${g[1]}</span><p>${esc(g[2])}</p><a class="startb" href="#exam" id="again">Take it again</a><a class="startb alt" href="./#legends">Back to the site</a></div>`+(s>=5?eggHTML():'');
+   if(s>=5){once('egg-exam');try{localStorage.setItem('ewEggExam','1')}catch(e){}const cb=$('eggCopy');cb&&(cb.onclick=()=>{hit('egg-copy');try{navigator.clipboard.writeText(EGG).then(()=>{cb.textContent='Copied'})}catch(e){}})}
    $('again').onclick=e=>{e.preventDefault();startExam();scrollTo({top:0,behavior:'smooth'})};
    $('grade').scrollIntoView({behavior:'smooth',block:'center'})}
  }
