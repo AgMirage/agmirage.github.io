@@ -262,6 +262,7 @@ function renderHead() {
 }
 let lastRows = '';
 function renderRows(soft) {
+  if (DRAGGING) { dragPending.rows = true; return; } /* never redraw the list under a drag */
   saveV();
   renderHead();
   const L = visible(), pl = curPL(), cur = Q.list[Q.pos];
@@ -286,8 +287,11 @@ function renderRows(soft) {
   if (tip) $('#rows').insertAdjacentHTML('afterbegin', tip);
   const ko = $('#keepOrd'); if (ko) ko.onclick = () => { const keys = L.map(s => s.key); if (pl) { pl.songs = keys; savePL(); } else { LOVED = new Set(keys); store.set('nqLoved', keys); } V.sort = 'default'; so.value = 'default'; renderRows(); toast('Saved as your order'); };
   if (drag) sortable($('#rows'), '.row', (from, to) => {
-    if (pl) { const a = pl.songs; a.splice(to, 0, a.splice(from, 1)[0]); savePL(); }
-    else { const a = [...LOVED]; a.splice(to, 0, a.splice(from, 1)[0]); LOVED = new Set(a); store.set('nqLoved', a); }
+    /* move by song, not by position: the stored list can hold songs this view hides (extra takes etc.) */
+    const k = L[from].key, t = L[to].key, a = pl ? pl.songs : [...LOVED];
+    const i = a.indexOf(k); if (i < 0 || a.indexOf(t) < 0) return renderRows();
+    a.splice(i, 1); const j = a.indexOf(t); a.splice(to > from ? j + 1 : j, 0, k);
+    if (pl) savePL(); else { LOVED = new Set(a); store.set('nqLoved', a); }
     renderRows();
   });
 }
@@ -526,6 +530,7 @@ function renderNPQ() {
   if (npQOpen && !np.hidden) fillQueue($('#npQBody'));
 }
 function renderSide() {
+  if (DRAGGING) { dragPending.side = true; return; }
   renderNPQ();
   const open = document.body.classList.contains('side-open');
   $('#qBtn').classList.toggle('on', open && V.panel === 'queue');
@@ -633,13 +638,16 @@ function npTick(t, d) {
 }
 
 /* ---------- drag to reorder (mouse + touch) ---------- */
+let DRAGGING = false, dragEnd = 0; const dragPending = {};
+/* the click that follows a drag must not play or jump to a song */
+document.addEventListener('click', e => { if (Date.now() - dragEnd < 450) { e.stopPropagation(); e.preventDefault(); } }, true);
 function sortable(box, sel, onDrop) {
   box.querySelectorAll(sel + ' .grip').forEach(g => {
     g.onpointerdown = e => {
       e.preventDefault();
       const item = g.closest(sel), items = [...box.querySelectorAll(sel)], from = items.indexOf(item);
       const h = item.offsetHeight; let to = from; const y0 = e.clientY, s0 = box.scrollTop; let py = e.clientY, raf = 0;
-      item.classList.add('dragging'); g.setPointerCapture(e.pointerId);
+      DRAGGING = true; item.classList.add('dragging'); g.setPointerCapture(e.pointerId);
       /* near the top or bottom edge the list scrolls by itself, faster the closer you get */
       const edge = () => { const r = box.getBoundingClientRect(), z = 70; let v = 0;
         if (py < r.top + z) v = -Math.ceil((r.top + z - py) / 4); else if (py > r.bottom - z) v = Math.ceil((py - r.bottom + z) / 4);
@@ -655,7 +663,10 @@ function sortable(box, sel, onDrop) {
         cancelAnimationFrame(raf);
         g.onpointermove = g.onpointerup = g.onpointercancel = null;
         items.forEach(it => { it.style.transform = ''; }); item.classList.remove('dragging');
+        DRAGGING = false; dragEnd = Date.now();
+        const pr = dragPending.rows, ps = dragPending.side; dragPending.rows = dragPending.side = false;
         if (to !== from) onDrop(from, to);
+        if (pr) renderRows(); if (ps) renderSide();
       };
     };
   });
