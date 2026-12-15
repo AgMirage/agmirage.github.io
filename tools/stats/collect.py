@@ -35,8 +35,10 @@ for sid, title, ooc, ns, songs in stories:
         m['title'] = title
         if d.get('visibility') == 'public' and not m.get('public'):
             m['public'] = row['t']  # first snapshot where it was public
-        if d.get('visibility') != 'public' and not m.get('public'):
-            m['own'] = [d.get(f) for f in F]  # while private every chat is Kaia's own testing; frozen once public
+        if d.get('visibility') != 'public' or (d.get('chatUserCount') or 0) <= 1:
+            # while private, or while Kaia is still the only player, every chat is her own testing;
+            # frozen as soon as a second player shows up
+            m['own'] = [max(d.get(f) or 0, (m.get('own') or [0] * 5)[i] or 0) for i, f in enumerate(F)]
         for k in ('publishedAt', 'publishTime', 'firstPublishedAt', 'createdAt', 'createTime', 'updatedAt'):
             if d.get(k) and k not in m: m[k] = d.get(k)
         if '--keys' in sys.argv:
