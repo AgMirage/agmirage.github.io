@@ -436,3 +436,12 @@ body.np-open .bar{display:none}
 .mhead .egg .bar i{display:block;height:100%;background:linear-gradient(90deg,#ff9a7a,#b9a3ff);border-radius:9px}
 .mhead .egg .btn{margin-top:10px}
 .mhead .egg.got{border-style:solid}
+
+/* cover slideshow (replaces the fanned shelf: one cover at a time) */
+.fan.slides a{left:50%;bottom:auto;top:2%;height:calc(96% - 70px);width:auto;max-width:min(30vw,320px);transform:translateX(-50%) scale(.96);transform-origin:50% 50%;opacity:0;transition:opacity .9s ease,transform 1.2s ease,box-shadow .3s;z-index:1;pointer-events:none}
+.fan.slides.ready a.on{opacity:1;transform:translateX(-50%) scale(1);z-index:2;pointer-events:auto;box-shadow:0 24px 70px rgba(0,0,0,.6),0 0 46px var(--g,#9b7bff)}
+.fan.slides .scap{position:absolute;left:0;right:0;bottom:30px;text-align:center;font-size:15px;color:var(--mist);padding:0 10px}
+.fan.slides .sdots{position:absolute;left:0;right:0;bottom:6px;display:flex;justify-content:center;gap:8px}
+.fan.slides .sdots button{width:8px;height:8px;padding:0;border:0;border-radius:50%;background:rgba(255,255,255,.25);cursor:pointer}
+.fan.slides .sdots button.on{background:var(--quill,#f2c97d);width:22px;border-radius:4px}
+@media (max-width:860px){.fan.slides{height:400px}.fan.slides a{max-width:none}}

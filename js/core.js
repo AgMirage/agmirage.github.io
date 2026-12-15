@@ -61,12 +61,19 @@ async function stories() {
       </article>`; }).join('')}
     </div>`).join('');
 
-  // fanned shelf in the hero
+  // cover slideshow in the hero (one at a time)
   const fan = $('#fan'), n = all.length;
-  fan.innerHTML = all.map((s, i) => {
-    const mid = (n - 1) / 2, k = i - mid;
-    return `<a href="#s-${s.id}" style="--g:${s.glow};transform:translateX(calc(-50% + ${k * 46}%)) rotate(${k * 7}deg) translateY(${Math.abs(k) * 4}%);z-index:${10 - Math.abs(Math.round(k))}" tabindex="-1">${coverImg(s)}</a>`;
-  }).join('');
+  fan.classList.add('slides');
+  fan.innerHTML = all.map((s, i) => `<a href="#s-${s.id}" class="${i ? '' : 'on'}" style="--g:${s.glow}" tabindex="-1">${coverImg(s)}</a>`).join('') +
+    `<div class="scap" id="scap"></div><div class="sdots">${all.map((s, i) => `<button type="button" data-si="${i}" aria-label="${esc(s.title)}"></button>`).join('')}</div>`;
+  let si = 0, sT = 0, sHold = false;
+  const sGo = i => { si = (i + n) % n; fan.querySelectorAll('a').forEach((a, j) => a.classList.toggle('on', j === si)); fan.querySelectorAll('.sdots button').forEach((b, j) => b.classList.toggle('on', j === si)); $('#scap').textContent = all[si].title; };
+  const sRun = () => { clearInterval(sT); sT = setInterval(() => { if (!sHold && !document.hidden) sGo(si + 1); }, 4000); };
+  fan.addEventListener('click', e => { const b = e.target.closest('[data-si]'); if (b) { sGo(+b.dataset.si); sRun(); } });
+  fan.addEventListener('mouseenter', () => { sHold = true; }); fan.addEventListener('mouseleave', () => { sHold = false; });
+  let sx = null; fan.addEventListener('touchstart', e => { sx = e.touches[0].clientX; }, { passive: true });
+  fan.addEventListener('touchend', e => { if (sx == null) return; const d = e.changedTouches[0].clientX - sx; sx = null; if (Math.abs(d) > 40) { sGo(si + (d < 0 ? 1 : -1)); sRun(); } });
+  sGo(0); sRun();
   requestAnimationFrame(() => fan.classList.add('ready'));
   if (location.hash.startsWith('#s-')) route();
   document.addEventListener('click', e => { const a = e.target.closest('[data-hit]'); if (a) hit(a.dataset.hit); });
