@@ -490,7 +490,20 @@ const GR=[[10,'S','Perfect. Professor Voss almost smiled. Almost.'],[9,'A','Top 
 /* exam state is kept in localStorage (ewExamS) so a refresh or a trip to a chapter keeps the same questions, order and answers; only "Take it again" deals a new set */
 let EXS=null,REPLAY=false;
 const saveEx=()=>{if(REPLAY||!EXS)return;try{localStorage.setItem('ewExamS',JSON.stringify(EXS))}catch(e){}};
-function doPeek(q,wt){const pk=q.querySelector('.pk'),pb=q.querySelector('.peek');if(!pk||!pk.hidden)return null;const c=CH.find(x=>x.k===q.dataset.k),wr=[...q.querySelectorAll('.opts button')].filter(b=>b.textContent!==q.dataset.a),w=wt!=null?wr.find(b=>b.textContent===wt):wr[Math.floor(Math.random()*wr.length)];if(w)w.classList.add('nope');pk.textContent=`Penny's scribble: "It's in ${c?c.title:'the textbook'}! And it's definitely NOT '${w?w.textContent:''}', trust me." ♡`;pk.hidden=false;if(pb)pb.style.display='none';return w?w.textContent:''}
+/* Penny's hints: 10 different kinds/wordings, one per exam question (no repeats in one exam). x = cross off a wrong answer */
+const PEEKS=[
+ {x:1,f:(c,w)=>`Penny's scribble: "It's in ${c}! And it's definitely NOT '${w}', trust me." ♡`},
+ {x:0,f:(c,w,a)=>`Penny, whispering: "Psst. The big word starts with '${(a.replace(/^(the|a|an)\s+/i,'').match(/[A-Za-z]/)||['?'])[0].toUpperCase()}'. You didn't hear it from me."`},
+ {x:1,f:(c,w)=>`A folded note slides over from Penny: "'${w}' is a TRAP. Don't you dare. ♡"`},
+ {x:0,f:c=>`Penny's margin doodle: a tiny star next to "${c}", circled twice.`},
+ {x:1,f:(c,w)=>`Penny catches your eye across the room and shakes her head hard at '${w}'.`},
+ {x:0,f:(c,w,a)=>`Sticky note in Penny's handwriting: "The answer is ${a.split(' ').length} word${a.split(' ').length>1?'s':''} long. I'd bet my whole fan wiki on it."`},
+ {x:0,f:c=>`Penny taps her pen on her own copy of the textbook, open to "${c}".`},
+ {x:1,f:(c,w)=>`Penny, under her breath: "If you pick '${w}', Professor Voss will actually cry."`},
+ {x:0,f:(c,w,a)=>`Penny writes one word on her palm and flashes it: "${a.split(' ').sort((p,q)=>q.length-p.length)[0].replace(/[^\w'-]/g,'')}".`},
+ {x:1,f:(c,w)=>`A paper plane from Penny lands on your desk: "${c}. And cross off '${w}'."`}
+];
+function doPeek(q,wt){const pk=q.querySelector('.pk'),pb=q.querySelector('.peek');if(!pk||!pk.hidden)return null;const c=CH.find(x=>x.k===q.dataset.k),ex=$('exam'),j=ex?[...ex.querySelectorAll(':scope > .q')].indexOf(q):0,T=PEEKS[(((EXS&&EXS.s)||0)+Math.max(0,j))%PEEKS.length],wr=[...q.querySelectorAll('.opts button')].filter(b=>b.textContent!==q.dataset.a),w=wt?wr.find(b=>b.textContent===wt):(T.x?wr[Math.floor(Math.random()*wr.length)]:null);if(w)w.classList.add('nope');pk.textContent=T.f(c?c.title:'the textbook',w?w.textContent:'',q.dataset.a);pk.hidden=false;if(pb)pb.style.display='none';return w?w.textContent:''}
 function startExam(fresh){
  const all=CH.flatMap(c=>c.qs.map(q=>[q,c.k]));let S=null,pool=null;
  if(!fresh){try{S=JSON.parse(localStorage.getItem('ewExamS')||'null')}catch(e){}if(S&&Array.isArray(S.q)&&S.q.length===10){pool=S.q.map(t=>all.find(x=>x[0][0]===t));if(pool.some(x=>!x)){pool=null;S=null}}else S=null}
@@ -499,7 +512,7 @@ function startExam(fresh){
  let best=0;try{best=+localStorage.getItem('ewEggExam')||0}catch(e){}if(best===1)best=5; if(best>=5){const w=document.createElement('div');w.innerHTML=`<p class="egghint" style="margin-top:10px">Your best score so far: ${best} / 10. The codes you've earned stay here.</p>`+eggHTML(best);$('exam').prepend(w);w.querySelectorAll('.eggCopy').forEach(cb=>cb.onclick=()=>{hit('egg-copy');try{navigator.clipboard.writeText(cb.dataset.c).then(()=>{cb.textContent='Copied'})}catch(e){}})}
  $('exam').dataset.n=0;$('exam').dataset.ok=0;
  const qs=[...$('exam').querySelectorAll(':scope > .q')];
- EXS={q:pool.map(x=>x[0][0]),o:qs.map(q=>[...q.querySelectorAll('.opts button')].map(b=>b.textContent)),p:S&&S.p||Array(10).fill(null),k:S&&S.k||Array(10).fill(null)};
+ EXS={s:S&&S.s!=null?S.s:Math.floor(Math.random()*10),q:pool.map(x=>x[0][0]),o:qs.map(q=>[...q.querySelectorAll('.opts button')].map(b=>b.textContent)),p:S&&S.p||Array(10).fill(null),k:S&&S.k||Array(10).fill(null)};
  if(S){REPLAY=true;qs.forEach((q,j)=>{if(EXS.k[j]!=null)doPeek(q,EXS.k[j]);if(EXS.p[j]!=null){const b=[...q.querySelectorAll('.opts button')].find(x=>x.textContent===EXS.p[j]);b&&b.click()}});REPLAY=false}
  saveEx();
 }
