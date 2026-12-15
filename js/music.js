@@ -566,7 +566,7 @@ function sortable(box, sel, onDrop) {
       /* near the top or bottom edge the list scrolls by itself, faster the closer you get */
       const edge = () => { const r = box.getBoundingClientRect(), z = 70; let v = 0;
         if (py < r.top + z) v = -Math.ceil((r.top + z - py) / 4); else if (py > r.bottom - z) v = Math.ceil((py - r.bottom + z) / 4);
-        if (v) { const b4 = box.scrollTop; box.scrollTop += v; if (box.scrollTop !== b4) move(); } raf = requestAnimationFrame(edge); };
+        if (!DRAGGING) return; if (v) { const b4 = box.scrollTop; box.scrollTop += v; if (box.scrollTop !== b4) move(); } raf = requestAnimationFrame(edge); };
       raf = requestAnimationFrame(edge);
       const move = () => {
         const dy = py - y0 + (box.scrollTop - s0); item.style.transform = `translateY(${dy}px)`;
@@ -574,15 +574,23 @@ function sortable(box, sel, onDrop) {
         items.forEach((it, i) => { if (it === item) return; let s = 0; if (from < to && i > from && i <= to) s = -h; if (from > to && i < from && i >= to) s = h; it.style.transform = s ? `translateY(${s}px)` : ''; });
       };
       g.onpointermove = ev => { py = ev.clientY; move(); };
-      g.onpointerup = g.onpointercancel = () => {
-        cancelAnimationFrame(raf);
-        g.onpointermove = g.onpointerup = g.onpointercancel = null;
+      /* end the drag on ANY sign of release, so the edge auto-scroll can never keep running afterwards */
+      let ended = false;
+      const end = () => {
+        if (ended) return; ended = true;
+        cancelAnimationFrame(raf); raf = 0;
+        g.onpointermove = g.onpointerup = g.onpointercancel = g.onlostpointercapture = null;
+        removeEventListener('pointerup', end, true); removeEventListener('blur', end);
+        items.forEach(it => { it.style.transition = 'none'; });
         items.forEach(it => { it.style.transform = ''; }); item.classList.remove('dragging');
+        requestAnimationFrame(() => items.forEach(it => { it.style.transition = ''; }));
         DRAGGING = false; dragEnd = Date.now();
         const pr = dragPending.rows, ps = dragPending.side; dragPending.rows = dragPending.side = false;
         if (to !== from) onDrop(from, to);
         if (pr) renderRows(); if (ps) renderSide();
       };
+      g.onpointerup = g.onpointercancel = g.onlostpointercapture = end;
+      addEventListener('pointerup', end, true); addEventListener('blur', end);
     };
   });
 }
