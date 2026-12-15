@@ -228,7 +228,7 @@ var convT=0;function drawConv(){clearTimeout(convT);convT=setTimeout(function(){
   tb.innerHTML=S.filter(function(s){return s.ns;}).map(function(s){var keys=[];(s.extra||[]).forEach(function(g){g[1].forEach(function(t){if(t[0]==='play'||t[0]==='play-quiz')keys.push(s.ns+'/'+t[0]);});});
     var vis=cval(s.ns+'/visits'),site=keys.reduce(function(a,k){return a+(cval(k)||0);},0),sm=keys.some(function(k){return cval(k)==null;}),hub=cval(HUB.ns+'/play-'+s.id)||0,clicks=site+hub,d=OO[s.ooc],ch=d?d.chatCount:null;
     var pct=function(a,b){return b?Math.round(a/b*100)+'%':'-';};
-    return '<tr><td>'+esc(s.t)+'</td><td>'+(vis==null?'…':vis)+'</td><td>'+(keys.length?(sm?'…':site):'<span class="n0">no button count</span>')+'</td><td>'+hub+'</td><td><b>'+clicks+'</b></td><td>'+(vis?pct(site,vis):'-')+'</td><td>'+(ch==null?'…':ch)+'</td><td>'+(ch&&clicks?pct(clicks,ch):'-')+'</td></tr>';}).join('');},300);}
+    return '<tr><td>'+esc(s.t)+'</td><td>'+(vis==null?'…':vis)+'</td><td>'+(keys.length?(sm?'…':site):'<span class="n0">no button count</span>')+'</td><td>'+hub+'</td><td><b>'+clicks+'</b></td><td>'+(keys.length&&!sm&&vis?pct(site,vis):'-')+'</td><td>'+(ch==null?'…':ch)+'</td><td>'+(ch&&clicks?pct(clicks,ch):'-')+'</td></tr>';}).join('');},300);}
 /* easter eggs: codes revealed -> copied */
 function drawEggs(){S.forEach(function(s){var el=document.getElementById('eg-'+s.id);if(!el)return;var g=(s.extra||[]).find(function(x){return /easter/i.test(x[0]);});if(!g)return;
   var rev=0,miss=false;g[1].forEach(function(t){if(t[0]==='egg-copy'||!/^egg-/.test(t[0]))return;var v=cval(s.ns+'/'+t[0]);if(v==null)miss=true;rev+=v||0;});
