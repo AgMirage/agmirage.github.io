@@ -65,6 +65,12 @@ nav a.hub:hover{border-color:var(--gold);color:var(--gold)}
 .hero .kick{font:italic 500 18px Fraunces,serif;color:var(--gold2);margin-bottom:14px;display:block}
 .hero .sub{font-size:clamp(18px,2vw,22px);max-width:42ch;margin:20px 0 18px;color:#e6e1ee}
 .chips{display:flex;flex-wrap:wrap;gap:8px}
+.egg{margin-top:30px;padding:16px 18px;border:1px dashed rgba(163,124,255,.5);border-radius:14px;background:linear-gradient(135deg,rgba(163,124,255,.09),rgba(232,197,116,.06))}
+.egg .k{font:600 12px Cinzel,serif;letter-spacing:.14em;color:var(--vio2)}
+.egg .bar{height:6px;border-radius:9px;background:rgba(241,235,224,.1);margin:10px 0 6px;overflow:hidden}.egg .bar i{display:block;height:100%;background:linear-gradient(90deg,var(--vio),var(--gold));border-radius:9px}
+.egg .code{display:block;margin:10px 0 6px;font:italic 600 24px/1.25 Cinzel,serif;color:var(--gold2)}
+.egg p{margin:4px 0 0;font-size:15px;color:var(--mute)}
+.egg.got{border-style:solid;box-shadow:0 0 30px rgba(163,124,255,.2)}
 .chip{border:1px solid var(--line);background:rgba(20,24,48,.8);padding:6px 12px;border-radius:999px;font-size:14px}
 .chip b{color:var(--gold);font-weight:700}
 .chip.v b{color:var(--vio2)}
@@ -485,6 +491,7 @@ footer.site .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:
     <p class="lede" style="margin-top:14px">Every song belongs to someone in the story, and every one hides a secret in its bridge. OOC can't play music, so it lives here. Lyrics scroll along as they're sung.</p>
     <div class="mtop"><div class="chips"><button class="btn gold" type="button" id="playAll">▶ Play all</button><button class="btn" type="button" id="shuf">Shuffle</button><a class="btn" href="https://agmirage.github.io/#music" target="_blank" rel="noopener" data-hit="hub-music">More songs from NightQuill →</a></div><span class="mute" style="font-size:14px" id="mcount"></span></div>
     <div id="songs"></div>
+    <div class="egg" id="egg" hidden></div>
   </div>
 </section>
 </div>
@@ -775,6 +782,11 @@ const QZ=[
  ['The Herald of the Void appears on the roof, looking right at you.',[['violet','I walk toward her.'],['red','I ask her what she wants, out loud.'],['blue','I don\'t move. I just listen.'],['grey','I already know her. I just don\'t remember why.']]]];
 const QR={"red": ["Flame", "Red", "lexi", "You go first, you go loud, and you'd rather burn bright than play it safe. People follow you without being asked, mostly because you're already moving."], "blue": ["Water", "Blue", "harlan", "Calm on the surface, deep underneath. You notice the things nobody says, and you're the one people come to when it all goes wrong."], "gold": ["Light", "Gold", "elodie", "You want things to be true. You'll read the real numbers out loud when everyone else reads the official ones, and you light the way for the people behind you."], "green": ["Growth", "Green", "zoey", "You fix things. Broken ink pens, broken people, broken lands. Give you something grey and you'll find the one green thing left in it."], "violet": ["Dream", "Violet", "kalista", "You remember. Every promise, every name, every star. You'd wait a thousand years for someone, and you'd still be polite about it."], "white": ["Ward", "White", "isolde", "You protect. Cool, careful, nothing gets past you. Underneath the frost there's someone who would give up everything for the people behind her wall."], "grey": ["Dead ink", "Grey", "orin", "Your cards came out grey. That isn't nothing. The Dark talks to people like you, and it might be the loneliest thing in the world. Maybe it just needs someone who listens."]};
 const qz=$('quiz');let qi=0,qs={};
+/* easter egg: every quiz result gives a /Code for the romance story (She Waited a Thousand Years for Me). Codes from earlier tries are kept. */
+const STORY2='She Waited a Thousand Years for Me';
+let qEggs=[];try{qEggs=JSON.parse(localStorage.getItem('sgEggQ')||'[]')||[]}catch(e){}
+const eggCopy=(btn,code)=>{hit('egg-copy');try{navigator.clipboard.writeText(code).then(()=>{btn.textContent='Copied'})}catch(e){}};
+const qEggHTML=col=>{const code=`*My cards are ${col}*`,others=qEggs.filter(x=>x!==col);return `<div class="egg got" style="margin-top:22px"><span class="k">A SECRET CODE</span><span class="code">${esc(code)}</span><p>In the story <b>${STORY2}</b>, pick the /Code command and type this after it exactly, stars included. Someone who shares your color will notice. It plays best on the Superb model.</p><div class="chips" style="margin-top:12px"><button class="btn" type="button" id="qEggCopy">Copy the code</button></div>${others.length?`<p style="margin-top:14px">Your other colors so far: ${others.map(x=>`<b style="color:var(--gold2)">*My cards are ${esc(x)}*</b>`).join(', ')}. Each one is its own code. There are seven.</p>`:`<p style="margin-top:14px">Take the quiz again and answer differently: every color is its own code. There are seven.</p>`}</div>`};
 const qShuf=a=>a.map(v=>[Math.random(),v]).sort((x,y)=>x[0]-y[0]).map(v=>v[1]);
 const qStart=()=>{qi=0;qs={};qDraw()};
 const qIntro=()=>{qz.innerHTML=`<h3 class="qq">Which kind of card would you paint?</h3><p class="mute">Red flame, blue water, gold light, green growth, violet dream, white ward. Or grey.</p><button class="btn gold" type="button" id="qGo">Start</button>`;$('qGo').onclick=()=>{hit('q-start');qStart()}};
@@ -782,8 +794,9 @@ const qDraw=()=>{const [q,o]=QZ[qi];qz.innerHTML=`<div class="qprog">${QZ.map((_
 const playHTML=()=>{const p=$('playBtn');if(!p)return'';const c=p.cloneNode(true);c.removeAttribute('id');c.dataset.hit='play-quiz';return c.outerHTML};
 const qEnd=()=>{const order=['violet','red','blue','gold','green','white','grey'];let best=order[0];order.forEach(k=>{if((qs[k]||0)>(qs[best]||0))best=k});
  const [n,col,who,t]=QR[best],c=C.find(x=>x[0]===who);hit('q-'+best);
- qz.innerHTML=`<div class="qres"><div class="cardart"><img src="img/th/${who}-portrait.jpg" alt=""><b>${col} · ${n}</b></div><div><span class="k">Your cards are</span><h3>${col}: ${n}</h3><p>${esc(t)}</p><p class="mute" style="font-size:15px">Same color as <b style="color:var(--gold2)">${esc(c[1])}</b>, ${esc(c[3].charAt(0).toLowerCase()+c[3].slice(1))}.</p><div class="cta" style="margin-top:14px">${playHTML()}<button class="btn" type="button" id="qMeet">Meet ${esc(c[1].split(' ')[0])}</button><button class="btn" type="button" id="qShare">Share</button><button class="btn" type="button" id="qAgain">Again</button></div></div></div>`;
- $('qMeet').onclick=()=>show(c);$('qAgain').onclick=qStart;
+ if(!qEggs.includes(col)){qEggs.push(col);try{localStorage.setItem('sgEggQ',JSON.stringify(qEggs))}catch(e){}hit('egg-quiz');if(qEggs.length===7)hit('egg-quiz-all')}
+ qz.innerHTML=`<div class="qres"><div class="cardart"><img src="img/th/${who}-portrait.jpg" alt=""><b>${col} · ${n}</b></div><div><span class="k">Your cards are</span><h3>${col}: ${n}</h3><p>${esc(t)}</p><p class="mute" style="font-size:15px">Same color as <b style="color:var(--gold2)">${esc(c[1])}</b>, ${esc(c[3].charAt(0).toLowerCase()+c[3].slice(1))}.</p><div class="cta" style="margin-top:14px">${playHTML()}<button class="btn" type="button" id="qMeet">Meet ${esc(c[1].split(' ')[0])}</button><button class="btn" type="button" id="qShare">Share</button><button class="btn" type="button" id="qAgain">Again</button></div></div></div>`+qEggHTML(col);
+ $('qMeet').onclick=()=>show(c);$('qAgain').onclick=qStart;$('qEggCopy').onclick=()=>eggCopy($('qEggCopy'),`*My cards are ${col}*`);
  $('qShare').onclick=async()=>{hit('q-share');const txt=`My cards are ${col}: ${n}. What color are yours?`,u=location.origin+location.pathname+'#quiz';try{if(navigator.share)await navigator.share({title:'The Stars Are Going Out',text:txt,url:u});else{await navigator.clipboard.writeText(txt+' '+u);$('qShare').textContent='Link copied'}}catch(e){}}};
 qz.addEventListener('click',e=>{const b=e.target.closest('.qopts button');if(!b)return;qs[b.dataset.k]=(qs[b.dataset.k]||0)+1;qi++;if(qi<QZ.length)qDraw();else qEnd()});
 qIntro();
@@ -798,14 +811,29 @@ async function loadSongs(){
  const H={};(hub.songs||[]).forEach(s=>H[s.id]=s);
  SONGS=(site.songs||[]).map(s=>{const src=s.hub?H[s.hub]:s;if(!src)return null;return{key:s.id,id:s.id,title:s.title||src.title,singer:s.singer,who:s.who,group:s.group,art:s.art,audio:s.hub?'/audio/'+s.hub+'.mp3':'audio/'+s.id+'.mp3',lines:src.lines||[],genre:s.genre||src.genre||'',feel:('feel' in s?s.feel:src.feel)||'',secret:('secret' in s?s.secret:src.secret)||'',dur:src.dur||s.dur||0}}).filter(Boolean);
  $('songCount').textContent=SONGS.filter(s=>s.group!=='spare').length;
- $('mcount').textContent=SONGS.length+' songs';
+ $('mcount').textContent=SONGS.length+' songs';drawEgg();
  $('songs').innerHTML=GROUPS.map(([g,t,d])=>{const L=SONGS.filter(s=>s.group===g);if(!L.length)return'';return`<div class="sgroup"><h3>${t}</h3><p class="mute" style="font-size:14.5px;margin:0">${d}</p><div class="slist">${L.map(s=>`<button class="song" type="button" data-key="${s.key}"><img src="img/th/${s.art}.jpg" alt="" loading="lazy"><div style="min-width:0"><b>${s.id==='still-yours'?'<i class="star" aria-label="Main theme">★</i> ':''}${esc(s.title)}</b><span>${esc(s.singer)}</span></div><em>${s.dur?fmt(s.dur):''}</em></button>`).join('')}</div></div>`}).join('');
  if(pendingKey){const k=pendingKey;pendingKey=null;playKey(k)}
 }
 let pendingKey=null;
 const byKey=k=>SONGS.find(s=>s.key===k);
+/* easter egg: hear 5 soundtrack songs (not the spares/old ones) all the way through + start Still Yours -> /Code for She Waited a Thousand Years for Me; every main song -> a second code. Only real listening counts, skipping ahead doesn't. */
+const EGG='*Still yours, after all this time*',EGG2='*I didn\'t fall, I followed you*';
+let heard={},lis=0,lisT=0;try{heard=JSON.parse(localStorage.getItem('sgHeard')||'{}')||{}}catch(e){}
+const eggTest=/[?&]eggtest\b/.test(location.search)&&!!localStorage.getItem('sgOwner');
+function drawEgg(){const el=$('egg');if(!el)return;const L=SONGS.filter(x=>x.group==='main');if(!L.length)return;
+ const NEED=Math.min(5,L.length),TH='still-yours',theme=!!heard['_theme']||!!heard[TH],n=Math.min(NEED,L.filter(x=>heard[x.key]).length),all=eggTest||(n>=NEED&&theme);el.hidden=false;el.classList.toggle('got',all);
+ if(!all){el.innerHTML=`<span class="k">A SECRET IN THE SOUNDTRACK</span><div class="bar"><i style="width:${(n+(theme?1:0))/(NEED+1)*100}%"></i></div><p>Songs heard all the way through: <b>${n} / ${NEED}</b>, and the song she wrote while she waited${theme?' ✓':''}. Do both and a secret code turns up right here.</p>`;return}
+ const nAll=L.filter(x=>heard[x.key]).length,full=eggTest||nAll>=L.length;
+ el.innerHTML=`<span class="k">YOU HEARD THE SOUNDTRACK</span><span class="code">${esc(EGG)}</span><p>A secret code. In the story <b>${STORY2}</b>, pick the /Code command and type this after it exactly, stars included, and Kalista sings you the song she wrote while she waited. It plays best on the Superb model.</p><div class="chips" style="margin-top:12px"><button class="btn" type="button" id="eggCopy">Copy the code</button></div>`+(full?`<span class="k" style="display:block;margin-top:22px">YOU HEARD EVERY SONG</span><span class="code">${esc(EGG2)}</span><p>One more code. Use it the same way, and this time you're the one who remembers.</p><div class="chips" style="margin-top:12px"><button class="btn" type="button" id="eggCopy2">Copy the code</button></div>`:`<div class="bar" style="margin-top:18px"><i style="width:${nAll/L.length*100}%"></i></div><p>Songs heard all the way through: <b>${nAll} / ${L.length}</b>. Hear every one for one more code.</p>`);
+ $('eggCopy').onclick=()=>eggCopy($('eggCopy'),EGG);
+ if(full){$('eggCopy2').onclick=()=>eggCopy($('eggCopy2'),EGG2);if(!eggTest&&!localStorage.getItem('sgEggSongsAll')){try{localStorage.setItem('sgEggSongsAll','1')}catch(e){}hit('egg-songs-all')}}
+ if(!eggTest&&!localStorage.getItem('sgEggSongs')){try{localStorage.setItem('sgEggSongs','1')}catch(e){}hit('egg-songs')}}
+au.addEventListener('timeupdate',()=>{const t=au.currentTime,dt=t-lisT;lisT=t;if(dt>0&&dt<1.5)lis+=dt;
+ if(curS&&curS.group==='main'&&!heard[curS.key]&&au.duration&&lis>=au.duration*.85){heard[curS.key]=1;try{localStorage.setItem('sgHeard',JSON.stringify(heard))}catch(e){}drawEgg()}});
+au.addEventListener('play',()=>{if(curS&&curS.key==='still-yours'&&!heard['_theme']){heard['_theme']=1;try{localStorage.setItem('sgHeard',JSON.stringify(heard))}catch(e){}drawEgg()}});
 function playKey(k,list){if(!SONGS.length){pendingKey=k;location.hash='#music';return}const s=byKey(k);if(!s)return;QU=(list||SONGS.filter(x=>x.group===s.group).concat(SONGS.filter(x=>x.group!==s.group))).map(x=>x.key);qp=QU.indexOf(k);load(s,true);openNP()}
-function load(s,play){curS=s;au.src=s.audio;au.currentTime=0;lastLine=-1;
+function load(s,play){curS=s;au.src=s.audio;au.currentTime=0;lastLine=-1;lis=0;lisT=0;
  document.body.classList.add('playing');$('pbar').classList.add('on');
  $('pbImg').src='img/th/'+s.art+'.jpg';$('pbT').textContent=s.title;$('pbS').textContent=s.singer;
  $('npImg').src='img/'+s.art+'.jpg';$('npBg').style.setProperty('--bg',`url('img/th/${s.art}.jpg')`);$('npT').textContent=s.title;$('npWho').textContent=s.singer;$('npG').textContent=s.genre;$('npF').textContent=s.feel?'The scene: '+s.feel:'';
