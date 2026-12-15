@@ -71,9 +71,35 @@ td .st{font-weight:600;white-space:normal}
 .blab{display:flex;gap:3px;padding:4px 12px 8px;background:var(--card);border-radius:0 0 12px 12px;font-size:10px;color:var(--mist)}
 .blab span{flex:1;text-align:center}
 .gempty{display:flex;align-items:center;justify-content:center;color:var(--mist);font-size:13px;text-align:center;padding:0 16px}
+
+/* ---- look refresh (Dec 15) ---- */
+:root{--ink:#0f0b26;--card:#1a1440;--card2:#241c55;--line:rgba(238,233,255,.09);--acc:#9b7bff}
+body{background:radial-gradient(1200px 600px at 10% -10%,#2a1d6b55,transparent 60%),radial-gradient(900px 500px at 100% 0%,#5b2a7a33,transparent 60%),var(--ink);background-attachment:fixed}
+header{background:rgba(15,11,38,.86);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);padding-bottom:10px}
+h1{font-size:19px;letter-spacing:.01em}h1 span{color:var(--gold)}
+nav{gap:6px;margin-top:12px;padding-bottom:2px}
+nav a{border-radius:999px;padding:7px 14px;background:transparent;border:1px solid var(--line);font-size:13.5px}
+nav a:hover{color:var(--moon);border-color:rgba(155,123,255,.5)}
+nav a.on{background:linear-gradient(135deg,#6d4fe0,#9b5bd8);border-color:transparent;color:#fff;box-shadow:0 4px 18px rgba(124,85,230,.35)}
+.tile,.tw,.gbox,.chip,.bars,.blab{border:1px solid var(--line)}
+.tile{border-radius:14px;padding:16px 18px;background:linear-gradient(180deg,#201857,#1a1440)}
+.tile .v{font-size:30px}
+.chip{border-radius:999px;padding:6px 12px}
+.tw{border-radius:14px}
+.grp{margin-top:22px}
+.grp h2{color:#cfc4ff;letter-spacing:.06em}
+.panes{display:flex;gap:6px;flex-wrap:wrap;margin:4px 0 4px;padding:6px 0}
+.panes button{border-radius:999px;background:var(--card);border:1px solid var(--line);color:var(--mist);font-weight:600;font-size:13px;padding:6px 14px}
+.panes button.on{background:#f2c97d;color:#1a1033;border-color:transparent}
+.pane-hide{display:none!important}
+.kpis{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:10px;margin-bottom:6px}
+.kpis .tile .v{font-size:32px;background:linear-gradient(90deg,#fff,#d9cbff);-webkit-background-clip:text;background-clip:text;color:transparent}
+.shead{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:4px}
+.shead .dot{width:12px;height:12px;border-radius:50%}
+.shead h3{margin:0;font-size:20px}
 </style></head><body>
 <header>
-  <div class="hrow"><h1>NightQuill stats</h1><span id="upd">Loading...</span><button id="ref">Refresh</button></div>
+  <div class="hrow"><h1>NightQuill <span>stats</span></h1><span id="upd">Loading...</span><button id="ref">Refresh</button></div>
   <nav id="nav"></nav>
 </header>
 <main id="main"></main>
@@ -189,7 +215,7 @@ function detailBlock(ns){var dv=DEV.map(function(d){return ns+'/'+d[0];}).join('
    '<div class="sub" style="margin:12px 0 6px">How long they stayed (tab open and on screen; % of visits)</div>'+ch(STAY,dv)+
    '<div class="sub" style="margin:12px 0 6px">Coming back</div><div class="chips">'+BACK.map(function(t){return '<span class="chip">'+t[1]+'<b>'+slot(ns+'/'+t[0])+'</b></span>';}).join('')+'</div></div>';}
 /* adds "NN%" next to every number in a .pg group once all of its numbers are in */
-function pcts(){drawConv();drawEggs();pcts2();}
+function pcts(){drawConv();drawEggs();drawKpis();pcts2();}
 function pcts2(){document.querySelectorAll('.pg').forEach(function(g){var els=[].slice.call(g.querySelectorAll('[data-k]')),ks=els.map(function(e){return e.dataset.k;});
   var val=function(k){return V[k]!=null?V[k]:C[k];};
   var dk=g.dataset.of?g.dataset.of.split(','):ks;if(dk.concat(ks).some(function(k){return val(k)==null;}))return;
@@ -378,14 +404,14 @@ nav.innerHTML=TABS.map(function(t){return '<a href="#'+t[0]+'" data-t="'+t[0]+'"
 function links(s){return '<a href="'+s.site+'" target="_blank" rel="noopener">Website</a><a data-play="'+s.id+'" hidden target="_blank" rel="noopener">Play on OOC</a>';}
 
 /* Overview */
-var ov='<div class="tw"><table><thead><tr><th>Story</th><th>OOC players</th><th>OOC chats</th><th>OOC messages</th><th>OOC likes</th><th>OOC comments</th><th>Site people</th><th>Site visits</th><th>Song plays</th></tr></thead><tbody>';
+var ov='<div class="grp" style="margin-top:0"><h2>Totals, all stories</h2><div class="kpis" id="kpis"></div></div><div class="grp"><h2>All stories</h2><div class="tw"><table><thead><tr><th>Story</th><th>OOC players</th><th>OOC chats</th><th>OOC messages</th><th>OOC likes</th><th>OOC comments</th><th>Site people</th><th>Site visits</th><th>Song plays</th></tr></thead><tbody>';
 S.forEach(function(s){
   ov+='<tr><td><div class="st">'+esc(s.t)+'</div><div class="sub" data-vis="'+s.id+'"></div><div class="lk">'+links(s)+'</div></td>'+
    ['chatUserCount','chatCount','totalMessageCount','likeCount','commentCount'].map(function(f){return '<td>'+slot('ooc/'+s.ooc+'/'+f)+'</td>';}).join('')+
    (s.ns?'<td>'+slot(s.ns+'/visitors')+'</td><td>'+slot(s.ns+'/visits')+'</td><td>'+(s.songs?slot(s.ns+'/plays'):'<span class="n0">-</span>')+'</td>':'<td colspan="3" class="sub" style="text-align:right">site has no counter</td>')+'</tr>';
 });
 ov+='<tr class="tot"><td><div class="st">My hub (all-stories site)</div><div class="lk"><a href="/" target="_blank" rel="noopener">Website</a></div></td><td colspan="5"></td><td>'+slot(HUB.ns+'/visitors')+'</td><td>'+slot(HUB.ns+'/visits')+'</td><td>'+slot(HUB.ns+'/plays')+'</td></tr>';
-ov+='</tbody></table></div><p class="note">Green "+N new" = growth since <span id="since">your last look</span>. OOC players = different people who started a chat; chats = chats started; messages = all messages sent in them. Site people = first-time visitors; visits = sessions. Your own browser is never counted on any site.</p>';
+ov+='</tbody></table></div><p class="note">Green "+N new" = growth since <span id="since">your last look</span>. OOC players = different people who started a chat; chats = chats started; messages = all messages sent in them. Site people = first-time visitors; visits = sessions. Your own browser is never counted on any site.</p></div>';
 
 ov+='<div class="grp"><h2>Your OOC profile</h2><div class="tiles"><div class="tile"><div class="v" data-fol>…</div><div class="l">followers</div></div></div><div class="gbox" id="g-fol" style="margin-top:10px"></div></div>';
 ov+='<div class="grp"><h2>Site → OOC: who clicks Play</h2><div class="tw"><table><thead><tr><th>Story</th><th>Site visits</th><th>Play clicks on its site</th><th>Play clicks on my hub</th><th>All Play clicks</th><th>Site visits that clicked Play</th><th>OOC chats</th><th>Chats that came from a Play click (about)</th></tr></thead><tbody id="cv-body"></tbody></table></div><p class="note">Play clicks are counted from when each button\'s counter started, so the last column is a rough guide, not exact.</p></div>';
@@ -411,7 +437,7 @@ html+='<section id="s-hub"><div class="links"><a href="/" target="_blank" rel="n
 
 /* Story tabs */
 S.forEach(function(s){
-  var h='<section id="s-'+s.id+'"><div class="links">'+links(s).replace(/<a /g,'<a ')+'</div><div class="sub" data-vis="'+s.id+'" style="margin-bottom:12px"></div>';
+  var h='<section id="s-'+s.id+'"><div class="shead"><span class="dot" style="background:'+colOf(s.id)+'"></span><h3>'+esc(s.t)+'</h3></div><div class="links">'+links(s).replace(/<a /g,'<a ')+'</div><div class="sub" data-vis="'+s.id+'" style="margin-bottom:12px"></div>';
   h+='<div class="grp" style="margin-top:0"><h2>On OOC</h2><div class="tiles">'+[['chatUserCount','players'],['chatCount','chats started'],['totalMessageCount','messages'],['likeCount','likes'],['commentCount','comments']].map(function(f){return '<div class="tile"><div class="v">'+slot('ooc/'+s.ooc+'/'+f[0])+'</div><div class="l">'+f[1]+'</div></div>';}).join('')+'</div></div>'+
    '<div class="grp"><h2>How engaged OOC players are</h2><div class="tiles" id="en-'+s.id+'"><div class="tile"><div class="l">Loading...</div></div></div></div>'+graphBlock(s.id);
   h+='<div class="grp"><h2>From my hub</h2><div class="chips"><span class="chip">Play on OOC clicks<b>'+slot(HUB.ns+'/play-'+s.id)+'</b></span><span class="chip">Website clicks<b>'+slot(HUB.ns+'/site-'+s.id)+'</b></span></div></div>';
@@ -427,6 +453,33 @@ S.forEach(function(s){
   html+=h+'</section>';
 });
 main.innerHTML=html;
+/* ---------- short sections inside each tab (no long scrolling) ---------- */
+var PANES={all:[['Summary',/Totals|All stories/],['New & busy times',/New since|What time/],['Graphs',/over time|First days/i],['Site → OOC',/Site → OOC/],['Profile',/OOC profile/]],
+  hub:[['Summary',/^$/],['Graphs',/Over time/],['Visitors',/Visitors in detail|Where visits|Tab opens/],['Clicks',/Clicks on each/],['Songs',/Songs played/]],
+  story:[['Summary',/On OOC|How engaged|From my hub|^Website/],['Graphs',/Over time/],['Visitors',/Visitors in detail|Where visits|Tab opens/],['Clicks & extras',/./],['Songs',/Songs played/]]};
+function setupPanes(){document.querySelectorAll('section').forEach(function(sec){var id=sec.id.slice(2);if(id==='chars')return;var P=PANES[id]||PANES.story;
+  var grps=[].slice.call(sec.querySelectorAll(':scope > .grp')),used={};
+  grps.forEach(function(g){var h=(g.querySelector('h2')||{}).textContent||'',k=P.findIndex(function(p){return p[1].test(h);});if(k<0)k=0;
+    if(id!=='all'&&id!=='hub'&&k===3&&/Songs played/.test(h))k=4;g.dataset.pane=k;used[k]=1;});
+  /* loose notes/tiles that sit between groups belong to the group before them */
+  var last=0;[].slice.call(sec.children).forEach(function(el){if(el.classList.contains('grp'))last=el.dataset.pane;else if(!el.classList.contains('links')&&!el.classList.contains('shead')&&!el.dataset.vis&&el.dataset.pane==null&&!el.classList.contains('panes'))el.dataset.pane=last;});
+  /* hub summary = top tiles */
+  var bar=document.createElement('div');bar.className='panes';
+  bar.innerHTML=P.map(function(p,k){return (used[k]||(id==='hub'&&k===0))?'<button data-pane-go="'+k+'">'+p[0]+'</button>':'';}).join('');
+  var first=sec.querySelector(':scope > .grp, :scope > .tiles');sec.insertBefore(bar,first);
+  if(id==='hub')[].slice.call(sec.children).forEach(function(el){if(el.classList.contains('tiles'))el.dataset.pane=0;});
+  showPane(sec,+(sessionStorage.getItem('pane-'+id)||0));});}
+function showPane(sec,k){if(!sec.querySelector('[data-pane-go="'+k+'"]'))k=0;
+  [].slice.call(sec.children).forEach(function(el){if(el.dataset.pane!=null)el.classList.toggle('pane-hide',+el.dataset.pane!==k);});
+  sec.querySelectorAll('[data-pane-go]').forEach(function(b){b.classList.toggle('on',+b.dataset.paneGo===k);});
+  try{sessionStorage.setItem('pane-'+sec.id.slice(2),k);}catch(e){}}
+document.addEventListener('click',function(e){var b=e.target.closest('[data-pane-go]');if(!b)return;var sec=b.closest('section');showPane(sec,+b.dataset.paneGo);scrollTo({top:0});if(GRREADY)drawCur();});
+setupPanes();
+function hh(){document.documentElement.style.setProperty('--hh',document.querySelector('header').offsetHeight+'px');}hh();addEventListener('resize',hh);
+/* totals across stories */
+function drawKpis(){var el=document.getElementById('kpis');if(!el)return;var sum=function(f){var t=0,ok=false;S.forEach(function(s){var d=OO[s.ooc];if(d){t+=d[f]||0;ok=true;}});return ok?t:'…';};
+  var sv=0,miss=false;S.forEach(function(s){if(!s.ns)return;var v=cval(s.ns+'/visits');if(v==null)miss=true;sv+=v||0;});
+  el.innerHTML=[[sum('chatUserCount'),'OOC players'],[sum('chatCount'),'OOC chats'],[sum('totalMessageCount'),'OOC messages'],[sum('likeCount'),'OOC likes'],[PROF?PROF.followerCount:'…','followers'],[miss?'…':sv,'story site visits']].map(function(x){return '<div class="tile"><div class="v">'+x[0]+'</div><div class="l">'+x[1]+'</div></div>';}).join('');}
 
 /* ---------- tabs ---------- */
 function route(){var t=(location.hash||'#all').slice(1);if(!document.getElementById('s-'+t))t='all';
@@ -484,7 +537,7 @@ async function loadAll(){
   LAZY=!DUMP&&!FORCE&&CT&&Date.now()-CT<45*60000;FORCE=false;LIVEG={};JOBS={};DET={};
   prefill();pcts();if(CT)document.getElementById('upd').textContent='Showing numbers saved '+ago(CT)+' · updating live...';
   route();
-  HP=loadHist();var hp=HP,o=loadOOC();loadProfile();loadChars();o.then(drawConv);Promise.all([o,hp]).then(function(){GRREADY=true;drawCur();});
+  HP=loadHist();var hp=HP,o=loadOOC();loadProfile().then(drawKpis);loadChars();o.then(function(){drawConv();drawKpis();});Promise.all([o,hp]).then(function(){GRREADY=true;drawCur();});
   var first=[];
   S.forEach(function(s){if(!s.ns)return;first.push(want(s.ns,'visitors','all'),want(s.ns,'visits','all'));if(s.songs)first.push(want(s.ns,'plays','all'));});
   ['visitors','visits','plays'].forEach(function(k){first.push(want(HUB.ns,k,'all'));});
