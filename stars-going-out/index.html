@@ -483,7 +483,7 @@ footer.site .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:
   <div class="wrap">
     <h2>The soundtrack</h2>
     <p class="lede" style="margin-top:14px">Every song belongs to someone in the story, and every one hides a secret in its bridge. OOC can't play music, so it lives here. Lyrics scroll along as they're sung.</p>
-    <div class="mtop"><div class="chips"><button class="btn gold" type="button" id="playAll">▶ Play all</button><button class="btn" type="button" id="shuf">Shuffle</button></div><span class="mute" style="font-size:14px" id="mcount"></span></div>
+    <div class="mtop"><div class="chips"><button class="btn gold" type="button" id="playAll">▶ Play all</button><button class="btn" type="button" id="shuf">Shuffle</button><a class="btn" href="https://agmirage.github.io/#music" target="_blank" rel="noopener" data-hit="hub-music">More songs from NightQuill →</a></div><span class="mute" style="font-size:14px" id="mcount"></span></div>
     <div id="songs"></div>
   </div>
 </section>
@@ -860,7 +860,7 @@ document.addEventListener('click',e=>{const a=e.target.closest('[data-hit]');if(
 </script>
 <script>
 /* Visitor counter (abacus.jasoncameron.dev, no account). Kaia's own browser is skipped (she's marked once she opens stats.html). */
-(function(){try{if(['sgOwner','esOwner','hubOwner','encOwner','czOwner','igOwner'].some(function(k){return localStorage.getItem(k)})){try{localStorage.setItem('sgOwner','1')}catch(e){}return;}var B='https://abacus.jasoncameron.dev/hit/agmirage-stars/';var hit=function(k){fetch(B+k).catch(function(){});};window.sgHit=hit;
+(function(){try{if(['sgOwner','esOwner','hubOwner','encOwner','czOwner','igOwner'].some(function(k){return localStorage.getItem(k)})){try{localStorage.setItem('sgOwner','1')}catch(e){}return;}var B='https://abacus.jasoncameron.dev/hit/agmirage-stars/';var hit=function(k){fetch(B+k,{keepalive:true}).catch(function(){});};window.sgHit=hit;
 if(!sessionStorage.getItem('sgV')){sessionStorage.setItem('sgV','1');hit('visits');try{var __r=document.referrer||'',__h=__r?new URL(__r).hostname:'';var __hub=/agmirage\.github\.io$/.test(__h);if(!(__hub&&/^\/stars-going-out\//.test(new URL(__r).pathname)))hit('from-'+(!__h?'direct':__hub?'hub':/ooc\.ai$/.test(__h)?'ooc':/discord/.test(__h)?'discord':/google|bing|duckduckgo/.test(__h)?'search':'other'));}catch(e){}}
 if(!localStorage.getItem('sgS')){localStorage.setItem('sgS','1');hit('visitors');}var tab=function(){var h=(location.hash.slice(1)||'home').split(/[\/?]/)[0];var k='sgT-'+h;if(h&&!sessionStorage.getItem(k)){sessionStorage.setItem(k,'1');hit('t-'+h);}};tab();addEventListener('hashchange',tab);}catch(e){}})();
 </script>
