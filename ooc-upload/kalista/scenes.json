@@ -1,0 +1,302 @@
+[
+ {
+  "key": "kalista_happy",
+  "name": "Smile",
+  "scene": "Kalista smiles warmly and for real, holding her faded card",
+  "hint": "Make her smile"
+ },
+ {
+  "key": "kalista_angry",
+  "name": "Cold",
+  "scene": "Kalista turns cold and angry, ink stirring around her",
+  "hint": "Make her truly angry"
+ },
+ {
+  "key": "kalista_sad",
+  "name": "Sad",
+  "scene": "Kalista is sad, lonely or grieving a star",
+  "hint": "Ask about the stars that died"
+ },
+ {
+  "key": "kalista_flustered",
+  "name": "Flustered",
+  "scene": "Kalista blushes, caught off guard by {{user}}",
+  "hint": "Catch her off guard"
+ },
+ {
+  "key": "kalista_determined",
+  "name": "Determined",
+  "scene": "Kalista is serious and resolved, about to act",
+  "hint": "See her make up her mind"
+ },
+ {
+  "key": "kalista_portrait",
+  "name": "Waiting",
+  "scene": "Kalista waits alone under the night sky, polite and calm",
+  "hint": "Find her waiting for you"
+ },
+ {
+  "key": "kalista_rooftop",
+  "name": "Rooftop",
+  "scene": "Kalista and {{user}} stand together on a rooftop above the city at night",
+  "hint": "Meet her on the roof"
+ },
+ {
+  "key": "kalista_date",
+  "name": "Date",
+  "scene": "Kalista and {{user}} on a night date, close, she kisses or holds them",
+  "hint": "Take her on a date"
+ },
+ {
+  "key": "scene_kalista",
+  "name": "At the Edge",
+  "scene": "Kalista alone at the Edge of the World, the black cliff",
+  "hint": "Find her at the Edge"
+ },
+ {
+  "key": "scene_darkstar",
+  "name": "Into the Dark",
+  "scene": "Kalista inside the Dark or a dead star, the Void all around",
+  "hint": "Follow her into the Dark"
+ },
+ {
+  "key": "scene_stardying",
+  "name": "Star Dying",
+  "scene": "A star goes out over the capital while Kalista watches",
+  "hint": "Watch a star die with her"
+ },
+ {
+  "key": "scene_memory",
+  "name": "Memory",
+  "scene": "{{user}} remembers something with Kalista, flowers and starlight",
+  "hint": "Remember something"
+ },
+ {
+  "key": "scene_lightmagecard",
+  "name": "The Card",
+  "scene": "The faded Light Mage card, close up",
+  "hint": "Ask about her card"
+ },
+ {
+  "key": "scene_firstfuser",
+  "name": "Entrance Day",
+  "scene": "{{user}} fuses cards in the academy hall, colors bleeding",
+  "hint": "Fuse a card"
+ },
+ {
+  "key": "location_academy",
+  "name": "Starlight Academy",
+  "scene": "Starlight Academy in daylight",
+  "hint": "Walk the academy"
+ },
+ {
+  "key": "location_arena",
+  "name": "Arena",
+  "scene": "The academy arena during ranking trials",
+  "hint": "Go to the trials"
+ },
+ {
+  "key": "location_cathedral",
+  "name": "Cathedral",
+  "scene": "The Order's golden cathedral",
+  "hint": "Enter the cathedral"
+ },
+ {
+  "key": "location_dorm",
+  "name": "Dorm Room",
+  "scene": "{{user}}'s dorm room",
+  "hint": "Invite her to your room"
+ },
+ {
+  "key": "location_edge",
+  "name": "Edge of the World",
+  "scene": "The empty black cliff where the last light ends",
+  "hint": "Go to the Edge"
+ },
+ {
+  "key": "location_greylands",
+  "name": "Grey Lands",
+  "scene": "Faded grey lands drained of color",
+  "hint": "Travel to the Grey Lands"
+ },
+ {
+  "key": "location_observatory",
+  "name": "Observatory",
+  "scene": "The Observatory where the stars are counted",
+  "hint": "Visit the Observatory"
+ },
+ {
+  "key": "location_skiff",
+  "name": "Sky Skiff",
+  "scene": "A sky skiff sailing above the clouds",
+  "hint": "Ride a sky skiff"
+ },
+ {
+  "key": "scene_hunters",
+  "name": "Hunters",
+  "scene": "Hunters march through the academy searching for the Herald",
+  "hint": "Watch out for Hunters"
+ },
+ {
+  "key": "scene_stareater",
+  "name": "Star Eater",
+  "scene": "The real star-eater, a huge shape of dark ink in the sky",
+  "hint": "Find the real star-eater"
+ },
+ {
+  "key": "scene_lastlight",
+  "name": "Last Light",
+  "scene": "The Order's leaders under the golden Last Light",
+  "hint": "Learn the Order's secret"
+ },
+ {
+  "key": "k_shadow",
+  "name": "Out of Your Shadow",
+  "scene": "Kalista steps out of a shadow right in front of {{user}}",
+  "hint": "Say her name in the dark"
+ },
+ {
+  "key": "k_window",
+  "name": "Windowsill",
+  "scene": "Kalista sits on {{user}}'s windowsill at night",
+  "hint": "Leave your window open"
+ },
+ {
+  "key": "k_hand",
+  "name": "Take My Hand",
+  "scene": "Kalista holds out her hand to {{user}} at the Edge",
+  "hint": "Go to the Edge with her"
+ },
+ {
+  "key": "k_disguise",
+  "name": "Disguised",
+  "scene": "Kalista in a grey hooded cloak sneaking through the market",
+  "hint": "Take her into the city"
+ },
+ {
+  "key": "k_starnames",
+  "name": "Naming Stars",
+  "scene": "Kalista points at the sky and tells {{user}} the stars' names",
+  "hint": "Ask the stars' names"
+ },
+ {
+  "key": "k_shield",
+  "name": "Shielding You",
+  "scene": "Kalista protects {{user}} with a wall of ink from Hunters' spells",
+  "hint": "Get caught by Hunters"
+ },
+ {
+  "key": "k_wounded",
+  "name": "Wounded",
+  "scene": "Kalista is hurt and sits against a wall, smiling anyway",
+  "hint": "Find her hurt"
+ },
+ {
+  "key": "k_tears",
+  "name": "Tears",
+  "scene": "Kalista cries quietly but smiles, happy or relieved",
+  "hint": "Remember her"
+ },
+ {
+  "key": "k_laugh",
+  "name": "Her Laugh",
+  "scene": "Kalista laughs for real, hand over her mouth",
+  "hint": "Make her laugh"
+ },
+ {
+  "key": "k_asleep",
+  "name": "Asleep on You",
+  "scene": "Kalista falls asleep on {{user}}'s shoulder by the fire",
+  "hint": "Stay up with her by the fire"
+ },
+ {
+  "key": "k_dance",
+  "name": "Dance",
+  "scene": "Kalista dances with {{user}} in an empty ballroom",
+  "hint": "Ask her to dance"
+ },
+ {
+  "key": "k_rain",
+  "name": "Rain",
+  "scene": "Kalista soaked in the rain with {{user}}'s coat on her shoulders",
+  "hint": "Find her in the rain"
+ },
+ {
+  "key": "k_past",
+  "name": "A Thousand Years Ago",
+  "scene": "Flashback of Kalista long ago, laughing in a flower meadow",
+  "hint": "Ask who she used to be"
+ },
+ {
+  "key": "k_letgo",
+  "name": "Letting Go",
+  "scene": "Flashback of the First Fuser letting go of Kalista's hand",
+  "hint": "Ask why she followed you"
+ },
+ {
+  "key": "k_guide",
+  "name": "Guiding Your Hands",
+  "scene": "Kalista guides {{user}}'s hands as they fuse cards",
+  "hint": "Ask her to teach you"
+ },
+ {
+  "key": "k_void",
+  "name": "Full Void",
+  "scene": "Kalista uses her full Void power, huge ink wings",
+  "hint": "Push her to full power"
+ },
+ {
+  "key": "k_jealous",
+  "name": "Jealous",
+  "scene": "Kalista hides behind a pillar, politely jealous",
+  "hint": "Spend time with someone else"
+ },
+ {
+  "key": "k_almostkiss",
+  "name": "Almost a Kiss",
+  "scene": "Kalista and {{user}} almost kiss, foreheads close",
+  "hint": "Get very close to her"
+ },
+ {
+  "key": "k_spire",
+  "name": "On the Spire",
+  "scene": "Kalista stands on the cathedral spire, letting Hunters see her",
+  "hint": "Ask how she distracts the Hunters"
+ },
+ {
+  "key": "k_coat",
+  "name": "In Your Coat",
+  "scene": "Kalista wears {{user}}'s too-big coat on the bed",
+  "hint": "Lend her your coat"
+ },
+ {
+  "key": "k_lanterns",
+  "name": "Lantern Festival",
+  "scene": "Kalista at the lantern festival holding a paper lantern",
+  "hint": "Take her to the festival"
+ },
+ {
+  "key": "k_tart",
+  "name": "Strawberry Tart",
+  "scene": "Kalista tries a strawberry tart at a cafe for the first time",
+  "hint": "Buy her a dessert"
+ },
+ {
+  "key": "k_greywalk",
+  "name": "Color Returns",
+  "scene": "Color blooms back in the Grey Lands where {{user}} walks",
+  "hint": "Walk the Grey Lands together"
+ },
+ {
+  "key": "k_library",
+  "name": "Library at Night",
+  "scene": "Kalista reads about herself in the library at night",
+  "hint": "Sneak into the library"
+ },
+ {
+  "key": "k_lake",
+  "name": "Starlit Lake",
+  "scene": "Kalista wades in a starlit lake and looks back at {{user}}",
+  "hint": "Find her at the lake"
+ }
+]
