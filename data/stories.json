@@ -163,6 +163,25 @@
      ],
      "site": "https://agmirage.github.io/stars-going-out/",
      "siteLabel": "Visit the site"
+    },
+    {
+     "id": "she-waited",
+     "title": "She Waited a Thousand Years for Me",
+     "adult": true,
+     "isNew": true,
+     "play": "https://ooc.ai/s/6b20f7a07052f002674b193b",
+     "cover": "img/she-waited.jpg",
+     "hook": "Everyone hunts her. She only ever waited for you.",
+     "line": "The romance-first take on The Stars Are Going Out. Remember her, be sent to kill her, or play as Kalista herself.",
+     "facts": [
+      "18+",
+      "♀18 ♂7",
+      "Romance",
+      "30 endings",
+      "3 ways to start"
+     ],
+     "site": "https://agmirage.github.io/stars-going-out/",
+     "siteLabel": "Visit the Stars site"
     }
    ]
   },
