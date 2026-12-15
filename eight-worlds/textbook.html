@@ -487,6 +487,7 @@ const GR=[[10,'S','Perfect. Professor Voss almost smiled. Almost.'],[9,'A','Top 
 function startExam(){
  const pool=shuf(CH.flatMap(c=>c.qs.map(q=>[q,c.k]))).slice(0,10);
  $('exam').innerHTML=pool.map(([q,k],j)=>qHTML(q,j,k,j+1)).join('')+`<div id="grade"></div>`;
+ let best=0;try{best=+localStorage.getItem('ewEggExam')||0}catch(e){}if(best===1)best=5; if(best>=5){const w=document.createElement('div');w.innerHTML=`<p class="egghint" style="margin-top:10px">Your best score so far: ${best} / 10. The codes you've earned stay here.</p>`+eggHTML(best);$('exam').prepend(w);w.querySelectorAll('.eggCopy').forEach(cb=>cb.onclick=()=>{hit('egg-copy');try{navigator.clipboard.writeText(cb.dataset.c).then(()=>{cb.textContent='Copied'})}catch(e){}})}
  $('exam').dataset.n=0;$('exam').dataset.ok=0;
 }
 
