@@ -254,13 +254,17 @@ var GWW='24h',HM='o0';
 function since(){var n=Date.now();if(GWW==='today'){var d=new Date();d.setHours(0,0,0,0);return d.getTime();}return n-(GWW==='7d'?7:1)*864e5;}
 /* growth since time t: needs a real snapshot at or before t (not across a gap); a story launched after t counts from 0 */
 function gainSince(p,t,launch){if(!p.length)return null;var last=p[p.length-1][1];if(launch&&launch>t)return last;
-  var bi=-1;p.forEach(function(q,i){if(q[0]<=t)bi=i;});if(bi<0)return null;var nx=p[bi+1];if(nx&&nx[2]&&nx[0]>t)return null;return last-p[bi][1];}
-function drawGrowth(){var tb=document.getElementById('gw-body');if(!tb)return;var t=since(),miss=0;
+  var bi=-1;p.forEach(function(q,i){if(q[0]<=t)bi=i;});var nx=p[bi+1];
+  /* no snapshot that far back: count from the first snapshot after it instead, marked with * */
+  if(bi<0||(nx&&nx[2]&&nx[0]>t)){var f=bi<0?p[0]:nx;if(!f||f===p[p.length-1])return null;PARTIAL=Math.max(PARTIAL,f[0]);return {v:last-f[1],partial:true};}
+  return last-p[bi][1];}
+var PARTIAL=0;
+function drawGrowth(){var tb=document.getElementById('gw-body');if(!tb)return;var t=since(),miss=0;PARTIAL=0;
   var cols=[['o',0],['o',1],['o',2],['o',3],['a',1]];
-  var rows=S.map(function(s){return '<tr><td>'+esc(s.t)+'</td>'+cols.map(function(c){if(c[0]==='a'&&!s.ns)return '<td class="n0">-</td>';var g=gainSince(pts(s.id,c[0]+c[1]),t,c[0]==='o'?launchOf(s):null);if(g==null){miss++;return '<td class="n0">-</td>';}return '<td'+(g>0?' style="color:var(--up);font-weight:600"':'')+'>'+(g>0?'+':'')+g+'</td>';}).join('')+'</tr>';});
-  var hg=gainSince(pts('hub','a1'),t);rows.push('<tr class="tot"><td>My hub</td><td colspan="4"></td><td>'+(hg==null?'-':(hg>0?'+':'')+hg)+'</td></tr>');
+  var rows=S.map(function(s){return '<tr><td>'+esc(s.t)+'</td>'+cols.map(function(c){if(c[0]==='a'&&!s.ns)return '<td class="n0">-</td>';var g=gainSince(pts(s.id,c[0]+c[1]),t,c[0]==='o'?launchOf(s):null),pa='';if(g==null){miss++;return '<td class="n0">-</td>';}if(g.partial){pa='*';g=g.v;}return '<td'+(g>0?' style="color:var(--up);font-weight:600"':'')+'>'+(g>0?'+':'')+g+pa+'</td>';}).join('')+'</tr>';});
+  var hg=gainSince(pts('hub','a1'),t),hp='';if(hg&&hg.partial){hp='*';hg=hg.v;}rows.push('<tr class="tot"><td>My hub</td><td colspan="4"></td><td>'+(hg==null?'-':(hg>0?'+':'')+hg+hp)+'</td></tr>');
   tb.innerHTML=rows.join('');
-  document.getElementById('gw-note').textContent=miss?'"-" = no saved snapshot from that far back yet (tracking began Dec 14, 9:44 AM).':'';
+  document.getElementById('gw-note').textContent=(PARTIAL?'* = only counted from '+tLabel(PARTIAL,true)+' (the first saved snapshot after that point), so the real number is a bit higher. ':'')+(miss?'"-" = no numbers yet.':'');
   document.querySelectorAll('[data-gw]').forEach(function(b){b.classList.toggle('on',b.dataset.gw===GWW);});}
 function drawHours(){var el=document.getElementById('hr-bars');if(!el)return;var rows=(HIST&&HIST.rows)||[],g=HM[0],i=+HM[1],H=[],n=0;for(var k=0;k<24;k++)H.push(0);
   var tot=function(r){var a=0,ok=false;Object.keys(r[g]||{}).forEach(function(id){var v=(r[g][id]||[])[i];if(v!=null){a+=v;ok=true;}});return ok?a:null;};
