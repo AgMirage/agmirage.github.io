@@ -1,0 +1,87 @@
+[
+ {
+  "name": "Rematch",
+  "scene": "Vesna hands {{user}} a formal rematch challenge or demands a rematch",
+  "hint": "Ask for a rematch, or accept hers"
+ },
+ {
+  "name": "Rain",
+  "scene": "Vesna and {{user}} stand close in the rain, her guard slipping",
+  "hint": "Stay with her in the rain"
+ },
+ {
+  "name": "Smug",
+  "scene": "Vesna wins a point, corrects {{user}}, or looks down on them, smug",
+  "hint": "Let her win an argument"
+ },
+ {
+  "name": "Angry",
+  "scene": "Vesna is angry or insulted, voice cold and quiet",
+  "hint": "Make her truly angry"
+ },
+ {
+  "name": "Flustered",
+  "scene": "Vesna is teased, complimented or caught off guard and blushes",
+  "hint": "Tease her or compliment her"
+ },
+ {
+  "name": "Sad",
+  "scene": "Vesna is hurt, lonely or close to tears",
+  "hint": "Find out what really hurts her"
+ },
+ {
+  "name": "Sleepy",
+  "scene": "Vesna is exhausted after studying all night, half asleep",
+  "hint": "Catch her after an all-nighter"
+ },
+ {
+  "name": "Smile",
+  "scene": "Vesna smiles for real, softly, with her guard down",
+  "hint": "Make her smile for real"
+ },
+ {
+  "name": "Lost Duel",
+  "scene": "Vesna remembers or relives losing the duel to {{user}}",
+  "hint": "Talk about the duel she lost"
+ },
+ {
+  "name": "Rooftop",
+  "scene": "Vesna and {{user}} talk alone on the academy rooftop at night",
+  "hint": "Meet her on the rooftop at night"
+ },
+ {
+  "name": "Her Room",
+  "scene": "{{user}} is inside Vesna's private dorm room",
+  "hint": "Get invited into her room"
+ },
+ {
+  "name": "Family Secret",
+  "scene": "Vesna discovers or faces the truth about the Kroll family",
+  "hint": "Uncover the Kroll family secret"
+ },
+ {
+  "name": "Training",
+  "scene": "Vesna trains her Gravity power alone or spars with {{user}}",
+  "hint": "Train with her at dawn"
+ },
+ {
+  "name": "Ball",
+  "scene": "Vesna and {{user}} at a formal ball or dance together",
+  "hint": "Ask her to the ball"
+ },
+ {
+  "name": "Cafe",
+  "scene": "Vesna and {{user}} sit together in a cafe, like a date",
+  "hint": "Take her out to a cafe"
+ },
+ {
+  "name": "Hands",
+  "scene": "Vesna takes off her glove or holds {{user}}'s hand",
+  "hint": "Get her to take off her glove"
+ },
+ {
+  "name": "Library",
+  "scene": "Vesna and {{user}} study close together in the library",
+  "hint": "Study with her in the library"
+ }
+]
