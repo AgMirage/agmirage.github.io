@@ -1,0 +1,302 @@
+[
+ {
+  "key": "mood_smile",
+  "name": "Real Smile",
+  "scene": "Rosalind smiles for real, small and surprised",
+  "hint": "Make her smile for real"
+ },
+ {
+  "key": "mood_angry",
+  "name": "Furious",
+  "scene": "Rosalind is icy and furious, her command pressing the room",
+  "hint": "Defy her in public"
+ },
+ {
+  "key": "mood_sad",
+  "name": "Scared",
+  "scene": "Rosalind is scared or sad and lets it show in private",
+  "hint": "Ask what she is afraid of"
+ },
+ {
+  "key": "mood_flustered",
+  "name": "Flustered",
+  "scene": "Rosalind is caught off guard by {{user}} and blushes",
+  "hint": "Make the ice queen blush"
+ },
+ {
+  "key": "mood_smug",
+  "name": "Superior",
+  "scene": "Rosalind is cool, superior and one step ahead",
+  "hint": "Lose to her at something"
+ },
+ {
+  "key": "mood_sleepy",
+  "name": "Sleepy",
+  "scene": "Rosalind is exhausted after a late night of Council work",
+  "hint": "Find her working late"
+ },
+ {
+  "key": "scene_office",
+  "name": "Council Office",
+  "scene": "Rosalind in the Council office at night in the west tower",
+  "hint": "Go to the Council office"
+ },
+ {
+  "key": "scene_president",
+  "name": "The President",
+  "scene": "Rosalind as Council President, perfect and untouchable",
+  "hint": "Meet the President"
+ },
+ {
+  "key": "scene_glove",
+  "name": "Gloved Hand",
+  "scene": "Rosalind clutches her gloved hand where the Mark is hidden",
+  "hint": "Ask about her glove"
+ },
+ {
+  "key": "scene_inspection",
+  "name": "Inspection",
+  "scene": "The Inquisition inspection line in the great hall",
+  "hint": "Face an inspection"
+ },
+ {
+  "key": "scene_command",
+  "name": "Command",
+  "scene": "Rosalind uses her command and the whole room obeys",
+  "hint": "See her command"
+ },
+ {
+  "key": "scene_rankings",
+  "name": "Rankings",
+  "scene": "Rosalind at the top of the rankings board",
+  "hint": "Check the rankings"
+ },
+ {
+  "key": "close_rain",
+  "name": "Rain",
+  "scene": "Rosalind and {{user}} stand close in the rain under one umbrella",
+  "hint": "Walk her back in the rain"
+ },
+ {
+  "key": "close_library",
+  "name": "Library",
+  "scene": "Rosalind studies with {{user}} in the library at night",
+  "hint": "Study with her"
+ },
+ {
+  "key": "close_hand",
+  "name": "Her Hand",
+  "scene": "Rosalind offers {{user}} her gloved hand",
+  "hint": "Take her hand"
+ },
+ {
+  "key": "close_tea",
+  "name": "Tea for Two",
+  "scene": "Rosalind pours tea for two at the Council desk",
+  "hint": "Drink her tea"
+ },
+ {
+  "key": "close_ball",
+  "name": "The Ball",
+  "scene": "Rosalind dances with {{user}} at the academy ball",
+  "hint": "Dance with her"
+ },
+ {
+  "key": "portrait",
+  "name": "Ice Queen",
+  "scene": "Rosalind in full ice queen glory, cold light around her",
+  "hint": "See the ice queen"
+ },
+ {
+  "key": "r_bakery",
+  "name": "Honey Buns",
+  "scene": "Rosalind secretly eats honey buns in a town bakery",
+  "hint": "Go to the bakery with her"
+ },
+ {
+  "key": "r_barehand",
+  "name": "Bare Hand",
+  "scene": "Rosalind with one glove off, the violet-gold Mark showing",
+  "hint": "Ask her to take off her glove"
+ },
+ {
+  "key": "r_mirror",
+  "name": "Smile Practice",
+  "scene": "Rosalind practices smiling in a mirror",
+  "hint": "Catch her practicing"
+ },
+ {
+  "key": "r_novel",
+  "name": "Secret Novel",
+  "scene": "Rosalind reads a romance novel hidden in a law book",
+  "hint": "Find her secret book"
+ },
+ {
+  "key": "r_crypt",
+  "name": "The Masks",
+  "scene": "Rosalind in a mask in the candlelit crypt",
+  "hint": "Go to the Masks with her"
+ },
+ {
+  "key": "r_duel",
+  "name": "Duel",
+  "scene": "Rosalind duels in the arena with cold precision",
+  "hint": "Duel her"
+ },
+ {
+  "key": "r_tower",
+  "name": "Tower Window",
+  "scene": "Rosalind alone at the tower window at night",
+  "hint": "Find her at the window"
+ },
+ {
+  "key": "r_hood",
+  "name": "Hooded",
+  "scene": "Rosalind in a plain hooded cloak sneaking through town",
+  "hint": "Sneak out with her"
+ },
+ {
+  "key": "r_garden",
+  "name": "Rose Garden",
+  "scene": "Rosalind in a white rose garden",
+  "hint": "Walk the rose garden"
+ },
+ {
+  "key": "r_tears",
+  "name": "Tears",
+  "scene": "Rosalind finally cries in private",
+  "hint": "See her break"
+ },
+ {
+  "key": "r_dream",
+  "name": "Glass Dream",
+  "scene": "Rosalind dreaming of a black glass throne and violet fire",
+  "hint": "Ask about her dreams"
+ },
+ {
+  "key": "r_asleep",
+  "name": "Asleep",
+  "scene": "Rosalind asleep at her desk over Council papers",
+  "hint": "Let her sleep"
+ },
+ {
+  "key": "r_speech",
+  "name": "Speech",
+  "scene": "Rosalind gives a speech to the whole academy",
+  "hint": "Watch her speech"
+ },
+ {
+  "key": "r_robe",
+  "name": "Late Night",
+  "scene": "Rosalind in a silk robe at her window late at night",
+  "hint": "Visit her late"
+ },
+ {
+  "key": "r_lake",
+  "name": "Summer Lake",
+  "scene": "Rosalind in a summer dress by a lake, relaxed",
+  "hint": "Take her to the lake"
+ },
+ {
+  "key": "x_academy",
+  "name": "Sevenlight Academy",
+  "scene": "Sevenlight Academy outside the Holy City",
+  "hint": "Talk about Sevenlight"
+ },
+ {
+  "key": "x_nave",
+  "name": "Cathedral",
+  "scene": "The great cathedral nave of the Church",
+  "hint": "Go to the cathedral"
+ },
+ {
+  "key": "x_dorm",
+  "name": "F Dorm",
+  "scene": "The leftover F-rank dorm room",
+  "hint": "Bring her to the F dorm"
+ },
+ {
+  "key": "x_inquisition",
+  "name": "Inquisition",
+  "scene": "The Inquisition office and its Black Tower",
+  "hint": "Mention the Inquisition"
+ },
+ {
+  "key": "x_library",
+  "name": "Old Library",
+  "scene": "Sevenlight's great library",
+  "hint": "Search the library"
+ },
+ {
+  "key": "x_masks",
+  "name": "Mask Crypt",
+  "scene": "The Masks' meeting room in the crypt",
+  "hint": "Ask about the Masks"
+ },
+ {
+  "key": "x_training",
+  "name": "Training Grounds",
+  "scene": "Sevenlight's training grounds",
+  "hint": "Train with her"
+ },
+ {
+  "key": "x_tournament",
+  "name": "Tournament",
+  "scene": "The Tournament of Lights",
+  "hint": "Enter the tournament"
+ },
+ {
+  "key": "x_blessing",
+  "name": "Blessing Day",
+  "scene": "Blessing Day at Sevenlight",
+  "hint": "Ask about Blessings"
+ },
+ {
+  "key": "x_virtues",
+  "name": "Seven Virtues",
+  "scene": "The Seven Virtues, the light gods",
+  "hint": "Ask about the Virtues"
+ },
+ {
+  "key": "x_sins",
+  "name": "Seven Sins",
+  "scene": "The Seven Sins, the dark gods",
+  "hint": "Ask about the Sins"
+ },
+ {
+  "key": "x_eighth",
+  "name": "The Eighth",
+  "scene": "The Eighth Sin waking",
+  "hint": "Reveal what you are"
+ },
+ {
+  "key": "x_world",
+  "name": "The Realm",
+  "scene": "The realm and the Holy City",
+  "hint": "Ask about Highcrown"
+ },
+ {
+  "key": "x_cressida",
+  "name": "Cressida",
+  "scene": "Cressida, Goddess of Pride, who marked her",
+  "hint": "Mention Pride"
+ },
+ {
+  "key": "x_fallon",
+  "name": "Fallon",
+  "scene": "Fallon Reid, the redhead dueling queen",
+  "hint": "Mention Fallon"
+ },
+ {
+  "key": "x_morwenna",
+  "name": "Morwenna",
+  "scene": "Inquisitor Morwenna Kerr",
+  "hint": "Mention the Inquisitor"
+ },
+ {
+  "key": "x_alistair",
+  "name": "Alistair",
+  "scene": "Alistair Grant, Council VP",
+  "hint": "Mention Alistair"
+ }
+]

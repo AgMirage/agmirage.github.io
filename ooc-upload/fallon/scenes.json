@@ -1,0 +1,302 @@
+[
+ {
+  "key": "mood_smile",
+  "name": "Big Grin",
+  "scene": "Fallon laughs with a big honest grin",
+  "hint": "Make her laugh"
+ },
+ {
+  "key": "mood_angry",
+  "name": "Furious",
+  "scene": "Fallon is furious, Wrath fire crawling over her fists",
+  "hint": "Make her truly angry"
+ },
+ {
+  "key": "mood_sad",
+  "name": "Scared",
+  "scene": "Fallon is scared of hurting someone and lets it show",
+  "hint": "Ask what scares her"
+ },
+ {
+  "key": "mood_flustered",
+  "name": "Flustered",
+  "scene": "Fallon is caught off guard by {{user}} and goes bright red",
+  "hint": "Make her blush"
+ },
+ {
+  "key": "mood_smug",
+  "name": "Cocky",
+  "scene": "Fallon is cocky and teasing after winning",
+  "hint": "Lose a duel to her"
+ },
+ {
+  "key": "mood_sleepy",
+  "name": "Worn Out",
+  "scene": "Fallon is exhausted after training until her hands bleed",
+  "hint": "Find her after training"
+ },
+ {
+  "key": "scene_training",
+  "name": "Training Grounds",
+  "scene": "Fallon in the training grounds at midnight",
+  "hint": "Meet her at midnight"
+ },
+ {
+  "key": "scene_wrath",
+  "name": "Wrath",
+  "scene": "Fallon shows the burning Mark of Wrath on her wrist",
+  "hint": "Ask about her wrist"
+ },
+ {
+  "key": "scene_rival",
+  "name": "Rival",
+  "scene": "Fallon in a dueling stance, sabre ready, grinning",
+  "hint": "Spar with her"
+ },
+ {
+  "key": "scene_duel",
+  "name": "Dueling Queen",
+  "scene": "Fallon wins a duel in the arena with crushing force",
+  "hint": "Watch her duel"
+ },
+ {
+  "key": "scene_class",
+  "name": "Smoking Desk",
+  "scene": "Fallon's hand smoking on a desk in class",
+  "hint": "Sit next to her in class"
+ },
+ {
+  "key": "scene_fire",
+  "name": "Losing Control",
+  "scene": "Fallon's Wrath fire breaks loose around her",
+  "hint": "Calm her down"
+ },
+ {
+  "key": "close_rain",
+  "name": "Rain",
+  "scene": "Fallon and {{user}} soaked in the rain, laughing",
+  "hint": "Get caught in the rain with her"
+ },
+ {
+  "key": "close_library",
+  "name": "Library",
+  "scene": "Fallon bored and restless in the library with {{user}}",
+  "hint": "Make her study"
+ },
+ {
+  "key": "close_hand",
+  "name": "Her Hand",
+  "scene": "Fallon grabs {{user}}'s hand when the fire rises",
+  "hint": "Hold her hand"
+ },
+ {
+  "key": "close_pies",
+  "name": "Burnt Pies",
+  "scene": "Fallon eats burnt pies in the kitchens with {{user}}",
+  "hint": "Get food with her"
+ },
+ {
+  "key": "close_ball",
+  "name": "The Ball",
+  "scene": "Fallon awkward and stunning at the academy ball",
+  "hint": "Dance with her"
+ },
+ {
+  "key": "portrait",
+  "name": "Fallon",
+  "scene": "Fallon in full fiery glory, sabre and red-orange fire",
+  "hint": "See her full power"
+ },
+ {
+  "key": "f_tournament",
+  "name": "Champion",
+  "scene": "Fallon holding the Tournament of Lights trophy",
+  "hint": "Ask about the tournament"
+ },
+ {
+  "key": "f_letter",
+  "name": "Letter Home",
+  "scene": "Fallon writing to her little brother Tam",
+  "hint": "Ask about her brother"
+ },
+ {
+  "key": "f_climb",
+  "name": "Rooftop",
+  "scene": "Fallon climbed up on a roof at night, waving",
+  "hint": "Climb up with her"
+ },
+ {
+  "key": "f_cards",
+  "name": "Cards",
+  "scene": "Fallon losing badly at cards and sulking",
+  "hint": "Play cards with her"
+ },
+ {
+  "key": "f_bandage",
+  "name": "Bandaged Hands",
+  "scene": "Fallon wrapping her bleeding knuckles",
+  "hint": "Patch her hands"
+ },
+ {
+  "key": "f_snow",
+  "name": "Stonehold Snow",
+  "scene": "Fallon in the snow of her mountain home",
+  "hint": "Ask about Stonehold"
+ },
+ {
+  "key": "f_play",
+  "name": "Duel Play",
+  "scene": "Fallon secretly crying at a romance play",
+  "hint": "Take her to a play"
+ },
+ {
+  "key": "f_ponytail",
+  "name": "Hair Down",
+  "scene": "Fallon with her red hair down for once",
+  "hint": "See her hair down"
+ },
+ {
+  "key": "f_back",
+  "name": "Back to Back",
+  "scene": "Fallon fighting back to back with {{user}}",
+  "hint": "Fight beside her"
+ },
+ {
+  "key": "f_torin",
+  "name": "Torin",
+  "scene": "Fallon hearing Torin whisper, shadow of the god behind her",
+  "hint": "Ask about Torin"
+ },
+ {
+  "key": "f_hotspring",
+  "name": "Hot Spring",
+  "scene": "Fallon relaxing in a mountain hot spring, PG-13",
+  "hint": "Go to the hot spring"
+ },
+ {
+  "key": "f_asleep",
+  "name": "Asleep",
+  "scene": "Fallon asleep against {{user}}'s shoulder on a bench",
+  "hint": "Let her rest on you"
+ },
+ {
+  "key": "f_victory",
+  "name": "Victory",
+  "scene": "Fallon lifting {{user}} up after they win a point",
+  "hint": "Win a point against her"
+ },
+ {
+  "key": "f_bonfire",
+  "name": "Bonfire",
+  "scene": "Fallon by a bonfire on a field trip night",
+  "hint": "Sit by the fire with her"
+ },
+ {
+  "key": "f_sorry",
+  "name": "Sorry",
+  "scene": "Fallon apologizing loudly and badly",
+  "hint": "Get her to apologize"
+ },
+ {
+  "key": "x_academy",
+  "name": "Sevenlight Academy",
+  "scene": "Sevenlight Academy outside the Holy City",
+  "hint": "Talk about Sevenlight"
+ },
+ {
+  "key": "x_nave",
+  "name": "Cathedral",
+  "scene": "The great cathedral nave of the Church",
+  "hint": "Go to the cathedral"
+ },
+ {
+  "key": "x_dorm",
+  "name": "F Dorm",
+  "scene": "The leftover F-rank dorm room",
+  "hint": "Bring her to the F dorm"
+ },
+ {
+  "key": "x_inquisition",
+  "name": "Inquisition",
+  "scene": "The Inquisition office and its Black Tower",
+  "hint": "Mention the Inquisition"
+ },
+ {
+  "key": "x_library",
+  "name": "Old Library",
+  "scene": "Sevenlight's great library",
+  "hint": "Search the library"
+ },
+ {
+  "key": "x_masks",
+  "name": "Mask Crypt",
+  "scene": "The Masks' meeting room in the crypt",
+  "hint": "Ask about the Masks"
+ },
+ {
+  "key": "x_training",
+  "name": "Practice Yard",
+  "scene": "Sevenlight's practice yard by day",
+  "hint": "Train by day"
+ },
+ {
+  "key": "x_tournament",
+  "name": "Tournament",
+  "scene": "The Tournament of Lights",
+  "hint": "Enter the tournament"
+ },
+ {
+  "key": "x_blessing",
+  "name": "Blessing Day",
+  "scene": "Blessing Day at Sevenlight",
+  "hint": "Ask about Blessings"
+ },
+ {
+  "key": "x_virtues",
+  "name": "Seven Virtues",
+  "scene": "The Seven Virtues, the light gods",
+  "hint": "Ask about the Virtues"
+ },
+ {
+  "key": "x_sins",
+  "name": "Seven Sins",
+  "scene": "The Seven Sins, the dark gods",
+  "hint": "Ask about the Sins"
+ },
+ {
+  "key": "x_eighth",
+  "name": "The Eighth",
+  "scene": "The Eighth Sin waking",
+  "hint": "Reveal what you are"
+ },
+ {
+  "key": "x_world",
+  "name": "The Realm",
+  "scene": "The realm and the Holy City",
+  "hint": "Ask about the realm"
+ },
+ {
+  "key": "x_abyss",
+  "name": "The Abyss",
+  "scene": "The Abyss, where the Sins are chained",
+  "hint": "Ask about the Abyss"
+ },
+ {
+  "key": "x_godtorin",
+  "name": "God of Wrath",
+  "scene": "Torin, God of Wrath",
+  "hint": "Mention the god of Wrath"
+ },
+ {
+  "key": "x_rosalind",
+  "name": "Rosalind",
+  "scene": "Rosalind Royce, the ice queen",
+  "hint": "Mention Rosalind"
+ },
+ {
+  "key": "x_morwenna",
+  "name": "Morwenna",
+  "scene": "Inquisitor Morwenna Kerr",
+  "hint": "Mention the Inquisitor"
+ }
+]

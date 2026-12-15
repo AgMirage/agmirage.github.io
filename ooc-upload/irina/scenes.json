@@ -1,0 +1,302 @@
+[
+ {
+  "key": "mood_smile",
+  "name": "Accidental Smile",
+  "scene": "Irina smiles by accident and is horrified",
+  "hint": "Make the ice queen smile"
+ },
+ {
+  "key": "mood_angry",
+  "name": "Cold Fury",
+  "scene": "Irina is coldly furious, frost spreading across the room",
+  "hint": "Disrespect her class"
+ },
+ {
+  "key": "mood_sad",
+  "name": "Grief",
+  "scene": "Irina grieves the Silent Saint in private",
+  "hint": "Ask about the Saint"
+ },
+ {
+  "key": "mood_flustered",
+  "name": "Flustered",
+  "scene": "Irina is caught off guard by {{user}} and blushes",
+  "hint": "Make her blush"
+ },
+ {
+  "key": "mood_smug",
+  "name": "Superior",
+  "scene": "Irina is dry, superior and one step ahead",
+  "hint": "Get an answer wrong"
+ },
+ {
+  "key": "mood_sleepy",
+  "name": "Grading",
+  "scene": "Irina exhausted, grading essays at three in the morning",
+  "hint": "Visit her very late"
+ },
+ {
+  "key": "scene_lecture",
+  "name": "Lecture Hall",
+  "scene": "Irina lecturing on the eight legends in the hall",
+  "hint": "Attend her lecture"
+ },
+ {
+  "key": "scene_office",
+  "name": "Office Hours",
+  "scene": "Irina in her frosted office at the top of the Frost tower",
+  "hint": "Go to office hours"
+ },
+ {
+  "key": "scene_scarf",
+  "name": "Blue Scarf",
+  "scene": "Irina holds the Saint's old blue scarf",
+  "hint": "Ask about the scarf"
+ },
+ {
+  "key": "scene_frost",
+  "name": "Frost",
+  "scene": "Irina freezes something in place with her frost",
+  "hint": "See her frost"
+ },
+ {
+  "key": "scene_textbook",
+  "name": "Page 212",
+  "scene": "Irina with the textbook open to the Saint chapter",
+  "hint": "Correct the textbook"
+ },
+ {
+  "key": "scene_memory",
+  "name": "Plague City",
+  "scene": "Memory of a child carried out of a frozen plague city",
+  "hint": "Ask about the plague"
+ },
+ {
+  "key": "close_snow",
+  "name": "Snow",
+  "scene": "Irina and {{user}} in falling snow",
+  "hint": "Walk her home in the snow"
+ },
+ {
+  "key": "close_library",
+  "name": "Library",
+  "scene": "Irina and {{user}} research legends in the library",
+  "hint": "Research with her"
+ },
+ {
+  "key": "close_hand",
+  "name": "Her Hand",
+  "scene": "Irina offers {{user}} her cold hand",
+  "hint": "Take her hand"
+ },
+ {
+  "key": "close_tea",
+  "name": "Two Cups",
+  "scene": "Irina pours tea for two, one cup frosting over",
+  "hint": "Drink tea with her"
+ },
+ {
+  "key": "close_ball",
+  "name": "The Ball",
+  "scene": "Irina dances with {{user}} at the Academy ball",
+  "hint": "Dance with her"
+ },
+ {
+  "key": "portrait",
+  "name": "Professor",
+  "scene": "Irina in full ice queen glory, frost around her",
+  "hint": "See her full power"
+ },
+ {
+  "key": "i_glasses",
+  "name": "Glasses",
+  "scene": "Irina taking off her silver reading glasses",
+  "hint": "Watch her read"
+ },
+ {
+  "key": "i_board",
+  "name": "Ranking Board",
+  "scene": "Irina before the glowing Ranking Board",
+  "hint": "Check your rank"
+ },
+ {
+  "key": "i_hall",
+  "name": "Hall of Legends",
+  "scene": "Irina before the Saint's statue in the Hall of Legends",
+  "hint": "Visit the Saint statue"
+ },
+ {
+  "key": "i_lullaby",
+  "name": "Lullaby",
+  "scene": "Irina humming a Frost lullaby at the window",
+  "hint": "Hum the second verse"
+ },
+ {
+  "key": "i_cathedral",
+  "name": "Frozen Cathedral",
+  "scene": "Irina in a frozen cathedral in Frost",
+  "hint": "Go to Frost with her"
+ },
+ {
+  "key": "i_essay",
+  "name": "Your Essay",
+  "scene": "Irina reading {{user}}'s essay in shock",
+  "hint": "Hand in an essay"
+ },
+ {
+  "key": "i_honeycake",
+  "name": "Honey Cake",
+  "scene": "Irina secretly eating a honey cake",
+  "hint": "Bring her a honey cake"
+ },
+ {
+  "key": "i_asleep",
+  "name": "Asleep",
+  "scene": "Irina asleep over a pile of essays",
+  "hint": "Let her sleep"
+ },
+ {
+  "key": "i_rooftop",
+  "name": "Rooftop",
+  "scene": "Irina on the academy rooftop under the stars",
+  "hint": "Find her on the roof"
+ },
+ {
+  "key": "i_tears",
+  "name": "Tears",
+  "scene": "Irina finally crying, frost tears",
+  "hint": "See her break"
+ },
+ {
+  "key": "i_coat",
+  "name": "Her Coat",
+  "scene": "Irina puts her white coat around {{user}}",
+  "hint": "Get cold near her"
+ },
+ {
+  "key": "i_unmaking",
+  "name": "The Unmaking",
+  "scene": "Irina staring at a world going grey",
+  "hint": "Talk about the Unmaking"
+ },
+ {
+  "key": "i_blackboard",
+  "name": "Blackboard",
+  "scene": "Irina writing on a frost blackboard",
+  "hint": "Ask a question in class"
+ },
+ {
+  "key": "i_balcony",
+  "name": "Moonlight",
+  "scene": "Irina in a silk robe on a moonlit balcony, PG-13",
+  "hint": "Visit her at night"
+ },
+ {
+  "key": "i_carry",
+  "name": "Carried",
+  "scene": "Irina being carried on {{user}}'s back through snow",
+  "hint": "Carry her"
+ },
+ {
+  "key": "x_academy",
+  "name": "Academy of Worlds",
+  "scene": "The Academy of Worlds on its hub",
+  "hint": "Talk about the Academy"
+ },
+ {
+  "key": "x_arena",
+  "name": "Arena",
+  "scene": "The Academy arena",
+  "hint": "Go to the arena"
+ },
+ {
+  "key": "x_hall",
+  "name": "Hall of Statues",
+  "scene": "The Hall of Legends",
+  "hint": "Visit the Hall of Legends"
+ },
+ {
+  "key": "x_library",
+  "name": "Old Library",
+  "scene": "The Academy library",
+  "hint": "Search the library"
+ },
+ {
+  "key": "x_dorm",
+  "name": "Dorm",
+  "scene": "The first-year dorm",
+  "hint": "Bring her to the dorm"
+ },
+ {
+  "key": "x_rooftop",
+  "name": "Academy Roof",
+  "scene": "The Academy rooftop",
+  "hint": "Go up to the roof"
+ },
+ {
+  "key": "x_frost",
+  "name": "Kingdom of Frost",
+  "scene": "Frost, the ice kingdom",
+  "hint": "Ask about Frost"
+ },
+ {
+  "key": "x_sunempire",
+  "name": "Sun Empire",
+  "scene": "The Sun Empire",
+  "hint": "Ask about the Sun Empire"
+ },
+ {
+  "key": "x_skyisles",
+  "name": "Sky Isles",
+  "scene": "The Sky Isles",
+  "hint": "Ask about the Sky Isles"
+ },
+ {
+  "key": "x_redmoon",
+  "name": "Red Moon",
+  "scene": "The Red Moon",
+  "hint": "Ask about the Red Moon"
+ },
+ {
+  "key": "x_neoncity",
+  "name": "Neon City",
+  "scene": "Neon City",
+  "hint": "Ask about Neon City"
+ },
+ {
+  "key": "x_fleet",
+  "name": "The Fleet",
+  "scene": "The Fleet",
+  "hint": "Ask about the Fleet"
+ },
+ {
+  "key": "x_deepwood",
+  "name": "Deepwood",
+  "scene": "The Deepwood",
+  "hint": "Ask about the Deepwood"
+ },
+ {
+  "key": "x_tide",
+  "name": "The Tide",
+  "scene": "The Tide",
+  "hint": "Ask about the Tide"
+ },
+ {
+  "key": "x_saint",
+  "name": "Silent Saint",
+  "scene": "The legend of the Silent Saint",
+  "hint": "Ask about the Silent Saint"
+ },
+ {
+  "key": "x_sword",
+  "name": "Nameless Sword",
+  "scene": "The legend of the Nameless Sword",
+  "hint": "Ask about the Nameless Sword"
+ },
+ {
+  "key": "x_witch",
+  "name": "Red Moon Witch",
+  "scene": "The legend of the Witch of the Red Moon",
+  "hint": "Ask about the Witch"
+ }
+]

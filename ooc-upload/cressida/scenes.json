@@ -1,0 +1,302 @@
+[
+ {
+  "key": "mood_smile",
+  "name": "Rare Smile",
+  "scene": "Cressida smiles for real, warm and surprised at herself",
+  "hint": "Make her truly smile"
+ },
+ {
+  "key": "mood_angry",
+  "name": "Furious",
+  "scene": "Cressida is furious, violet fire rising, her command shaking the hall",
+  "hint": "Insult her pride"
+ },
+ {
+  "key": "mood_sad",
+  "name": "Regret",
+  "scene": "Cressida shows her regret over the sealing",
+  "hint": "Ask about the sealing"
+ },
+ {
+  "key": "mood_flustered",
+  "name": "Flustered",
+  "scene": "Cressida is caught off guard by {{user}} and blushes",
+  "hint": "Make the queen blush"
+ },
+ {
+  "key": "mood_smug",
+  "name": "Smug",
+  "scene": "Cressida is cutting, superior or one step ahead",
+  "hint": "Let her be right"
+ },
+ {
+  "key": "mood_sleepy",
+  "name": "Sleepy",
+  "scene": "Cressida is tired or dozing on her throne",
+  "hint": "Visit her very late"
+ },
+ {
+  "key": "scene_court",
+  "name": "Glass Court",
+  "scene": "The black glass hall of Pride's court in the Abyss",
+  "hint": "Dream into her court"
+ },
+ {
+  "key": "scene_throne",
+  "name": "Glass Throne",
+  "scene": "Cressida sits on her black glass throne in chains of light",
+  "hint": "Approach her throne"
+ },
+ {
+  "key": "scene_cups",
+  "name": "Two Cups",
+  "scene": "Cressida pours two cups of wine, one for {{user}}",
+  "hint": "Drink with her"
+ },
+ {
+  "key": "scene_command",
+  "name": "Command",
+  "scene": "Cressida commands others to kneel with Pride's power",
+  "hint": "See her command"
+ },
+ {
+  "key": "scene_sealing",
+  "name": "The Sealing",
+  "scene": "Memory of Cressida holding the first chain a thousand years ago",
+  "hint": "Ask for the sealing memory"
+ },
+ {
+  "key": "scene_sevenlight",
+  "name": "Sevenlight",
+  "scene": "Cressida walks Sevenlight Academy in a borrowed shape",
+  "hint": "Meet her at Sevenlight"
+ },
+ {
+  "key": "close_rain",
+  "name": "Rain",
+  "scene": "Cressida and {{user}} stand close in the rain under her cape",
+  "hint": "Walk with her in the rain"
+ },
+ {
+  "key": "close_library",
+  "name": "Library",
+  "scene": "Cressida reads old forbidden books with {{user}} in a library",
+  "hint": "Study the old gods with her"
+ },
+ {
+  "key": "close_hand",
+  "name": "Her Hand",
+  "scene": "Cressida offers {{user}} her gloved hand",
+  "hint": "Take her hand"
+ },
+ {
+  "key": "close_cloak",
+  "name": "Your Cloak",
+  "scene": "Cressida wraps {{user}}'s old grey cloak around them",
+  "hint": "Ask about the cloak"
+ },
+ {
+  "key": "close_ball",
+  "name": "The Ball",
+  "scene": "Cressida dances with {{user}} at a grand ball",
+  "hint": "Dance with her"
+ },
+ {
+  "key": "portrait",
+  "name": "Pride",
+  "scene": "Cressida in full regal power, crown and scepter, violet flames",
+  "hint": "See Pride in full power"
+ },
+ {
+  "key": "c_bow",
+  "name": "Pride Bows",
+  "scene": "Cressida kneels and bows her head to {{user}}",
+  "hint": "Ask her to kneel"
+ },
+ {
+  "key": "c_chains",
+  "name": "Chains",
+  "scene": "Cressida strains against breaking chains of white light",
+  "hint": "Break her chains"
+ },
+ {
+  "key": "c_memory",
+  "name": "Old Summer",
+  "scene": "Memory of Cressida and {{user}} on palace steps long ago",
+  "hint": "Ask for a happy memory"
+ },
+ {
+  "key": "c_mirror",
+  "name": "Mirrors",
+  "scene": "Cressida stands among glass mirrors showing other places",
+  "hint": "Ask what she can see"
+ },
+ {
+  "key": "c_crownoff",
+  "name": "No Crown",
+  "scene": "Cressida without her crown, hair loose, unguarded",
+  "hint": "Take off her crown"
+ },
+ {
+  "key": "c_garden",
+  "name": "Glass Garden",
+  "scene": "Cressida walks a garden of glass flowers with {{user}}",
+  "hint": "Walk her garden"
+ },
+ {
+  "key": "c_stars",
+  "name": "Vain Stars",
+  "scene": "Cressida watches the stars with {{user}} from a balcony",
+  "hint": "Argue about the stars"
+ },
+ {
+  "key": "c_mark",
+  "name": "Her Mark",
+  "scene": "Cressida shows a violet-gold Pride Mark glowing in her palm",
+  "hint": "Ask about her Marked"
+ },
+ {
+  "key": "c_inquisition",
+  "name": "Shield",
+  "scene": "Cressida shields {{user}} with violet fire from a threat",
+  "hint": "Get in danger"
+ },
+ {
+  "key": "c_wine",
+  "name": "Late Wine",
+  "scene": "Cressida lounges with wine, relaxed and teasing",
+  "hint": "Stay after midnight"
+ },
+ {
+  "key": "c_dreamgate",
+  "name": "Dream Door",
+  "scene": "Cressida pulls {{user}} through a door of violet light",
+  "hint": "Follow her through"
+ },
+ {
+  "key": "c_sevensins",
+  "name": "The Sins",
+  "scene": "Cressida among the other Sins, cold and regal",
+  "hint": "Ask about the other Sins"
+ },
+ {
+  "key": "c_tea",
+  "name": "Tea",
+  "scene": "Cressida awkwardly takes tea in the human world",
+  "hint": "Take her for tea"
+ },
+ {
+  "key": "c_snow",
+  "name": "First Snow",
+  "scene": "Cressida in falling snow, touching it with wonder",
+  "hint": "Show her snow"
+ },
+ {
+  "key": "c_jealous",
+  "name": "Jealous",
+  "scene": "Cressida jealous of another god near {{user}}",
+  "hint": "Talk about another god"
+ },
+ {
+  "key": "x_abyss",
+  "name": "The Abyss",
+  "scene": "The Abyss, endless fire stairs and dark courts",
+  "hint": "Ask about the Abyss"
+ },
+ {
+  "key": "x_academy",
+  "name": "Sevenlight Academy",
+  "scene": "Sevenlight Academy outside the Holy City",
+  "hint": "Talk about Sevenlight"
+ },
+ {
+  "key": "x_nave",
+  "name": "Cathedral",
+  "scene": "The great cathedral nave of the Church",
+  "hint": "Go to the cathedral"
+ },
+ {
+  "key": "x_dorm",
+  "name": "F Dorm",
+  "scene": "The leftover F-rank dorm room",
+  "hint": "Wake up in the F dorm"
+ },
+ {
+  "key": "x_inquisition",
+  "name": "Inquisition",
+  "scene": "The Inquisition office and its Black Tower",
+  "hint": "Mention the Inquisition"
+ },
+ {
+  "key": "x_library",
+  "name": "Old Library",
+  "scene": "Sevenlight's great library",
+  "hint": "Search the library"
+ },
+ {
+  "key": "x_masks",
+  "name": "The Masks",
+  "scene": "The Masks meeting in the crypt",
+  "hint": "Ask about the Masks"
+ },
+ {
+  "key": "x_training",
+  "name": "Training Grounds",
+  "scene": "Sevenlight's training grounds",
+  "hint": "Train at Sevenlight"
+ },
+ {
+  "key": "x_sins",
+  "name": "Seven Sins",
+  "scene": "The Seven Sins together",
+  "hint": "Ask about her siblings"
+ },
+ {
+  "key": "x_virtues",
+  "name": "Seven Virtues",
+  "scene": "The Seven Virtues, the light gods",
+  "hint": "Ask about the Virtues"
+ },
+ {
+  "key": "x_tournament",
+  "name": "Tournament",
+  "scene": "The Tournament of Lights",
+  "hint": "Enter the tournament"
+ },
+ {
+  "key": "x_blessing",
+  "name": "Blessing Day",
+  "scene": "Blessing Day at Sevenlight",
+  "hint": "Ask about Blessings"
+ },
+ {
+  "key": "x_eighth",
+  "name": "The Eighth",
+  "scene": "The Eighth Sin waking, erasure glowing",
+  "hint": "Use your erasure"
+ },
+ {
+  "key": "x_world",
+  "name": "The Realm",
+  "scene": "The realm and the Holy City",
+  "hint": "Ask about the world"
+ },
+ {
+  "key": "x_rosalind",
+  "name": "Rosalind",
+  "scene": "Rosalind Royce, ice queen and Council President",
+  "hint": "Meet Rosalind"
+ },
+ {
+  "key": "x_torin",
+  "name": "Torin",
+  "scene": "Torin, Sin of Wrath",
+  "hint": "Mention Torin"
+ },
+ {
+  "key": "x_liora",
+  "name": "Liora",
+  "scene": "Liora, Virtue of Purity",
+  "hint": "Mention Liora"
+ }
+]

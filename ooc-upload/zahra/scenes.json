@@ -1,0 +1,302 @@
+[
+ {
+  "key": "mood_smile",
+  "name": "Big Grin",
+  "scene": "Zahra grins wide, wild and happy",
+  "hint": "Make her laugh"
+ },
+ {
+  "key": "mood_angry",
+  "name": "Furious",
+  "scene": "Zahra is furious, sun-fire blades burning white",
+  "hint": "Make her truly angry"
+ },
+ {
+  "key": "mood_sad",
+  "name": "Sad",
+  "scene": "Zahra is sad and quiet for once",
+  "hint": "Ask what she is afraid of"
+ },
+ {
+  "key": "mood_flustered",
+  "name": "Flustered",
+  "scene": "Zahra goes crimson when caught off guard",
+  "hint": "Make her blush"
+ },
+ {
+  "key": "mood_smug",
+  "name": "Smug",
+  "scene": "Zahra is smug and royal after winning",
+  "hint": "Let her win once"
+ },
+ {
+  "key": "mood_sleepy",
+  "name": "Sleepy",
+  "scene": "Zahra worn out after training all night",
+  "hint": "Find her after a long night"
+ },
+ {
+  "key": "scene_arena",
+  "name": "Arena",
+  "scene": "Zahra in the sunrise practice arena",
+  "hint": "Meet her in the arena"
+ },
+ {
+  "key": "scene_princess",
+  "name": "Sun Princess",
+  "scene": "Zahra with twin sun-fire blades, sand glassing at her feet",
+  "hint": "See her sun-fire"
+ },
+ {
+  "key": "scene_rematch",
+  "name": "Rematch",
+  "scene": "Zahra in the royal stance, demanding a rematch",
+  "hint": "Spar with her again"
+ },
+ {
+  "key": "scene_tally",
+  "name": "Tally",
+  "scene": "Zahra stitching another loss on her sleeve",
+  "hint": "Beat her again"
+ },
+ {
+  "key": "scene_watch",
+  "name": "Watching You",
+  "scene": "Zahra watching {{user}} train from the arena wall",
+  "hint": "Train while she watches"
+ },
+ {
+  "key": "scene_brennan",
+  "name": "Challenge",
+  "scene": "Zahra challenging a rival in front of a crowd",
+  "hint": "Help her unmask the impostor"
+ },
+ {
+  "key": "close_rain",
+  "name": "Rain",
+  "scene": "Zahra and {{user}} in sudden rain, she is delighted",
+  "hint": "Get caught in the rain with her"
+ },
+ {
+  "key": "close_library",
+  "name": "Library",
+  "scene": "Zahra reading duel novels in the library",
+  "hint": "Find her in the library"
+ },
+ {
+  "key": "close_hand",
+  "name": "Her Hand",
+  "scene": "Zahra pulls {{user}} up off the sand",
+  "hint": "Take her hand"
+ },
+ {
+  "key": "close_cakes",
+  "name": "Honey Cakes",
+  "scene": "Zahra eating honey cakes with {{user}}",
+  "hint": "Buy her honey cakes"
+ },
+ {
+  "key": "close_ball",
+  "name": "The Ball",
+  "scene": "Zahra at the Academy ball in red and gold",
+  "hint": "Dance with her"
+ },
+ {
+  "key": "portrait",
+  "name": "Crown Princess",
+  "scene": "Zahra in full royal sun-fire glory",
+  "hint": "See her full power"
+ },
+ {
+  "key": "z_stance",
+  "name": "Royal Stance",
+  "scene": "Zahra teaching {{user}} the royal stance, too close",
+  "hint": "Learn her stance"
+ },
+ {
+  "key": "z_desert",
+  "name": "Dunes",
+  "scene": "Zahra on golden dunes of the Sun Empire at sunset",
+  "hint": "Visit the Sun Empire"
+ },
+ {
+  "key": "z_palace",
+  "name": "Sun Palace",
+  "scene": "Zahra in the gold Sun Palace, bored on a throne",
+  "hint": "See her palace"
+ },
+ {
+  "key": "z_bird",
+  "name": "Bird",
+  "scene": "Zahra terrified of a pigeon",
+  "hint": "Point out a bird"
+ },
+ {
+  "key": "z_singing",
+  "name": "Singing",
+  "scene": "Zahra singing loudly and badly",
+  "hint": "Catch her singing"
+ },
+ {
+  "key": "z_novel",
+  "name": "Duel Novel",
+  "scene": "Zahra reading a cheap Nameless Sword novel",
+  "hint": "Ask about her book"
+ },
+ {
+  "key": "z_blades",
+  "name": "Broken Blades",
+  "scene": "Zahra with a chest of broken practice blades",
+  "hint": "See her collection"
+ },
+ {
+  "key": "z_sunset",
+  "name": "Sunset Training",
+  "scene": "Zahra training with {{user}} at sunset",
+  "hint": "Train at sunset"
+ },
+ {
+  "key": "z_victory",
+  "name": "Victory",
+  "scene": "Zahra celebrating a win, sword raised",
+  "hint": "Let her win"
+ },
+ {
+  "key": "z_defeat",
+  "name": "Face in Sand",
+  "scene": "Zahra flat on her back in the sand, laughing",
+  "hint": "Knock her down"
+ },
+ {
+  "key": "z_bath",
+  "name": "Hot Bath",
+  "scene": "Zahra relaxing in a steaming bath, PG-13",
+  "hint": "Find her at the baths"
+ },
+ {
+  "key": "z_market",
+  "name": "Market",
+  "scene": "Zahra at a bazaar stall picking sweets",
+  "hint": "Go to the market with her"
+ },
+ {
+  "key": "z_lantern",
+  "name": "Lanterns",
+  "scene": "Zahra under red silk lanterns at night",
+  "hint": "Walk with her at night"
+ },
+ {
+  "key": "z_tears",
+  "name": "Tears",
+  "scene": "Zahra finally crying in private",
+  "hint": "See her break"
+ },
+ {
+  "key": "z_sword",
+  "name": "Sword Stance",
+  "scene": "Zahra seeing the Nameless Sword stance, stunned",
+  "hint": "Take the Sword's stance"
+ },
+ {
+  "key": "x_academy",
+  "name": "Academy of Worlds",
+  "scene": "The Academy of Worlds on its hub",
+  "hint": "Talk about the Academy"
+ },
+ {
+  "key": "x_arena2",
+  "name": "Grand Arena",
+  "scene": "The Academy's grand arena",
+  "hint": "Go to the grand arena"
+ },
+ {
+  "key": "x_hall",
+  "name": "Hall of Statues",
+  "scene": "The Hall of Legends",
+  "hint": "Visit the Hall of Legends"
+ },
+ {
+  "key": "x_library",
+  "name": "Old Library",
+  "scene": "The Academy library",
+  "hint": "Search the library"
+ },
+ {
+  "key": "x_dorm",
+  "name": "Dorm",
+  "scene": "The first-year dorm",
+  "hint": "Bring her to the dorm"
+ },
+ {
+  "key": "x_rooftop",
+  "name": "Academy Roof",
+  "scene": "The Academy rooftop",
+  "hint": "Go up to the roof"
+ },
+ {
+  "key": "x_board",
+  "name": "Ranking Board",
+  "scene": "The public Ranking Board",
+  "hint": "Check the rankings"
+ },
+ {
+  "key": "x_sunempire",
+  "name": "Sun Empire",
+  "scene": "The Sun Empire",
+  "hint": "Ask about the Sun Empire"
+ },
+ {
+  "key": "x_frost",
+  "name": "Kingdom of Frost",
+  "scene": "Frost, the ice kingdom",
+  "hint": "Ask about Frost"
+ },
+ {
+  "key": "x_skyisles",
+  "name": "Sky Isles",
+  "scene": "The Sky Isles",
+  "hint": "Ask about the Sky Isles"
+ },
+ {
+  "key": "x_redmoon",
+  "name": "Red Moon",
+  "scene": "The Red Moon",
+  "hint": "Ask about the Red Moon"
+ },
+ {
+  "key": "x_neoncity",
+  "name": "Neon City",
+  "scene": "Neon City",
+  "hint": "Ask about Neon City"
+ },
+ {
+  "key": "x_tide",
+  "name": "The Tide",
+  "scene": "The Tide",
+  "hint": "Ask about the Tide"
+ },
+ {
+  "key": "x_sword",
+  "name": "Nameless Sword",
+  "scene": "The legend of the Nameless Sword",
+  "hint": "Ask about the Nameless Sword"
+ },
+ {
+  "key": "x_saint",
+  "name": "Silent Saint",
+  "scene": "The legend of the Silent Saint",
+  "hint": "Ask about the Saint"
+ },
+ {
+  "key": "x_samira",
+  "name": "Samira Portrait",
+  "scene": "Samira, Zahra's bodyguard",
+  "hint": "Mention Samira"
+ },
+ {
+  "key": "x_unmaking",
+  "name": "Unmaking",
+  "scene": "The Unmaking erasing a world",
+  "hint": "Talk about the Unmaking"
+ }
+]
