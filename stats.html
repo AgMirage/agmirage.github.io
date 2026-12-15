@@ -171,31 +171,37 @@ function pcts(){document.querySelectorAll('.pg').forEach(function(g){var els=[].
   els.forEach(function(e){var p=e.parentNode.querySelector('.pc');if(!p){p=document.createElement('span');p.className='pc';e.parentNode.appendChild(p);}p.textContent=den?Math.round(V[e.dataset.k]/den*100)+'%':'';});});}
 
 /* ---------- OOC (public numbers, no sign-in) ---------- */
-function loadOOC(){return Promise.all(S.map(function(s){return fetch(OOC+s.ooc,{cache:'no-store'}).then(function(r){return r.ok?r.json():null;}).then(function(j){if(j&&j.data){OO[s.ooc]=j.data;}}).catch(function(){});})).then(function(){
+/* Kaia's own test chats are taken out of every OOC number. While a story is private, all of its chats are hers;
+   the snapshot job freezes that count (meta.own) when it goes public. OWN_FIX = extra own chats added by hand. */
+var OF=['chatUserCount','chatCount','totalMessageCount','likeCount','commentCount'];
+var OWN_FIX={};
+function ownOf(s,d){var m=(HIST&&HIST.meta&&HIST.meta[s.id])||{},o=(d&&d.visibility!=='public')?OF.map(function(f){return d[f]||0;}):(m.own||[0,0,0,0,0]),x=OWN_FIX[s.id]||[];return o.map(function(v,i){return (v||0)+(x[i]||0);});}
+function loadOOC(){return Promise.all([HP].concat(S.map(function(s){return fetch(OOC+s.ooc,{cache:'no-store'}).then(function(r){return r.ok?r.json():null;}).then(function(j){if(j&&j.data){var d=j.data,own=ownOf(s,d);d._own=own;OF.forEach(function(f,i){d['_raw_'+f]=d[f];d[f]=Math.max(0,(d[f]||0)-own[i]);});OO[s.ooc]=d;}}).catch(function(){});}))).then(function(){
   S.forEach(function(s){var d=OO[s.ooc];['chatUserCount','chatCount','totalMessageCount','likeCount','commentCount'].forEach(function(f){fill('ooc/'+s.ooc+'/'+f,d?d[f]:null,true);});
     var pl=document.querySelectorAll('[data-play="'+s.id+'"]');pl.forEach(function(a){if(d&&d.shareUrl&&d.visibility==='public'){a.href=d.shareUrl;a.hidden=false;}else{a.hidden=true;}});
     var en=document.getElementById('en-'+s.id);if(en&&d){var r=function(a,b,dp){return b?(Math.round(a/b*Math.pow(10,dp))/Math.pow(10,dp)):'-';};
       en.innerHTML=[[r(d.totalMessageCount,d.chatCount,0),'messages per chat','how deep people play'],[r(d.chatCount,d.chatUserCount,2),'chats per player','above 1 = people restart or replay'],[(d.chatUserCount?Math.round(d.likeCount/d.chatUserCount*100):'-')+'%','liked it','likes per player'],[r(d.totalMessageCount,d.chatUserCount,0),'messages per player','']].map(function(x){return '<div class="tile"><div class="v">'+x[0]+'</div><div class="l">'+x[1]+'</div>'+(x[2]?'<div class="x">'+x[2]+'</div>':'')+'</div>';}).join('');}
-    document.querySelectorAll('[data-vis="'+s.id+'"]').forEach(function(el){el.textContent=d?(d.visibility==='public'?'Public':'Private (not live yet)')+(d.isAdult?' · 18+':''):'';});
+    document.querySelectorAll('[data-vis="'+s.id+'"]').forEach(function(el){el.textContent=d?(d.visibility==='public'?'Public':'Private (not live yet)')+(d.isAdult?' · 18+':'')+(d._own&&d._own[1]?' · your own '+d._own[1]+' test chat'+(d._own[1]>1?'s':'')+' left out':''):'';});
   });});}
 
 /* ---------- graphs over time ----------
    A GitHub job saves a snapshot of every number every 30 min to the stats-data branch
    (tools/stats/collect.py). The page adds the live numbers as the newest point. */
-var HIST=null,GR={metric:'o0',range:'all',cmp:3,hide:{}};
+var HP=Promise.resolve(),HIST=null,GR={metric:'o0',range:'all',cmp:3,hide:{}};
 var COL=['#338ced','#e76624','#00a888','#d28e05','#e24d8b','#0aac23','#9887ef','#eb6263'];
 var LIVE_AT={'eighth-sin':'2026-12-14T06:23:00Z','encore-v2':'2026-12-13T10:50:00Z'}; /* known "went public" times; others use OOC's publish date */
 var MET=[['o0','Players'],['o1','Chats'],['o2','Messages'],['o3','Likes'],['a0','Site people'],['a1','Site visits'],['a2','Song plays']];
 function colOf(id){var i=S.findIndex(function(s){return s.id===id;});return COL[(i<0?0:i)%COL.length];}
 async function loadHist(){try{var r=await fetch('https://raw.githubusercontent.com/AgMirage/agmirage.github.io/stats-data/history.json?t='+Math.floor(Date.now()/60000));HIST=r.ok?await r.json():null;}catch(e){HIST=null;}}
-function liveRow(){var r={t:Date.now()/1000,o:{},a:{}};
+function liveRow(){var r={t:Date.now()/1000,o:{},a:{},live:true};
   S.forEach(function(s){var d=OO[s.ooc];if(d)r.o[s.id]=[d.chatUserCount,d.chatCount,d.totalMessageCount,d.likeCount,d.commentCount];
     if(s.ns)r.a[s.id]=[V[s.ns+'/visitors'],V[s.ns+'/visits'],s.songs?V[s.ns+'/plays']:null];});
   r.a.hub=[V[HUB.ns+'/visitors'],V[HUB.ns+'/visits'],V[HUB.ns+'/plays']];return r;}
 function launchOf(s){if(LIVE_AT[s.id])return Date.parse(LIVE_AT[s.id]);var d=OO[s.ooc]||{},m=(HIST&&HIST.meta&&HIST.meta[s.id])||{};var c=d.createdAt||m.createdAt;return c?Date.parse(c):null;}
 /* points [time ms, value, gapBefore] for one story + metric */
 function pts(id,met){var g=met[0],i=+met[1],rows=((HIST&&HIST.rows)||[]).concat([liveRow()]),out=[];
-  rows.forEach(function(r){var v=((r[g]||{})[id]||[])[i];if(v==null)return;var t=r.t*1000;
+  var sx=S.find(function(x){return x.id===id;}),ow=(g==='o'&&sx)?ownOf(sx,OO[sx.ooc]&&{visibility:OO[sx.ooc].visibility,chatUserCount:OO[sx.ooc]._raw_chatUserCount,chatCount:OO[sx.ooc]._raw_chatCount,totalMessageCount:OO[sx.ooc]._raw_totalMessageCount,likeCount:OO[sx.ooc]._raw_likeCount,commentCount:OO[sx.ooc]._raw_commentCount}):null;
+  rows.forEach(function(r){var v=((r[g]||{})[id]||[])[i];if(v==null)return;if(ow&&!r.live)v=Math.max(0,v-ow[i]);var t=r.t*1000;
     var gap=out.length&&t-out[out.length-1][0]>3*3600e3;out.push([t,v,gap]);});
   var s=S.find(function(x){return x.id===id;});
   if(g==='o'&&s){var L=launchOf(s);if(L&&(!out.length||L<out[0][0])){if(out.length)out[0][2]=out[0][0]-L>3*3600e3;out.unshift([L,0,false]);}}
@@ -406,7 +412,7 @@ async function loadAll(){
   document.getElementById('upd').textContent='Loading...';
   document.getElementById('since').textContent=BASET?ago(BASET)+' ('+new Date(BASET).toLocaleString([], {month:'short',day:'numeric',hour:'numeric',minute:'2-digit'})+')':'your last look (this is your first, so no "new" marks yet)';
   route();
-  var o=loadOOC(),hp=loadHist();Promise.all([o,hp]).then(function(){GRREADY=true;drawCur();});
+  HP=loadHist();var hp=HP,o=loadOOC();Promise.all([o,hp]).then(function(){GRREADY=true;drawCur();});
   var first=[];
   S.forEach(function(s){if(!s.ns)return;first.push(want(s.ns,'visitors','all'),want(s.ns,'visits','all'));if(s.songs)first.push(want(s.ns,'plays','all'));});
   ['visitors','visits','plays'].forEach(function(k){first.push(want(HUB.ns,k,'all'));});

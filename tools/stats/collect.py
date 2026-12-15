@@ -35,6 +35,8 @@ for sid, title, ooc, ns, songs in stories:
         m['title'] = title
         if d.get('visibility') == 'public' and not m.get('public'):
             m['public'] = row['t']  # first snapshot where it was public
+        if d.get('visibility') != 'public' and not m.get('public'):
+            m['own'] = [d.get(f) for f in F]  # while private every chat is Kaia's own testing; frozen once public
         for k in ('publishedAt', 'publishTime', 'firstPublishedAt', 'createdAt', 'createTime', 'updatedAt'):
             if d.get(k) and k not in m: m[k] = d.get(k)
         if '--keys' in sys.argv:
