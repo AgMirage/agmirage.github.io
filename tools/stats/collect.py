@@ -54,6 +54,22 @@ for sid, title, ooc, ns, songs in stories:
     if ns: row['a'][sid] = [ab(ns, 'visitors'), ab(ns, 'visits')] + ([ab(ns, 'plays')] if songs else [])
 row['a']['hub'] = [ab(hub, 'visitors'), ab(hub, 'visits'), ab(hub, 'plays')]
 
+# followers on her OOC profile
+pj = get('https://api.ooc.ai/ooc-api/profiles/' + re.search(r"PROFILE='([^']+)'", html).group(1))
+if pj and (pj.get('data') or {}).get('followerCount') is not None: row['f'] = pj['data']['followerCount']
+# character titles: listed in stats.html + any public ones on her profile
+chars = re.findall(r"\{id:'([^']+)',t:'[^']*',src:'([0-9a-f]+)'\}", html)
+uid = re.search(r"USERID='([^']+)'", html).group(1)
+cj = get('https://api.ooc.ai/ooc-api/content/%s?limit=30' % uid) or {}
+for x in ((cj.get('data') or {}).get('contents') or []):
+    if x.get('type') == 'character' and not any(src == x.get('sourceId') for _, src in chars):
+        chars.append(('c' + x['sourceId'][-6:], x['sourceId']))
+row['c'] = {}
+for cid, src in chars:
+    j = get('https://api.ooc.ai/ooc-api/characters/' + src); d = (j or {}).get('data') or {}
+    if d.get('visibility') == 'public': row['c'][cid] = [d.get('totalMessageCount'), d.get('likeCount'), d.get('commentCount')]
+    time.sleep(0.4)
+
 H['fields'] = {'o': ['players', 'chats', 'messages', 'likes', 'comments'], 'a': ['visitors', 'visits', 'plays']}
 H['rows'].append(row)
 json.dump(H, open(OUT, 'w'), separators=(',', ':'))

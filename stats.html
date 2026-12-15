@@ -122,6 +122,10 @@ var S=[
          ['Other clicks',[['map','Relationship map opened'],['pin','World gates tapped'],['truth','Textbook truths revealed'],['ninth','Ninth statue tapped'],['ah-yes','After hours 18+ yes'],['play-quiz','Play button after the quiz'],['hub-music','More songs from NightQuill (to hub Music)'],['play','Play on OOC']]]]}
 ];
 var HUB={ns:'agmirage-hub'};
+/* Character titles. OOC hides a character's numbers while it's private. Public characters on her profile are added automatically;
+   private ones need their id (the character id, not the content id) listed here. */
+var CH=[{id:'vesna',t:'Vesna Kroll',src:'6b20e1c5bd454e9a8499b3f7'},{id:'leonore',t:'Leonore Asch',src:'6b20ea3c291468acf0f309af'}];
+var PROFILE='vw2UvVGQJk-APENmcjH-BjeMDAbW-Pp',USERID='6b139dafd28494bd9adbfc4e',PROF=null,CO={};
 var V={};      // key "ns/k" -> number (live)
 /* Saved copy of every counter, so the page shows numbers instantly: the snapshot job saves one every 30 min
    (stats-data/counts.json) and this browser keeps its own last full load. Live numbers replace them as they arrive. */
@@ -145,7 +149,8 @@ var BASE={},BASET=0;
 try{var bb=JSON.parse(localStorage.getItem('dashBase')||'null');if(bb){BASE=bb.v||{};BASET=bb.t||0;}}catch(e){}
 function delta(key,val){var b=BASE[key];if(b==null||val==null||val<=b)return '';return '<span class="d">+'+(val-b)+' new</span>';}
 function saveBase(){ /* a refresh within 30 min keeps the same "since" point */
-  var cur={};Object.keys(C).forEach(function(k){cur[k]=C[k];});Object.keys(V).forEach(function(k){cur[k]=V[k];});Object.keys(OO).forEach(function(id){var d=OO[id];['chatUserCount','chatCount','totalMessageCount','likeCount','commentCount'].forEach(function(f){cur['ooc/'+id+'/'+f]=d[f];});});
+  var cur={};Object.keys(C).forEach(function(k){cur[k]=C[k];});Object.keys(V).forEach(function(k){cur[k]=V[k];});if(PROF)cur['ooc/followers']=PROF.followerCount;CH.forEach(function(c){var d=CO[c.id];if(d&&d.visibility==='public')['totalMessageCount','likeCount','commentCount'].forEach(function(f){cur['ch/'+c.id+'/'+f]=d[f];});});
+  Object.keys(OO).forEach(function(id){var d=OO[id];['chatUserCount','chatCount','totalMessageCount','likeCount','commentCount'].forEach(function(f){cur['ooc/'+id+'/'+f]=d[f];});});
   if(!BASET||Date.now()-BASET>30*60e3){try{localStorage.setItem('dashBase',JSON.stringify({t:Date.now(),v:cur}));}catch(e){}}
 }
 function ago(t){var m=Math.round((Date.now()-t)/60000);if(m<60)return m+' min ago';var h=Math.round(m/60);if(h<48)return h+' h ago';return Math.round(h/24)+' days ago';}
@@ -183,7 +188,8 @@ function detailBlock(ns){var dv=DEV.map(function(d){return ns+'/'+d[0];}).join('
    '<div class="sub" style="margin:12px 0 6px">How long they stayed (tab open and on screen; % of visits)</div>'+ch(STAY,dv)+
    '<div class="sub" style="margin:12px 0 6px">Coming back</div><div class="chips">'+BACK.map(function(t){return '<span class="chip">'+t[1]+'<b>'+slot(ns+'/'+t[0])+'</b></span>';}).join('')+'</div></div>';}
 /* adds "NN%" next to every number in a .pg group once all of its numbers are in */
-function pcts(){document.querySelectorAll('.pg').forEach(function(g){var els=[].slice.call(g.querySelectorAll('[data-k]')),ks=els.map(function(e){return e.dataset.k;});
+function pcts(){drawConv();drawEggs();pcts2();}
+function pcts2(){document.querySelectorAll('.pg').forEach(function(g){var els=[].slice.call(g.querySelectorAll('[data-k]')),ks=els.map(function(e){return e.dataset.k;});
   var val=function(k){return V[k]!=null?V[k]:C[k];};
   var dk=g.dataset.of?g.dataset.of.split(','):ks;if(dk.concat(ks).some(function(k){return val(k)==null;}))return;
   var den=dk.reduce(function(a,k){return a+(val(k)||0);},0);
@@ -199,6 +205,35 @@ var OWN_FIX={'eight-worlds':[1,6,0,0,0]}; /* Kaia's Eight Worlds tests: snapshot
 function ownOf(s,d){var m=(HIST&&HIST.meta&&HIST.meta[s.id])||{},fr=m.own||[0,0,0,0,0],x=OWN_FIX[s.id]||[];
   var o=(d&&(d.visibility!=='public'||(d.chatUserCount||0)<=1))?OF.map(function(f,i){return i<3?Math.max(d[f]||0,fr[i]||0):(fr[i]||0);}):fr; /* likes/comments are never assumed hers */
   return o.map(function(v,i){return (v||0)+(x[i]||0);});}
+async function loadProfile(){try{var j=await fetch('https://api.ooc.ai/ooc-api/profiles/'+PROFILE,{cache:'no-store'}).then(function(r){return r.json();});PROF=j.data||null;}catch(e){}
+  document.querySelectorAll('[data-fol]').forEach(function(el){el.innerHTML=PROF?PROF.followerCount+delta('ooc/followers',PROF.followerCount):'-';});}
+async function loadChars(){
+  try{var cur='';for(var i=0;i<6;i++){var j=await fetch('https://api.ooc.ai/ooc-api/content/'+USERID+'?limit=30'+(cur?'&cursor='+encodeURIComponent(cur):''),{cache:'no-store'}).then(function(r){return r.json();});
+    var d=j.data||{};(d.contents||[]).forEach(function(x){if(x.type==='character'&&!CH.some(function(c){return c.src===x.sourceId;}))CH.push({id:'c'+x.sourceId.slice(-6),t:x.name,src:x.sourceId});});cur=d.nextCursor;if(!cur)break;}}catch(e){}
+  await Promise.all(CH.map(function(c){return fetch('https://api.ooc.ai/ooc-api/characters/'+c.src,{cache:'no-store'}).then(function(r){return r.json();}).then(function(j){if(j&&j.data)CO[c.id]=j.data;}).catch(function(){});}));
+  drawChars();}
+function drawChars(){var tb=document.getElementById('ch-body');if(!tb)return;
+  tb.innerHTML=CH.map(function(c){var d=CO[c.id],pub=d&&d.visibility==='public';
+    return '<tr><td><div class="st">'+esc(c.t)+'</div><div class="sub">'+(d?(pub?'Public':'Private: OOC hides the numbers until it\'s public')+(d.isAdult?' · 18+':''):'Loading...')+'</div>'+(pub?'<div class="lk"><a href="https://ooc.ai/character/'+c.src+'" target="_blank" rel="noopener">Open on OOC</a></div>':'')+'</td>'+
+    ['totalMessageCount','likeCount','commentCount'].map(function(f){return '<td>'+(pub?d[f]+delta('ch/'+c.id+'/'+f,d[f]):'<span class="n0">-</span>')+'</td>';}).join('')+'</tr>';}).join('');
+  var box=document.getElementById('gs-chars');if(!box||!GRREADY)return;var rx=rangeX();
+  box.innerHTML=[['0','Messages'],['1','Likes']].map(function(m){return '<div class="gsm"><div class="gsh">'+m[1]+'</div><div class="gbox" id="gc-ch-'+m[0]+'"></div></div>';}).join('');
+  [['0','Messages'],['1','Likes']].forEach(function(m){chart(document.getElementById('gc-ch-'+m[0]),CH.map(function(c,i){return {n:c.t,c:COL[(i+3)%COL.length],p:cpts(c.id,+m[0])};}),{h:170,x0:rx[0],x1:rx[1],empty:'Shows up once a character is public.'});});}
+function cpts(id,i){var out=[];((HIST&&HIST.rows)||[]).forEach(function(r){var v=((r.c||{})[id]||[])[i];if(v!=null)out.push([r.t*1000,v,out.length&&r.t*1000-out[out.length-1][0]>3*3600e3]);});
+  var d=CO[id];if(d&&d.visibility==='public')out.push([Date.now(),[d.totalMessageCount,d.likeCount][i],false]);return out;}
+function fpts(){var out=[];((HIST&&HIST.rows)||[]).forEach(function(r){if(r.f!=null)out.push([r.t*1000,r.f,out.length&&r.t*1000-out[out.length-1][0]>3*3600e3]);});if(PROF)out.push([Date.now(),PROF.followerCount,false]);return out;}
+/* site -> OOC: Play clicks on each story's site and from the hub, against visits and OOC chats */
+function cval(k){return V[k]!=null?V[k]:C[k];}
+var convT=0;function drawConv(){clearTimeout(convT);convT=setTimeout(function(){var tb=document.getElementById('cv-body');if(!tb)return;
+  tb.innerHTML=S.filter(function(s){return s.ns;}).map(function(s){var keys=[];(s.extra||[]).forEach(function(g){g[1].forEach(function(t){if(t[0]==='play'||t[0]==='play-quiz')keys.push(s.ns+'/'+t[0]);});});
+    var vis=cval(s.ns+'/visits'),site=keys.reduce(function(a,k){return a+(cval(k)||0);},0),sm=keys.some(function(k){return cval(k)==null;}),hub=cval(HUB.ns+'/play-'+s.id)||0,clicks=site+hub,d=OO[s.ooc],ch=d?d.chatCount:null;
+    var pct=function(a,b){return b?Math.round(a/b*100)+'%':'-';};
+    return '<tr><td>'+esc(s.t)+'</td><td>'+(vis==null?'…':vis)+'</td><td>'+(keys.length?(sm?'…':site):'<span class="n0">no button count</span>')+'</td><td>'+hub+'</td><td><b>'+clicks+'</b></td><td>'+(vis?pct(site,vis):'-')+'</td><td>'+(ch==null?'…':ch)+'</td><td>'+(ch&&clicks?pct(clicks,ch):'-')+'</td></tr>';}).join('');},300);}
+/* easter eggs: codes revealed -> copied */
+function drawEggs(){S.forEach(function(s){var el=document.getElementById('eg-'+s.id);if(!el)return;var g=(s.extra||[]).find(function(x){return /easter/i.test(x[0]);});if(!g)return;
+  var rev=0,miss=false;g[1].forEach(function(t){if(t[0]==='egg-copy'||!/^egg-/.test(t[0]))return;var v=cval(s.ns+'/'+t[0]);if(v==null)miss=true;rev+=v||0;});
+  var cp=cval(s.ns+'/egg-copy'),st=cval(s.ns+'/visits');
+  el.innerHTML='<span class="chip">Site visits<b>'+(st==null?'…':st)+'</b></span><span class="chip">Codes revealed<b>'+rev+(miss?'…':'')+'</b>'+'</span><span class="chip">Codes copied<b>'+(cp==null?'…':cp)+'</b>'+(rev&&cp!=null?'<span class="pc">'+Math.round(cp/rev*100)+'% of reveals</span>':'')+'</span>';});}
 function loadOOC(){return Promise.all([HP].concat(S.map(function(s){return fetch(OOC+s.ooc,{cache:'no-store'}).then(function(r){return r.ok?r.json():null;}).then(function(j){if(j&&j.data){var d=j.data,own=ownOf(s,d);d._own=own;OF.forEach(function(f,i){d['_raw_'+f]=d[f];d[f]=Math.max(0,(d[f]||0)-own[i]);});OO[s.ooc]=d;}}).catch(function(){});}))).then(function(){
   S.forEach(function(s){var d=OO[s.ooc];['chatUserCount','chatCount','totalMessageCount','likeCount','commentCount'].forEach(function(f){fill('ooc/'+s.ooc+'/'+f,d?d[f]:null,true);});
     var pl=document.querySelectorAll('[data-play="'+s.id+'"]');pl.forEach(function(a){if(d&&d.shareUrl&&d.visibility==='public'){a.href=d.shareUrl;a.hidden=false;}else{a.hidden=true;}});
@@ -319,7 +354,7 @@ function drawStory(s){var box=document.getElementById('gs-'+s.id);if(!box)return
 function drawHub(){var box=document.getElementById('gs-hub');if(!box)return;var rx=rangeX(),list=[['a0','People'],['a1','Visits'],['a2','Song plays']];
   box.innerHTML=list.map(function(m){return '<div class="gsm"><div class="gsh">'+m[1]+'<span class="gsd" id="gd-hub-'+m[0]+'"></span></div><div class="gbox" id="gc-hub-'+m[0]+'"></div></div>';}).join('');
   list.forEach(function(m){var p=pts('hub',['a',m[0][1]]);chart(document.getElementById('gc-hub-'+m[0]),[{n:m[1],c:COL[0],p:p}],{h:150,x0:rx[0],x1:rx[1]});var g=grow(p,864e5);document.getElementById('gd-hub-'+m[0]).textContent=g!=null?'+'+g+' in 24h':'';});}
-function drawCur(){var t=(location.hash||'#all').slice(1);if(t==='all'||!document.getElementById('s-'+t)){drawGraphs();drawGrowth();drawHours();}else if(t==='hub')drawHub();else{var s=S.find(function(x){return x.id===t;});if(s)drawStory(s);}
+function drawCur(){var t=(location.hash||'#all').slice(1);if(t==='chars'){drawChars();}else if(t==='all'||!document.getElementById('s-'+t)){drawGraphs();var gf=document.getElementById('g-fol');if(gf){var rx=rangeX();chart(gf,[{n:'Followers',c:COL[6],p:fpts()}],{h:150,x0:rx[0],x1:rx[1]});}drawGrowth();drawHours();}else if(t==='hub')drawHub();else{var s=S.find(function(x){return x.id===t;});if(s)drawStory(s);}
   var n=(HIST&&HIST.rows||[]).length,first=n?HIST.rows[0].t*1000:null;
   document.querySelectorAll('.gnote').forEach(function(el){el.textContent=n?'Saved every 30 min since '+tLabel(first,true)+' ('+n+' snapshots) plus right now. Dashed line = no snapshots in between (e.g. launch day to when tracking started).':'Snapshots start every 30 min from now on; for now the graph shows launch and right now.';});
   document.querySelectorAll('[data-range]').forEach(function(b){b.classList.toggle('on',b.dataset.range===GR.range);});}
@@ -337,7 +372,7 @@ function graphBlock(id){return '<div class="grp"><h2>Over time</h2><div class="g
 
 /* ---------- build the page ---------- */
 var nav=document.getElementById('nav'),main=document.getElementById('main');
-var TABS=[['all','All sites']].concat([['hub','My hub']]).concat(S.map(function(s){return [s.id,s.t];}));
+var TABS=[['all','All sites']].concat([['hub','My hub'],['chars','Character titles']]).concat(S.map(function(s){return [s.id,s.t];}));
 nav.innerHTML=TABS.map(function(t){return '<a href="#'+t[0]+'" data-t="'+t[0]+'">'+esc(t[1])+'</a>';}).join('');
 function links(s){return '<a href="'+s.site+'" target="_blank" rel="noopener">Website</a><a data-play="'+s.id+'" hidden target="_blank" rel="noopener">Play on OOC</a>';}
 
@@ -351,6 +386,8 @@ S.forEach(function(s){
 ov+='<tr class="tot"><td><div class="st">My hub (all-stories site)</div><div class="lk"><a href="/" target="_blank" rel="noopener">Website</a></div></td><td colspan="5"></td><td>'+slot(HUB.ns+'/visitors')+'</td><td>'+slot(HUB.ns+'/visits')+'</td><td>'+slot(HUB.ns+'/plays')+'</td></tr>';
 ov+='</tbody></table></div><p class="note">Green "+N new" = growth since <span id="since">your last look</span>. OOC players = different people who started a chat; chats = chats started; messages = all messages sent in them. Site people = first-time visitors; visits = sessions. Your own browser is never counted on any site.</p>';
 
+ov+='<div class="grp"><h2>Your OOC profile</h2><div class="tiles"><div class="tile"><div class="v" data-fol>…</div><div class="l">followers</div></div></div><div class="gbox" id="g-fol" style="margin-top:10px"></div></div>';
+ov+='<div class="grp"><h2>Site → OOC: who clicks Play</h2><div class="tw"><table><thead><tr><th>Story</th><th>Site visits</th><th>Play clicks on its site</th><th>Play clicks on my hub</th><th>All Play clicks</th><th>Site visits that clicked Play</th><th>OOC chats</th><th>Chats that came from a Play click (about)</th></tr></thead><tbody id="cv-body"></tbody></table></div><p class="note">Play clicks are counted from when each button\'s counter started, so the last column is a rough guide, not exact.</p></div>';
 var GW=[['today','Today'],['24h','Last 24 hours'],['7d','Last 7 days']],GM=[['o0','Players'],['o2','Messages'],['a1','Site visits']];
 ov+='<div class="grp"><h2>New since...</h2><div class="gctl">'+chips('gw',GW,'24h')+'</div><div class="tw"><table><thead><tr><th>Story</th><th>New players</th><th>New chats</th><th>New messages</th><th>New likes</th><th>New site visits</th></tr></thead><tbody id="gw-body"><tr><td colspan="6" class="sub">Loading...</td></tr></tbody></table></div><p class="note" id="gw-note"></p></div>'+
  '<div class="grp"><h2>What time people show up (your time)</h2><div class="gctl">'+chips('hm',GM,'o0')+'</div><div class="bars" id="hr-bars"></div><div class="blab">'+Array.apply(null,{length:24}).map(function(x,i){return '<span>'+(i%3?'':(i%12||12)+(i<12?'a':'p'))+'</span>';}).join('')+'</div><p class="note" id="hr-note"></p></div>';
@@ -360,6 +397,9 @@ ov+='<div class="grp"><h2 id="g-t1">Players over time</h2><div class="gctl">'+ch
 var html='<section id="s-all">'+ov+'</section>';
 
 /* Hub tab */
+html+='<section id="s-chars"><div class="tw"><table><thead><tr><th>Character</th><th>Messages</th><th>Likes</th><th>Comments</th></tr></thead><tbody id="ch-body"><tr><td colspan="4" class="sub">Loading...</td></tr></tbody></table></div>'+
+ '<p class="note">OOC shares messages, likes and comments for character titles (no player or chat counts). New public characters on your profile show up here by themselves.</p>'+
+ '<div class="grp"><h2>Over time</h2><div class="gctl">'+chips('range',RANGES,GR.range)+'</div><div class="gsmall" id="gs-chars"></div><p class="note gnote"></p></div></section>';
 html+='<section id="s-hub"><div class="links"><a href="/" target="_blank" rel="noopener">Open my hub</a></div>'+
  '<div class="tiles">'+[['visitors','people (first visits)'],['visits','visits'],['plays','song plays']].map(function(k){return '<div class="tile"><div class="v">'+slot(HUB.ns+'/'+k[0])+'</div><div class="l">'+k[1]+'</div></div>';}).join('')+'</div>'+
  graphBlock('hub')+detailBlock(HUB.ns)+'<div class="grp"><h2>Where visits came from (since Dec 13)</h2><div class="chips pg">'+FROM.slice(1).map(function(f){return '<span class="chip">'+f[1]+'<b>'+slot(HUB.ns+'/from-'+f[0])+'</b></span>';}).join('')+'</div></div>'+
@@ -380,6 +420,7 @@ S.forEach(function(s){
   if(s.since)h+='<p class="note" style="margin-top:0">This site\'s counter started '+s.since+'.</p>';h+='<div class="grp"><h2>Where visits came from (since Dec 13)</h2><div class="chips pg">'+fr.map(function(f){return '<span class="chip">'+f[1]+'<b>'+slot(s.ns+'/from-'+f[0])+'</b></span>';}).join('')+'</div></div>';
   h+=detailBlock(s.ns);
   h+='<div class="grp"><h2>Tab opens (once per visit)</h2><div class="chips">'+s.tabs.map(function(t){return '<span class="chip">'+t[1]+'<b>'+slot(s.ns+'/t-'+t[0])+'</b></span>';}).join('')+'</div></div>';
+  if((s.extra||[]).some(function(g){return /easter/i.test(g[0]);}))h+='<div class="grp"><h2>Easter eggs, start to finish</h2><div class="chips" id="eg-'+s.id+'"></div></div>';
   (s.extra||[]).forEach(function(g){h+='<div class="grp"><h2>'+esc(g[0])+'</h2><div class="chips">'+g[1].map(function(t){return '<span class="chip">'+t[1]+'<b>'+slot(s.ns+'/'+t[0])+'</b></span>';}).join('')+'</div></div>';});
   if(s.songs)h+='<div class="grp"><h2>Songs played on this site</h2><div class="tw songs"><table><thead><tr><th>#</th><th>Song</th><th>Started</th><th>Listened to the end</th><th>Finish rate</th></tr></thead><tbody id="sg-'+s.id+'"><tr><td colspan="5" class="sub">Waiting...</td></tr></tbody></table></div><div class="note" id="pr-'+s.id+'"></div></div>';
   html+=h+'</section>';
@@ -442,7 +483,7 @@ async function loadAll(){
   LAZY=!DUMP&&!FORCE&&CT&&Date.now()-CT<45*60000;FORCE=false;LIVEG={};JOBS={};DET={};
   prefill();pcts();if(CT)document.getElementById('upd').textContent='Showing numbers saved '+ago(CT)+' · updating live...';
   route();
-  HP=loadHist();var hp=HP,o=loadOOC();Promise.all([o,hp]).then(function(){GRREADY=true;drawCur();});
+  HP=loadHist();var hp=HP,o=loadOOC();loadProfile();loadChars();o.then(drawConv);Promise.all([o,hp]).then(function(){GRREADY=true;drawCur();});
   var first=[];
   S.forEach(function(s){if(!s.ns)return;first.push(want(s.ns,'visitors','all'),want(s.ns,'visits','all'));if(s.songs)first.push(want(s.ns,'plays','all'));});
   ['visitors','visits','plays'].forEach(function(k){first.push(want(HUB.ns,k,'all'));});
