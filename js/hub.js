@@ -252,7 +252,7 @@ function renderHead() {
       <button class="btn solid" id="mPlay" ${L.length ? '' : 'disabled'}>▶ Play</button>
       <button class="btn ghost" id="mShuf" ${L.length ? '' : 'disabled'}>⤮ Shuffle</button>
       ${pl ? '<button class="btn ghost small" id="plRen">Rename</button><button class="btn ghost small" id="plDel">Delete</button>' : ''}
-    </div>`;
+    </div>${V.coll === 'es' ? esEggHTML() : ''}`;
   $('#mPlay') && ($('#mPlay').onclick = () => playList(L.map(s => s.key), 0, false));
   $('#mShuf') && ($('#mShuf').onclick = () => playList(L.map(s => s.key), Math.floor(Math.random() * L.length), true));
   if (pl) {
@@ -425,6 +425,32 @@ function paintToggles() {
   if (ns) { ns.classList.toggle('on', Q.shuffle); nr.classList.toggle('on', Q.repeat !== 'off'); nr.textContent = Q.repeat === 'one' ? '↻1' : '↻'; }
 }
 
+/* ---------- Eighth Sin easter egg: hear every Eighth Sin song all the way through (real listening, seeking doesn't count) -> /Code code for the OOC story ---------- */
+const ES_EGG = 'Hope, I\'m sorry';
+let esHeard = store.get('esHeard', {}), esLis = 0, esLast = -1;
+const esTest = /[?&]eggtest\b/.test(location.search) && OWNER;
+const esSongs = () => LIB.filter(x => x.coll === 'es').map(x => x.key);
+const esHit = k => { if (LIVE && !OWNER) fetch('https://abacus.jasoncameron.dev/hit/agmirage-eighth3/' + k, { keepalive: true, mode: 'no-cors' }).catch(() => {}); };
+function esEggHTML() {
+  const L = esSongs(), n = L.filter(k => esHeard[k]).length;
+  if (!L.length) return '';
+  if (esTest || n >= L.length) return `<div class="egg got"><span class="k">🗝 YOU HEARD THEM ALL</span><span class="code">${esc(ES_EGG)}</span><p>A secret code for The Eighth Deadly Sin. In the story, pick /Code from the command menu, type this after it, and remember someone you were never supposed to remember.</p><button class="btn ghost small" type="button" id="esCopy">Copy the code</button></div>`;
+  return `<div class="egg"><span class="k">🗝 SEALED</span><div class="bar"><i style="width:${n / L.length * 100}%"></i></div><p>Songs heard all the way through: <b>${n} / ${L.length}</b>. Hear every one for a secret code.</p></div>`;
+}
+document.addEventListener('click', e => { const b = e.target.closest('#esCopy'); if (!b) return; esHit('egg-copy'); try { navigator.clipboard.writeText(ES_EGG).then(() => { b.textContent = 'Copied'; }, () => { b.textContent = ES_EGG; }); } catch (er) { b.textContent = ES_EGG; } });
+function esTrack(t, d) {
+  const k = Q.list[Q.pos];
+  if (!k || !k.startsWith('es-') || esHeard[k]) { esLast = t; return; }
+  if (esLast >= 0 && t > esLast && t - esLast < 1.5) esLis += t - esLast;
+  esLast = t;
+  if (d && esLis >= d * .85) {
+    esHeard[k] = 1; store.set('esHeard', esHeard);
+    const L = esSongs();
+    if (L.every(x => esHeard[x]) && !store.get('esEggSongs', 0)) { store.set('esEggSongs', 1); esHit('egg-songs'); }
+    if (V.coll === 'es') renderHead();
+  }
+}
+
 /* ---------- player ---------- */
 let counted = {};
 function start(autoplay, at) {
@@ -435,6 +461,7 @@ function start(autoplay, at) {
   $('#barTitle').textContent = s.title; $('#barSub').textContent = `${s.singer} · ${s.story}`;
   document.body.classList.add('has-song');
   if ('mediaSession' in navigator && window.MediaMetadata) navigator.mediaSession.metadata = new MediaMetadata({ title: s.title, artist: s.singer, album: s.story, artwork: [{ src: new URL(s.thumb, location.href).href, sizes: '360x360', type: 'image/jpeg' }] });
+  esLis = 0; esLast = -1;
   counted = {}; if (autoplay) { hit('plays'); hit('p-' + s.key); }
   saveQ(); paintToggles(); renderRows(true); renderSide(); markPlaying(); renderNP(); paintLove();
 }
@@ -458,7 +485,7 @@ audio.addEventListener('timeupdate', () => {
   $('#tcur').textContent = fmt(t) || '0:00';
   if (d && t / d > .8 && !counted.f) { counted.f = 1; hit('f-' + Q.list[Q.pos]); }
   if (Date.now() - lastSave > 5000) { lastSave = Date.now(); saveQ(); }
-  syncLyrics(t); npTick(t, d);
+  syncLyrics(t); npTick(t, d); esTrack(t, d);
 });
 audio.addEventListener('ended', () => next(true));
 let seeking = false;
@@ -684,6 +711,7 @@ function sortable(box, sel, onDrop) {
 const VIEWS = ['home', 'stories', 'music'];
 function route() {
   let id = location.hash.slice(1) || 'home', target = null;
+  if (id === 'eighth-sin-songs') { V.coll = 'es'; id = 'music'; history.replaceState(null, '', '#music'); renderAll(); }
   if (id === 'unreleased') { V.coll = 'sf'; id = 'music'; history.replaceState(null, '', '#music'); renderAll(); }
   if (id.startsWith('s-')) { target = id; id = 'stories'; }
   if (!VIEWS.includes(id)) id = 'home';

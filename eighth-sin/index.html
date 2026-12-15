@@ -286,6 +286,15 @@ dialog::backdrop{background:rgba(4,2,8,.84)}
 .mapside h3{font-size:28px}
 .mapside .sub{color:var(--mute);font-size:14px;margin:2px 0 12px}
 .ties{display:grid;gap:8px}
+.egg{margin-top:18px;padding:14px 16px;border:1px dashed rgba(230,195,106,.45);border-radius:12px;background:linear-gradient(135deg,rgba(230,195,106,.08),rgba(155,92,255,.07))}
+.egg .k{display:block;font:600 12px/1.2 Cinzel,serif;letter-spacing:.14em;color:var(--gold2)}
+.egg .code{display:block;margin:8px 0 6px;font:italic 600 clamp(22px,2.4vw,28px)/1.2 "Cormorant Garamond",serif;color:var(--gold2)}
+.egg p{margin:4px 0 0;font-size:14px;color:var(--mute)}
+.egg .bar{height:6px;border-radius:9px;background:rgba(243,236,222,.1);margin:10px 0 6px;overflow:hidden}.egg .bar i{display:block;height:100%;background:linear-gradient(90deg,var(--gold),var(--violet));border-radius:9px}
+.egg .btn{margin-top:10px}
+.egg.got{border-style:solid;box-shadow:0 0 26px rgba(230,195,106,.16)}
+.keyhint{margin:14px 0 0;font-size:14px;color:var(--mute);font-style:italic}
+.tie2[aria-pressed=true]{border-color:rgba(230,195,106,.35)}
 .tie2{border-radius:10px;padding:9px 12px;background:var(--ink2);border:1px solid var(--line);cursor:pointer;text-align:left;width:100%;font-size:14px}
 .tie2 small{display:flex;align-items:center;gap:6px;color:var(--mute);font-size:12px;font-weight:600}
 .tie2 small i{width:10px;height:10px;border-radius:50%;background:var(--c)}
@@ -342,6 +351,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between}
       <a class="btn" href="#cast">Meet the cast</a>
       <a class="btn" href="#story">Read the story</a>
     </div>
+    <p class="keyhint">🗝 Some pages here hide more than lore. <a href="/#eighth-sin-songs" target="_blank" rel="noopener" data-hit="egg-songs-link">So do the songs.</a></p>
   </div>
   <figure class="reliq">
     <video src="video/cover.mp4" poster="video/cover.jpg" autoplay muted loop playsinline aria-label="Pride, in a black gown wreathed in violet fire, and Purity, in white under a gold halo, standing side by side under a sealed eye"></video>
@@ -701,6 +711,20 @@ const QR={
  gluttony:['Gluttony','cerise','nari','More. Of everything. The food, the fun, the last slice. You\'re the warmest person in the room, and a little scary when you\'re hungry.'],
  sloth:['Sloth','nerys','silas','You\'ll get to it. You would rather nap than fight, and somehow you\'re the one who already knows how it all ends.'],
  sorrow:['Sorrow','','','You\'re the Eighth, the sin they erased. You can let go of things other people would hold on to forever, and that is exactly why both sides are afraid of you.']};
+/* easter eggs: each quiz result, every tie opened by hand, and the songs on the hub give /Code codes for the OOC story */
+const EGG={pride:['Pride bows once','Cressida'],greed:['Everything has a price','Casimir'],wrath:['I never stopped looking','Torin'],envy:['I want what you have','Simone'],lust:['Lock the door next time','Esmé'],gluttony:['Just one bite','Cerise'],sloth:['I remember your name','Nerys'],sorrow:['The eighth chair is empty','']};
+const EGG_TIES='The tie nobody drew';
+const eggTest=/[?&]eggtest\b/.test(location.search)&&!!localStorage.getItem('esOwner');
+const eggGet=k=>{try{return JSON.parse(localStorage.getItem(k)||'null')}catch(e){return null}};
+const eggSet=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
+const eggOnce=k=>{if(eggTest)return;const g=eggGet('esEggHits')||{};if(g[k])return;g[k]=1;eggSet('esEggHits',g);esHit(k)};
+const eggCopy=(b,code)=>{esHit('egg-copy');try{navigator.clipboard.writeText(code).then(()=>{b.textContent='Copied'},()=>{b.textContent=code})}catch(e){b.textContent=code}};
+document.addEventListener('click',e=>{const b=e.target.closest('[data-eggcopy]');if(b)eggCopy(b,b.dataset.eggcopy)});
+const eggBox=(label,code,text,extra)=>`<div class="egg got"><span class="k">${label}</span><span class="code">${code}</span><p>${text}</p><button class="btn" type="button" data-eggcopy="${code.replace(/"/g,'&quot;')}">Copy the code</button>${extra||''}</div>`;
+const qEgg=best=>{const [code,who]=EGG[best],got=eggGet('esSins')||{};got[best]=1;eggSet('esSins',got);eggOnce('egg-q-'+best);
+ const n=Object.keys(EGG).filter(k=>got[k]).length;if(n===8)eggOnce('egg-q-all');
+ const txt=who?`In the story, pick /Code from the command menu, type this after it, and ${who} comes to see you, alone.`:'In the story, pick /Code from the command menu, type this after it, and see the place that was built for you.';
+ return eggBox('🗝 A SECRET CODE',code,txt,`<p style="margin-top:10px">Codes found: <b>${n} / 8</b>.${n<8?' Every Sin has its own. Take the quiz again to find another.':' You found every Sin.'}</p>`)};
 const qz=document.getElementById('quiz');let qi=0,qs={};
 const qShuf=a=>a.map(v=>[Math.random(),v]).sort((x,y)=>x[0]-y[0]).map(v=>v[1]);
 const qStart=()=>{qi=0;qs={};qDraw()};
@@ -709,7 +733,7 @@ const qDraw=()=>{const [q,o]=QZ[qi];qz.innerHTML=`<div class="qprog" aria-label=
 const playHTML=()=>{const p=document.getElementById('playBtn');if(!p)return'';const c=p.cloneNode(true);c.removeAttribute('id');c.dataset.hit='play-quiz';return c.outerHTML};
 const qEnd=()=>{const order=['sorrow','pride','greed','wrath','envy','lust','gluttony','sloth'];let best=order[0];order.forEach(k=>{if((qs[k]||0)>(qs[best]||0))best=k});
  const [n,g,m,t]=QR[best],gc=C.find(c=>c[0]===g),mc=C.find(c=>c[0]===m);esHit('q-'+best);
- qz.innerHTML=`<div class="qres${best==='sorrow'?' e':''}"><img src="${g?'img/'+g+'.jpg':'video/the-eighth-sin.jpg'}" alt=""><div><span class="k">${best==='sorrow'?'The one they erased':'Your Sin is'}</span><h3>${n}</h3><p>${t}</p>${gc?`<p class="tie">Your god: <button type="button" data-o="${g}">${gc[1]}</button>. Their chosen at Sevenlight: <button type="button" data-o="${m}">${mc[1]}</button>.</p>`:'<p class="tie">Nobody at Sevenlight shares your Sin. Nobody is supposed to remember it exists.</p>'}<div class="cta">${playHTML()}<button class="btn" type="button" id="qShare">Share the quiz</button><button class="btn" type="button" id="qAgain">Take it again</button></div></div></div>`};
+ qz.innerHTML=`<div class="qres${best==='sorrow'?' e':''}"><img src="${g?'img/'+g+'.jpg':'video/the-eighth-sin.jpg'}" alt=""><div><span class="k">${best==='sorrow'?'The one they erased':'Your Sin is'}</span><h3>${n}</h3><p>${t}</p>${gc?`<p class="tie">Your god: <button type="button" data-o="${g}">${gc[1]}</button>. Their chosen at Sevenlight: <button type="button" data-o="${m}">${mc[1]}</button>.</p>`:'<p class="tie">Nobody at Sevenlight shares your Sin. Nobody is supposed to remember it exists.</p>'}<div class="cta">${playHTML()}<button class="btn" type="button" id="qShare">Share the quiz</button><button class="btn" type="button" id="qAgain">Take it again</button></div>${qEgg(best)}</div></div>`};
 qz.addEventListener('click',e=>{const o=e.target.closest('.qopts button');if(o){qs[o.dataset.k]=(qs[o.dataset.k]||0)+1;if(qi===0)esHit('q-start');if(++qi<QZ.length)qDraw();else qEnd();return}
  const t=e.target.closest('[data-o]');if(t){show(C.find(c=>c[0]===t.dataset.o));return}
  if(e.target.closest('#qAgain')){qStart();return}
@@ -742,14 +766,18 @@ const mapBuild=()=>{if(mapBuilt)return;mapBuilt=true;const R=30;
  const edges=ME.map(([a,b,t],i)=>{const [x1,y1]=xy(a),[x2,y2]=xy(b),mx=(x1+x2)/2,my=(y1+y2)/2,dx=x2-x1,dy=y2-y1,L=Math.hypot(dx,dy)||1,bend=L*.08;return`<path class="eg" data-i="${i}" data-a="${a}" data-b="${b}" stroke="${MT[t][0]}" d="M${x1.toFixed(1)},${y1.toFixed(1)} Q${(mx-dy/L*bend).toFixed(1)},${(my+dx/L*bend).toFixed(1)} ${x2.toFixed(1)},${y2.toFixed(1)}"/>`}).join('');
  const nodes=Object.keys(MN).map(k=>{const [x,y]=xy(k),r=k==='you'?42:R;return`<g class="nd" data-k="${k}" tabindex="0" role="button" aria-label="${nm(k)}"><clipPath id="cp-${k}"><circle cx="${x}" cy="${y}" r="${r}"/></clipPath>${k==='you'?`<circle cx="${x}" cy="${y}" r="${r}" fill="#120b1f"/><image href="video/the-eighth-sin.jpg" x="${x-r*1.8}" y="${y-r}" width="${r*3.6}" height="${r*2}" preserveAspectRatio="xMidYMid slice" clip-path="url(#cp-${k})"/>`:`<image href="img/th/${k}.jpg" x="${x-r*1.78}" y="${y-r}" width="${r*3.56}" height="${r*2}" preserveAspectRatio="xMidYMid slice" clip-path="url(#cp-${k})"/>`}<circle class="rg" cx="${x}" cy="${y}" r="${r}" stroke="${rc(k)}"/><text x="${x}" y="${y+r+18}" text-anchor="middle">${nm(k)}</text></g>`}).join('');
  mapsc.innerHTML=`<svg viewBox="0 0 1300 1010" role="img" aria-label="Relationship map of the core cast">${edges}${nodes}</svg>`;mapPick(null)};
+const tieSeen=eggGet('esTies')||{};
+const tieN=()=>eggTest?ME.length:ME.filter((_,i)=>tieSeen[i]).length;
+const tieEgg=()=>{const n=tieN();if(n<ME.length)return`<div class="egg"><span class="k">🗝 SEALED TIES</span><div class="bar"><i style="width:${n/ME.length*100}%"></i></div><p>Ties opened by hand: <b>${n} / ${ME.length}</b>. Open every one yourself, and the web gives up one more. Unsealing them all at once doesn't count.</p></div>`;
+ eggOnce('egg-ties');return eggBox('🗝 THE TIE NOBODY DREW',EGG_TIES,'There is one more tie, and it isn\'t on this map. In the story, pick /Code from the command menu and type this after it.')};
 const mapPick=k=>{mapSel=k;mapsc.classList.toggle('sel',!!k);mapsc.querySelectorAll('.eg').forEach(e=>e.classList.toggle('hi',!!k&&(e.dataset.a===k||e.dataset.b===k)));
  const near=new Set([k]);ME.forEach(([a,b])=>{if(a===k)near.add(b);if(b===k)near.add(a)});mapsc.querySelectorAll('.nd').forEach(n=>n.classList.toggle('hi',near.has(n.dataset.k)));
- if(!k){mapside.innerHTML=`<h3>Tap anyone</h3><p class="sub">${ME.length} ties between ${Object.keys(MN).length} people, all of them sealed. Violet rings are the dark side, gold rings the light.</p><button class="btn" type="button" id="mapRv">Unseal every tie</button>`;return}
+ if(!k){mapside.innerHTML=`<h3>Tap anyone</h3><p class="sub">${ME.length} ties between ${Object.keys(MN).length} people, all of them sealed. Violet rings are the dark side, gold rings the light.</p><button class="btn" type="button" id="mapRv">Unseal every tie</button>${tieEgg()}`;return}
  const T=ME.map((e,i)=>[e,i]).filter(([[a,b]])=>a===k||b===k);
- mapside.innerHTML=`<h3>${k==='you'?'You':C.find(c=>c[0]===k)[1]}</h3><p class="sub">${k==='you'?'The Eighth. Everyone on this map wants something from you.':C.find(c=>c[0]===k)[4]}</p><div class="ties">${T.map(([[a,b,t,l]])=>`<button class="tie2" type="button" aria-pressed="false" style="--c:${MT[t][0]}"><small><i></i>${nm(a)} → ${nm(b)} · ${MT[t][1]}</small><span class="s">${l}</span></button>`).join('')}</div><div class="cta" style="margin-top:14px">${k!=='you'?`<button class="btn gold" type="button" data-o="${k}">Open the file</button>`:''}<button class="btn" type="button" id="mapRv">${mapw.classList.contains('rv')?'Seal them again':'Unseal every tie'}</button><button class="btn" type="button" id="mapClr">Back to the full web</button></div>`};
+ mapside.innerHTML=`<h3>${k==='you'?'You':C.find(c=>c[0]===k)[1]}</h3><p class="sub">${k==='you'?'The Eighth. Everyone on this map wants something from you.':C.find(c=>c[0]===k)[4]}</p><div class="ties">${T.map(([[a,b,t,l],i])=>`<button class="tie2" type="button" data-ti="${i}" aria-pressed="${tieSeen[i]?'true':'false'}" style="--c:${MT[t][0]}"><small><i></i>${nm(a)} → ${nm(b)} · ${MT[t][1]}</small><span class="s">${l}</span></button>`).join('')}</div><div class="cta" style="margin-top:14px">${k!=='you'?`<button class="btn gold" type="button" data-o="${k}">Open the file</button>`:''}<button class="btn" type="button" id="mapRv">${mapw.classList.contains('rv')?'Seal them again':'Unseal every tie'}</button><button class="btn" type="button" id="mapClr">Back to the full web</button></div><div id="tieEgg">${tieEgg()}</div>`};
 mapsc.addEventListener('click',e=>{const n=e.target.closest('.nd');mapPick(n&&n.dataset.k!==mapSel?n.dataset.k:null)});
 mapsc.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){const n=e.target.closest('.nd');if(n){e.preventDefault();mapPick(n.dataset.k)}}});
-mapside.addEventListener('click',e=>{const t=e.target.closest('.tie2');if(t){t.setAttribute('aria-pressed','true');return}const o=e.target.closest('[data-o]');if(o){show(C.find(c=>c[0]===o.dataset.o));return}if(e.target.closest('#mapClr')){mapPick(null);return}const rv=e.target.closest('#mapRv');if(rv){const on=mapw.classList.toggle('rv');rv.textContent=on?'Seal them again':'Unseal every tie'}});
+mapside.addEventListener('click',e=>{const t=e.target.closest('.tie2');if(t){t.setAttribute('aria-pressed','true');const i=+t.dataset.ti;if(!tieSeen[i]){tieSeen[i]=1;eggSet('esTies',tieSeen);const b=document.getElementById('tieEgg');if(b)b.innerHTML=tieEgg()}return}const o=e.target.closest('[data-o]');if(o){show(C.find(c=>c[0]===o.dataset.o));return}if(e.target.closest('#mapClr')){mapPick(null);return}const rv=e.target.closest('#mapRv');if(rv){const on=mapw.classList.toggle('rv');rv.textContent=on?'Seal them again':'Unseal every tie'}});
 const cview=document.getElementById('cview'),filesV=document.getElementById('filesV'),mapV=document.getElementById('mapV');
 cview.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const m=b.dataset.v==='map';cview.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));filesV.hidden=m;mapV.hidden=!m;if(m){mapBuild();esHit('map')}});
 

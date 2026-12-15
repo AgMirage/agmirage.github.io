@@ -426,3 +426,13 @@ body.np-open .bar{display:none}
 .np-love .heart{width:22px;height:22px}
 .r-love:active .heart,.love-btn:active .heart{transform:scale(.88)}
 .ord-tip{margin:0 0 6px;padding:6px 12px;font-size:13px;color:var(--mist)}.ord-tip .lnk{margin-left:6px}
+
+/* Eighth Sin easter egg box (music list head) */
+.mhead .egg{flex-basis:100%;margin-top:6px;padding:12px 14px;border:1px dashed rgba(255,154,122,.45);border-radius:12px;background:linear-gradient(135deg,rgba(255,154,122,.08),rgba(185,163,255,.06))}
+.mhead .egg .k{display:block;font-size:12px;font-weight:600;letter-spacing:.14em;color:#ffc2ad}
+.mhead .egg .code{display:block;margin:8px 0 4px;font-family:var(--serif);font-style:italic;font-size:24px;color:#ffd9cc}
+.mhead .egg p{margin:4px 0 0;font-size:14px}
+.mhead .egg .bar{height:6px;border-radius:9px;background:rgba(238,233,255,.1);margin:8px 0 4px;overflow:hidden}
+.mhead .egg .bar i{display:block;height:100%;background:linear-gradient(90deg,#ff9a7a,#b9a3ff);border-radius:9px}
+.mhead .egg .btn{margin-top:10px}
+.mhead .egg.got{border-style:solid}
