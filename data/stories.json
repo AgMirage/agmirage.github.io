@@ -165,6 +165,33 @@
      "siteLabel": "Visit the site"
     }
    ]
+  },
+  {
+   "id": "eight-worlds",
+   "name": "I Saved Eight Worlds",
+   "color": "#f7e2a6",
+   "glow": "#8f7bff",
+   "stories": [
+    {
+     "id": "eight-worlds",
+     "title": "I Saved Eight Worlds and Now I Am an F Rank",
+     "adult": true,
+     "isNew": true,
+     "soon": true,
+     "cover": "img/eight-worlds.jpg",
+     "hook": "Every legend in your textbook is you.",
+     "line": "For a thousand years you saved eight worlds under eight different faces. Now you're an F-rank at the academy that teaches your legends, and gets them all wrong.",
+     "facts": [
+      "18+",
+      "♀27 ♂9",
+      "Original soundtrack",
+      "30 endings",
+      "3 ways to start"
+     ],
+     "site": "https://agmirage.github.io/eight-worlds/",
+     "siteLabel": "Visit the site"
+    }
+   ]
   }
  ]
 }

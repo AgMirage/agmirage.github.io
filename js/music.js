@@ -24,6 +24,7 @@ const SOURCES = [
   { key: 'sf', story: 'Star Fusion (unreleased)', base: '', files: ['data/songs.json'], color: '#b9a3ff' },
   { key: 'es', story: 'The Eighth Deadly Sin', base: '', files: ['data/eighth-sin.json'], color: '#ff9a7a', thumb: 'img/es-th.jpg', full: 'img/eighth-sin.jpg' },
   { key: 'sgo', story: 'The Stars Are Going Out', base: '/stars-going-out/', files: ['data/site.json'], color: '#cdb6ff' },
+  { key: 'ew', story: 'I Saved Eight Worlds', base: '/eight-worlds/', files: ['data/site.json'], color: '#f7e2a6' },
 ];
 /* Best songs first: the same "Begin here" picks as the Encore sites, so a new listener doesn't start on a weak track. */
 const STARTER = ['enc-come-and-take-it', 'sgo-why-her', 'es-count-again', 'sf-still-yours', 'enc-noon', 'enc-not-mine', 'enc-send', 'encx-spare-let-your-ego-breathe', 'enc-fight-me', 'v2-v2-day-fourteen', 'v2-v2-not-her', 'v2-v2-spoilers', 'v2-v2-hold-the-door', 'enc-day-off', 'enc-let-you-win', 'enc-born-for-the-crown', 'enc-rematch'];
@@ -38,6 +39,7 @@ const COLLS = [
   { id: 'sf', name: 'Unreleased: Star Fusion' },
   { id: 'es', name: 'The Eighth Deadly Sin' },
   { id: 'sgo', name: 'The Stars Are Going Out' },
+  { id: 'ew', name: 'I Saved Eight Worlds' },
   { id: 'liked', name: 'Loved songs' },
 ];
 const store = {

@@ -1,0 +1,926 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>I Saved Eight Worlds and Now I Am an F Rank · Academy of Worlds</title>
+<meta name="description" content="Every legend in your textbook is you. The eight worlds, the eight legends, the cast of 36, the soundtrack and the endings of the 18+ OOC story I Saved Eight Worlds and Now I Am an F Rank.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="I Saved Eight Worlds and Now I Am an F Rank">
+<meta property="og:description" content="Every legend in your textbook is you.">
+<meta property="og:image" content="https://agmirage.github.io/eight-worlds/img/title.jpg">
+<meta property="og:url" content="https://agmirage.github.io/eight-worlds/">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0a0d1f">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Nunito+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+/* IDEA: the Academy of Worlds at night. Midnight-navy sky with eight gates glowing in their world colors, gold and
+   silver like the academy's spires, and the textbook pages on cream paper. Every so often one drifting light goes
+   grey: the Unmaking. */
+:root{color-scheme:dark;--ink:#0a0d1f;--ink2:#12172f;--paper:#f2ead9;--bone:#eef0f7;--mute:#a7abc4;--line:rgba(238,240,247,.14);--gold:#e9c46a;--gold2:#f7e2a6;--sil:#c9d3ea;--vio:#8f7bff;--vio2:#c9bfff;--red:#ff6f7d;
+ --frost:#a9dcff;--redmoon:#ff4a57;--skyisles:#f3e2a8;--sunempire:#ff9a3c;--neoncity:#c56bff;--fleet:#7f9cff;--deepwood:#4fd17e;--tide:#2fd0c8;--hub:#f5a3c7}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--ink);color:var(--bone);font:400 17px/1.6 "Nunito Sans",system-ui,sans-serif;
+ background-image:radial-gradient(900px 650px at 6% 0%,rgba(143,123,255,.18),transparent 62%),radial-gradient(800px 650px at 100% 30%,rgba(233,196,106,.10),transparent 60%),radial-gradient(1000px 700px at 40% 120%,rgba(47,208,200,.10),transparent 60%);background-attachment:fixed}
+body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:40;opacity:.07;mix-blend-mode:overlay;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.65' numOctaves='3'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+img,video{max-width:100%;display:block}
+h1,h2,h3,.cz{font-family:Cinzel,Georgia,serif;font-weight:600;line-height:1.1;margin:0;letter-spacing:.01em}
+h2{font-size:clamp(30px,4vw,46px);text-wrap:balance}
+h3{font-size:22px}
+.serif{font-family:"Cormorant Garamond",Georgia,serif}
+p{margin:0 0 12px}
+a{color:var(--gold)}
+button{font:inherit;color:inherit}
+.band{padding:clamp(30px,5vw,64px) max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.lede{font-size:18px;color:#d9dcec;max-width:66ch}
+.mute{color:var(--mute)}
+.panel{background:rgba(18,23,47,.74);backdrop-filter:blur(8px);border:1px solid var(--line);border-radius:14px}
+.paper{background:var(--paper);color:#2a2433;border-radius:14px;position:relative;overflow:hidden}
+.paper::before{content:"";position:absolute;inset:0;pointer-events:none;opacity:.35;mix-blend-mode:multiply;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='p'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.04' numOctaves='4' seed='3'/%3E%3CfeColorMatrix values='0 0 0 0 .8 0 0 0 0 .74 0 0 0 0 .62 0 0 0 .5 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23p)'/%3E%3C/svg%3E")}
+.paper>*{position:relative}
+.paper a{color:#6a3fd1}
+#sky{position:fixed;inset:0;width:100%;height:100%;z-index:0;pointer-events:none}
+.page{position:relative;z-index:1;min-height:calc(100svh - 150px)}
+.page[hidden]{display:none}
+
+/* nav */
+nav{position:sticky;top:0;z-index:20;display:flex;align-items:center;gap:14px;flex-wrap:wrap;padding:10px max(5vw,16px);background:rgba(10,13,31,.86);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+nav .brand{display:flex;align-items:center;gap:10px;font:600 17px Cinzel,serif;color:var(--bone);text-decoration:none;margin-right:auto;white-space:nowrap}
+nav .brand i{display:inline-grid;place-items:center;width:26px;height:26px;border-radius:50%;border:1.5px solid var(--gold2);font:700 13px Cinzel,serif;font-style:normal;color:var(--gold2);box-shadow:0 0 12px rgba(247,226,166,.35)}
+nav .nl{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none;flex:0 1 auto}
+@media (min-width:1101px){nav{flex-wrap:nowrap}nav .brand{flex:none}nav a.hub{flex:none}}
+nav a.l{flex:none;color:var(--mute);text-decoration:none;font-size:14.5px;padding:7px 10px;border-radius:999px;white-space:nowrap}
+nav a.l:hover{color:var(--bone)}
+nav a.l[aria-current=page]{color:#1c1630;background:var(--gold2)}
+nav a.l.ahl[aria-current=page]{background:var(--vio);color:#fff}
+nav a.hub{font-size:13px;color:var(--mute);text-decoration:none;border:1px solid var(--line);border-radius:999px;padding:6px 12px;white-space:nowrap}
+nav a.hub:hover{border-color:var(--gold);color:var(--gold)}
+
+/* hero */
+.hero{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr);gap:clamp(24px,4vw,56px);align-items:center;max-width:1240px;margin:0 auto;padding:clamp(26px,4.5vw,60px) max(5vw,16px) 18px}
+.hero h1{font-size:clamp(38px,5.6vw,78px);line-height:1;font-weight:700}
+.hero h1 em{font-style:normal;color:var(--gold2);text-shadow:0 0 30px rgba(247,226,166,.35)}
+.hero h1 .f{display:inline-grid;place-items:center;width:1.05em;height:1.05em;border-radius:12px;border:3px solid var(--red);color:var(--red);font-size:.9em;transform:rotate(-6deg);margin-left:.08em;vertical-align:-.08em}
+.hero .kick{font:italic 500 21px "Cormorant Garamond",serif;color:var(--gold2);margin-bottom:14px;display:block}
+.hero .sub{font:italic 500 clamp(22px,2.4vw,28px)/1.3 "Cormorant Garamond",serif;max-width:40ch;margin:20px 0 18px;color:#eef0f7}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{border:1px solid var(--line);background:rgba(18,23,47,.8);padding:6px 12px;border-radius:999px;font-size:14px}
+.chip b{color:var(--gold);font-weight:700}
+.chip.r{border-color:var(--red);color:#ffd5da}
+.cta{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+.btn{display:inline-flex;align-items:center;gap:8px;text-decoration:none;border-radius:999px;padding:12px 20px;font-weight:700;font-size:15px;border:1px solid var(--line);color:var(--bone);background:rgba(18,23,47,.8);cursor:pointer}
+.btn.gold{background:var(--gold2);color:#1c1630;border-color:var(--gold2)}
+.btn.vio{background:var(--vio);border-color:var(--vio);color:#fff}
+.btn.soon{cursor:default;opacity:.85}
+.btn small{font-weight:600;opacity:.75;font-size:12px}
+.frame{position:relative;border-radius:16px;overflow:hidden;box-shadow:0 30px 80px rgba(0,0,0,.55),0 0 0 8px rgba(247,226,166,.75),0 0 40px 12px rgba(143,123,255,.25);aspect-ratio:2/3;max-height:min(76svh,720px);justify-self:center;width:100%;max-width:440px;margin:12px}
+.frame img,.frame video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(22px,4vw,52px);align-items:center}
+.quote{font:italic 500 clamp(26px,2.8vw,34px)/1.25 "Cormorant Garamond",serif;border-left:3px solid var(--gold);padding-left:20px;margin:0 0 16px}
+.clipbox{position:relative;border-radius:14px;overflow:hidden;aspect-ratio:16/9;box-shadow:0 20px 60px rgba(0,0,0,.5)}
+.clipbox video{width:100%;height:100%;object-fit:cover}
+.clipbox span{position:absolute;left:12px;bottom:10px;font-size:12px;color:#fff;background:rgba(10,13,31,.6);padding:3px 10px;border-radius:999px}
+.facts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:26px}
+.facts>div{padding:16px}
+.facts b{display:block;font:600 30px Cinzel,serif;color:var(--gold2)}
+.facts span{font-size:14px;color:var(--mute)}
+.wdots{display:flex;gap:6px;margin-top:6px}
+.wdots i{width:12px;height:12px;border-radius:50%;box-shadow:0 0 8px currentColor}
+
+/* worlds */
+.mapwrap{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,.65fr);gap:18px;align-items:start;margin-top:22px}
+.mapc{position:relative;border-radius:16px;overflow:hidden;aspect-ratio:16/9;box-shadow:0 20px 60px rgba(0,0,0,.45)}
+.mapc svg{width:100%;height:100%;display:block}
+.mapc .pin{cursor:pointer}
+.mapc .pin .ring{fill:transparent;stroke-width:0;transition:stroke-width .2s}
+.mapc .pin:hover .ring,.mapc .pin.on .ring,.mapc .pin:focus-visible .ring{stroke-width:7}
+.mapc .pin:focus{outline:none}
+.place{padding:0;overflow:hidden}
+.place img{width:100%;aspect-ratio:16/9;object-fit:cover}
+.place .tx{padding:14px 16px 16px}
+.place h3{font-size:22px;margin-bottom:6px}
+.place .from{margin-top:10px;font-size:14px}
+.place .from button{border:1px solid var(--line);background:transparent;border-radius:999px;padding:4px 10px;cursor:pointer;margin:4px 4px 0 0;font-size:13px}
+.place .from button:hover{border-color:var(--gold)}
+.sel{display:flex;flex-wrap:wrap;gap:6px;margin-top:14px}
+.sel button{border:1px solid var(--line);background:rgba(18,23,47,.8);border-radius:999px;padding:6px 12px;font-size:13px;cursor:pointer}
+.sel button i{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:6px}
+.sel button[aria-pressed=true]{background:var(--gold2);color:#1c1630;border-color:var(--gold2)}
+.places{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-top:16px}
+.pl{padding:0;overflow:hidden}
+.pl img{width:100%;aspect-ratio:16/9;object-fit:cover;opacity:0;transition:opacity .4s}
+.pl img.in{opacity:1}
+.pl .tx{padding:12px 14px 14px}
+.pl h3{font-size:17px;margin-bottom:4px}
+.pl p{font-size:14.5px;margin:0;color:#d3d6e6}
+.fac{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:16px}
+.fac>div{padding:16px}
+.fac h3{font-size:17px;margin-bottom:6px}
+.fac p{font-size:15px;margin:0;color:#d3d6e6}
+
+/* legends */
+.leg{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0;overflow:hidden;padding:0;margin-top:18px}
+.leg:nth-child(even) .li{order:2}
+.leg .li{position:relative;min-height:260px}
+.leg .li img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.leg .li .wt{position:absolute;left:12px;top:12px;font-size:12px;font-weight:700;padding:4px 10px;border-radius:999px;background:rgba(10,13,31,.7)}
+.leg .lt{padding:22px 24px}
+.leg .n{font:600 13px Cinzel,serif;letter-spacing:.12em;color:#7a6a3c}
+.leg h3{font-size:28px;margin:4px 0 10px;color:#2a2433}
+.leg .says{font:italic 500 19px/1.35 "Cormorant Garamond",serif;color:#4b3f63;border-left:3px solid #c9b27a;padding-left:12px;margin:10px 0}
+.leg .says b{display:block;font:700 11px "Nunito Sans",sans-serif;letter-spacing:.1em;text-transform:uppercase;color:#8a7540;font-style:normal;margin-bottom:2px}
+.leg .truth{border:1px dashed rgba(106,63,209,.5);border-radius:12px;padding:10px 12px;cursor:pointer;background:rgba(106,63,209,.06);margin:10px 0}
+.leg .truth b{display:block;font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:#6a3fd1;margin-bottom:2px}
+.leg .truth span{filter:blur(6px);transition:filter .3s}
+.leg .truth.on span{filter:none}
+.leg .meta{font-size:14px;color:#5b5166;margin-top:8px}
+.leg .meta button{all:unset;cursor:pointer;color:#6a3fd1;text-decoration:underline}
+.hall{display:grid;grid-template-columns:repeat(9,minmax(0,1fr));gap:8px;margin-top:16px}
+.st{all:unset;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:6px;text-align:center}
+.st .pd{width:100%;aspect-ratio:1/1.6;border-radius:999px 999px 8px 8px;overflow:hidden;background:#1a1f3c;border:2px solid var(--line);position:relative}
+.st .pd img{width:100%;height:100%;object-fit:cover;filter:grayscale(.7) sepia(.35) brightness(.95);transition:filter .3s}
+.st:hover .pd img,.st:focus-visible .pd img{filter:none}
+.st span{font-size:12px;color:var(--mute);line-height:1.25}
+.st.nine .pd{display:grid;place-items:center;background:linear-gradient(#3a3f5c,#1a1f3c)}
+.st.nine .pd b{font:700 34px Cinzel,serif;color:#7d82a3}
+.st.nine.on .pd b{color:var(--gold2);text-shadow:0 0 18px var(--gold2)}
+.ninth{margin-top:12px;padding:14px 16px;display:none}
+.ninth.on{display:block}
+
+/* cast */
+.tabs{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0 20px}
+.tabs button{border:1px solid var(--line);background:rgba(18,23,47,.8);border-radius:999px;padding:8px 14px;cursor:pointer;font-size:14px}
+.tabs button span{opacity:.6;margin-left:4px}
+.tabs button[aria-pressed=true]{background:var(--gold2);color:#1c1630;border-color:var(--gold2)}
+.tabs .rv{background:transparent}
+.cview{display:inline-flex;gap:4px;border:1px solid var(--line);border-radius:999px;padding:4px;margin-top:18px}
+.cview button{border:0;background:transparent;border-radius:999px;padding:7px 14px;cursor:pointer;font-size:14px;color:var(--mute)}
+.cview button[aria-pressed=true]{background:var(--vio);color:#fff}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:16px}
+.card{all:unset;cursor:pointer;display:block;border-radius:14px;overflow:hidden;background:rgba(18,23,47,.85);border:1px solid var(--line);box-shadow:0 10px 30px rgba(0,0,0,.35);transition:transform .2s,border-color .2s}
+.card:hover,.card:focus-visible{transform:translateY(-3px);border-color:var(--wc,var(--gold))}
+.card:focus-visible{outline:2px solid var(--gold2);outline-offset:3px}
+.card .pic{position:relative;aspect-ratio:4/5;overflow:hidden}
+.card .pic img{width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .4s}
+.card .pic img.in{opacity:1}
+.card .pic::after{content:"";position:absolute;inset:auto 0 0 0;height:4px;background:var(--wc)}
+.card .tag{position:absolute;left:8px;top:8px;font-size:11px;font-weight:700;padding:3px 9px;border-radius:999px;background:rgba(10,13,31,.75);color:#fff}
+.card .tag i{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:5px;vertical-align:-1px}
+.card .fb{position:absolute;right:8px;top:8px;font-size:10px;font-weight:700;letter-spacing:.06em;padding:3px 8px;border-radius:999px;background:#5a1830;color:#ffd5e0}
+.card .fb.imp{background:#4a3a10;color:#ffe9a8}
+.card .mv{position:absolute;right:8px;bottom:12px;font-size:11px;padding:3px 8px;border-radius:999px;background:rgba(10,13,31,.75);color:#fff}
+.card .tx{padding:10px 14px 14px}
+.card h3{font-size:18px}
+.card .ln{font-size:13.5px;color:var(--mute);margin:4px 0 0;line-height:1.4}
+.mapw{display:grid;grid-template-columns:minmax(0,1fr) 320px;gap:14px;margin-top:18px}
+.mapsc{padding:8px}
+.mapsc svg{width:100%;height:auto;display:block}
+.mapsc .nd{cursor:pointer}
+.mapsc .nd:focus{outline:none}
+.mapsc .ed{stroke:rgba(238,240,247,.18);stroke-width:1.4;fill:none}
+.mapsc .ed.on{stroke:var(--gold2);stroke-width:2.6}
+.mapsc .nd.dim{opacity:.25}
+.mapside{padding:18px}
+.mapside .sub{color:var(--mute);font-size:14px}
+.ties{display:grid;gap:8px;margin-top:10px}
+.tie{border:1px solid var(--line);border-radius:10px;padding:10px 12px;font-size:14px;cursor:pointer;background:rgba(10,13,31,.4);text-align:left}
+.tie b{display:block;color:var(--gold2);font-weight:700;font-size:13px}
+.tie span{filter:blur(5px);transition:filter .3s}
+.tie.on span,.rv .tie span{filter:none}
+
+/* dialog */
+dialog{border:0;padding:0;background:transparent;color:var(--bone);max-width:min(1120px,94vw);width:100%}
+dialog::backdrop{background:rgba(4,6,14,.84);backdrop-filter:blur(4px)}
+.dbox{background:var(--ink2);border:1px solid var(--line);border-radius:18px;overflow:hidden;display:grid;grid-template-columns:minmax(0,1.45fr) minmax(0,1fr)}
+.dz{position:relative;background:#04050c;min-height:300px;display:flex;align-items:center}
+.dz img,.dz video{width:100%;height:100%;max-height:82svh;object-fit:contain}
+.dz .x,.dz .nv{position:absolute;border:0;background:rgba(10,13,31,.7);color:#fff;border-radius:999px;width:40px;height:40px;cursor:pointer;font-size:22px;line-height:1}
+.dz .x{right:10px;top:10px}
+.dz .nv{top:50%;transform:translateY(-50%)}
+.dz .p{left:10px}.dz .n{right:10px}
+.db{padding:22px 24px;overflow-y:auto;max-height:82svh}
+.db h2{font-size:32px}
+.db .meta{color:var(--mute);font-size:14px;margin:6px 0 14px}
+.db .meta b{color:var(--gold2)}
+.views{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 14px}
+.views button{border:1px solid var(--line);background:transparent;border-radius:999px;padding:5px 11px;font-size:13px;cursor:pointer}
+.views button[aria-pressed=true]{background:var(--gold2);color:#1c1630;border-color:var(--gold2)}
+.views button.g[aria-pressed=true]{background:var(--vio);color:#fff;border-color:var(--vio)}
+.traits{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0 14px}
+.traits span{font-size:12.5px;border:1px solid var(--line);border-radius:999px;padding:3px 10px}
+.secret{border:1px dashed rgba(201,191,255,.5);border-radius:12px;padding:12px 14px;cursor:pointer;background:rgba(143,123,255,.07)}
+.secret b{display:block;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--vio2);margin-bottom:4px}
+.secret span{filter:blur(6px);transition:filter .3s}
+.secret.on span{filter:none}
+.songlink{margin-top:14px;font-size:14px}
+.songlink button{border:1px solid var(--line);background:transparent;border-radius:999px;padding:6px 12px;cursor:pointer;margin:4px 4px 0 0}
+.songlink button:hover{border-color:var(--gold)}
+
+/* story */
+.arcs{display:grid;gap:16px;margin-top:22px}
+.arc{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:0;overflow:hidden;padding:0}
+.arc:nth-child(even){grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr)}
+.arc:nth-child(even) .ai{order:2}
+.arc .ai{position:relative;min-height:220px}
+.arc .ai img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.arc .at{padding:22px 24px}
+.arc .n{font:italic 500 17px "Cormorant Garamond",serif;color:var(--vio2)}
+.arc h3{font-size:25px;margin:4px 0 8px}
+.lyr{width:100%;border-collapse:collapse;margin-top:18px;font-size:15.5px}
+.lyr td{padding:11px 12px;border-top:1px solid rgba(42,36,51,.15);vertical-align:top}
+.lyr td:first-child{font:italic 600 19px "Cormorant Garamond",serif;color:#4a2f8a;width:44%}
+.reveals{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-top:14px}
+.reveals div{padding:14px;font-size:15px}
+
+/* play */
+.scen{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:22px}
+.sc{padding:0;overflow:hidden;display:flex;flex-direction:column}
+.sc img,.sc video{width:100%;aspect-ratio:16/9;object-fit:cover}
+.sc .tx{padding:16px 18px 18px;display:flex;flex-direction:column;gap:8px;flex:1}
+.sc h3{font-size:22px}
+.sc .who{color:var(--gold2);font-size:14px;font-weight:700}
+.sc p{font-size:15px;margin:0}
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-top:16px}
+.stats div{padding:14px 16px}
+.stats b{display:block;color:var(--gold2);font-size:16px}
+.stats span{font-size:14px;color:#d3d6e6}
+.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:16px;counter-reset:s}
+.steps div{padding:16px}
+.steps div::before{counter-increment:s;content:counter(s);display:inline-grid;place-items:center;width:28px;height:28px;border-radius:50%;background:var(--vio);color:#fff;font-weight:700;margin-bottom:8px}
+.cmds{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.cmds code{font-size:13px;background:rgba(10,13,31,.6);border:1px solid var(--line);border-radius:8px;padding:4px 9px}
+.cmds code span{color:var(--mute);font-family:"Nunito Sans",sans-serif;margin-left:6px}
+
+/* endings */
+.ends{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:14px;margin-top:6px}
+.end{position:relative;border-radius:14px;overflow:hidden;aspect-ratio:2/3.2;padding:16px;display:flex;flex-direction:column;justify-content:flex-end;background:var(--bg) center/cover,#222;isolation:isolate}
+.end::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(0deg,rgba(10,13,31,.95) 30%,rgba(10,13,31,.35) 70%,rgba(10,13,31,.2))}
+.end .lk{font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--mute);display:flex;justify-content:space-between}
+.end .lk i{font-style:normal;font-weight:700;color:var(--gold2)}
+.end .lk i.SSR{color:#ffd27a}.end .lk i.SR{color:var(--vio2)}.end .lk i.R{color:#9fd7ff}.end .lk i.N{color:#c9c6d0}
+.end h3{font-size:18px;margin:6px 0}
+.end q{font-style:italic;font-size:14px;color:#ddd8e6}
+.end .hw{font-size:13px;margin:8px 0 0;color:#c8c4d6}
+.end .hw b{display:block;color:var(--gold2);font-size:11px;letter-spacing:.06em;text-transform:uppercase}
+
+/* music */
+.mtop{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;margin-top:14px}
+.sgroup{margin-top:26px}
+.sgroup h3{font-size:20px;margin-bottom:4px}
+.slist{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:10px;margin-top:12px}
+.song{all:unset;cursor:pointer;display:grid;grid-template-columns:62px minmax(0,1fr) auto;gap:12px;align-items:center;padding:8px 12px 8px 8px;border-radius:12px;background:rgba(18,23,47,.72);border:1px solid var(--line)}
+.song:hover,.song:focus-visible{border-color:var(--gold)}
+.song.on{border-color:var(--vio);background:rgba(143,123,255,.14)}
+.song img{width:62px;height:62px;border-radius:8px;object-fit:cover}
+.song b{display:block;font:600 16px Cinzel,serif;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.song span{font-size:13px;color:var(--mute);display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.song em{font-style:normal;font-size:12px;color:var(--mute)}
+.song b .star{font-style:normal;color:var(--gold)}
+.pbar{position:fixed;left:0;right:0;bottom:0;z-index:30;display:none;grid-template-columns:auto minmax(0,1fr) auto;gap:12px;align-items:center;padding:10px max(3vw,12px);background:rgba(13,16,34,.96);backdrop-filter:blur(12px);border-top:1px solid var(--line)}
+.pbar.on{display:grid}
+.pbar .ar{display:flex;gap:10px;align-items:center;cursor:pointer;min-width:0}
+.pbar img{width:48px;height:48px;border-radius:8px;object-fit:cover}
+.pbar b{display:block;font:600 15px Cinzel,serif;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pbar small{color:var(--mute);font-size:13px}
+.pbar .mid{display:flex;align-items:center;gap:10px}
+.pbar input[type=range],.np input[type=range]{width:100%;accent-color:var(--vio)}
+.pbar .t{font-size:12px;color:var(--mute);font-variant-numeric:tabular-nums;white-space:nowrap}
+.ctl{display:flex;gap:6px;align-items:center}
+.ctl button{border:0;background:transparent;cursor:pointer;width:38px;height:38px;border-radius:50%;font-size:17px;display:grid;place-items:center}
+.ctl button.pp{background:var(--gold2);color:#1c1630;width:44px;height:44px;font-size:18px}
+.ctl button:hover{background:rgba(255,255,255,.08)}
+.ctl button.pp:hover{background:#fff}
+.ctl button.ly{width:auto;padding:0 12px;border-radius:999px;font-size:13px;border:1px solid var(--line)}
+body.playing .page{padding-bottom:80px}
+.np{position:fixed;inset:0;z-index:50;display:none;background:var(--ink);overflow:hidden}
+.np.on{display:grid;grid-template-rows:auto minmax(0,1fr) auto}
+.np .bgimg{position:absolute;inset:-40px;background:var(--bg) center/cover;filter:blur(40px) brightness(.35) saturate(1.2);z-index:-1}
+.np header{display:flex;justify-content:space-between;align-items:center;padding:12px max(3vw,14px)}
+.np header button{border:1px solid var(--line);background:rgba(10,13,31,.5);border-radius:999px;padding:7px 14px;cursor:pointer;font-size:14px}
+.np .body{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr) minmax(0,.55fr);gap:clamp(16px,3vw,40px);padding:0 max(3vw,14px);min-height:0}
+.np .left{display:flex;flex-direction:column;justify-content:center;gap:14px;min-height:0}
+.np .left img{width:100%;max-height:44svh;object-fit:cover;border-radius:14px;box-shadow:0 0 0 4px rgba(247,226,166,.7),0 24px 60px rgba(0,0,0,.6)}
+.np .left h2{font-size:clamp(26px,2.8vw,38px)}
+.np .left .who{color:var(--gold2);font-weight:700}
+.np .left .gen{font-size:13px;color:var(--mute)}
+.np .feel{font-size:14px;color:#d9dcec}
+.np .lyrics{overflow-y:auto;padding:30svh 6px 40svh;mask-image:linear-gradient(transparent,#000 18%,#000 75%,transparent);scrollbar-width:none}
+.np .lyrics p{font:600 clamp(22px,2.4vw,32px)/1.25 "Cormorant Garamond",serif;margin:0 0 14px;color:rgba(238,240,247,.32);transition:color .25s,transform .25s;transform-origin:left center;cursor:pointer}
+.np .lyrics p.tg{font:italic 400 13px "Nunito Sans",sans-serif;letter-spacing:.08em;text-transform:uppercase;color:rgba(201,191,255,.55);margin:26px 0 8px;cursor:default}
+.np .lyrics p.cur{color:#fff;transform:scale(1.03)}
+.np .lyrics p.done{color:rgba(238,240,247,.55)}
+.np.kara .lyrics p.cur w{color:rgba(238,240,247,.35);transition:color .15s}
+.np.kara .lyrics p.cur w.on{color:#fff;text-shadow:0 0 18px rgba(247,226,166,.6)}
+.np .nolyr{color:var(--mute);font-style:italic}
+.np .side{overflow-y:auto;padding-bottom:20px;scrollbar-width:thin}
+.np .side h3{font-size:16px;margin:6px 0 10px}
+.np .up{display:grid;gap:6px}
+.np .up button{all:unset;cursor:pointer;display:grid;grid-template-columns:40px minmax(0,1fr);gap:8px;align-items:center;padding:5px;border-radius:8px}
+.np .up button:hover{background:rgba(255,255,255,.06)}
+.np .up img{width:40px;height:40px;border-radius:6px;object-fit:cover}
+.np .up b{font-size:14px;display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.np .up span{font-size:12px;color:var(--mute)}
+.np footer{padding:10px max(3vw,14px) 16px;display:grid;grid-template-columns:minmax(0,1fr);gap:6px}
+.np footer .row{display:flex;align-items:center;gap:12px;justify-content:center}
+.np footer .seek{display:flex;align-items:center;gap:10px}
+.chipb{border:1px solid var(--line);background:rgba(10,13,31,.5);border-radius:999px;padding:5px 11px;font-size:12.5px;cursor:pointer}
+.chipb[aria-pressed=true]{background:var(--vio);border-color:var(--vio);color:#fff}
+
+/* quiz */
+.qbox{max-width:760px;padding:26px;margin-top:22px}
+.qprog{display:flex;gap:6px;margin-bottom:16px}
+.qprog i{flex:1;height:4px;border-radius:2px;background:rgba(238,240,247,.15)}
+.qprog i.on{background:var(--gold2)}
+.qq{font-size:24px;margin-bottom:16px}
+.qopts{display:grid;gap:10px}
+.qopts button{text-align:left;border:1px solid var(--line);background:rgba(10,13,31,.5);border-radius:12px;padding:14px 16px;cursor:pointer;font-size:16px}
+.qopts button:hover,.qopts button:focus-visible{border-color:var(--gold2)}
+.qres{display:grid;grid-template-columns:260px minmax(0,1fr);gap:22px;align-items:start}
+.qres .cardart{border-radius:12px;overflow:hidden;box-shadow:0 14px 40px rgba(0,0,0,.4);border:2px solid var(--wc)}
+.qres .cardart img{width:100%;aspect-ratio:16/10;object-fit:cover}
+.qres .cardart b{display:block;padding:8px 10px;font:600 14px Cinzel,serif;text-align:center;background:rgba(10,13,31,.8)}
+.qres .k{font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--mute)}
+.qres h3{font-size:30px;margin:4px 0 10px}
+
+/* after hours */
+.gate{max-width:640px;padding:26px;margin-top:22px}
+.ah-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:12px}
+.ah{position:relative;border-radius:12px;overflow:hidden;aspect-ratio:16/10;cursor:pointer;background:#000}
+.ah img{width:100%;height:100%;object-fit:cover;filter:blur(18px) brightness(.75);transform:scale(1.1);transition:filter .35s,transform .35s;opacity:0}
+.ah img.in{opacity:1}
+.ah.on img{filter:none;transform:none}
+.ah .tap{position:absolute;inset:0;display:grid;place-items:center;font-weight:700;color:#fff;text-shadow:0 2px 8px #000;font-size:14px}
+.ah.on .tap{display:none}
+.ah .t{position:absolute;left:0;right:0;bottom:0;padding:20px 10px 8px;background:linear-gradient(0deg,rgba(0,0,0,.8),transparent);font-size:12.5px}
+.ah .t b{display:block;font:600 15px Cinzel,serif}
+
+footer.site{border-top:1px solid var(--line);position:relative;z-index:1}
+footer.site .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;font-size:14px;color:var(--mute)}
+
+@media (max-width:1380px){nav .brand span{display:none}}
+@media (max-width:1100px){.hall{grid-template-columns:repeat(5,minmax(0,1fr))}.places{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media (max-width:980px){
+ .hero,.two,.mapwrap,.mapw,.leg{grid-template-columns:1fr}
+ .leg:nth-child(even) .li{order:0}
+ .facts,.stats,.steps,.reveals{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .fac,.places{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .scen{grid-template-columns:1fr}
+ .ends{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .arc,.arc:nth-child(even){grid-template-columns:1fr}.arc:nth-child(even) .ai{order:0}
+ .dbox{grid-template-columns:1fr}
+ .np .body{grid-template-columns:1fr;grid-template-rows:auto minmax(0,1fr)}
+ .np .left{flex-direction:row;align-items:center}
+ .np .left img{width:84px;height:84px;max-height:none;box-shadow:0 0 0 3px rgba(247,226,166,.7)}
+ .np .left .feel,.np .left .gen,.np .side{display:none}
+ .np .lyrics{padding-top:12svh}
+ .qres{grid-template-columns:1fr}.qres .cardart{max-width:320px}
+ .pbar .mid .t{display:none}
+}
+@media (max-width:560px){.ends{grid-template-columns:1fr 1fr}.facts{grid-template-columns:1fr 1fr}.end{aspect-ratio:auto;min-height:300px}.pbar{grid-template-columns:minmax(0,1fr) auto}.pbar .mid{display:none}.hall{grid-template-columns:repeat(3,minmax(0,1fr))}.fac,.places{grid-template-columns:1fr}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<canvas id="sky" aria-hidden="true"></canvas>
+<nav aria-label="Site">
+  <a class="brand" href="#home"><i>F</i><span>I Saved Eight Worlds</span></a>
+  <div class="nl">
+    <a class="l" href="#home">Home</a>
+    <a class="l" href="#worlds">The worlds</a>
+    <a class="l" href="#legends">The legends</a>
+    <a class="l" href="#cast">The cast</a>
+    <a class="l" href="#story">The story</a>
+    <a class="l" href="#music">Soundtrack</a>
+    <a class="l" href="#play">How to play</a>
+    <a class="l" href="#endings">Endings</a>
+    <a class="l" href="#quiz">Your legend</a>
+    <a class="l ahl" href="#after">After hours 18+</a>
+  </div>
+  <a class="hub" href="https://agmirage.github.io/" target="_blank" rel="noopener">All my stories ↗</a>
+</nav>
+
+<div class="page" data-page="home">
+<header class="hero">
+  <div>
+    <span class="kick">An 18+ story on OOC</span>
+    <h1>I Saved <em>Eight Worlds</em> and Now I Am an <span class="f">F</span> Rank</h1>
+    <p class="sub">Every legend in your textbook is you.</p>
+    <div class="chips"><span class="chip r">18+</span><span class="chip"><b>36</b> cast · ♀27 ♂9</span><span class="chip"><b>8</b> worlds, <b>8</b> legends</span><span class="chip"><b>30</b> endings</span><span class="chip"><b>3</b> ways to start</span><span class="chip"><b>Original</b> soundtrack</span></div>
+    <div class="cta">
+      <a class="btn gold soon" id="playBtn" href="#play" data-hit="play-soon">Coming soon to OOC</a>
+      <a class="btn vio" href="#music" data-song="every-legend-is-me">▶ Hear the theme</a>
+      <a class="btn" href="#legends">Read the textbook</a>
+    </div>
+  </div>
+  <figure class="frame" style="margin:12px auto"><img src="img/cover.jpg" alt="The F-rank's classmates and teachers: Tess, Zahra, Irina, Victoria and Penny, with the eight legends' gates glowing behind them"></figure>
+</header>
+<section class="band" style="padding-top:18px">
+  <div class="wrap two">
+    <div>
+      <p class="quote">"The Silent Saint froze a plague for a hundred years, and died a martyr in the cathedral. Page forty."</p>
+      <p class="lede">For a thousand years you wandered between worlds and saved them, each time under a different name and face. The Silent Saint. The Witch of the Red Moon. The Masked Duke. The Nameless Sword. Zero. The Last Pilot. The Spirit Bride. The Drowned Star. Eight worlds, eight legends, one person.</p>
+      <p class="lede">Now you've enrolled at the Academy of Worlds as an F-rank first-year. Its main subject is the study of your legends, and they get almost everything wrong. Some of your teachers and classmates knew you personally, as somebody else. None of them know the F-rank in the back row is the same one.</p>
+      <p class="mute" style="font-size:15px">Plot first, romance on the side. And something is erasing the worlds you saved, one by one.</p>
+    </div>
+    <div class="clipbox"><video src="video/legend.mp4" poster="video/legend.jpg" autoplay muted loop playsinline></video><span>Legend Studies, first period</span></div>
+  </div>
+  <div class="wrap facts">
+    <div class="panel"><b>1,000</b><span>years of saving worlds</span></div>
+    <div class="panel"><b>8</b><span>faces, and none of the statues look alike</span><div class="wdots" id="wdots"></div></div>
+    <div class="panel"><b id="songCount">5</b><span>original songs on this site</span></div>
+    <div class="panel"><b>F</b><span>the rank on your badge</span></div>
+  </div>
+</section>
+</div>
+
+<div class="page" data-page="worlds" hidden>
+<section class="band">
+  <div class="wrap">
+    <h2>The worlds</h2>
+    <p class="lede" style="margin-top:14px">The Academy of Worlds floats on a hub world where the gates to eight worlds meet. Every world sends its best young people here to study the legend who saved it. Time runs differently in each one, so a legend from 900 years ago and one from five years ago both have living witnesses. Tap a gate.</p>
+    <div class="mapwrap">
+      <div class="mapc" id="mapc"></div>
+      <div>
+        <div class="panel place" id="place"></div>
+        <div class="sel" id="placeSel"></div>
+      </div>
+    </div>
+    <h3 style="margin-top:38px;font-size:26px">Around the Academy</h3>
+    <div class="places" id="places"></div>
+    <h3 style="margin-top:38px;font-size:26px">Who wants what</h3>
+    <div class="fac">
+      <div class="panel"><h3>The Academy Council</h3><p>Order, prestige and control of the gates. They'd lock up a living legend and study them.</p></div>
+      <div class="panel"><h3>The Legend Church</h3><p>Worships the eight legends as saints. A real, flawed person behind the statues counts as heresy.</p></div>
+      <div class="panel"><h3>The Legend Hunters</h3><p>Test students for "legend tells": signature moves, habits, scars. They want a living legend.</p></div>
+      <div class="panel"><h3>The Impostors</h3><p>Fame and power from claiming a legend's name. Some of them get away with it.</p></div>
+      <div class="panel"><h3>The eight delegations</h3><p>Each world's pride, and its own legend ranked highest. The rivalries play out in class and in the Trials.</p></div>
+      <div class="panel"><h3>The Unmaking</h3><p>Saved worlds are being erased, oldest first. People forget the legend before anything else.</p></div>
+    </div>
+  </div>
+</section>
+</div>
+
+<div class="page" data-page="legends" hidden>
+<section class="band">
+  <div class="wrap">
+    <h2>The legends</h2>
+    <p class="lede" style="margin-top:14px">Legend Studies, the textbook. Every chapter is you, and every chapter gets something wrong. What really happened stays blurred until you tap it.</p>
+    <h3 style="margin-top:26px;font-size:24px">The Hall of Legends</h3>
+    <p class="mute" style="font-size:15px;margin:6px 0 0">Eight statues, none alike. And one more at the end of the row.</p>
+    <div class="hall" id="hall"></div>
+    <div class="ninth panel" id="ninth"><b class="cz" style="color:var(--gold2)">The ninth statue</b><p style="margin:6px 0 0">No name and no face. Nobody at the Academy knows whose it is. It's the one legend even you don't remember, and finding out is one of the two best endings.</p></div>
+    <div id="legs"></div>
+  </div>
+</section>
+</div>
+
+<div class="page" data-page="cast" hidden>
+<section class="band">
+  <div class="wrap">
+    <h2>The cast</h2>
+    <p class="lede" style="margin-top:14px">Thirty-six people from eight worlds, every one of them 18 or older. The core five are in every opening. Everyone else walks in when the plot reaches them. Tap anyone for their file; secrets stay blurred until you tap them.</p>
+    <div class="cview" id="cview"><button type="button" data-v="files" aria-pressed="true">The files</button><button type="button" data-v="map" aria-pressed="false">Who's tied to whom</button></div>
+    <div id="filesV"><div class="tabs" id="tabs"></div><div class="tabs" id="wtabs" style="margin-top:-8px"></div><div class="grid" id="grid"></div></div>
+    <div id="mapV" hidden>
+      <div class="mapw"><div class="mapsc panel" id="mapsc"></div><aside class="mapside panel" id="mapside"></aside></div>
+    </div>
+  </div>
+</section>
+</div>
+
+<div class="page" data-page="story" hidden>
+<section class="band">
+  <div class="wrap">
+    <h2>The story</h2>
+    <p class="lede" style="margin-top:14px">The big question is what's erasing the worlds you saved, and why it started now. This is the shape of it, without the answers you'd rather find yourself.</p>
+    <div class="arcs" id="arcs"></div>
+    <div class="paper" style="padding:26px;margin-top:30px">
+      <h3 style="font-size:26px;color:#2a2433">Built into the theme</h3>
+      <p style="margin-top:8px">Every line of <i>Every Legend Is Me</i> is true in this story. <a href="#music" data-song="every-legend-is-me">Play it</a>.</p>
+      <table class="lyr" id="lyr"></table>
+    </div>
+    <h3 style="margin-top:34px;font-size:24px">Reveals you can hit in any order</h3>
+    <div class="reveals">
+      <div class="panel">Which impostor breaks first</div>
+      <div class="panel">Who at the Academy is helping the Unmaking</div>
+      <div class="panel">What the flagship's black box really recorded</div>
+      <div class="panel">Whose face belongs on the ninth statue</div>
+    </div>
+  </div>
+</section>
+</div>
+
+<div class="page" data-page="music" hidden>
+<section class="band">
+  <div class="wrap">
+    <h2>The soundtrack</h2>
+    <p class="lede" style="margin-top:14px">Every song belongs to someone in the story, and every one hides a secret in its bridge. OOC can't play music, so it lives here. Lyrics scroll along as they're sung.</p>
+    <div class="mtop"><div class="chips"><button class="btn gold" type="button" id="playAll">▶ Play all</button><button class="btn" type="button" id="shuf">Shuffle</button></div><span class="mute" style="font-size:14px" id="mcount"></span></div>
+    <div id="songs"></div>
+  </div>
+</section>
+</div>
+
+<div class="page" data-page="play" hidden>
+<section class="band">
+  <div class="wrap">
+    <h2>How to play</h2>
+    <p class="lede" style="margin-top:14px">Three ways in, all in the same world and the same plot. Hiding who you are is the main route in the first one, and every reveal is your call.</p>
+    <div class="scen" id="scen"></div>
+    <h3 style="margin-top:34px;font-size:24px">Starting out</h3>
+    <div class="steps">
+      <div class="panel">Open the story on OOC and pick a scenario.</div>
+      <div class="panel">Fill in the card in the opening: who you are, your favorite face, and whether you hide or let one legend slip.</div>
+      <div class="panel">Set your OOC avatar name to match, or just type "surprise me."</div>
+      <div class="panel">Play. Your stats sit at the bottom of every reply.</div>
+    </div>
+    <h3 style="margin-top:34px;font-size:24px">What the numbers mean</h3>
+    <div class="stats" id="stats"></div>
+    <h3 style="margin-top:34px;font-size:24px">How hiding works</h3>
+    <p class="lede" style="margin-top:8px">Every legend has a tell: the Saint's silence, the Witch's red-moon magic, the Sword's stance, Zero's three taps. Use one in public and Suspicion goes up, and whoever knew that legend notices first. Nothing ever forces a reveal.</p>
+    <h3 style="margin-top:34px;font-size:24px">Commands</h3>
+    <p class="mute" style="font-size:15px;margin-top:6px">Type a slash in OOC to see all twenty. A few favorites:</p>
+    <div class="cmds" id="cmds"></div>
+  </div>
+</section>
+</div>
+
+<div class="page" data-page="endings" hidden>
+<section class="band">
+  <div class="wrap">
+    <h2>Endings</h2>
+    <p class="lede" style="margin-top:14px">Ten endings for each way in, thirty in all. The pictures stay blurred here. You see them clearly when you reach the ending in the story. Each one has a hint on how to get there, and a rarity, from N up to SSR.</p>
+    <div class="tabs" id="etabs"></div>
+    <div class="ends" id="ends"></div>
+  </div>
+</section>
+</div>
+
+<div class="page" data-page="quiz" hidden>
+<section class="band">
+  <div class="wrap">
+    <h2>Which legend saved you?</h2>
+    <p class="lede" style="margin-top:14px">Eight legends, eight worlds. Eight questions. Answer the way you really would.</p>
+    <div class="qbox panel" id="quiz"></div>
+  </div>
+</section>
+</div>
+
+<div class="page" data-page="after" hidden>
+<section class="band">
+  <div class="wrap">
+    <h2>After hours</h2>
+    <p class="lede" style="margin-top:14px">The cast off duty. Nothing explicit. For adults only.</p>
+    <div class="gate panel" id="ahGate"><h3>Are you 18 or older?</h3><p>This tab shows the cast dressed to tempt. Nothing explicit, but it is not for minors.</p><button class="btn gold" type="button" id="ahYes">I'm 18 or older</button> <a class="btn" href="#home">Take me back</a></div>
+    <div id="ahBody" hidden>
+      <h3 style="margin-top:22px">Glam</h3>
+      <div class="tabs" id="ahTabs"></div>
+      <div class="ah-grid" id="ahGrid"></div>
+    </div>
+  </div>
+</section>
+</div>
+
+<footer class="band site" style="padding-block:22px"><div class="wrap"><span>I Saved Eight Worlds and Now I Am an F Rank · an 18+ story on OOC by NightQuill</span><a href="https://agmirage.github.io/" target="_blank" rel="noopener">All my stories and songs</a></div></footer>
+
+<div class="pbar" id="pbar">
+  <div class="ar" id="pbArt" role="button" tabindex="0" aria-label="Open the lyrics"><img id="pbImg" alt=""><div style="min-width:0"><b id="pbT"></b><small id="pbS"></small></div></div>
+  <div class="mid"><span class="t" id="pbC">0:00</span><input type="range" id="pbSeek" min="0" max="1000" value="0" aria-label="Seek"><span class="t" id="pbD">0:00</span></div>
+  <div class="ctl"><button type="button" id="pbPrev" aria-label="Previous">⏮</button><button type="button" class="pp" id="pbPP" aria-label="Play or pause">▶</button><button type="button" id="pbNext" aria-label="Next">⏭</button><button type="button" class="ly" id="pbLy">Lyrics</button></div>
+</div>
+<div class="np" id="np" role="dialog" aria-label="Now playing">
+  <div class="bgimg" id="npBg"></div>
+  <header><span class="mute" style="font-size:14px">I Saved Eight Worlds and Now I Am an F Rank</span><div style="display:flex;gap:8px"><button type="button" class="chipb" id="npKara" aria-pressed="false">Karaoke fill</button><button type="button" id="npX">Close ✕</button></div></header>
+  <div class="body">
+    <div class="left"><img id="npImg" alt=""><div><span class="who" id="npWho"></span><h2 id="npT"></h2><div class="gen" id="npG"></div></div><p class="feel" id="npF"></p><div class="secret" id="npSec" role="button" tabindex="0"><b>The secret in the bridge · tap</b><span id="npSecT"></span></div></div>
+    <div class="lyrics" id="npL"></div>
+    <aside class="side"><h3>Up next</h3><div class="up" id="npUp"></div></aside>
+  </div>
+  <footer>
+    <div class="seek"><span class="t mute" id="npC" style="font-size:12px">0:00</span><input type="range" id="npSeek" min="0" max="1000" value="0" aria-label="Seek"><span class="t mute" id="npD" style="font-size:12px">0:00</span></div>
+    <div class="row ctl"><button type="button" id="npPrev" aria-label="Previous">⏮</button><button type="button" class="pp" id="npPP" aria-label="Play or pause">▶</button><button type="button" id="npNext" aria-label="Next">⏭</button></div>
+  </footer>
+</div>
+<audio id="au" preload="none"></audio>
+<dialog id="dlg" aria-labelledby="dn"></dialog>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+const hit=k=>{try{window.ewHit&&window.ewHit(k)}catch(e){}};
+const esc=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+function fade(root){root.querySelectorAll('img').forEach(im=>{if(im.complete&&im.naturalWidth)im.classList.add('in');else im.addEventListener('load',()=>im.classList.add('in'),{once:true})})}
+
+/* ---------- the eight worlds ---------- */
+const W={frost:['Frost','#a9dcff'],redmoon:['the Red Moon','#ff4a57'],skyisles:['the Sky Isles','#f3e2a8'],sunempire:['the Sun Empire','#ff9a3c'],neoncity:['Neon City','#c56bff'],fleet:['the Fleet','#7f9cff'],deepwood:['the Deepwood','#4fd17e'],tide:['the Tide','#2fd0c8'],hub:['the hub','#f5a3c7']};
+const WN=k=>W[k][0].replace(/^the /,'The ');
+$('wdots').innerHTML=Object.keys(W).filter(k=>k!=='hub').map(k=>`<i style="background:${W[k][1]};color:${W[k][1]}" title="${WN(k)}"></i>`).join('');
+
+/* ---------- sky: drifting lights in the eight world colors; now and then one goes grey ---------- */
+(()=>{const cv=$('sky'),cx=cv.getContext('2d');let w,h,S=[];const red=matchMedia('(prefers-reduced-motion: reduce)').matches;const cols=Object.keys(W).filter(k=>k!=='hub').map(k=>W[k][1]);
+ const rs=()=>{const d=devicePixelRatio;w=cv.width=innerWidth*d;h=cv.height=innerHeight*d;S=Array.from({length:Math.round(innerWidth*innerHeight/11000)},(_,i)=>({x:Math.random()*w,y:Math.random()*h,r:(Math.random()*1.4+.4)*d,p:Math.random()*6,c:i%5===0?cols[i%8]:'#e8eaff',g:0,vy:-(Math.random()*.06+.02)*d}))};
+ rs();addEventListener('resize',rs);
+ const draw=t=>{cx.clearRect(0,0,w,h);for(const s of S){s.y+=s.vy;if(s.y<-5)s.y=h+5;if(s.g)s.g=Math.min(1,s.g+.004);const tw=.55+.45*Math.sin(t/1000+s.p);cx.globalAlpha=tw*(s.g?1-.6*s.g:1);cx.fillStyle=s.g>.5?'#8c8f9e':s.c;cx.beginPath();cx.arc(s.x,s.y,s.r,0,7);cx.fill()}
+  if(Math.random()<.003){const s=S[Math.random()*S.length|0];if(s&&!s.g&&s.c!=='#e8eaff')s.g=.01}if(!red)requestAnimationFrame(draw)};
+ requestAnimationFrame(draw)})();
+
+/* ---------- cast ----------
+ id, name, group, world, role, age, looks, power, blurb, secret, love-interest note, flags (m man, f forbidden, imp impostor, v animated, ng no glam) */
+const C=[
+ ['irina','Irina Voss','core','frost','Legend Studies professor','29','Platinum-white hip-length hair, pale ice-blue eyes','Frost that stills anything','Ice queen. Never smiles. Teaches your life story every morning, and gets it wrong.','The Silent Saint carried her out of the plague city. She wrote the textbook, and its chapter on the Saint\'s death is a lie she chose to believe.','Forbidden (teacher)',{f:1,v:1}],
+ ['zahra','Zahra Amari','core','sunempire','First-year, Sun Empire princess','19','Long wavy crimson hair, amber-gold eyes','Sun-fire blades','Loud, wants to fight everyone. She picks the F-rank to spar with "for practice" and keeps losing in ways she can\'t explain.','She swore to beat the Nameless Sword, who beat her father. Secretly, she\'s glad the Sun Tyrant lost.','Main',{v:1}],
+ ['tess','Tess Okoro','core','neoncity','Second-year, Neon City hacker','20','Choppy neon-green bob with black roots, violet eyes','Code magic: hacks spells and locks','Gremlin. Snacks. Cracks the Academy\'s systems at night, and notices your records are too clean.','She was Zero\'s partner. She has a folder with your new name in it.','Main',{v:1}],
+ ['victoria','Victoria Ashby','core','skyisles','Headmistress','34','Elegant black updo, storm-grey eyes','Wind and gravity','Elegant, older, untouchable. She looks at the F-rank a second too long.','She was engaged to the Masked Duke, and wore black for him. His ring hangs on a chain under her collar.','Forbidden (headmistress)',{f:1,v:1}],
+ ['penny','Penny Carrow','core','hub','Your roommate, legend superfan','18','Honey-blonde twin buns, bright green eyes','Weak light sparks','Posters of all eight legends on her wall. She worships the Witch of the Red Moon, and explains your own legends to you.','She\'s seen you straighten the Witch\'s poster and hum the Saint\'s secret lullaby. She\'ll never ask.','Main',{}],
+ ['kaja','Kaja Nyberg','students','frost','Second-year, Irina\'s assistant','20','Silver-blue braid, navy-blue eyes','Ice mirrors that show the past','Irina\'s assistant in Legend Studies, from Frost.','She keeps a sketch of the Saint that matches no statue.','Yes',{}],
+ ['erik','Erik Sundberg','students','frost','Third-year knight','23','Light brown hair, steel-blue eyes','Shield magic','Irina\'s sworn guard.','He\'s jealous of whoever she watches.','Yes',{m:1}],
+ ['kira','Kira','students','redmoon','First-year demon','looks 20','Black hair with red tips, small horns, red eyes','Abyss fire','The Witch of the Red Moon\'s apprentice.','She still keeps the Witch\'s hat.','Yes',{}],
+ ['caspian','Caspian','students','redmoon','Third-year demon prince','looks 22','Shoulder-length ash-white hair, silver eyes','Shadow magic','A prince of the Red Moon, proud and bitter.','The Witch took his throne for a year. He\'s never forgiven it.','Yes',{m:1}],
+ ['velka','Queen Velka','others','redmoon','Demon regent, visiting envoy','looks 30','Long dark violet hair, gold slit-pupil eyes','Blood magic','She took the demon throne after the Witch vanished.','She wants the Witch back, or dead.','Forbidden (envoy)',{f:1}],
+ ['alina','Princess Alina','students','skyisles','First-year, Sky Isles royal','18','Very long lavender-silver hair, rose-pink eyes','Cloud magic','A princess of the Sky Isles.','She owes her throne to the Masked Duke, and she\'s put a reward on his true name.','Yes',{}],
+ ['elise','Elise Benoit','students','skyisles','Second-year, Sky Isles noble','20','Strawberry-blonde curls, light blue eyes','Wind steps','The school\'s gossip queen.','She\'s in love with the fake Duke.','Yes',{}],
+ ['hugo','Hugo Montclair','students','skyisles','Third-year, Sky Isles','22','Swept-back sandy blond hair, hazel eyes','Sky-glass shields','Says he\'s the Masked Duke reborn, and half the Sky Isles believe him.','An impostor. He was never the Duke.','Yes',{m:1,imp:1}],
+ ['samira','Samira','students','sunempire','Second-year, Zahra\'s bodyguard','21','Long dark brown braid, golden-brown eyes','Sand magic','Stands behind Zahra and watches everyone.','She has seen the Nameless Sword\'s stance before: in the F-rank.','Yes',{}],
+ ['leila','Leila Nasser','staff','sunempire','Sun priestess, campus chaplain','27','Black hair with gold beads, warm brown eyes','Healing sunlight','The Legend Church\'s chaplain on campus.','She quietly doubts the saints.','Yes',{}],
+ ['chloe','Chloe Shin','students','neoncity','First-year, Neon City heiress','19','Sleek black bob with a blue streak, cyan eyes','Hologram light','Heiress to a Neon City company.','Her family\'s company ran the mind-control network Zero broke.','Yes',{}],
+ ['jin','Jin Kwon','students','neoncity','Second-year, Neon City','20','Messy dark hair, dark brown eyes with a faint blue glow','Chrome-arm tech magic','Tess\'s best friend.','He\'s secretly on the Legend Hunters\' payroll.','Yes',{m:1}],
+ ['marcus','Marcus Webb','staff','fleet','Combat instructor','33','Short brown hair, a scar on his cheek, blue-grey eyes','Star-magic gravity','Teaches combat at the Academy.','He was the Last Pilot\'s co-pilot. He still talks to an empty seat.','Forbidden (teacher)',{m:1,f:1}],
+ ['kendall','Kendall Ross','students','fleet','First-year cadet','19','Copper-brown pixie cut, hazel-green eyes','Starlight shots','A cadet from the Fleet.','She wants to earn the Last Pilot\'s call sign.','Yes',{}],
+ ['maya','Maya Torres','staff','fleet','Fleet engineer','26','Dark curls and a bandana, dark brown eyes','Machine magic','The Academy\'s engineer from the Fleet.','She rebuilt the flagship\'s black box. The last voice on it isn\'t who history says.','Yes',{}],
+ ['suzu','Suzu','students','deepwood','First-year fox spirit','looks 19','Snow-white hair and fox ears, one red eye and one gold','Fox-fire illusions','She guarded the Spirit Bride\'s shrine.','She\'s still loyal to a face she never saw under the veil.','Yes',{}],
+ ['willa','Willa Fern','students','deepwood','Second-year beast tamer','20','Moss-green waves, honey eyes','Bonded to a giant wolf','Never goes anywhere without her wolf.','Her wolf growls at everyone but you.','Yes',{}],
+ ['thalia','Thalia','staff','tide','Siren, visiting lecturer','looks 28','Floor-length sea-blue hair, teal eyes','Tide magic','A siren noble from the Tide.','She sang the Drowned Star to sleep under the water. She\'s the only one sure it was real.','Forbidden (teacher)',{f:1}],
+ ['isla','Isla Brandt','students','tide','First-year noble','18','Chin-length teal-black hair, deep sea-green eyes','Water whips','A noble from the Tide.','Her city is the one the Drowned Star raised.','Yes',{}],
+ ['leon','Leon Hayes','students','tide','Second-year','21','Sun-bleached blond hair, sky-blue eyes','Water blades','Calls the Drowned Star a hoax.','He\'s alive because of it.','Yes',{m:1}],
+ ['brennan','Brennan Locke','students','hub','Third-year, S-rank','23','Short jet-black hair, pale green eyes','Sword magic','The school\'s golden boy. He says he\'s the Nameless Sword, and the whole Academy believes him.','An impostor. He\'s never had a real fight. Every win was paid for.','Yes',{m:1,imp:1}],
+ ['rosalie','Rosalie Kent','students','hub','Third-year','22','Burgundy waves, dark brown eyes behind red contacts','"Red-moon" magic','Says she\'s the Witch of the Red Moon reborn.','An impostor. Her red-moon magic is fake, and Kira wants her dead.','Yes',{imp:1}],
+ ['rin','Rin Asakura','students','hub','Third-year, #1 on the board','21','Pastel pink twin-tails, electric yellow eyes','Lightning speed','Sweet for the cameras.','Ruthless in private.','Yes',{}],
+ ['mirela','Mirela','students','hub','Second-year saint candidate','20','Long golden hair under a white veil, lavender eyes','Holy barriers','The Church is grooming her as "the next Silent Saint."','She hates it.','Yes',{}],
+ ['enzo','Enzo Marchetti','students','hub','Second-year, hub rich kid','21','Black curls, gold-brown eyes','Gravity','Charming rival.','Penny has a crush on him.','Yes',{m:1}],
+ ['sophie','Sophie Lark','staff','hub','Campus nurse','27','Chestnut waves, warm green eyes','Healing','She patches you up.','She\'s found scars from eight different worlds on you.','Yes',{}],
+ ['june','June Albright','staff','hub','Archivist','45','Auburn-grey bun and glasses, brown eyes','Memory magic','Keeps the Academy archive.','The archive pages about the oldest legend are going blank.','No',{}],
+ ['helena','Helena Brightwell','staff','hub','Curator of the Hall of Legends','38','Black hair with one white streak, violet-grey eyes','Stone magic','She keeps the eight statues, and the ninth.','She secretly leads the Unmaking\'s cult.','No',{}],
+ ['matthias','Matthias Kern','others','hub','Legend Church inquisitor','31','Slicked-back dark hair, light blue eyes','Truth-light: lies burn','Hunts heresy for the Legend Church.','He\'s starting to doubt his own saints.','Forbidden (Church)',{m:1,f:1}],
+ ['jade','Jade Whitlock','others','hub','Legend Hunters captain','30','Short black undercut, emerald eyes','Tracking magic','Tests students for legend tells.','You\'re on her list.','Yes',{}],
+ ['diane','Diane Wexley','others','hub','Council chancellor','52','Silver bob, black eyes','Gate magic','Runs the Academy Council.','She wants a living legend locked up to power the gates.','No',{ng:1}],
+];
+const G=[['all','Everyone'],['core','The core five'],['students','Students'],['staff','Teachers and staff'],['others','Church, Hunters and envoys'],['imp','The impostors']];
+const fl=c=>c[11]||{};
+const PIC=c=>'img/'+c[0]+'-portrait.jpg',TH=c=>'img/th/'+c[0]+'-portrait.jpg';
+const tabs=$('tabs'),wtabs=$('wtabs'),grid=$('grid'),dlg=$('dlg');
+let cur='all',curW='',VIEW=[],idx=0;
+const inG=(c,g)=>g==='all'||(g==='imp'?fl(c).imp:c[2]===g);
+tabs.innerHTML=G.map(([k,l])=>`<button type="button" data-f="${k}" aria-pressed="${k===cur}">${l} <span>${C.filter(c=>inG(c,k)).length}</span></button>`).join('');
+wtabs.innerHTML=Object.keys(W).map(k=>`<button type="button" data-w="${k}" aria-pressed="false"><i style="display:inline-block;width:9px;height:9px;border-radius:50%;background:${W[k][1]};margin-right:6px"></i>${k==='hub'?'Hub-born and others':WN(k)}</button>`).join('');
+const draw=()=>{VIEW=C.filter(c=>inG(c,cur)&&(!curW||c[3]===curW));grid.innerHTML=VIEW.map(c=>`<button class="card" type="button" data-k="${c[0]}" style="--wc:${W[c[3]][1]}" aria-label="Open ${esc(c[1])}'s file"><div class="pic"><img src="${TH(c)}" alt="" loading="lazy"><span class="tag"><i style="background:${W[c[3]][1]}"></i>${c[3]==='hub'?'Academy':WN(c[3])}</span>${fl(c).imp?'<span class="fb imp">IMPOSTOR</span>':fl(c).f?'<span class="fb">FORBIDDEN</span>':''}${fl(c).v?'<span class="mv">▶ animated</span>':''}</div><div class="tx"><h3>${esc(c[1])}</h3><p class="ln">${esc(c[4])}</p></div></button>`).join('');fade(grid)};
+tabs.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;cur=b.dataset.f;tabs.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));draw()});
+wtabs.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;curW=curW===b.dataset.w?'':b.dataset.w;wtabs.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x.dataset.w===curW));draw()});
+const ok18=()=>localStorage.getItem('ew18')==='1';
+const show=(c,view)=>{
+ idx=VIEW.indexOf(c);if(idx<0){VIEW=C.slice();idx=VIEW.indexOf(c)}
+ const f=fl(c);view=view||'portrait';let media;
+ if(view==='video')media=`<video src="video/${c[0]}.mp4" poster="video/${c[0]}.jpg" autoplay muted loop playsinline></video>`;
+ else if(view==='glam')media=`<img src="img/${c[0]}-glam.jpg" alt="${esc(c[1])}, after hours">`;
+ else media=`<img src="${PIC(c)}" alt="${esc(c[1])}">`;
+ const V=[['portrait','Portrait'],f.v&&['video','Animated'],!f.ng&&['glam','After hours · 18+']].filter(Boolean);
+ const sg=SONGS.filter(s=>s.who===c[0]);const lg=LG.filter(l=>l[6]===c[0]);
+ dlg.innerHTML=`<div class="dbox"><div class="dz">${media}<button class="x" type="button" id="dx" aria-label="Close">×</button><button class="nv p" type="button" id="dp" aria-label="Previous">‹</button><button class="nv n" type="button" id="dn2" aria-label="Next">›</button></div>
+ <div class="db"><div class="views">${V.map(([k,l])=>`<button type="button" class="${k==='glam'?'g':''}" data-v="${k}" aria-pressed="${k===view}">${l}</button>`).join('')}</div>
+ <h2 id="dn">${esc(c[1])}</h2><div class="meta"><b>${esc(c[4])}</b> · ${esc(c[5])} · from ${c[3]==='hub'?'the hub world':W[c[3]][0]}</div>
+ <p>${esc(c[8])}</p><div class="traits"><span>${esc(c[6])}</span><span>${esc(c[7])}</span><span>${c[10]==='No'?'Not a love interest':'Love interest: '+esc(c[10])}</span></div>
+ <div class="secret" role="button" tabindex="0"><b>Secret · tap to reveal</b><span>${esc(c[9])}</span></div>
+ ${lg.length?`<div class="songlink"><span class="mute">Knew you as:</span><br>${lg.map(l=>`<button type="button" data-leg="${l[0]}">${esc(l[1])}</button>`).join('')}</div>`:''}
+ ${sg.length?`<div class="songlink"><span class="mute">${sg.length>1?'Their songs':'Their song'}:</span><br>${sg.map(s=>`<button type="button" data-song="${s.key}">▶ ${esc(s.title)}</button>`).join('')}</div>`:''}</div></div>`;
+ if(view==='glam'&&!ok18()){dlg.querySelector('.dz').innerHTML=`<div style="padding:30px;text-align:center;width:100%"><h3>18+ only</h3><p class="mute">This view shows the cast dressed to tempt.</p><button class="btn gold" type="button" id="dok">I'm 18 or older</button></div><button class="x" type="button" id="dx" aria-label="Close">×</button>`;const ok=$('dok');ok&&ok.addEventListener('click',()=>{localStorage.setItem('ew18','1');openAH();show(c,'glam')})}
+ if(!dlg.open)dlg.showModal();
+ $('dx').onclick=()=>dlg.close();
+ const p=$('dp'),n=$('dn2');p&&(p.onclick=()=>show(VIEW[(idx-1+VIEW.length)%VIEW.length]));n&&(n.onclick=()=>show(VIEW[(idx+1)%VIEW.length]));
+ dlg.querySelectorAll('.views [data-v]').forEach(b=>b.onclick=()=>show(c,b.dataset.v));
+ dlg.querySelector('.secret').onclick=e=>e.currentTarget.classList.add('on');
+ dlg.querySelectorAll('[data-song]').forEach(b=>b.onclick=()=>{dlg.close();playKey(b.dataset.song)});
+ dlg.querySelectorAll('[data-leg]').forEach(b=>b.onclick=()=>{dlg.close();goLeg(b.dataset.leg)});
+};
+grid.addEventListener('click',e=>{const b=e.target.closest('.card');if(b)show(C.find(c=>c[0]===b.dataset.k))});
+dlg.addEventListener('click',e=>{if(e.target===dlg)dlg.close()});
+dlg.addEventListener('close',()=>{dlg.innerHTML=''});
+let sx=0;dlg.addEventListener('touchstart',e=>{sx=e.touches[0].clientX},{passive:true});
+dlg.addEventListener('touchend',e=>{const dx=e.changedTouches[0].clientX-sx;if(Math.abs(dx)>60){const b=$(dx<0?'dn2':'dp');b&&b.click()}});
+addEventListener('keydown',e=>{if(!dlg.open)return;if(e.key==='ArrowLeft'){const b=$('dp');b&&b.click()}if(e.key==='ArrowRight'){const b=$('dn2');b&&b.click()}});
+const byId=k=>C.find(c=>c[0]===k);
+
+/* ties map */
+const ME=[['you','irina','You carried her out of the plague city, as the Silent Saint.'],['you','zahra','As the Nameless Sword, you beat her father.'],['you','tess','She was your partner, back when you were Zero.'],['you','victoria','She was your fiancée, when you were the Masked Duke.'],['penny','you','Your roommate. She\'s noticed more than she says.'],['kira','you','The Witch\'s apprentice. She still keeps your hat.'],['velka','you','She wants the Witch back, or dead.'],['caspian','you','You took his throne for a year.'],['alina','you','She put a reward on the Duke\'s true name.'],['samira','you','She knows the Sword\'s stance when she sees it.'],['marcus','you','Your co-pilot. He still talks to your empty seat.'],['suzu','you','She guarded your shrine, and never saw your face.'],['willa','you','Her wolf only trusts you.'],['thalia','you','She sang you to sleep under the water.'],['isla','you','You raised her city out of the sea.'],['leon','you','He calls you a hoax. He\'s alive because of you.'],['jade','you','You\'re on her list.'],['sophie','you','She\'s counted your scars from eight worlds.'],['diane','you','She wants a living legend to power the gates.'],['maya','you','Your voice is on the flagship\'s black box.'],['kaja','irina','Her assistant in Legend Studies.'],['erik','irina','Her sworn guard, jealous of whoever she watches.'],['samira','zahra','Her bodyguard.'],['brennan','zahra','She\'s going to challenge the "Nameless Sword."'],['elise','hugo','She\'s in love with the fake Duke.'],['hugo','victoria','He claims to be the fiancé she buried.'],['rosalie','kira','She claims to be Kira\'s teacher. Kira wants her dead.'],['jin','tess','Best friends.'],['jin','jade','Secretly on the Hunters\' payroll.'],['chloe','tess','Her family ran the network Zero broke.'],['penny','enzo','Her crush.'],['mirela','matthias','The Church he serves is making her the next Saint.'],['kendall','marcus','She wants his pilot\'s call sign.'],['maya','marcus','She rebuilt the black box from his ship.'],['leila','matthias','Both serve the Church. Both doubt it.'],['velka','caspian','She sits where he wanted to.']];
+const ids=['you',...C.map(c=>c[0])];
+const nm=k=>k==='you'?'You':byId(k)[1].replace(/^(Queen|Princess) /,'').split(' ')[0];
+const xy=k=>{if(k==='you')return[450,345];const i=C.findIndex(c=>c[0]===k),a=i/C.length*Math.PI*2-Math.PI/2;return[450+Math.cos(a)*290,345+Math.sin(a)*290]};
+const mapsc=$('mapsc'),mapside=$('mapside');let mapDrawn=false;
+const drawMap=()=>{if(mapDrawn)return;mapDrawn=true;const R=22;
+ const edges=ME.map(([a,b],i)=>{const[x1,y1]=xy(a),[x2,y2]=xy(b),mx=(x1+x2)/2+(450-(x1+x2)/2)*.35,my=(y1+y2)/2+(345-(y1+y2)/2)*.35;return`<path class="ed" data-i="${i}" d="M${x1},${y1} Q${mx},${my} ${x2},${y2}"/>`}).join('');
+ const nodes=ids.map(k=>{const[x,y]=xy(k),r=k==='you'?40:R,c=byId(k);return`<g class="nd" data-k="${k}" tabindex="0" role="button" aria-label="${nm(k)}"><clipPath id="cp-${k}"><circle cx="${x}" cy="${y}" r="${r}"/></clipPath>${k==='you'?`<circle cx="${x}" cy="${y}" r="${r}" fill="#1c1630" stroke="#f7e2a6" stroke-width="2"/><text x="${x}" y="${y+6}" text-anchor="middle" fill="#f7e2a6" font-family="Cinzel" font-size="17">You</text>`:`<image href="img/th/${k}-portrait.jpg" x="${x-r*1.78}" y="${y-r}" width="${r*3.56}" height="${r*2}" clip-path="url(#cp-${k})" preserveAspectRatio="xMidYMid slice"/><circle cx="${x}" cy="${y}" r="${r}" fill="none" stroke="${W[c[3]][1]}" stroke-width="3"/><text x="${x}" y="${y+r+14}" text-anchor="middle" fill="#eef0f7" font-size="12">${nm(k)}</text>`}</g>`}).join('');
+ mapsc.innerHTML=`<svg viewBox="0 0 900 690" role="img" aria-label="Who is tied to whom">${edges}${nodes}</svg>`;side()};
+const rvT=e=>{const on=mapside.classList.toggle('rv');e.target.textContent=on?'Blur them again':'Reveal every tie'};
+const side=k=>{const sv=mapsc.querySelector('svg');sv.querySelectorAll('.ed').forEach(e=>{const t=ME[e.dataset.i];e.classList.toggle('on',!!k&&(t[0]===k||t[1]===k))});
+ sv.querySelectorAll('.nd').forEach(n=>{const nk=n.dataset.k;n.classList.toggle('dim',!!k&&nk!==k&&!ME.some(t=>(t[0]===k&&t[1]===nk)||(t[1]===k&&t[0]===nk)))});
+ if(!k){mapside.innerHTML=`<h3>Tap anyone</h3><p class="sub">${ME.length} ties between ${ids.length} people. Each tie stays blurred until you tap it, because most of them are secrets.</p><button class="btn" type="button" id="rvAll" style="margin-top:12px">${mapside.classList.contains('rv')?'Blur them again':'Reveal every tie'}</button>`;$('rvAll').onclick=rvT;return}
+ const T=ME.filter(t=>t[0]===k||t[1]===k);
+ mapside.innerHTML=`<h3>${k==='you'?'You':esc(byId(k)[1])}</h3><p class="sub">${k==='you'?'The wanderer behind all eight legends, wearing an F-rank badge.':esc(byId(k)[4])}</p><div class="ties">${T.map(t=>{const o=t[0]===k?t[1]:t[0];return`<button type="button" class="tie"><b>${nm(o)}</b><span>${esc(t[2])}</span></button>`}).join('')}</div>${k!=='you'?`<button class="btn" type="button" id="openF" style="margin-top:12px">Open the file</button>`:''}<button class="btn" type="button" id="rvAll" style="margin-top:12px">${mapside.classList.contains('rv')?'Blur them again':'Reveal every tie'}</button><button class="btn" type="button" id="clrM" style="margin-top:12px">Back to the full web</button>`;$('rvAll').onclick=rvT;
+ mapside.querySelectorAll('.tie').forEach(b=>b.onclick=()=>b.classList.add('on'));
+ const of=$('openF');of&&(of.onclick=()=>show(byId(k)));$('clrM').onclick=()=>side()};
+mapsc.addEventListener('click',e=>{const n=e.target.closest('.nd');if(n)side(n.dataset.k)});
+mapsc.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){const n=e.target.closest('.nd');if(n){e.preventDefault();side(n.dataset.k)}}});
+$('cview').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;$('cview').querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));const m=b.dataset.v==='map';$('filesV').hidden=m;$('mapV').hidden=!m;if(m){drawMap();hit('map')}});
+
+/* ---------- legends: key, name, world, deed, the textbook says, what really happened, who knew you, tell ---------- */
+const LG=[
+ ['saint','The Silent Saint','frost','Froze a plague in place for a hundred years, alone, without speaking a word.','A holy woman who died a martyr in the cathedral.','You didn\'t die. You walked out the back door, carrying a little girl with platinum hair on your back.','irina','Silence, and frost'],
+ ['witch','The Witch of the Red Moon','redmoon','Took the demon throne for one year so the demon tide would turn back, then vanished.','Evil, and destroyed by heroes.','Nobody destroyed you. You left, and your apprentice still keeps your hat.','kira','Red-moon magic, and the tilt of a hat'],
+ ['duke','The Masked Duke','skyisles','Unmasked a tyrant emperor, ran the empire for a season, and faked your own death.','Died a tragic hero. His fiancée mourned in public.','The death was faked, and the grave was empty. She wore black anyway.','victoria','A bow, and a habit of touching a mask that isn\'t there'],
+ ['sword','The Nameless Sword','sunempire','Beat the Sun Tyrant in a duel nobody thought could be won, and never gave a name.','A giant man with a scar.','No giant, no scar. Just you, and a stance nobody has forgotten.','zahra','A stance, and the way you draw'],
+ ['zero','The Ghost in the Code','neoncity','Hacked Neon City\'s mind-control network from the inside, then wiped every record of yourself.','"Zero" was a whole rebel group, not one person.','Zero was one person, with one partner, who got left behind.','tess','A typing habit: three taps'],
+ ['pilot','The Last Pilot','fleet','Flew the burning flagship into the void so the fleet could jump home.','The Last Pilot died on that ship.','The last voice on the flagship\'s black box isn\'t who history says.','marcus','A salute, and star-magic gravity'],
+ ['bride','The Spirit Bride','deepwood','Married the angry forest god to stop its rage, then outlived him.','A sacrifice who didn\'t choose it.','You chose it. And nobody ever saw the face under the veil.','suzu','Spirits bow to you'],
+ ['star','The Drowned Star','tide','Raised a sunken capital back to the surface, and sank in its place.','The newest legend, only five years old. Some people insist it never happened.','It happened. A siren sang you to sleep under the water.','thalia','Tide magic, and a hummed song']];
+$('hall').innerHTML=LG.map(l=>`<button class="st" type="button" data-leg="${l[0]}"><div class="pd"><img src="img/th/legend-${l[0]}.jpg" alt="" loading="lazy"></div><span>${esc(l[1])}</span></button>`).join('')+`<button class="st nine" type="button" id="nine"><div class="pd"><b>?</b></div><span>No name</span></button>`;
+$('legs').innerHTML=LG.map((l,i)=>{const c=byId(l[6]);return`<article class="leg paper" id="leg-${l[0]}"><div class="li"><img src="img/legend-${l[0]}.jpg" alt="${esc(l[1])}" loading="lazy"><span class="wt" style="color:${W[l[2]][1]}">● ${WN(l[2])}</span></div><div class="lt"><span class="n">CHAPTER ${['ONE','TWO','THREE','FOUR','FIVE','SIX','SEVEN','EIGHT'][i]}</span><h3>${esc(l[1])}</h3><p style="margin:0">${esc(l[3])}</p><div class="says"><b>The textbook says</b>${esc(l[4])}</div><div class="truth" role="button" tabindex="0"><b>What really happened · tap</b><span>${esc(l[5])}</span></div><div class="meta">Who at the Academy knew you: <button type="button" data-who="${c[0]}">${esc(c[1])}</button> · The tell: ${esc(l[7])}</div></div></article>`}).join('');
+$('legs').addEventListener('click',e=>{const t=e.target.closest('.truth');if(t){t.classList.add('on');hit('truth')}const w=e.target.closest('[data-who]');if(w)show(byId(w.dataset.who))});
+const goLeg=k=>{location.hash='#legends';setTimeout(()=>{const el=$('leg-'+k);el&&el.scrollIntoView({behavior:'smooth',block:'start'})},60)};
+$('hall').addEventListener('click',e=>{const b=e.target.closest('[data-leg]');if(b){const el=$('leg-'+b.dataset.leg);el&&el.scrollIntoView({behavior:'smooth',block:'start'})}});
+$('nine').onclick=()=>{$('nine').classList.add('on');$('ninth').classList.add('on');hit('ninth')};
+
+/* ---------- worlds: the gates map (pins sit on the gates painted in the Academy art) ---------- */
+const WP=[
+ ['frost',[11,22],'location-frost','An ice kingdom of frozen cathedrals and frost magic. The Silent Saint froze a plague here for a hundred years.'],
+ ['redmoon',[30,21],'location-redmoon','A demon abyss under a red moon. The Witch held its throne for one year and turned the demon tide back.'],
+ ['skyisles',[50,15],'location-skyisles','A floating-island empire of airships and sky-glass. The Masked Duke unmasked its tyrant emperor.'],
+ ['sunempire',[68,21],'location-sunempire','A desert empire of sun-fire. The Nameless Sword won the duel nobody could win, against the Sun Tyrant.'],
+ ['neoncity',[87,20],'location-neoncity','A tech-magic city that never turns its lights off. Zero broke the network that was controlling its people\'s minds.'],
+ ['fleet',[89,49],'location-fleet','A world of starships that run on star magic. The Last Pilot flew the burning flagship into the void so everyone else could jump home.'],
+ ['deepwood',[80,74],'location-deepwood','A living forest of spirits and beasts. The Spirit Bride married its angry god to stop his rage.'],
+ ['tide',[13,70],'location-tide','A sea world of sunken cities and tide magic. Five years ago the Drowned Star raised its capital out of the water.'],
+ ['hub',[50,58],'location-academy','The Academy of Worlds itself, floating on the hub world where all eight gates meet. Ranks go from F to S, and the ranking board updates every week.']];
+const mapc=$('mapc');
+mapc.innerHTML=`<svg viewBox="0 0 1600 900" role="img" aria-label="The Academy of Worlds and its eight gates"><image href="img/location-academy.jpg" width="1600" height="900"/><g id="pins"></g></svg>`;
+const pins=mapc.querySelector('#pins');
+pins.innerHTML=WP.map(([k,p])=>{const x=p[0]*16,y=p[1]*9,n=k==='hub'?'The Academy':WN(k),c=W[k][1];return`<g class="pin" data-k="${k}" tabindex="0" role="button" aria-label="${n}"><circle class="ring" cx="${x}" cy="${y}" r="${k==='hub'?70:118}" stroke="${c}"/><circle cx="${x}" cy="${y}" r="70" fill="transparent"/><text x="${x}" y="${y+(k==='hub'?8:150)}" text-anchor="middle" font-family="Cinzel,serif" font-size="30" font-weight="700" fill="#fff" paint-order="stroke" stroke="#0a0d1f" stroke-width="7">${n}</text></g>`}).join('');
+const placeSel=$('placeSel'),place=$('place');
+const setP=k=>{const p=WP.find(x=>x[0]===k),L=LG.find(l=>l[2]===k),who=C.filter(c=>c[3]===k);
+ place.innerHTML=`<img src="img/${p[2]}.jpg" alt=""><div class="tx"><h3 style="color:${W[k][1]}">${k==='hub'?'The Academy of Worlds':WN(k)}</h3><p style="margin:0">${p[3]}</p>${L?`<p class="mute" style="font-size:14px;margin:8px 0 0">Its legend: <a href="#legends" data-goleg="${L[0]}">${esc(L[1])}</a></p>`:''}${who.length?`<div class="from"><span class="mute">${k==='hub'?'Born on the hub, or here for other reasons':'From here'}:</span><br>${who.map(c=>`<button type="button" data-who="${c[0]}">${esc(c[1])}</button>`).join('')}</div>`:''}</div>`;
+ pins.querySelectorAll('.pin').forEach(g=>g.classList.toggle('on',g.dataset.k===k));placeSel.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.k===k))};
+place.addEventListener('click',e=>{const w=e.target.closest('[data-who]');if(w)show(byId(w.dataset.who));const g=e.target.closest('[data-goleg]');if(g){e.preventDefault();goLeg(g.dataset.goleg)}});
+placeSel.innerHTML=WP.map(([k])=>`<button type="button" data-k="${k}"><i style="background:${W[k][1]}"></i>${k==='hub'?'The Academy':WN(k)}</button>`).join('');
+placeSel.addEventListener('click',e=>{const b=e.target.closest('button');if(b){setP(b.dataset.k);hit('pin')}});
+pins.addEventListener('click',e=>{const g=e.target.closest('.pin');if(g){setP(g.dataset.k);hit('pin')}});
+pins.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){const g=e.target.closest('.pin');if(g){e.preventDefault();setP(g.dataset.k)}}});
+setP('hub');
+const PL=[['location-lecture','The Legend Studies hall','Three hundred students, first period. Professor Voss teaches your life, wrong, from page forty.'],['location-hall','The Hall of Legends','Eight statues of you, none alike, and a ninth with no name and no face. Helena Brightwell keeps them.'],['location-arena','The Trials arena','Where the Legend Trials put students inside magic re-creations of famous legend battles. Yours.'],['location-board','The ranking board','F to S, updated every week, in front of everyone.'],['location-library','The archive','June Albright\'s archive. The pages about the oldest legend are going blank.'],['location-dorm','Your dorm room','Two beds. One of them is under eight legend posters, and it isn\'t yours.'],['location-rooftop','The gate rooftop','Where you can see all eight gates at once, and where people go to say things they shouldn\'t.'],['location-unmaking','The Unmaking','What a world looks like when it\'s being erased. People forget the legend first.']];
+$('places').innerHTML=PL.map(([img,t,d])=>`<div class="pl panel"><img src="img/th/${img}.jpg" alt="" loading="lazy"><div class="tx"><h3>${t}</h3><p>${d}</p></div></div>`).join('');fade($('places'));
+
+/* ---------- story ---------- */
+const AR=[
+ ['One','Enrollment','scene-lecture','You\'re stamped F-rank on day one, then sit through a Legend Studies lecture about yourself that gets everything wrong. The core five find you before lunch: the professor, the princess who wants to spar, the hacker, the headmistress, and your roommate.'],
+ ['Two','The Legend Trials','location-arena','The yearly tournament puts students inside magic re-creations of famous legend battles. You\'re refighting your own old battles while pretending you\'ve never seen them. Lose on purpose, or win in a way that\'s a little too familiar.'],
+ ['Three','The impostor','legend-sword','Brennan Locke says he\'s the Nameless Sword reborn, and the whole Academy worships him for it. Zahra challenges him. You know he\'s lying.'],
+ ['Four','The first world fades','location-tide','The Tide starts going grey, and people there forget the Drowned Star first. The Legend Hunters start testing students for tells.'],
+ ['Five','The unmasking','location-unmaking','The Unmaking reaches the Academy itself. Whether you show one face, all eight, or none at all is up to you.']];
+$('arcs').innerHTML=AR.map(([n,t,img,d])=>`<div class="arc panel"><div class="ai"><img src="img/${img}.jpg" alt="" loading="lazy"></div><div class="at"><span class="n">Part ${n}</span><h3>${t}</h3><p style="margin:0">${d}</p></div></div>`).join('');
+const LY=[['"Back row, F-rank, nobody looks"','The opening: you\'re the F-rank in the back row of Legend Studies, and nobody looks twice.'],['"They tell my story wrong every time it\'s told"','Every chapter of the textbook gets something wrong, and the professor teaching it is someone you saved.'],['"Girl from the sun wants a fight"','Zahra picks you to spar with on day one. She\'s hunting the Nameless Sword.'],['"Girl from the snow teaches my death"','Irina Voss teaches the Silent Saint\'s death. You walked away.'],['"This hall is full of people I saved"','Your classmates and teachers come from the eight worlds you saved.'],['"I gave every world a different face so no one would miss me"','Eight legends, eight faces, none alike. That was the point.'],['"Something\'s coming for the worlds I freed"','The Unmaking is erasing the worlds you saved, oldest first.']];
+$('lyr').innerHTML=LY.map(([a,b])=>`<tr><td>${esc(a)}</td><td>${esc(b)}</td></tr>`).join('');
+
+/* ---------- play ---------- */
+const SC=[['The Legend','video/legend','The one behind all eight legends, enrolled as an F-rank first-year','Legend Studies, first period. The professor at the front is teaching your death wrong, and she\'s the little girl you carried out of the plague. A red-haired princess kicks your desk.','Hide in plain sight, or let one face slip on day one. Every reveal is your call.'],
+ ['Searching for My Savior','video/savior','Someone from one of the eight worlds whose life a legend saved','You came to the Academy to find the legend who saved you. An S-rank is telling a crowd he\'s the Nameless Sword. And an F-rank in the back looks at the statues like old photos.','Follow the clues, expose the impostors, keep your own world from fading.'],
+ ['Play as the Cast','video/cast','Anyone: the professor, the princess, the hacker, the headmistress, an impostor, a demon, a fox spirit','This year a quiet F-rank sits in the back row of Legend Studies. Nobody looks twice. You\'re about to.','Live your character\'s own secret story, and figure out the F-rank before somebody else does.']];
+$('scen').innerHTML=SC.map(([t,v,w,o,d])=>`<div class="sc panel"><video src="${v}.mp4" poster="${v}.jpg" autoplay muted loop playsinline preload="metadata"></video><div class="tx"><h3>${t}</h3><span class="who">${w}</span><p>${o}</p><p class="mute">${d}</p></div></div>`).join('');
+$('stats').innerHTML=[['Rank','Your public rank, F to SS. The board updates every week. Keep it low on purpose.'],['Suspicion','How close people are to the truth. Goes up when a tell shows in public.'],['Faces Shown','How many of the eight legends you\'ve revealed to anyone, out of 8.'],['Worlds Left','Saved worlds still standing. Starts at 8 and drops as the Unmaking finishes one.'],['Sealed Power','How much you\'re holding back. Lower means stronger in public, and more Suspicion.'],['Bonds','Your closest people, each with a one-line thought about you. Never gates romance.'],['Fame','What the Academy thinks of the F-rank. Wins, scandals and rumors.'],['The other two','Searching uses Clues, Your World and Savior Bond. Play as the Cast uses Clues, Secret Exposed and F-rank Bond.']].map(([b,s])=>`<div class="panel"><b>${b}</b><span>${s}</span></div>`).join('');
+$('cmds').innerHTML=[['/Lecture','hear what they get wrong'],['/Slip','let one tell slip'],['/Reveal','show one face to one person'],['/Flashback','one of the eight lives'],['/Trial','enter a Legend Trials match'],['/HoldBack','lose without anyone noticing'],['/Impostor','what the fakes are up to'],['/Superfan','Penny\'s take on a legend'],['/Spar','spar with Zahra'],['/NinthStatue','the faceless statue']].map(([c,d])=>`<code>${c}<span>${d}</span></code>`).join('');
+
+/* ---------- endings (pictures pre-blurred; the sharp art is never on this site) ---------- */
+const E={l:['The Legend',[['Every Face at Once','SSR','Reveal all eight faces at once','Show all eight legends in front of the whole Academy and use every power together to stop the Unmaking.'],['The Ninth Statue','SSR','Find the face even you forgot','Uncover whose face belongs on the ninth statue, and settle what\'s behind the Unmaking your own way.'],['Still Just an F-Rank','SR','Save everything. Tell no one.','Stop the Unmaking while showing no more than one face, and keep Suspicion under 60.'],['The Saint Speaks','SR','Break the Silent Saint\'s silence','Get very close to Irina, then show her the Saint and speak to her.'],['Sword Unsheathed','R','Duel Zahra as the Nameless Sword','Get close to Zahra, then duel her as the Sword in front of everyone.'],['Zero Logs Back In','R','Get found by your old partner','Get close to Tess, show her Zero, and take down the Hunters\' network together.'],['The Duke\'s Ring','R','Let her take off the chain','Get very close to Victoria, show her the Duke, and stay this time.'],['Locked in the Gates','R','Get caught by the Council','Let Suspicion hit 100 and let the Council catch you.'],['Wear Your Own Name','R','Expose every impostor','Unmask Brennan, Hugo and Rosalie in public, and step into a legend openly.'],['Forgotten','N','Let the Unmaking win','Let every world you saved be erased.']]],
+ s:['Searching for My Savior',[['Found You','SSR','Find your savior. Ask them to stay.','Gather almost every clue, get very close to the F-rank, hear the truth, and ask them to stay.'],['Beside the Legend','SSR','Stand with all eight faces at the end','Know who the F-rank is and fight beside them when every face shows.'],['Your World Remembers','SR','Save your home world from the grey','Stop the Unmaking yourself when it reaches your world.'],['Keep Their Secret','SR','Know the truth. Never tell.','Figure out the F-rank and protect the secret through a real threat.'],['The Impostor Falls','R','Expose the liar who stole your legend','Publicly unmask the impostor wearing your savior\'s name.'],['Top of the Board','R','Become number one','Reach S rank and the top of the weekly board.'],['Hunter\'s Bargain','R','Trade the truth to the Hunters','Sell the F-rank\'s secret for something you want.'],['Become a Legend','R','Save a world yourself','Save a world or a city from the Unmaking on your own, in public.'],['Wrong Person','R','Love the person, not the legend','Fall for someone who isn\'t your savior, and choose them over the search.'],['Never Found','N','Lose your world before you find them','Let your home world fade before you find your savior.']]],
+ c:['Play as the Cast',[['I Was There','SSR','Stand beside them when every face shows','Be the one the F-rank trusts most when all eight faces show.'],['The Ninth Statue','SSR','Help them remember the face they lost','Uncover the ninth statue together with the F-rank.'],['I Knew It Was You','SR','Be right all along','Gather almost every clue, and have the F-rank tell you alone.'],['Your Secret, Kept','SR','Survive with your own secret safe','When your own secret is about to come out, let the F-rank help you bury it.'],['Your Own Legend','R','Finish your character\'s own story','Finish your character\'s arc: rewrite the textbook, win the fight, find Zero, take off the ring.'],['Turned Them In','R','Hand the F-rank to the Council','Report the F-rank\'s truth to the Council, the Church or the Hunters.'],['Rivals to the End','R','Fight them with everything','Challenge the F-rank to a public duel where neither of you holds back.'],['The Impostor\'s Fall','R','Watch a fake legend get exposed','Expose an impostor, or get exposed if you play one.'],['Your World Saved','R','Keep your character\'s home from the grey','Stop the Unmaking at your character\'s home world, with the F-rank\'s help.'],['Forgotten','N','Forget them when the worlds go grey','Let every world be erased.']]]};
+const ek=n=>n.toLowerCase().replace(/'/g,'').replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
+let curE='l';
+const drawE=()=>{$('etabs').innerHTML=Object.entries(E).map(([k,[t]])=>`<button type="button" data-e="${k}" aria-pressed="${k===curE}">${t} <span>10</span></button>`).join('');
+ $('ends').innerHTML=E[curE][1].map(([n,r,h,w],i)=>`<div class="end" style="--bg:url('img/end/${curE}-${ek(n)}.jpg')"><span class="lk">Ending ${String(i+1).padStart(2,'0')}<i class="${r}">${r}</i></span><h3>${esc(n)}</h3><q>${esc(h)}</q><p class="hw"><b>How to get there</b>${esc(w)}</p></div>`).join('')};
+$('etabs').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;curE=b.dataset.e;drawE()});
+drawE();
+
+/* ---------- after hours ---------- */
+const AHG=[['all','Everyone'],['w','Women'],['m','Men']];
+let ahCur='all',ahAll=false;const ahTabs=$('ahTabs'),ahGrid=$('ahGrid'),gate=$('ahGate'),ahBody=$('ahBody');
+const ahDraw=()=>{const L=C.filter(c=>!fl(c).ng&&(ahCur==='all'||(ahCur==='m')===!!fl(c).m));ahTabs.innerHTML=AHG.map(([k,l])=>`<button type="button" data-f="${k}" aria-pressed="${k===ahCur}">${l}</button>`).join('')+`<button type="button" class="rv" data-r="1" style="margin-left:auto">Reveal all</button><button type="button" class="rv" data-r="0">Hide all</button>`;
+ ahGrid.innerHTML=L.map(c=>`<div class="ah" data-k="${c[0]}" role="button" tabindex="0" aria-label="Reveal ${esc(c[1])}"><img src="img/th/${c[0]}-glam.jpg" alt="" loading="lazy"><span class="tap">Tap to reveal</span><div class="t"><b>${esc(c[1])}</b>${esc(c[4])}</div></div>`).join('');if(ahAll)ahGrid.querySelectorAll('.ah').forEach(a=>a.classList.add('on'));fade(ahGrid)};
+ahTabs.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.r!==undefined){ahAll=b.dataset.r==='1';ahGrid.querySelectorAll('.ah').forEach(a=>a.classList.toggle('on',ahAll));return}ahCur=b.dataset.f;ahDraw()});
+ahGrid.addEventListener('click',e=>{const a=e.target.closest('.ah');if(!a)return;if(!a.classList.contains('on')){a.classList.add('on');return}show(byId(a.dataset.k),'glam')});
+ahGrid.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){const a=e.target.closest('.ah');if(a){e.preventDefault();a.click()}}});
+let ahOpen=false;const openAH=()=>{if(ahOpen)return;ahOpen=true;gate.hidden=true;ahBody.hidden=false;ahDraw()};
+$('ahYes').addEventListener('click',()=>{localStorage.setItem('ew18','1');hit('ah-yes');openAH()});
+if(ok18())openAH();
+
+/* ---------- quiz: which legend saved you? ---------- */
+const QZ=[
+ ['The world is ending tomorrow. Tonight you...',[['saint','Stay with the sick and say nothing. Somebody has to.'],['witch','Make a deal with the worst person in the room.'],['pilot','Get everyone else on the ship first.'],['zero','Break into the system that\'s causing it.']]],
+ ['Pick a place to disappear to.',[['bride','A forest so old the trees have names.'],['star','A quiet pier at the edge of the sea.'],['duke','A balcony above the clouds, mask in hand.'],['sword','A desert road at noon, no name, no plan.']]],
+ ['Someone takes credit for what you did.',[['sword','Let them. I know what happened.'],['duke','Smile, bow, and quietly ruin them.'],['witch','Make them regret it, loudly.'],['zero','Delete every record of it. Theirs too.']]],
+ ['What do people get wrong about you?',[['saint','They think I\'m cold. I\'m just quiet.'],['witch','They think I\'m the villain.'],['star','They think I\'m not real.'],['bride','They think I didn\'t choose this.']]],
+ ['Your favorite kind of magic?',[['saint','Frost that stills everything.'],['pilot','Starlight and gravity.'],['bride','Spirits that bow when I walk past.'],['star','The tide, and a song.']]],
+ ['A friend is in danger. You...',[['sword','Step between them and it. No speech.'],['pilot','Take the wheel and aim at the fire.'],['zero','Already hacked the door open.'],['duke','Already arranged three ways out.']]],
+ ['How do you leave a place?',[['saint','Out the back door, without a word.'],['duke','By faking my own death, obviously.'],['star','By sinking, so something else can rise.'],['witch','Leave my hat behind, so they remember.']]],
+ ['What do you want most, really?',[['bride','To be seen under the veil.'],['zero','For one person to find me.'],['sword','A real fight, a fair one.'],['pilot','For everyone to get home.']]]];
+const QR={saint:'You\'re the Silent Saint. You do the hardest thing in the room and never say a word about it. Somebody you carried out of the cold is still trying to thank you.',witch:'You\'re the Witch of the Red Moon. Everybody thinks you\'re the villain, and you let them, because the job got done. Someone still keeps your hat.',duke:'You\'re the Masked Duke. Polished, three moves ahead, and very good at disappearing. Someone wore black for you, and it wasn\'t necessary.',sword:'You\'re the Nameless Sword. No speech, no name, just the win nobody thought could happen. A princess has sworn to find you.',zero:'You\'re Zero, the Ghost in the Code. You break what needs breaking and leave no trace. Except one partner, who never stopped looking.',pilot:'You\'re the Last Pilot. You make sure everyone else gets home, even when it costs you the ship. Someone still talks to your empty seat.',bride:'You\'re the Spirit Bride. You chose the hard thing, and the whole forest bowed. A fox still guards a face she never saw.',star:'You\'re the Drowned Star. The newest legend, the one people say never happened. A siren remembers the song.'};
+const qz=$('quiz');let qi=0,qs={};
+const qShuf=a=>a.map(v=>[Math.random(),v]).sort((x,y)=>x[0]-y[0]).map(v=>v[1]);
+const qStart=()=>{qi=0;qs={};qDraw()};
+const qIntro=()=>{qz.innerHTML=`<h3 class="qq">Which of the eight saved your world?</h3><p class="mute">The Saint, the Witch, the Duke, the Sword, Zero, the Pilot, the Bride or the Star.</p><button class="btn gold" type="button" id="qGo">Start</button>`;$('qGo').onclick=()=>{hit('q-start');qStart()}};
+const qDraw=()=>{const [q,o]=QZ[qi];qz.innerHTML=`<div class="qprog">${QZ.map((_,i)=>`<i class="${i<=qi?'on':''}"></i>`).join('')}</div><p class="mute" style="font-size:14px;margin:0 0 6px">Question ${qi+1} of ${QZ.length}</p><h3 class="qq">${esc(q)}</h3><div class="qopts">${qShuf(o).map(([k,t])=>`<button type="button" data-k="${k}">${esc(t)}</button>`).join('')}</div>`;const b=qz.querySelector('.qopts button');if(qi>0&&b)b.focus({preventScroll:true})};
+const playHTML=()=>{const p=$('playBtn');if(!p||p.classList.contains('soon'))return'';const c=p.cloneNode(true);c.removeAttribute('id');c.dataset.hit='play-quiz';return c.outerHTML};
+const qEnd=()=>{const order=LG.map(l=>l[0]);let best=order[0];order.forEach(k=>{if((qs[k]||0)>(qs[best]||0))best=k});
+ const L=LG.find(l=>l[0]===best),c=byId(L[6]);hit('q-'+best);
+ qz.innerHTML=`<div class="qres"><div class="cardart" style="--wc:${W[L[2]][1]}"><img src="img/th/legend-${best}.jpg" alt=""><b>${esc(L[1])} · ${WN(L[2])}</b></div><div><span class="k">You were saved by, or you are</span><h3>${esc(L[1])}</h3><p>${esc(QR[best])}</p><p class="mute" style="font-size:15px">At the Academy, <b style="color:var(--gold2)">${esc(c[1])}</b> knew this legend personally.</p><div class="cta" style="margin-top:14px">${playHTML()}<button class="btn" type="button" id="qMeet">Meet ${esc(nm(c[0]))}</button><button class="btn" type="button" id="qRead">Read the chapter</button><button class="btn" type="button" id="qShare">Share</button><button class="btn" type="button" id="qAgain">Again</button></div></div></div>`;
+ $('qMeet').onclick=()=>show(c);$('qRead').onclick=()=>goLeg(best);$('qAgain').onclick=qStart;
+ $('qShare').onclick=async()=>{hit('q-share');const txt=`I got ${L[1]}. Which legend saved you?`,u=location.origin+location.pathname+'#quiz';try{if(navigator.share)await navigator.share({title:'I Saved Eight Worlds and Now I Am an F Rank',text:txt,url:u});else{await navigator.clipboard.writeText(txt+' '+u);$('qShare').textContent='Link copied'}}catch(e){}}};
+qz.addEventListener('click',e=>{const b=e.target.closest('.qopts button');if(!b)return;qs[b.dataset.k]=(qs[b.dataset.k]||0)+1;qi++;if(qi<QZ.length)qDraw();else qEnd()});
+qIntro();
+
+/* ---------- soundtrack ---------- */
+const au=$('au');let SONGS=[],QU=[],qp=-1,curS=null,lineEls=[],lastLine=-1,finished={};
+const fmt=t=>!isFinite(t)?'0:00':Math.floor(t/60)+':'+String(Math.floor(t%60)).padStart(2,'0');
+const GROUPS=[['main','The soundtrack','The songs made for this story. More are on the way.'],['spare','Other takes','Different takes of the story\'s songs.']];
+async function loadSongs(){
+ const site=await fetch('data/site.json',{cache:'no-cache'}).then(r=>r.json()).catch(()=>({songs:[]}));
+ SONGS=(site.songs||[]).map(s=>({key:s.id,id:s.id,title:s.title,singer:s.singer,who:s.who,group:s.group,art:s.art,audio:'audio/'+s.id+'.mp3',lines:s.lines||[],genre:s.genre||'',feel:s.feel||'',secret:s.secret||'',dur:s.dur||0}));
+ $('songCount').textContent=SONGS.filter(s=>s.group!=='spare').length;
+ $('mcount').textContent=SONGS.length+' songs';
+ $('songs').innerHTML=GROUPS.map(([g,t,d])=>{const L=SONGS.filter(s=>s.group===g);if(!L.length)return'';return`<div class="sgroup"><h3>${t}</h3><p class="mute" style="font-size:14.5px;margin:0">${d}</p><div class="slist">${L.map(s=>`<button class="song" type="button" data-key="${s.key}"><img src="img/th/${s.art}.jpg" alt="" loading="lazy"><div style="min-width:0"><b>${s.id==='every-legend-is-me'?'<i class="star" aria-label="Main theme">★</i> ':''}${esc(s.title)}</b><span>${esc(s.singer)}</span></div><em>${s.dur?fmt(s.dur):''}</em></button>`).join('')}</div></div>`}).join('');
+ if(pendingKey){const k=pendingKey;pendingKey=null;playKey(k)}
+}
+let pendingKey=null;
+const byKey=k=>SONGS.find(s=>s.key===k);
+function playKey(k,list){if(!SONGS.length){pendingKey=k;location.hash='#music';return}const s=byKey(k);if(!s)return;QU=(list||SONGS.filter(x=>x.group===s.group).concat(SONGS.filter(x=>x.group!==s.group))).map(x=>x.key);qp=QU.indexOf(k);load(s,true);openNP()}
+function load(s,play){curS=s;au.src=s.audio;au.currentTime=0;lastLine=-1;
+ document.body.classList.add('playing');$('pbar').classList.add('on');
+ $('pbImg').src='img/th/'+s.art+'.jpg';$('pbT').textContent=s.title;$('pbS').textContent=s.singer;
+ $('npImg').src='img/'+s.art+'.jpg';$('npBg').style.setProperty('--bg',`url('img/th/${s.art}.jpg')`);$('npT').textContent=s.title;$('npWho').textContent=s.singer;$('npG').textContent=s.genre;$('npF').textContent=s.feel?'The scene: '+s.feel:'';
+ $('npSec').classList.remove('on');$('npSecT').textContent=s.secret||'';$('npSec').hidden=!s.secret;
+ const L=$('npL');L.innerHTML=s.lines.length?s.lines.map((x,i)=>x.tag?`<p class="tg">${esc(x.tag)}</p>`:`<p data-i="${i}">${x.l.split(' ').map(w=>`<w>${esc(w)}</w>`).join(' ')}</p>`).join(''):'<p class="nolyr">No lyrics for this one.</p>';
+ lineEls=[...L.querySelectorAll('p[data-i]')].map(el=>({el,ln:s.lines[+el.dataset.i],ws:[...el.querySelectorAll('w')]}));L.scrollTop=0;
+ document.querySelectorAll('.song').forEach(b=>b.classList.toggle('on',b.dataset.key===s.key));
+ drawUp();
+ if(play){au.play().catch(()=>{});hit('plays');hit('p-'+s.key)}}
+function drawUp(){const up=[];for(let i=1;i<=QU.length-1&&up.length<8;i++){const s=byKey(QU[(qp+i)%QU.length]);if(s)up.push(s)}$('npUp').innerHTML=up.map(s=>`<button type="button" data-key="${s.key}"><img src="img/th/${s.art}.jpg" alt=""><div style="min-width:0"><b>${esc(s.title)}</b><span>${esc(s.singer)}</span></div></button>`).join('')}
+$('npUp').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;qp=QU.indexOf(b.dataset.key);load(byKey(b.dataset.key),true)});
+const step=d=>{if(!QU.length)return;qp=(qp+d+QU.length)%QU.length;load(byKey(QU[qp]),true)};
+au.addEventListener('timeupdate',()=>{if(curS&&!finished[curS.key]&&au.duration&&au.currentTime/au.duration>.8){finished[curS.key]=1;hit('f-'+curS.key)}});
+au.addEventListener('ended',()=>step(1));
+au.addEventListener('play',()=>{$('pbPP').textContent=$('npPP').textContent='❚❚'});
+au.addEventListener('pause',()=>{$('pbPP').textContent=$('npPP').textContent='▶'});
+const pp=()=>{if(!curS)return;if(au.paused)au.play();else au.pause()};
+$('pbPP').onclick=$('npPP').onclick=pp;$('pbNext').onclick=$('npNext').onclick=()=>step(1);$('pbPrev').onclick=$('npPrev').onclick=()=>{if(au.currentTime>4)au.currentTime=0;else step(-1)};
+const openNP=()=>{$('np').classList.add('on');document.body.style.overflow='hidden';setTimeout(sync,50)};
+const closeNP=()=>{$('np').classList.remove('on');document.body.style.overflow=''};
+addEventListener('hashchange',()=>{if($('np').classList.contains('on'))closeNP()});
+$('pbLy').onclick=openNP;$('pbArt').onclick=openNP;$('pbArt').onkeydown=e=>{if(e.key==='Enter')openNP()};$('npX').onclick=closeNP;
+addEventListener('keydown',e=>{if(e.key==='Escape'&&$('np').classList.contains('on'))closeNP()});
+$('npSec').onclick=()=>$('npSec').classList.add('on');
+$('npKara').onclick=()=>{const on=$('np').classList.toggle('kara');$('npKara').setAttribute('aria-pressed',on);localStorage.setItem('ewKara',on?'1':'')};
+if(localStorage.getItem('ewKara')){$('np').classList.add('kara');$('npKara').setAttribute('aria-pressed','true')}
+$('npL').addEventListener('click',e=>{const p=e.target.closest('p[data-i]');if(!p||!curS)return;const ln=curS.lines[+p.dataset.i];if(ln&&ln.t!=null){au.currentTime=Math.max(0,ln.t-.15);if(au.paused)au.play()}});
+['pbSeek','npSeek'].forEach(id=>$(id).addEventListener('input',e=>{if(au.duration)au.currentTime=e.target.value/1000*au.duration}));
+function sync(){const t=au.currentTime,d=au.duration||curS&&curS.dur||0;
+ ['pbSeek','npSeek'].forEach(id=>{const r=$(id);if(document.activeElement!==r)r.value=d?t/d*1000:0});
+ $('pbC').textContent=$('npC').textContent=fmt(t);$('pbD').textContent=$('npD').textContent=fmt(d);
+ if(!lineEls.length)return;let li=-1;for(let i=0;i<lineEls.length;i++){const ln=lineEls[i].ln;if(ln.t!=null&&t>=ln.t-.12)li=i}
+ if(li!==lastLine){lineEls.forEach((x,i)=>{x.el.classList.toggle('cur',i===li);x.el.classList.toggle('done',i<li)});lastLine=li;
+  if(li>=0&&$('np').classList.contains('on')){const L=$('npL'),el=lineEls[li].el;L.scrollTo({top:el.offsetTop-L.clientHeight*.36,behavior:'smooth'})}}
+ if(li>=0){const x=lineEls[li];if(x.ln.w)x.ws.forEach((w,j)=>w.classList.toggle('on',t>=x.ln.w[j]-.05))}}
+au.addEventListener('timeupdate',sync);
+(function tick(){if(!au.paused)sync();requestAnimationFrame(tick)})();
+$('songs').addEventListener('click',e=>{const b=e.target.closest('.song');if(b)playKey(b.dataset.key)});
+$('playAll').onclick=()=>{const L=SONGS.filter(s=>s.group!=='spare');if(L.length)playKey(L[0].key,L.concat(SONGS.filter(s=>s.group==='spare')))};
+$('shuf').onclick=()=>{const L=qShuf(SONGS.slice());if(L.length)playKey(L[0].key,L)};
+document.addEventListener('click',e=>{const a=e.target.closest('[data-song]');if(a&&!a.closest('dialog')){e.preventDefault();playKey(a.dataset.song)}});
+loadSongs();
+
+/* ---------- routing ---------- */
+const pages=[...document.querySelectorAll('.page')],links=[...document.querySelectorAll('nav a.l')];
+const route=()=>{let h=(location.hash.slice(1)||'home').split(/[\/?]/)[0];if(!pages.some(p=>p.dataset.page===h))h='home';
+ pages.forEach(p=>{const on=p.dataset.page===h;p.hidden=!on;if(on)p.querySelectorAll('video[autoplay]').forEach(v=>v.play().catch(()=>{}));else p.querySelectorAll('video').forEach(v=>v.pause())});
+ links.forEach(a=>{if(a.getAttribute('href')==='#'+h)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
+ if(h==='cast'&&!VIEW.length)draw();scrollTo({top:0,behavior:'instant'})};
+addEventListener('hashchange',route);route();if(!VIEW.length)draw();
+document.addEventListener('click',e=>{const a=e.target.closest('[data-hit]');if(a)hit(a.dataset.hit)});
+}
+</script>
+<script>
+/* Visitor counter (abacus.jasoncameron.dev, no account). Kaia's own browser is skipped (she's marked once she opens stats.html). */
+(function(){try{if(['ewOwner','sgOwner','esOwner','hubOwner','encOwner','czOwner','igOwner'].some(function(k){return localStorage.getItem(k)})){try{localStorage.setItem('ewOwner','1')}catch(e){}return;}var B='https://abacus.jasoncameron.dev/hit/agmirage-eightworlds/';var hit=function(k){fetch(B+k,{keepalive:true}).catch(function(){});};window.ewHit=hit;
+if(!sessionStorage.getItem('ewV')){sessionStorage.setItem('ewV','1');hit('visits');try{var __r=document.referrer||'',__h=__r?new URL(__r).hostname:'';var __hub=/agmirage\.github\.io$/.test(__h);if(!(__hub&&/^\/eight-worlds\//.test(new URL(__r).pathname)))hit('from-'+(!__h?'direct':__hub?'hub':/ooc\.ai$/.test(__h)?'ooc':/discord/.test(__h)?'discord':/google|bing|duckduckgo/.test(__h)?'search':'other'));}catch(e){}}
+if(!localStorage.getItem('ewS')){localStorage.setItem('ewS','1');hit('visitors');}var tab=function(){var h=(location.hash.slice(1)||'home').split(/[\/?]/)[0];var k='ewT-'+h;if(h&&!sessionStorage.getItem(k)){sessionStorage.setItem(k,'1');hit('t-'+h);}};tab();addEventListener('hashchange',tab);}catch(e){}})();
+</script>
+<script src="/js/nq-detail.js?v=1" data-ns="agmirage-eightworlds" defer></script>
+</body>
+</html>

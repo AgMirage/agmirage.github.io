@@ -79,7 +79,7 @@ td .st{font-weight:600;white-space:normal}
 <main id="main"></main>
 <script>
 /* Marks this browser as Kaia's on EVERY site (all share agmirage.github.io), so her own visits never count. */
-['hubOwner','encOwner','czOwner','esOwner','igOwner','sgOwner'].forEach(function(k){try{localStorage.setItem(k,'1');}catch(e){}});
+['hubOwner','encOwner','czOwner','esOwner','igOwner','sgOwner','ewOwner'].forEach(function(k){try{localStorage.setItem(k,'1');}catch(e){}});
 
 var AB='https://abacus.jasoncameron.dev/get/';
 var OOC='https://api.ooc.ai/ooc-api/stories/';
@@ -106,7 +106,11 @@ var S=[
   tabs:[['home','Home'],['world','The world'],['cast','The cast'],['story','The story'],['music','Soundtrack'],['play','How to play'],['endings','Endings'],['quiz','Card quiz'],['after','After hours']],
   extra:[['Card color quiz',[['q-start','Started'],['q-red','Red'],['q-blue','Blue'],['q-gold','Gold'],['q-green','Green'],['q-violet','Violet'],['q-white','White'],['q-grey','Grey'],['q-share','Shared']]],
          ['After hours clip plays',[['c-kalista','Kalista'],['c-isolde','Isolde'],['c-lexi','Lexi'],['c-zoey','Zoey'],['c-blair','Blair'],['c-juliette','Juliette']]],
-         ['Other clicks',[['map','Relationship map opened'],['pin','Map places tapped'],['relight','Stars relit'],['play-quiz','Play button after the quiz'],['play','Play on OOC']]]]}
+         ['Other clicks',[['map','Relationship map opened'],['pin','Map places tapped'],['relight','Stars relit'],['play-quiz','Play button after the quiz'],['play','Play on OOC']]]]},
+ {id:'eight-worlds',t:'I Saved Eight Worlds and Now I Am an F Rank',ooc:'6b202abdbd454e9a84eb521e',site:'/eight-worlds/',ns:'agmirage-eightworlds',songs:true,since:'Dec 14, 2026',
+  tabs:[['home','Home'],['worlds','The worlds'],['legends','The legends'],['cast','The cast'],['story','The story'],['music','Soundtrack'],['play','How to play'],['endings','Endings'],['quiz','Legend quiz'],['after','After hours']],
+  extra:[['Which legend quiz',[['q-start','Started'],['q-saint','Saint'],['q-witch','Witch'],['q-duke','Duke'],['q-sword','Sword'],['q-zero','Zero'],['q-pilot','Pilot'],['q-bride','Bride'],['q-star','Star'],['q-share','Shared']]],
+         ['Other clicks',[['map','Relationship map opened'],['pin','World gates tapped'],['truth','Textbook truths revealed'],['ninth','Ninth statue tapped'],['ah-yes','After hours 18+ yes'],['play-quiz','Play button after the quiz'],['play','Play on OOC']]]]}
 ];
 var HUB={ns:'agmirage-hub'};
 var V={};      // key "ns/k" -> number
@@ -338,7 +342,7 @@ S.forEach(function(s){
   h+='<div class="grp"><h2>From my hub</h2><div class="chips"><span class="chip">Play on OOC clicks<b>'+slot(HUB.ns+'/play-'+s.id)+'</b></span><span class="chip">Website clicks<b>'+slot(HUB.ns+'/site-'+s.id)+'</b></span></div></div>';
   if(!s.ns){h+='<p class="note">This story\'s website doesn\'t have a visitor counter, so only the OOC numbers are here.</p></section>';html+=h;return;}
   h+='<div class="grp"><h2>Website</h2><div class="tiles">'+[['visitors','people (first visits)'],['visits','visits']].concat(s.songs?[['plays','song plays']]:[]).map(function(k){return '<div class="tile"><div class="v">'+slot(s.ns+'/'+k[0])+'</div><div class="l">'+k[1]+'</div></div>';}).join('')+'</div></div>';
-  var fr=(s.id==='eighth-sin'||s.id==='idol-gate'||s.id==='stars-going-out')?FROM:FROM.slice(1);
+  var fr=(s.id==='eighth-sin'||s.id==='idol-gate'||s.id==='stars-going-out'||s.id==='eight-worlds')?FROM:FROM.slice(1);
   if(s.since)h+='<p class="note" style="margin-top:0">This site\'s counter started '+s.since+'.</p>';h+='<div class="grp"><h2>Where visits came from (since Dec 13)</h2><div class="chips pg">'+fr.map(function(f){return '<span class="chip">'+f[1]+'<b>'+slot(s.ns+'/from-'+f[0])+'</b></span>';}).join('')+'</div></div>';
   h+=detailBlock(s.ns);
   h+='<div class="grp"><h2>Tab opens (once per visit)</h2><div class="chips">'+s.tabs.map(function(t){return '<span class="chip">'+t[1]+'<b>'+slot(s.ns+'/t-'+t[0])+'</b></span>';}).join('')+'</div></div>';
@@ -359,7 +363,7 @@ addEventListener('hashchange',route);
 function detailKeys(){
   var L=[];
   L.push(['hub',HUB.ns,FROM.slice(1).map(function(f){return 'from-'+f[0];}).concat(['t-home','t-stories','t-music']).concat(DKEYS).concat([].concat.apply([],S.map(function(s){return ['play-'+s.id,'site-'+s.id];})))]);
-  S.forEach(function(s){if(!s.ns)return;var ks=((s.id==='eighth-sin'||s.id==='idol-gate'||s.id==='stars-going-out')?FROM:FROM.slice(1)).map(function(f){return 'from-'+f[0];}).concat(s.tabs.map(function(t){return 't-'+t[0];}));(s.extra||[]).forEach(function(g){g[1].forEach(function(t){ks.push(t[0]);});});L.push([s.id,s.ns,ks.concat(DKEYS)]);});
+  S.forEach(function(s){if(!s.ns)return;var ks=((s.id==='eighth-sin'||s.id==='idol-gate'||s.id==='stars-going-out'||s.id==='eight-worlds')?FROM:FROM.slice(1)).map(function(f){return 'from-'+f[0];}).concat(s.tabs.map(function(t){return 't-'+t[0];}));(s.extra||[]).forEach(function(g){g[1].forEach(function(t){ks.push(t[0]);});});L.push([s.id,s.ns,ks.concat(DKEYS)]);});
   return L;
 }
 async function songList(grp,ns,list,tbId,prId,my){
@@ -384,7 +388,9 @@ async function loadSongs(my){
   var igAll=ig.filter(function(x){return !x.after;}).map(function(s){return {k:s.id,t:s.title,who:s.singer};}).concat(((await jget('/idol-gate-academy/data/spares.json')).songs||[]).map(function(s){return {k:s.id,t:s.title,who:s.singer,tag:'spare'};}));
   var sgo=((await jget('/stars-going-out/data/site.json')).songs||[]);sgo.forEach(function(x){if(!x.hub)H.push({k:'sgo-'+x.id,t:x.title,tag:'Stars Going Out'});});
   var sgAll=sgo.map(function(s){return {k:s.id,t:s.title,who:s.singer,tag:s.group==='spare'?'spare':''};});
-  var jobs=[['idol-gate-songs','agmirage-idolgate',igAll,'sg-idol-gate','pr-idol-gate'],['stars-going-out-songs','agmirage-stars',sgAll,'sg-stars-going-out','pr-stars-going-out'],['hub-songs',HUB.ns,H,'sg-hub','pr-hub'],['encore-songs','agmirage-encore',encAll.map(function(x){return Object.assign({},x);}),'sg-encore','pr-encore'],['encore-v2-songs','agmirage-encorev2',encAll.map(function(x){return Object.assign({},x);}),'sg-encore-v2','pr-encore-v2']];
+  var ewo=((await jget('/eight-worlds/data/site.json')).songs||[]);ewo.forEach(function(x){if(!x.hub)H.push({k:'ew-'+x.id,t:x.title,tag:'Eight Worlds'});});
+  var ewAll=ewo.map(function(s){return {k:s.id,t:s.title,who:s.singer,tag:s.group==='spare'?'spare':''};});
+  var jobs=[['idol-gate-songs','agmirage-idolgate',igAll,'sg-idol-gate','pr-idol-gate'],['stars-going-out-songs','agmirage-stars',sgAll,'sg-stars-going-out','pr-stars-going-out'],['eight-worlds-songs','agmirage-eightworlds',ewAll,'sg-eight-worlds','pr-eight-worlds'],['hub-songs',HUB.ns,H,'sg-hub','pr-hub'],['encore-songs','agmirage-encore',encAll.map(function(x){return Object.assign({},x);}),'sg-encore','pr-encore'],['encore-v2-songs','agmirage-encorev2',encAll.map(function(x){return Object.assign({},x);}),'sg-encore-v2','pr-encore-v2']];
   await Promise.all(jobs.map(function(j){return songList(j[0],j[1],j[2],j[3],j[4],my);}));
 }
 var GEN=0;
