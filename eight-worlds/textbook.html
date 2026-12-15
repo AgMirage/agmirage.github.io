@@ -446,7 +446,7 @@ ${margin('It\'s the one legend even you don\'t remember.')}`,qs:[]},
 <dt>The Unmaking</dt><dd>The erasure of the saved worlds, oldest first. See Chapter 9.</dd>
 </dl>`,qs:[]},
 
-{k:'exam',no:'✎',title:'Final Exam',sub:'First-year Legend Studies',dek:'Ten questions. Answer the way the textbook would. Your grade is a rank, F to S.',body:()=>`<p class="egghint">Pass, and Professor Voss may leave something in red ink on your paper.</p><div id="exam"></div>`,qs:[]}
+{k:'exam',no:'✎',title:'Final Exam',sub:'First-year Legend Studies',dek:'Ten questions. Answer the way the textbook would. Your grade is a rank, F to S.',body:()=>`<p class="egghint">Score 5 or more and Professor Voss leaves something in red ink on your paper.</p><div id="exam"></div>`,qs:[]}
 ];
 const IDX={};CH.forEach((c,i)=>IDX[c.k]=i);
 const words=c=>((c.sum||[]).concat(c.disc||[]).join(' ').split(/\s+/).length)+(c.body().replace(/<[^>]+>/g,' ').split(/\s+/).filter(Boolean).length)+c.qs.length*12;
