@@ -138,6 +138,8 @@ var S=[
          ['After hours clip plays',[['c-kalista','Kalista'],['c-isolde','Isolde'],['c-lexi','Lexi'],['c-zoey','Zoey'],['c-blair','Blair'],['c-juliette','Juliette']]],
          ['Other clicks',[['map','Relationship map opened'],['pin','Map places tapped'],['relight','Stars relit'],['play-quiz','Play button after the quiz'],['hub-music','More songs from NightQuill (to hub Music)'],['play','Play on OOC']]],
          ['Easter eggs (codes for She Waited a Thousand Years for Me)',[['egg-quiz','Got a quiz color code (new color)'],['egg-quiz-all','Got all 7 quiz color codes'],['egg-songs','Got the songs code (5 songs + Still Yours)'],['egg-songs-all','Got the all-songs code'],['egg-copy','Copied a code']]]]},
+ {id:'thousand-years',t:'She Waited a Thousand Years for Me',ooc:'6b20a3575bef311a084230d3',site:'/stars-going-out/',via:'agmirage-stars',viaT:'The Stars Are Going Out',
+  extra:[['Easter egg codes for this story (found on the Stars site)',[['egg-quiz','Got a quiz color code (new color)'],['egg-quiz-all','Got all 7 quiz color codes'],['egg-songs','Got the songs code (5 songs + Still Yours)'],['egg-songs-all','Got the all-songs code'],['egg-copy','Copied a code']]]]},
  {id:'eight-worlds',t:'I Saved Eight Worlds and Now I Am an F Rank',ooc:'6b202abdbd454e9a84eb521e',site:'/eight-worlds/',ns:'agmirage-eightworlds',songs:true,since:'Dec 14, 2026',
   tabs:[['home','Home'],['worlds','The worlds'],['legends','The legends'],['textbook','Full textbook'],['cast','The cast'],['story','The story'],['music','Soundtrack'],['play','How to play'],['endings','Endings'],['quiz','Legend quiz'],['after','After hours']],
   extra:[['After hours clip plays',[['c-irina-and-victoria','Irina + Victoria'],['c-velka-and-kira','Velka + Kira'],['c-irina','Irina'],['c-victoria','Victoria'],['c-zahra','Zahra'],['c-velka','Velka']]],
@@ -441,6 +443,7 @@ S.forEach(function(s){
   h+='<div class="grp" style="margin-top:0"><h2>On OOC</h2><div class="tiles">'+[['chatUserCount','players'],['chatCount','chats started'],['totalMessageCount','messages'],['likeCount','likes'],['commentCount','comments']].map(function(f){return '<div class="tile"><div class="v">'+slot('ooc/'+s.ooc+'/'+f[0])+'</div><div class="l">'+f[1]+'</div></div>';}).join('')+'</div></div>'+
    '<div class="grp"><h2>How engaged OOC players are</h2><div class="tiles" id="en-'+s.id+'"><div class="tile"><div class="l">Loading...</div></div></div></div>'+graphBlock(s.id);
   h+='<div class="grp"><h2>From my hub</h2><div class="chips"><span class="chip">Play on OOC clicks<b>'+slot(HUB.ns+'/play-'+s.id)+'</b></span><span class="chip">Website clicks<b>'+slot(HUB.ns+'/site-'+s.id)+'</b></span></div></div>';
+  if(!s.ns&&s.via){h+='<p class="note">This story shares the website of '+esc(s.viaT)+', so its visitors and song plays are on that tab. Its easter egg codes are counted below.</p>';(s.extra||[]).forEach(function(g){h+='<div class="grp"><h2>'+esc(g[0])+'</h2><div class="chips">'+g[1].map(function(t){return '<span class="chip">'+t[1]+'<b>'+slot(s.via+'/'+t[0])+'</b></span>';}).join('')+'</div></div>';});html+=h+'</section>';return;}
   if(!s.ns){h+='<p class="note">This story\'s website doesn\'t have a visitor counter, so only the OOC numbers are here.</p></section>';html+=h;return;}
   h+='<div class="grp"><h2>Website</h2><div class="tiles">'+[['visitors','people (first visits)'],['visits','visits']].concat(s.songs?[['plays','song plays']]:[]).map(function(k){return '<div class="tile"><div class="v">'+slot(s.ns+'/'+k[0])+'</div><div class="l">'+k[1]+'</div></div>';}).join('')+'</div></div>';
   var fr=(s.id==='eighth-sin'||s.id==='idol-gate'||s.id==='stars-going-out'||s.id==='eight-worlds')?FROM:FROM.slice(1);
@@ -492,6 +495,7 @@ addEventListener('hashchange',route);
 function detailKeys(){
   var L=[];
   L.push(['hub',HUB.ns,FROM.slice(1).map(function(f){return 'from-'+f[0];}).concat(['t-home','t-stories','t-music']).concat(DKEYS).concat([].concat.apply([],S.map(function(s){return ['play-'+s.id,'site-'+s.id];})))]);
+  S.forEach(function(s){if(!s.ns&&s.via){var vk=[];(s.extra||[]).forEach(function(g){g[1].forEach(function(t){vk.push(t[0]);});});L.push([s.id,s.via,vk]);}});
   S.forEach(function(s){if(!s.ns)return;var ks=((s.id==='eighth-sin'||s.id==='idol-gate'||s.id==='stars-going-out'||s.id==='eight-worlds')?FROM:FROM.slice(1)).map(function(f){return 'from-'+f[0];}).concat(s.tabs.map(function(t){return 't-'+t[0];}));(s.extra||[]).forEach(function(g){g[1].forEach(function(t){ks.push(t[0]);});});L.push([s.id,s.ns,ks.concat(DKEYS)]);});
   return L;
 }
