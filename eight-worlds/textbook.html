@@ -105,6 +105,7 @@ dl.kv dd{margin:0}
 /* review questions */
 .review{margin-top:34px;border-top:3px double rgba(138,117,64,.6);padding-top:18px}
 .review h3{border:0;margin-top:0}
+.gscale{text-align:center;font:600 14px "Nunito Sans";letter-spacing:.04em;color:#5a4d36;margin:0 0 10px}.gscale b{font:700 15px Cinzel,serif;color:#8a7540}
 .q{margin:14px 0 18px}
 .q .peek{margin-top:8px;border:0;background:none;padding:2px 0;cursor:pointer;font:italic 600 15px "Cormorant Garamond",serif;color:#8a7540;text-decoration:underline dotted}.q.done .peek{display:none}
 .q .pk{margin-top:6px;padding:8px 12px;background:#fff6c9;border-left:3px solid #e2c55a;font:italic 500 16px/1.4 "Cormorant Garamond",serif;color:#4a3d22;transform:rotate(-.4deg)}
@@ -449,7 +450,7 @@ ${margin('It\'s the one legend even you don\'t remember.')}`,qs:[]},
 <dt>The Unmaking</dt><dd>The erasure of the saved worlds, oldest first. See Chapter 9.</dd>
 </dl>`,qs:[]},
 
-{k:'exam',no:'✎',title:'Final Exam',sub:'First-year Legend Studies',dek:'Ten questions. Answer the way the textbook would. Your grade is a rank, F to S.',body:()=>`<p class="egghint">Score 5 or more and Professor Voss leaves something in red ink on your paper. Score higher and she leaves more.</p><div id="exam"></div>`,qs:[]}
+{k:'exam',no:'✎',title:'Final Exam',sub:'First-year Legend Studies',dek:'Ten questions. Answer the way the textbook would. Your grade is a rank, F to S.',body:()=>`<p class="gscale">Grading: <b>S</b> 10 · <b>A</b> 9 · <b>B</b> 7–8 · <b>C</b> 5–6 · <b>D</b> 3–4 · <b>E</b> 1–2 · <b>F</b> 0</p><p class="egghint">Score 5 or more and Professor Voss leaves something in red ink on your paper. Score higher and she leaves more.</p><div id="exam"></div>`,qs:[]}
 ];
 const IDX={};CH.forEach((c,i)=>IDX[c.k]=i);
 const words=c=>((c.sum||[]).concat(c.disc||[]).join(' ').split(/\s+/).length)+(c.body().replace(/<[^>]+>/g,' ').split(/\s+/).filter(Boolean).length)+c.qs.length*12;
