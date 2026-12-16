@@ -12,7 +12,7 @@ var ST=[],LINE={
  'watched-them-die':'I Watched Them Die in Every Playthrough is my newest story.'};
 var CODES={'unsealed':['Class Zero Unsealed','Council survey, Leonore'],'eight-worlds':['I Saved Eight Worlds','June, add a page'],'eighth-sin':['The Eighth Deadly Sin','Rei, I\'ll answer you']};
 var NEXT=[['academy','Another academy story'],['romance','Romance first'],['dark','Dark fantasy'],['game','Trapped in a game'],['scifi','Sci-fi or space'],['villain','Playing the villain'],['sequel','A sequel to one of mine']];
-var FEAT=[['songs','The songs','The Start here list on the Music tab has its own codes for hearing songs all the way through.'],
+var FEAT=[['songs','The songs','Songs on the Music tab hide codes too: hear 1, 5, 10 and 15 of them all the way through.'],
  ['after','The art and After hours','Most of my story sites have an After hours tab behind an 18+ gate.'],
  ['quiz','Quizzes and exams','The Eighth Sin, Eight Worlds and Watched Them Die sites all have them, and they hand out codes.'],
  ['codes','Secret codes','Codes hide all over my sites: quizzes, exams, ties maps and songs.'],
