@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Read the story · I Watched Them Die in Every Playthrough</title>
+<meta name="description" content="Read Days 1 to 10 of I Watched Them Die in Every Playthrough as a novel: twenty short chapters, one page at a time.">
+<meta property="og:image" content="https://agmirage.github.io/watched-them-die/img/title.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Literata:ital,opsz,wght@0,7..72,400;0,7..72,600;1,7..72,400&family=Nunito+Sans:wght@400;600;700&family=Share+Tech+Mono&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/css/nq-wiki.css?v=1">
+<style>
+:root{--bg:#0b0a1a;--bg2:#14122a;--ink:#efedf8;--mute:#a9a6c3;--line:rgba(239,237,248,.14);--acc:#f2cf7a;--acc2:#ffe6a8;--ice:#9fd8ff;--fh:Cinzel,Georgia,serif;--fb:"Nunito Sans",system-ui,sans-serif;--fr:Literata,Georgia,serif;--fs:19px}
+.rd-hero{display:grid;grid-template-columns:minmax(0,240px) 1fr;gap:28px;align-items:center;margin:8px 0 26px}
+.rd-hero img{width:100%;border-radius:14px;border:1px solid var(--line);box-shadow:0 20px 50px rgba(0,0,0,.45)}
+.rd-hero h1{margin:0 0 6px!important}
+.rd-kick{color:var(--acc);font:500 13px var(--fb);letter-spacing:.18em;text-transform:uppercase}
+.rd-hero p{color:var(--mute);margin:8px 0 16px}
+.rd-btn{display:inline-flex;align-items:center;gap:8px;background:var(--acc);color:#1a1405;border:0;border-radius:999px;padding:11px 20px;font:700 16px var(--fb);text-decoration:none;cursor:pointer}
+.rd-btn.alt{background:transparent;color:var(--ink);border:1px solid var(--line)}
+.rd-prog{height:4px;background:var(--line);border-radius:4px;margin:14px 0 0;max-width:340px;overflow:hidden}.rd-prog i{display:block;height:100%;background:var(--acc)}
+.rd-ch{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:12px}
+.rd-c{position:relative;display:flex;flex-direction:column;background:var(--bg2);border:1px solid var(--line);border-radius:14px;overflow:hidden;color:var(--ink);text-decoration:none;transition:transform .15s,border-color .15s}
+.rd-c:hover{transform:translateY(-2px);border-color:var(--acc)}
+.rd-c img{width:100%;aspect-ratio:16/9;object-fit:cover;display:block}
+.rd-c div{padding:10px 12px 12px}
+.rd-c small{color:var(--acc);font-size:12px;letter-spacing:.1em;text-transform:uppercase}
+.rd-c b{display:block;font:600 17px/1.25 var(--fh);margin-top:2px}
+.rd-c em{color:var(--mute);font-style:normal;font-size:13px}
+.rd-c .ok{position:absolute;top:8px;right:8px;background:var(--acc);color:#1a1405;border-radius:999px;font:700 12px var(--fb);padding:2px 9px}
+.rd-c .on{position:absolute;top:8px;right:8px;background:var(--ice);color:#06121c;border-radius:999px;font:700 12px var(--fb);padding:2px 9px}
+.rd-read{max-width:720px;margin:0 auto}
+.rd-head{text-align:center;margin:4px 0 22px}
+.rd-head small{color:var(--acc);letter-spacing:.16em;text-transform:uppercase;font-size:13px}
+.rd-head h1{font-size:clamp(26px,4vw,36px)!important;margin:4px 0 0!important}
+.rd-text{font:400 var(--fs)/1.75 var(--fr);color:#ece9f6;min-height:52vh}
+.rd-text p{margin:0 0 1.05em}
+.rd-text .sys{font:500 calc(var(--fs) - 2px)/1.6 "Share Tech Mono",ui-monospace,monospace;color:var(--acc2);background:rgba(242,207,122,.07);border-left:3px solid var(--acc);padding:6px 12px;border-radius:0 8px 8px 0}
+.rd-text .stat{font:13px/1.5 "Share Tech Mono",ui-monospace,monospace;color:var(--ice);border:1px solid rgba(159,216,255,.3);background:rgba(159,216,255,.06);border-radius:8px;padding:8px 12px;text-align:center}
+.rd-text .mem{color:#e7dcc4;background:linear-gradient(90deg,rgba(255,214,150,.08),transparent);border-left:3px solid #d9b37a;padding:8px 14px;border-radius:0 10px 10px 0}
+.rd-text .mem em{color:inherit}
+.rd-text em{color:inherit}
+.rd-text strong{color:var(--acc2)}
+.rd-text .brk{border:0;text-align:center;margin:1.4em 0}.rd-text .brk::after{content:'✦  ✦  ✦';color:var(--acc);letter-spacing:.3em;font-size:14px}
+.rd-nav{position:sticky;bottom:0;display:flex;align-items:center;justify-content:space-between;gap:10px;background:color-mix(in srgb,var(--bg) 94%,transparent);backdrop-filter:blur(10px);border-top:1px solid var(--line);padding:10px 0 calc(10px + env(safe-area-inset-bottom));margin-top:18px}
+.rd-nav button,.rd-nav a{background:var(--bg2);border:1px solid var(--line);color:var(--ink);border-radius:999px;padding:9px 16px;font:600 15px var(--fb);cursor:pointer;text-decoration:none;white-space:nowrap}
+.rd-nav button:disabled{opacity:.35;cursor:default}
+.rd-nav .nx{background:var(--acc);color:#1a1405;border-color:var(--acc)}
+.rd-mid{display:flex;flex-direction:column;align-items:center;gap:5px;min-width:0}
+.rd-dots{display:flex;gap:5px;flex-wrap:wrap;justify-content:center}.rd-dots i{width:7px;height:7px;border-radius:50%;background:var(--line)}.rd-dots i.on{background:var(--acc)}
+.rd-mid small{color:var(--mute);font-size:12px}
+.rd-tools{display:flex;justify-content:center;gap:8px;margin:-8px 0 18px}
+.rd-tools button,.rd-tools a{background:none;border:1px solid var(--line);color:var(--mute);border-radius:999px;padding:4px 12px;font:600 13px var(--fb);cursor:pointer;text-decoration:none}
+@media(max-width:640px){.rd-hero{grid-template-columns:110px 1fr;gap:16px}.rd-hero p{display:none}:root{--fs:18px}.rd-nav button,.rd-nav a{padding:9px 12px;font-size:14px}}
+</style>
+</head>
+<body>
+<header class="wk-top">
+ <div class="wk-bar"><a class="wk-back" href="./">← Back to the site</a><div class="wk-name">I Watched Them Die in Every Playthrough<small>Read the story</small></div><a class="wk-back" href="wiki.html">Wiki</a></div>
+</header>
+<main id="wk"><p class="wk-mute">Loading…</p></main>
+<footer class="wk-foot">A novel of the first ten days, for an 18+ story on OOC by NightQuill. Your place is saved on this device. <a href="./">Back to the site</a></footer>
+<script>
+/* Visitor counter (abacus.jasoncameron.dev), same counter as the main site. Kaia's own browser is skipped. */
+var hit=function(){};
+(function(){try{if(['wtOwner','ewOwner','sgOwner','esOwner','hubOwner','encOwner','czOwner','igOwner','elOwner'].some(function(k){return localStorage.getItem(k)})){try{localStorage.setItem('wtOwner','1')}catch(e){}}else{var B='https://abacus.jasoncameron.dev/hit/agmirage-watched/';hit=function(k){fetch(B+k,{keepalive:true}).catch(function(){})}}}catch(e){}})();
+(function(){
+var D,M=document.getElementById('wk');
+var ART=['achievement-unlocked','adventurers-guild','duskport','carmen-at-the-helm','airship-deck','bonnie','carmen','black-market','camille','ironmarch','talia','sky-capital','winnie-workshop','irena','iron-union-hideout','tobias','winnie','sky-engine','isadora','the-hollow'];
+var LS=function(k,v){try{if(v===undefined)return JSON.parse(localStorage.getItem(k)||'null');localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
+var st=LS('wtRead')||{at:null,done:{},seen:{}};
+var save=function(){LS('wtRead',st)};
+var once=function(k){try{if(sessionStorage.getItem('wtR-'+k))return;sessionStorage.setItem('wtR-'+k,'1')}catch(e){}hit(k)};
+var fs=LS('wtReadFs');if(fs)document.documentElement.style.setProperty('--fs',fs+'px');
+var esc=function(s){return String(s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})};
+function contents(){
+ var n=Object.keys(st.done).length,at=st.at,c=at&&D.ch[at[0]-1];
+ M.innerHTML='<section class="rd-hero"><img src="img/cover.jpg" alt="I Watched Them Die in Every Playthrough"><div><span class="rd-kick">Read the story · Days 1 to 10</span><h1>I Watched Them Die in Every Playthrough</h1>'+
+  '<p>The player who beat LASTLIGHT on Hell mode wakes up inside it on Day 1, with a goddess in their head and a hundred days before the world goes white. Twenty short chapters, two for each day. Tap through one page at a time.</p>'+
+  (c?'<a class="rd-btn" href="#ch-'+at[0]+'/'+at[1]+'">Continue: Chapter '+at[0]+', page '+at[1]+'</a> <a class="rd-btn alt" href="#ch-1/1">Start over</a>':'<a class="rd-btn" href="#ch-1/1">Start reading</a>')+
+  (n?'<div class="rd-prog"><i style="width:'+(n/D.ch.length*100)+'%"></i></div><small class="wk-mute">'+n+' of '+D.ch.length+' chapters finished</small>':'')+'</div></section>'+
+  '<div class="rd-ch">'+D.ch.map(function(c){var on=at&&at[0]===c.n&&!st.done[c.n];return '<a class="rd-c" href="#ch-'+c.n+'/'+(on?at[1]:1)+'"><img src="img/th/'+ART[c.n-1]+'.jpg" alt="" loading="lazy">'+(st.done[c.n]?'<span class="ok">✓ Read</span>':on?'<span class="on">Reading</span>':'')+'<div><small>Chapter '+c.n+' · '+esc(c.day.replace(' of 100',''))+'</small><b>'+esc(c.t)+'</b><em>'+Math.max(1,Math.round(c.w/230))+' min · '+c.p.length+' pages</em></div></a>'}).join('')+'</div>';
+ scrollTo(0,0);
+}
+function read(n,p){
+ var c=D.ch[n-1];if(!c)return contents();p=Math.min(Math.max(1,p||1),c.p.length);
+ st.at=[n,p];if(!st.seen[n]){st.seen[n]=1;hit('rd-ch-'+n)}
+ var last=p===c.p.length;if(last&&!st.done[n]){st.done[n]=1;hit('rd-end-'+n);if(Object.keys(st.done).length===D.ch.length)hit('rd-all')}
+ save();
+ var nx=last?(D.ch[n]?'<a class="nx" href="#ch-'+(n+1)+'/1">Chapter '+(n+1)+' ›</a>':'<a class="nx" href="#contents">The end of Day 10 ›</a>'):'<a class="nx" href="#ch-'+n+'/'+(p+1)+'">Next ›</a>';
+ var pv=p>1?'<a href="#ch-'+n+'/'+(p-1)+'">‹ Back</a>':(n>1?'<a href="#ch-'+(n-1)+'/'+D.ch[n-2].p.length+'">‹ Chapter '+(n-1)+'</a>':'<a href="#contents">‹ Chapters</a>');
+ M.innerHTML='<div class="rd-read">'+(p===1?'<div class="rd-head"><small>Chapter '+n+' · '+esc(c.day)+'</small><h1>'+esc(c.t)+'</h1></div>':'<div class="rd-head"><small>Chapter '+n+' · '+esc(c.t)+'</small></div>')+
+  '<div class="rd-tools"><a href="#contents">☰ Chapters</a><button type="button" data-fs="-1" aria-label="Smaller text">A−</button><button type="button" data-fs="1" aria-label="Bigger text">A+</button></div>'+
+  '<div class="rd-text">'+c.p[p-1]+'</div>'+
+  '<div class="rd-nav">'+pv+'<div class="rd-mid"><div class="rd-dots">'+c.p.map(function(_,i){return '<i class="'+(i<p?'on':'')+'"></i>'}).join('')+'</div><small>Page '+p+' of '+c.p.length+'</small></div>'+nx+'</div></div>';
+ scrollTo(0,0);
+}
+function route(){var h=location.hash.slice(1),m=h.match(/^ch-(\d+)(?:\/(\d+))?/);if(m)read(+m[1],+(m[2]||1));else contents()}
+M.addEventListener('click',function(e){var b=e.target.closest('[data-fs]');if(!b)return;var cur=parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--fs'))||19;cur=Math.min(26,Math.max(15,cur+(+b.dataset.fs)));document.documentElement.style.setProperty('--fs',cur+'px');LS('wtReadFs',cur)});
+document.addEventListener('keydown',function(e){var nav=M.querySelector('.rd-nav');if(!nav)return;if(e.key==='ArrowRight')nav.lastChild.click();if(e.key==='ArrowLeft')nav.firstChild.click()});
+var sx=null,sy=0;M.addEventListener('touchstart',function(e){var t=e.touches[0];sx=t.clientX;sy=t.clientY},{passive:true});
+M.addEventListener('touchend',function(e){if(sx===null)return;var t=e.changedTouches[0],dx=t.clientX-sx,dy=t.clientY-sy;sx=null;var nav=M.querySelector('.rd-nav');if(!nav||Math.abs(dx)<70||Math.abs(dy)>Math.abs(dx)*.6)return;(dx<0?nav.lastChild:nav.firstChild).click()},{passive:true});
+addEventListener('hashchange',route);
+fetch('data/story.json?v=1',{cache:'no-cache'}).then(function(r){return r.json()}).then(function(d){D=d;once('rd-open');route()}).catch(function(){M.innerHTML='<p>The story could not load. Try again in a moment.</p>'});
+})();
+</script>
+</body>
+</html>
