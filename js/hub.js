@@ -148,6 +148,9 @@ const store = {
 let LIB = [], BY = {};
 let PL = store.get('nqPlaylists', []);
 let LOVED = new Set(store.get('nqLoved', []));
+/* when each song was loved (for Loved > Recently added); loves from before this have no time and stay below, in their old order */
+let LOVED_AT = store.get('nqLovedAt', {});
+function toggleLove(k) { if (LOVED.has(k)) { LOVED.delete(k); delete LOVED_AT[k]; } else { LOVED.add(k); LOVED_AT[k] = Date.now(); } store.set('nqLovedAt', LOVED_AT); store.set('nqLoved', [...LOVED]); }
 /* love counts per song (abacus lv-<key> / ulv-<key>): each browser adds at most +1 net per song; also counts loves saved before Dec 16 */
 let loveQ = [], loveT = 0;
 function syncLoveHits() {
@@ -191,7 +194,7 @@ async function loadLibrary() {
           if (!lines && s.lyrics) lines = s.lyrics.split('\n').map(l => l.trim()).filter(Boolean).map(l => /^\[/.test(l) ? { tag: l.slice(1, l.indexOf(']')).split(' - ')[0] } : { l });
           out.push({
             key, id: s.id, title: s.title, singer: s.singer || '', genre: s.genre || '', styles: styleOf(s.genre),
-            coll: src.key, story: src.story, color: src.color, spare: !!src.spare || s.group === 'spare', order: STARTER.includes(key) ? -1000 + STARTER.indexOf(key) : si * 1000 + i,
+            coll: src.key, story: src.story, color: src.color, spare: !!src.spare || s.group === 'spare', order: STARTER.includes(key) ? -1000 + STARTER.indexOf(key) : si * 1000 + i, seq: si * 1000 + i,
             audio: src.base + 'audio/' + s.id + '.mp3',
             thumb: src.thumb ? src.thumb : src.key === 'sf' ? (s.set === 'Star Fusion rework' ? 'img/sf-th-1.jpg' : 'img/sf-th-2.jpg') : `${src.base}img/th/${s.art}.jpg`,
             full: src.full ? src.full : src.key === 'sf' ? 'img/star-fusion.jpg' : `${src.base}img/${s.art}.jpg`,
@@ -299,9 +302,9 @@ function visible() {
     L = L.filter(s => (nrm(s.title) + ' ' + nrm(s.singer) + ' ' + nrm(s.genre) + ' ' + nrm(s.story)).includes(q) || s.lines.some(x => x.l && nrm(x.l).includes(q)));
   }
   const by = { title: (a, b) => a.title.localeCompare(b.title), singer: (a, b) => a.singer.localeCompare(b.singer) || a.title.localeCompare(b.title),
-    story: (a, b) => a.story.localeCompare(b.story) || a.order - b.order, long: (a, b) => b.dur - a.dur, short: (a, b) => (a.dur || 1e9) - (b.dur || 1e9), new: (a, b) => b.order - a.order };
+    story: (a, b) => a.story.localeCompare(b.story) || a.order - b.order, long: (a, b) => b.dur - a.dur, short: (a, b) => (a.dur || 1e9) - (b.dur || 1e9), new: (a, b) => b.seq - a.seq };
   if (V.sort === 'added' && ownList()) {
-    const ts = pl ? (k => (pl.added && pl.added[k]) || pl.songs.indexOf(k)) : (k => [...LOVED].indexOf(k));
+    const ts = pl ? (k => (pl.added && pl.added[k]) || pl.songs.indexOf(k)) : (k => LOVED_AT[k] || [...LOVED].indexOf(k));
     L.sort((a, b) => ts(b.key) - ts(a.key));
   } else if (by[V.sort]) L.sort(by[V.sort]);
   else if (V.sort === 'default' && V.coll === 'all' && !pl) L.sort((a, b) => a.mix - b.mix);
@@ -385,7 +388,7 @@ function paintLove() {
 }
 function toggleLoveCurrent() {
   const k = Q.list[Q.pos]; if (!k) return;
-  const was = LOVED.has(k); was ? LOVED.delete(k) : LOVED.add(k); store.set('nqLoved', [...LOVED]); renderAll();
+  const was = LOVED.has(k); toggleLove(k); renderAll();
   toast(was ? 'Removed from Loved songs' : 'Added to Loved songs');
 }
 $('#barLove').onclick = toggleLoveCurrent; $('#npLove').onclick = toggleLoveCurrent;
@@ -398,7 +401,7 @@ $('#rows').addEventListener('click', e => {
   const row = e.target.closest('.row'); if (!row) return;
   const k = row.dataset.k;
   if (e.target.closest('.r-more')) return openMenu(e.target.closest('.r-more'), k);
-  if (e.target.closest('.r-love')) { LOVED.has(k) ? LOVED.delete(k) : LOVED.add(k); store.set('nqLoved', [...LOVED]); renderAll(); return; }
+  if (e.target.closest('.r-love')) { toggleLove(k); renderAll(); return; }
   if (e.target.closest('.grip')) return;
   if (SEL) { SEL.has(k) ? SEL.delete(k) : SEL.add(k); row.classList.toggle('picked', SEL.has(k)); const c = row.querySelector('.r-chk'); c && c.setAttribute('aria-checked', SEL.has(k)); renderHead(); return; }
   const L = visible(); playList(L.map(s => s.key), +row.dataset.i, Q.shuffle);
