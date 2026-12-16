@@ -3,7 +3,7 @@
    tab row: <div class="nl" data-more="Play:#play,#quiz|Read:wiki.html">.
    - Wide screens: those tabs move into a "More" dropdown at the end of the row (After hours stays visible).
      The Secret page and Quick poll (footer links from nq-secret.js / nq-poll.js) are added to that menu too.
-   - Phones/tablets (<=900px): the header is one slim row (title + a menu button showing the current tab);
+   - Phones/tablets (<=900px, or whenever the tabs don't fit on one row): the header is one slim row (title + a menu button showing the current tab);
      tapping it opens every tab as a grid, plus All my stories. Nothing is removed, links and hashes are unchanged,
      so each site's own router, counters and After hours gate keep working as before. */
 (function(){
@@ -22,6 +22,8 @@ try{var c=getComputedStyle(nav).backgroundColor,n=(c.match(/[\d.]+/g)||[]).map(N
 var st=document.createElement('style');st.textContent=
 'nav.nqn{--nqn-bg:'+bg+'}'+
 'nav.nqn .nl{align-items:center}'+
+'nav.nqn.nqn-roomy .nl{gap:10px!important}nav.nqn.nqn-roomy .nl>a.l{padding:8px 14px!important;font-size:15px!important}'+
+'nav.nqn.nqn-mid .nl{gap:6px!important}nav.nqn.nqn-mid .nl>a.l{padding:8px 10px!important;font-size:14.5px!important}'+
 'nav.nqn .nqn-more{position:relative;flex:none;display:flex}'+
 'nav.nqn .nqn-mb{font-family:inherit;background:none;border:0;cursor:pointer;display:inline-flex;align-items:center;gap:5px}'+
 'nav.nqn .nqn-mb::after{content:"";width:6px;height:6px;border:solid currentColor;border-width:0 1.6px 1.6px 0;transform:translateY(-2px) rotate(45deg);opacity:.8}'+
@@ -32,22 +34,21 @@ var st=document.createElement('style');st.textContent=
 'nav.nqn .nqn-h{font-size:11px;letter-spacing:.12em;text-transform:uppercase;opacity:.6;padding:8px 10px 3px}'+
 'nav.nqn .nqn-h~.nqn-h{margin-top:4px;border-top:1px solid var(--line,rgba(255,255,255,.14));padding-top:10px}'+
 'nav.nqn .nqn-tog,nav.nqn .nqn-ph{display:none}'+
-'@media (max-width:'+BP+'px){'+
- 'nav.nqn{flex-wrap:nowrap!important;gap:10px!important}'+
- 'nav.nqn .brand{width:auto!important;flex:1 1 auto;min-width:0;margin-right:0!important;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}'+
- 'nav.nqn>a.hub,nav.nqn>a.old{display:none!important}'+
- 'nav.nqn .nqn-tog{display:inline-flex;align-items:center;gap:8px;flex:none;font:inherit;font-size:15px;font-weight:600;color:inherit;background:rgba(255,255,255,.07);border:1px solid var(--line,rgba(255,255,255,.18));border-radius:999px;padding:8px 14px;cursor:pointer;max-width:58vw}'+
- 'nav.nqn .nqn-tog span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}'+
- 'nav.nqn .nqn-tog i{font-style:normal;font-size:17px;line-height:1}'+
- 'nav.nqn .nl{display:none!important}'+
- 'nav.nqn.nqn-open .nl{display:grid!important;grid-template-columns:1fr 1fr;gap:6px;position:absolute;left:0;right:0;top:100%;width:auto!important;padding:12px max(5vw,16px) 16px;background:var(--nqn-bg);border-bottom:1px solid var(--line,rgba(255,255,255,.14));box-shadow:0 18px 40px rgba(0,0,0,.5);max-height:calc(100vh - 70px);overflow:auto}'+
- 'nav.nqn.nqn-open .nl a.l,nav.nqn.nqn-open .nl a.nqn-ph{display:block;text-align:center;white-space:normal;margin:0;padding:11px 8px;border:1px solid var(--line,rgba(255,255,255,.14));border-radius:12px;font-size:15px}'+
- 'nav.nqn .nqn-more{display:contents}nav.nqn .nqn-mb{display:none}'+
- 'nav.nqn .nqn-dd>*{order:2}nav.nqn .nl>a.nqn-ph{order:3}'+
- 'nav.nqn .nqn-dd,nav.nqn .nqn-dd[hidden]{display:contents}'+
- 'nav.nqn .nqn-h,nav.nqn .nqn-h~.nqn-h{grid-column:1/-1;margin:6px 0 0;border:0;padding:4px 2px 0}'+
- 'nav.nqn.nqn-open .nl a.nqn-ph{grid-column:1/-1;color:inherit;text-decoration:none;opacity:.85}'+
-'}';
+
+ 'nav.nqn.nqn-c{flex-wrap:nowrap!important;gap:10px!important}'+
+ 'nav.nqn.nqn-c .brand{width:auto!important;flex:1 1 auto;min-width:0;margin-right:0!important;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}'+
+ 'nav.nqn.nqn-c>a.hub,nav.nqn.nqn-c>a.old{display:none!important}'+
+ 'nav.nqn.nqn-c .nqn-tog{display:inline-flex;align-items:center;gap:8px;flex:none;font:inherit;font-size:15px;font-weight:600;color:inherit;background:rgba(255,255,255,.07);border:1px solid var(--line,rgba(255,255,255,.18));border-radius:999px;padding:8px 14px;cursor:pointer;max-width:58vw}'+
+ 'nav.nqn.nqn-c .nqn-tog span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}'+
+ 'nav.nqn.nqn-c .nqn-tog i{font-style:normal;font-size:17px;line-height:1}'+
+ 'nav.nqn.nqn-c .nl{display:none!important}'+
+ 'nav.nqn.nqn-c.nqn-open .nl{display:grid!important;grid-template-columns:1fr 1fr;gap:10px;position:absolute;left:0;right:0;top:100%;width:auto!important;padding:12px max(5vw,16px) 16px;background:var(--nqn-bg);border-bottom:1px solid var(--line,rgba(255,255,255,.14));box-shadow:0 18px 40px rgba(0,0,0,.5);max-height:calc(100vh - 70px);overflow:auto}'+
+ 'nav.nqn.nqn-c.nqn-open .nl a.l,nav.nqn.nqn-c.nqn-open .nl a.nqn-ph{display:block;text-align:center;white-space:normal;margin:0;padding:11px 8px;border:1px solid var(--line,rgba(255,255,255,.14));border-radius:12px;font-size:15px}'+
+ 'nav.nqn.nqn-c .nqn-more{display:contents}nav.nqn.nqn-c .nqn-mb{display:none}'+
+ 'nav.nqn.nqn-c .nqn-dd>*{order:2}nav.nqn.nqn-c .nl>a.nqn-ph{order:3}'+
+ 'nav.nqn.nqn-c .nqn-dd,nav.nqn.nqn-c .nqn-dd[hidden]{display:contents}'+
+ 'nav.nqn.nqn-c .nqn-h,nav.nqn.nqn-c .nqn-h~.nqn-h{grid-column:1/-1;margin:6px 0 0;border:0;padding:4px 2px 0}'+
+ 'nav.nqn.nqn-c.nqn-open .nl a.nqn-ph{grid-column:1/-1;color:inherit;text-decoration:none;opacity:.85}';
 document.head.appendChild(st);
 
 /* desktop "More" dropdown */
@@ -85,19 +86,28 @@ function extras(){var box=dd||nl;
   var a=document.createElement('a');a.className='l nqn-xl';a.href=x[1];a.textContent=x[2];box.appendChild(a)});
  sync()}
 
+
+/* roomy spacing when it fits, a bit tighter if not, the one-row menu when even that won't fit */
+function fits(){var t=nav.querySelector('.brand')||nl;return nl.scrollWidth<=nl.clientWidth+1&&Math.abs(nl.getBoundingClientRect().top-t.getBoundingClientRect().top)<14&&nav.getBoundingClientRect().height<80}
+function fit(){var c=nav.classList;c.remove('nqn-c','nqn-mid');c.add('nqn-roomy');
+ if(innerWidth<=BP){c.remove('nqn-roomy');c.add('nqn-c');return}
+ if(fits())return;c.remove('nqn-roomy');c.add('nqn-mid');if(fits())return;c.remove('nqn-mid');
+ if(fits())return;c.add('nqn-c')}
+
 /* labels follow the page */
 function sync(){var cur=nl.querySelector('a.l[aria-current]');
  var ref=nl.querySelector(':scope>a.l:not([aria-current]):not(.ahl)');if(btn&&ref){var rs=getComputedStyle(ref);btn.style.fontSize=rs.fontSize;btn.style.padding=rs.padding;btn.style.fontWeight=rs.fontWeight}
  var lab=cur?cur.textContent.replace(/\s*↗\s*$/,''):'Menu';tog.querySelector('span').textContent=lab;
  if(btn){var inDD=cur&&dd.contains(cur);btn.textContent=inDD?lab:'More';
   if(inDD){var cs=getComputedStyle(cur);btn.style.background=cs.backgroundColor;btn.style.color=cs.color}else{btn.style.background='';btn.style.color=ref?getComputedStyle(ref).color:''}}}
-function later(){setTimeout(sync,0)}
+function later(){setTimeout(function(){sync();fit()},0)}
 window.addEventListener('hashchange',function(){closeDD();setOpen(false);later()});
 nl.addEventListener('click',function(e){if(e.target.closest('a')){closeDD();setOpen(false);later()}});
 document.addEventListener('click',function(e){if(!nav.contains(e.target)){closeDD();setOpen(false)}});
 document.addEventListener('keydown',function(e){if(e.key==='Escape'){closeDD();setOpen(false)}});
-window.addEventListener('resize',function(){closeDD();if(innerWidth>BP)setOpen(false)});
+window.addEventListener('resize',function(){closeDD();var o=nav.classList.contains('nqn-open');fit();if(!nav.classList.contains('nqn-c'))setOpen(false);else if(o)setOpen(true)});
 window.addEventListener('scroll',function(){if(dd&&!dd.hidden)place()},{passive:true});
 document.readyState==='loading'?document.addEventListener('DOMContentLoaded',extras):later();
-window.addEventListener('load',extras);
+window.addEventListener('load',function(){extras();fit()});
+fit();if(document.fonts&&document.fonts.ready)document.fonts.ready.then(fit);
 })();
