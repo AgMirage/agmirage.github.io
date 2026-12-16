@@ -79,7 +79,8 @@ nav a.hub:hover{border-color:var(--gold);color:var(--gold)}
 .btn.soon{cursor:default;opacity:.85}
 .btn small{font-weight:600;opacity:.75;font-size:12px}
 .frame{position:relative;border-radius:16px;overflow:hidden;box-shadow:0 30px 80px rgba(0,0,0,.55),0 0 0 6px rgba(255,230,168,.7),0 0 40px 12px rgba(159,216,255,.22);aspect-ratio:2/3;max-height:min(76svh,720px);justify-self:center;width:100%;max-width:440px;margin:12px}
-.frame img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.frame img,.frame video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.frame img[hidden]{display:none}
 .toast{position:absolute;left:50%;top:16px;transform:translate(-50%,-140%);width:88%;padding:10px 14px 10px 52px;opacity:0;transition:transform .6s cubic-bezier(.2,.9,.3,1.2),opacity .4s}
 .toast.on{transform:translate(-50%,0);opacity:1}
 .toast .ic{position:absolute;left:12px;top:50%;transform:translateY(-50%);width:30px;height:30px;border-radius:50%;display:grid;place-items:center;background:radial-gradient(circle,#fff3c8,#e9b94a);color:#3a2a08;font-size:16px;box-shadow:0 0 16px rgba(242,207,122,.7)}
@@ -229,7 +230,7 @@ dialog::backdrop{background:rgba(4,4,12,.84);backdrop-filter:blur(4px)}
 /* play */
 .scen{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:22px}
 .sc{padding:0;overflow:hidden;display:flex;flex-direction:column}
-.sc img{width:100%;aspect-ratio:16/9;object-fit:cover}
+.sc img,.sc video{width:100%;aspect-ratio:16/9;object-fit:cover;display:block}
 .sc .tx{padding:16px 18px 18px;display:flex;flex-direction:column;gap:8px;flex:1}
 .sc h3{font-size:22px}
 .sc .who{color:var(--gold2);font-size:14px;font-weight:700}
@@ -453,7 +454,7 @@ body.playing .page{padding-bottom:80px}
       <a class="btn" href="#guide">Take the strategy guide exam</a>
     </div>
   </div>
-  <figure class="frame" style="margin:12px auto"><img src="img/cover.jpg" alt="Thea the goddess in the center, Crown Princess Isadora on her left and Captain Carmen Drake on her right, in front of a glowing golden gate">
+  <figure class="frame" style="margin:12px auto"><video src="video/cover.mp4" poster="video/cover.jpg" autoplay muted loop playsinline aria-label="Thea the goddess in the center, Crown Princess Isadora on her left and Captain Carmen Drake on her right, in front of a glowing golden gate"></video><img hidden src="img/cover.jpg" alt="Thea the goddess in the center, Crown Princess Isadora on her left and Captain Carmen Drake on her right, in front of a glowing golden gate">
     <div class="toast sys" id="toast"><span class="ic">★</span><span class="hd">Achievement unlocked</span><b id="toastT">Every Ending</b></div>
     <div class="voice"><div class="ln" id="vLine"></div><div class="q" id="vQ"></div></div>
   </figure>
@@ -860,7 +861,7 @@ $('arcs').innerHTML=AR.map(([n,t,img,d])=>`<div class="arc panel"><div class="ai
 const SC=[['The Player','scenario-the-player','You, the one who cleared Hell mode','You wake on Day 1 in the starter village with Hell-mode memories, level 1 and nothing else.','Main route: save everyone this time.'],
  ['The Other Candidate','scenario-the-other-candidate','Elisa, born in this world, who remembers every run too','You believe saving everyone is impossible, and plan to save only the one you love, whatever it costs.','Clash with the first candidate, or team up.'],
  ['Play as the Cast','scenario-play-as-the-cast','Anyone: the princess, the pirate, the Hero, the assassin, the saint','Become anyone in the cast and live their side of the hundred days.','With flashes of the routes they can\'t remember.']];
-$('scen').innerHTML=SC.map(([t,img,w,o,d])=>`<div class="sc panel"><img src="img/${img}.jpg" alt="" loading="lazy"><div class="tx"><h3>${t}</h3><span class="who">${w}</span><p>${o}</p><p class="mute">${d}</p></div></div>`).join('');
+$('scen').innerHTML=SC.map(([t,img,w,o,d])=>`<div class="sc panel"><video src="video/${img.replace('scenario-','')}.mp4" poster="video/${img.replace('scenario-','')}.jpg" autoplay muted loop playsinline preload="metadata"></video><div class="tx"><h3>${t}</h3><span class="who">${w}</span><p>${o}</p><p class="mute">${d}</p></div></div>`).join('');
 $('stats').innerHTML=[['DAY','The countdown, 1 to 100.'],['LEVEL','Your real power, from 1 up.'],['ECHO','The highest memory level any love interest has reached.'],['DEVIATION','How far the world has moved off the script you know. High means your knowledge stops working.'],['DOOM','How close the Last Day is to coming early.'],["THEA'S FAVOR",'How much the goddess is invested in you.'],['SUSPICION','How much others notice you know too much.']].map(([b,s])=>`<div class="sys"><b>${b}</b><span>${s}</span></div>`).join('');
 $('cmds').innerHTML=[['/Quest','what the quest log says'],['/Remember','a past-route memory with someone'],['/Route','which route you\'re drifting into'],['/Echo','check someone\'s Echo'],['/Thea','talk to the goddess'],['/Save','the old save point; she mocks you'],['/Achievement','what you just unlocked'],['/Day','how many days are left'],['/Status','your system window'],['/Code','type a code from this site']].map(([c,d])=>`<code>${c}<span>${d}</span></code>`).join('');
 
