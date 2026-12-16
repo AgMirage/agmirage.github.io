@@ -619,7 +619,7 @@ tabs.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)retur
 rtabs.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;curR=curR===b.dataset.r?'':b.dataset.r;rtabs.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x.dataset.r===curR));draw()});
 const ok18=()=>localStorage.getItem('wt18')==='1';
 /* After hours art: filled in when it lands. AHS = cast ids with img/<id>-glam.jpg */
-const AHS=[];
+const AHS=['thea','isadora','carmen','winnie','camille','ellis','corinne','briony','valentina','juliet','phaedra','kaede','lucienne','sofia','yuki','ivory'];
 const show=(c,view)=>{
  idx=VIEW.indexOf(c);if(idx<0){VIEW=C.slice();idx=VIEW.indexOf(c)}
  const f=fl(c),sc=c[9]||[];view=view||'portrait';let media;
@@ -831,7 +831,7 @@ qz.addEventListener('click',e=>{const b=e.target.closest('.qopts button');if(!b)
 qIntro();
 
 /* ---------- after hours ---------- */
-const AHG=[['all','Everyone'],['w','Women'],['m','Men']];
+const AHG=[['all','Everyone'],['w','Women'],['m','Men']].filter(([k])=>k!=='m'||C.some(c=>AHS.includes(c[0])&&fl(c).m));
 const CLP=[],CLS=[];
 let ahCur='all',ahAll=false;const ahTabs=$('ahTabs'),ahGrid=$('ahGrid'),gate=$('ahGate'),ahBody=$('ahBody');
 const ahDraw=()=>{const L=C.filter(c=>AHS.includes(c[0])&&(ahCur==='all'||(ahCur==='m')===!!fl(c).m));ahTabs.innerHTML=AHG.map(([k,l])=>`<button type="button" data-f="${k}" aria-pressed="${k===ahCur}">${l}</button>`).join('')+`<button type="button" class="rv" data-r="1" style="margin-left:auto">Reveal all</button><button type="button" class="rv" data-r="0">Hide all</button>`;
