@@ -14,6 +14,20 @@
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..800;1,9..144,300..700&family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="css/hub.css?v=21">
 <style>@media(max-width:560px){.top nav .nv-t{display:none}.top nav a{padding:8px 10px}}</style>
+<style>
+.more-me{display:inline-block;margin-left:4px;color:var(--quill,#f2c97d);font-weight:600;text-decoration:none;white-space:nowrap}.more-me:hover{text-decoration:underline}
+.about.view.on{display:block;padding:10px 0 70px}
+.ab-lede{font-size:clamp(17px,1.5vw,20px);color:#ddd5fa;max-width:46em;margin:6px 0 26px}
+.ab-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+.ab-card{background:rgba(33,24,82,.55);border:1px solid rgba(155,123,255,.28);border-radius:18px;padding:20px 22px;backdrop-filter:blur(6px)}
+.ab-card h3{font-family:var(--serif);font-weight:500;font-size:24px;margin:0 0 10px;color:var(--quill,#f2c97d)}
+.ab-card p{margin:0 0 10px;color:#ddd5fa;line-height:1.55}.ab-card p:last-child{margin-bottom:0}
+.ab-card a{color:var(--quill,#f2c97d)}
+.ab-list{margin:0;padding-left:20px;color:#ddd5fa;line-height:1.7}
+.ab-wide{grid-column:1/-1}
+@media(max-width:760px){.ab-grid{grid-template-columns:1fr}.ab-card{padding:18px}}
+@media(max-width:560px){.top nav a{padding:8px 7px!important;font-size:14px}.top nav{gap:0}}@media(max-width:400px){.top .mark{font-size:19px}.top nav a{padding:8px 6px!important;font-size:13.5px}}
+</style>
 </head>
 <body>
 <canvas id="sky" aria-hidden="true"></canvas>
@@ -24,6 +38,7 @@
     <a href="#home" data-tab="home">Home</a>
     <a href="#stories" data-tab="stories">Stories</a>
     <a href="#music" data-tab="music">Music</a>
+    <a href="#about" data-tab="about">About</a>
     <a href="/secret.html" aria-label="Secret pages" title="Secret pages">🔒<span class="nv-t"> Secret</span></a>
   </nav>
 </header>
@@ -32,7 +47,7 @@
   <section id="home" class="hero view">
     <div class="hero-text">
       <h1>NightQuill</h1>
-      <p class="lede">I write the stories I want to play: hidden-power main characters, misfit classes, love interests who take their sweet time, endings to hunt, and way too many images.</p>
+      <p class="lede">I write the stories I want to play. Plot comes first: a main character hiding how strong they really are, a world with one big rule to break, and a cast worth getting attached to, with romance on the side if you want it. Every story gets its own soundtrack, a companion site and secrets to hunt. <a class="more-me" href="#about">More about me →</a></p>
       <div class="hero-cta">
         <a class="btn solid" href="#stories">Browse the stories</a>
         <a class="btn ghost" href="#music">Open the music player</a>
@@ -40,6 +55,40 @@
       <p class="where">Every story plays free on <a href="https://ooc.ai/profile/vw2UvVGQJk-APENmcjH-BjeMDAbW-Pp" target="_blank" rel="noopener">OOC, where I'm NightQuill</a>.</p>
     </div>
     <div class="fan" id="fan"></div>
+  </section>
+
+  <section id="about" class="about view" tabindex="-1">
+    <h2 class="sec">About me</h2>
+    <p class="ab-lede">I'm NightQuill. I make interactive stories on OOC, and I build each one around a simple question: would <em>I</em> want to play this? If the answer is yes, it gets a giant cast, a soundtrack and a website.</p>
+    <div class="ab-grid">
+      <article class="ab-card"><h3>What I write</h3>
+        <p><b>Plot first.</b> Every story is built around something happening to the world, not just who you date.</p>
+        <p><b>The hidden-power main character.</b> My favorite hook: you're far stronger than anyone thinks, reborn, or not from this world at all, and you decide when they find out.</p>
+        <p><b>Big world rules.</b> Seven light gods and seven dark gods. Eight worlds saved under eight names. Stars going out one by one. A game you already beat on Hell mode.</p>
+        <p><b>Romance on the side.</b> Love interests are there, forbidden ones included, but you can ignore all of them and still have a full story.</p>
+      </article>
+      <article class="ab-card"><h3>What every story comes with</h3>
+        <ul class="ab-list">
+          <li>A big cast, usually 25 to 48 characters</li>
+          <li>10 to 30 endings to hunt</li>
+          <li>3 different ways to start</li>
+          <li>Hundreds of images for each story</li>
+          <li>Its own companion site: cast files, the world, endings and After hours on the 18+ ones</li>
+        </ul>
+      </article>
+      <article class="ab-card"><h3>The music</h3>
+        <p>OOC can't play music, so the songs live on the sites. The cast sing their own songs, and most of them hide a secret in the bridge.</p>
+        <p>There are over 200 tracks on <a href="#music">the music player</a>, including the unreleased Star Fusion songs. Hear enough of them all the way through and you unlock codes for the stories.</p>
+      </article>
+      <article class="ab-card"><h3>Secrets and extras</h3>
+        <p>I hide things everywhere: easter eggs and quizzes that give <b>/Code</b> bonus scenes, secret pages that open with a passcode from the story's endings, wikis, and quick polls that give a thank-you code.</p>
+        <p>If you find one, it's real. Type it into the story.</p>
+      </article>
+      <article class="ab-card ab-wide"><h3>Say hi</h3>
+        <p>Every story plays free on <a href="https://ooc.ai/profile/vw2UvVGQJk-APENmcjH-BjeMDAbW-Pp" target="_blank" rel="noopener">OOC, where I'm NightQuill</a>. Comment if something breaks or makes you scream. Both count.</p>
+        <div class="hero-cta" style="margin:14px 0 0"><a class="btn solid" href="#stories">Browse the stories</a><a class="btn ghost" href="#music">Open the music player</a></div>
+      </article>
+    </div>
   </section>
 
   <section id="stories" class="stories view" tabindex="-1">
@@ -132,7 +181,7 @@
 <div class="modal" id="modal" hidden><form class="mbox" id="mform"><h3 id="mtitle">New playlist</h3><input id="minput" maxlength="60" required aria-label="Playlist name"><label class="mfrom" id="mfromL" hidden>Start it with <select id="mfrom"></select></label><div class="mbtns"><button type="button" class="btn ghost" id="mcancel">Cancel</button><button class="btn solid" id="mok">Create</button></div></form></div>
 <audio id="audio" preload="metadata"></audio>
 
-<script src="js/hub.js?v=47"></script>
+<script src="js/hub.js?v=48"></script>
 <script src="js/hub-songquiz.js?v=2"></script>
 <script src="/js/nq-more.js?v=1" data-ns="agmirage-hub"></script>
 <script>window.NQM&&NQM.watch(document.getElementById('audio'),()=>Q.list[Q.pos]);</script>

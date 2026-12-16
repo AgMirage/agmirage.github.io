@@ -838,7 +838,7 @@ function sortable(box, sel, onDrop) {
 }
 
 /* ---------- tabs ---------- */
-const VIEWS = ['home', 'stories', 'music'];
+const VIEWS = ['home', 'stories', 'music', 'about'];
 function route() {
   let id = location.hash.slice(1) || 'home', target = null;
   if (id === 'eighth-sin-songs') { V.coll = 'es'; id = 'music'; history.replaceState(null, '', '#music'); renderAll(); }
