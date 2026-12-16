@@ -1,5 +1,6 @@
 /* "Find my song": a 3-question mini quiz on the hub's music page (Kaia, Dec 16 2026).
    Opens from the 🎧 Find my song button on Start here / All songs (or #findsong). Uses the hub's own LIB/BY/playList/hit from js/hub.js.
+   Play it / a runner-up's ▶ = Up Next holds the picks then the next-best matches (12 songs); Play all N = just the shown picks.
    Scores every non-spare song on mood (its Style), world (its story) and feeling (words in its title, lyrics and "feel" line),
    with a small nudge for the Start here picks, then shows the best match + 2 runners-up.
    Quick (3 questions, top 3) or Detailed (7 questions: + pace, sound, theme vs character song, length; top 5), Kaia Dec 16.
@@ -104,23 +105,24 @@
       if (A.len === 'short' && s.dur && s.dur < 150) sc += 1.5; else if (A.len === 'full' && s.dur >= 170) sc += 1.5;
       if (typeof STARTER !== 'undefined' && STARTER.includes(s.key)) sc += 1;
       return { s, sc: sc + (jitter ? Math.random() * 1.2 : 0), ms, fh };
-    }).sort((a, b) => b.sc - a.sc || a.s.order - b.s.order).slice(0, MODE === 'long' ? 5 : 3);
+    }).sort((a, b) => b.sc - a.sc || a.s.order - b.s.order).slice(0, 12);
   }
 
   function result(jitter) {
     h('sq-done');
-    const R = rank(jitter); if (!R.length) return close();
+    const ALL = rank(jitter); if (!ALL.length) return close();
+    const R = ALL.slice(0, MODE === 'long' ? 5 : 3), NEXT = ALL.map(r => r.s.key); /* Up Next = the picks, then the next-best matches (12 in all) */
     const top = R[0].s, mood = MOOD.find(m => m[0] === A.mood), feel = FEEL.find(f => f[0] === A.feel);
     const why = [R[0].ms && mood ? mood[1].toLowerCase() : '', R[0].fh && feel ? 'about ' + feel[1].toLowerCase() : '', (() => { const snd = SOUND.find(x => x[0] === A.sound); return snd && snd[2] && top.styles.includes(snd[2]) ? snd[1].toLowerCase() : ''; })(), (() => { const pc = PACE.find(x => x[0] === A.pace); return pc && pc[2] && pc[2].test((top.genre || '').toLowerCase()) ? (pc[0] === 'fast' ? 'something to move to' : 'something to sit with') : ''; })()].filter(Boolean).join(', ');
     $('.sq-body').innerHTML = `<p class="sq-step">Your song</p>
       <div class="sq-top"><img src="${e(top.thumb)}" alt=""><div><b>${e(top.title)}</b><span>${e(top.singer)} · ${e(top.story)}</span></div></div>
       ${why ? `<p class="sq-why">Picked for you: ${e(why)}.</p>` : ''}
       ${R.slice(1).map(r => `<div class="sq-alt"><img src="${e(r.s.thumb)}" alt=""><div><b>${e(r.s.title)}</b><span>${e(r.s.singer)} · ${e(r.s.story)}</span></div><button type="button" data-k="${e(r.s.key)}">▶</button></div>`).join('')}
-      <div class="sq-btns"><button type="button" class="go" id="sqPlay">▶ Play it</button>${R.length > 1 ? `<button type="button" id="sqAll">Play all ${R.length}</button>` : ''}<button type="button" id="sqAgain">Try again</button></div>`;
+      <p class="sq-why" style="font-size:13px;opacity:.7;margin:10px 0 0">Play it, and Up Next keeps going with more songs like it.</p><div class="sq-btns"><button type="button" class="go" id="sqPlay">▶ Play it</button>${R.length > 1 ? `<button type="button" id="sqAll">Only these ${R.length}</button>` : ''}<button type="button" id="sqAgain">Try again</button></div>`;
     const keys = R.map(r => r.s.key);
-    const go = i => { h('sq-play'); close(); playList(keys, i, false); };
-    $('#sqPlay').onclick = () => { h('sq-play'); close(); playList([keys[0]], 0, false); };
-    const all = $('#sqAll'); if (all) all.onclick = () => go(0);
+    const go = i => { h('sq-play'); close(); playList(NEXT, i, false); };
+    $('#sqPlay').onclick = () => go(0);
+    const all = $('#sqAll'); if (all) all.onclick = () => { h('sq-play'); close(); playList(keys, 0, false); };
     box.querySelectorAll('.sq-alt button').forEach(b => b.onclick = () => go(keys.indexOf(b.dataset.k)));
     $('#sqAgain').onclick = () => { h('sq-again'); A = {}; step = 0; pick(); };
   }
