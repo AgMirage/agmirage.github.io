@@ -87,7 +87,7 @@ function extras(){var box=dd||nl;
 
 /* labels follow the page */
 function sync(){var cur=nl.querySelector('a.l[aria-current]');
- var ref=nl.querySelector(':scope>a.l');if(btn&&ref){var rs=getComputedStyle(ref);btn.style.fontSize=rs.fontSize;btn.style.padding=rs.padding;btn.style.fontWeight=rs.fontWeight}
+ var ref=nl.querySelector(':scope>a.l:not([aria-current]):not(.ahl)');if(btn&&ref){var rs=getComputedStyle(ref);btn.style.fontSize=rs.fontSize;btn.style.padding=rs.padding;btn.style.fontWeight=rs.fontWeight}
  var lab=cur?cur.textContent.replace(/\s*↗\s*$/,''):'Menu';tog.querySelector('span').textContent=lab;
  if(btn){var inDD=cur&&dd.contains(cur);btn.textContent=inDD?lab:'More';
   if(inDD){var cs=getComputedStyle(cur);btn.style.background=cs.backgroundColor;btn.style.color=cs.color}else{btn.style.background='';btn.style.color=ref?getComputedStyle(ref).color:''}}}
