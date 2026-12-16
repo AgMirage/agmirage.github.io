@@ -32,7 +32,7 @@ function render(){
  var path=id?find(p,id):null;
  if(!path)return showNode(p,[p],'');
  var node=path[path.length-1],parent=path[path.length-2];
- if(hasK(node))return showNode(node,path,'');
+ if(hasK(node)||(parent===p&&isGroup(p)))return showNode(node,path,'');
  if(pics(parent)){ // picture grid item: detail view with prev/next
   var sib=parent.k,i=sib.indexOf(node),pv=sib[i-1],nx=sib[i+1];
   return paint(crumb(p,path.slice(0,-1))+'<article class="wk-det">'+(node.im?'<img class="wk-por" src="'+node.im+'" alt="">':'')+'<div><h1>'+esc(node.t)+'</h1>'+node.h+'</div></article>'+
