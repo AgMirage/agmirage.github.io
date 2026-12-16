@@ -476,3 +476,11 @@ body.np-open .bar{display:none}
 .mhead .egg .st-t p{font-size:13px}
 .mhead .egg .st-t .btn{margin-top:8px}
 .mhead .egg .st-how{font-size:13px;opacity:.8}
+
+.mhead .egg.st-egg{position:relative}
+.mhead .egg .st-min{position:absolute;top:8px;right:10px;background:rgba(238,233,255,.08);border:1px solid rgba(238,233,255,.18);color:#eee9ff;border-radius:999px;font-size:12px;padding:4px 10px;cursor:pointer}
+.mhead .egg .st-mini{display:none;font-style:normal;letter-spacing:.04em;color:#eee9ff;opacity:.8}
+.mhead .egg.st-egg.min{padding:8px 14px}
+.mhead .egg.st-egg.min>*:not(.k):not(.st-min){display:none}
+.mhead .egg.st-egg.min .st-mini{display:inline}
+.mhead .egg.st-egg.min .st-min{top:50%;transform:translateY(-50%)}
