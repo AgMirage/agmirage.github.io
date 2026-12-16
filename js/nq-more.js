@@ -1,5 +1,5 @@
 /* NightQuill extra tracking, shared by the hub and the story sites (Dec 16 2026).
-   <script src="/js/nq-more.js?v=1" data-ns="<counter ns>" data-owner="<owner key>"></script> before the site's own scripts end.
+   <script src="/js/nq-more.js?v=2" data-ns="<counter ns>" data-owner="<owner key>"></script> before the site's own scripts end.
    - Song repeats per browser: the site calls NQM.done(songKey) where it counts f-<key> (80% heard).
        rp-<key>   this browser finished that song a 2nd time (once per browser per song)
        rp3-<key>  ... a 3rd time (once per browser per song)
@@ -7,6 +7,11 @@
        ls-5/ls-10/ls-25/ls-50  this browser has finished that many songs in total (counting repeats)
    - Cast files: cf-<id> when a cast dialog (#dlg, name in #dn) opens, once per visit per character (ids from window.NQ_CAST).
    - Language: lang-<xx> once per browser (navigator.language, 2 letters; others = lang-other).
+   - Visit paths (v2, Dec 16), once per visit each:
+       rs-<site>  the exact site they came from (reddit, tiktok, x, instagram, facebook, youtube, discord, google, bing, ooc, tumblr, pinterest, threads, bluesky, hub = my hub, mysites = another story site, other, direct)
+       ft-<tab>   the first tab they opened after the one they landed on
+       lt-<tab>   the tab that was open the first time they left or switched away
+       pc-<tab>   the tab they were on when they clicked through to OOC (any ooc.ai link)
    Owners (hubOwner/encOwner/czOwner/esOwner/... or data-owner) are never counted. */
 (function(){
 var me=document.currentScript,ns=me&&me.dataset.ns;if(!ns)return;
@@ -24,6 +29,19 @@ function done(key){if(!key)return;var m={};try{m=JSON.parse(ls(KS)||'{}')||{}}ca
  var tot=0;for(var k in m)tot+=m[k];[5,10,25,50].forEach(function(t){if(tot>=t)once('ls-'+t)})}
 /* language */
 try{var l=String(navigator.language||'').slice(0,2).toLowerCase(),KN='en es pt fr de it ru ja ko zh id tl vi th ar tr pl nl'.split(' ');once('lang-'+(KN.indexOf(l)>=0?l:'other'))}catch(e){}
+/* visit paths */
+function tab(){var h=String(location.hash||'').replace(/^#/,'').split(/[\/?&]/)[0].toLowerCase().replace(/[^a-z0-9-]/g,'').slice(0,24);return h||'home'}
+try{var r=document.referrer||'',rh='',rp='';if(r){var u=new URL(r);rh=u.hostname.replace(/^www\.|^m\.|^l\.|^old\.|^new\./,'');rp=u.pathname}
+ var base=location.pathname.split('/')[1]||'',src='direct';
+ if(rh){var M=[['reddit',/reddit\.com$|redd\.it$/],['tiktok',/tiktok\.com$/],['x',/(^|\.)x\.com$|twitter\.com$|^t\.co$/],['instagram',/instagram\.com$/],['facebook',/facebook\.com$|fb\.com$|messenger\.com$/],['youtube',/youtube\.com$|youtu\.be$/],['discord',/discord(app)?\.(com|gg)$/],['google',/(^|\.)google\./],['bing',/bing\.com$/],['ooc',/ooc\.ai$/],['tumblr',/tumblr\.com$/],['pinterest',/pinterest\./],['threads',/threads\.(net|com)$/],['bluesky',/bsky\.app$/]];
+  src='other';for(var i=0;i<M.length;i++)if(M[i][1].test(rh)){src=M[i][0];break}
+  if(/agmirage\.github\.io$/.test(rh)){var SITES=/^(eight-worlds|eighth-sin|stars-going-out|watched-them-die|class-zero|encore-academy|idol-gate-academy)$/,a1=rp.split('/')[1]||'',b1=SITES.test(base)?base:'';a1=SITES.test(a1)?a1:'';src=a1===b1?null:(a1?'mysites':'hub')}}
+ if(src)once('rs-'+src,ss)}catch(e){}
+var land=tab();
+window.addEventListener('hashchange',function(){var t=tab();if(t!==land)once('ft-'+t,function(k,v){if(v===undefined)return ss('nqm-'+ns+'-ft');ss('nqm-'+ns+'-ft','1')})});
+function left(){if(document.visibilityState==='hidden'||this===window)once('lt-'+tab(),function(k,v){if(v===undefined)return ss('nqm-'+ns+'-lt');ss('nqm-'+ns+'-lt','1')})}
+document.addEventListener('visibilitychange',left);window.addEventListener('pagehide',left);
+document.addEventListener('click',function(e){var a=e.target&&e.target.closest&&e.target.closest('a[href*="ooc.ai"]');if(a)once('pc-'+tab(),ss)},true);
 /* cast file opens */
 function watchDlg(){var d=document.getElementById('dlg');if(!d||d._nqm)return;d._nqm=1;
  new MutationObserver(function(){if(!d.open)return;var nm=(document.getElementById('dn')||{}).textContent||'',C=window.NQ_CAST||[],id=null;nm=nm.trim();
