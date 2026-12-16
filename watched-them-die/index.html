@@ -413,6 +413,7 @@ body.playing .page{padding-bottom:80px}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
 </style>
 <script src="/js/nq-hook.js?v=4"></script>
+<script src="/js/nq-more.js?v=1" data-ns="agmirage-watched"></script>
 </head>
 <body>
 <canvas id="sky" aria-hidden="true"></canvas>
@@ -913,6 +914,7 @@ function drawUp(){const up=[];for(let i=1;i<=QU.length-1&&up.length<8;i++){const
 $('npUp').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;qp=QU.indexOf(b.dataset.key);load(byKey(b.dataset.key),true)});
 const step=d=>{if(!QU.length)return;qp=(qp+d+QU.length)%QU.length;load(byKey(QU[qp]),true)};
 au.addEventListener('timeupdate',()=>{if(curS&&!finished[curS.key]&&au.duration&&au.currentTime/au.duration>.8){finished[curS.key]=1;hit('f-'+curS.key)}});
+window.NQM&&NQM.watch(au,()=>curS&&curS.key);
 /* song codes: hear songs all the way through (85% of real listening time; skipping ahead doesn't count). Spare songs don't count. Codes land in the Strategy guide tab list. */
 let heard=LS.get('wtHeard',{}),lis=0,lisT=0;
 function drawEgg(){const el=$('egg');if(!el)return;const L=SONGS.filter(x=>x.group!=='spare');if(!L.length)return;

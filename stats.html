@@ -187,6 +187,15 @@ var PLH=[['Listening codes on the hub (any songs heard all the way through, sinc
  ['Poll: what my next story should be',[['pl-next-academy','Another academy story'],['pl-next-romance','Romance first'],['pl-next-dark','Dark fantasy'],['pl-next-game','Trapped in a game'],['pl-next-scifi','Sci-fi or space'],['pl-next-villain','Playing the villain'],['pl-next-sequel','A sequel to one of mine']]],
  ['Poll: favorite thing on my sites',[['pl-feat-songs','Songs'],['pl-feat-after','Art + After hours'],['pl-feat-quiz','Quizzes + exams'],['pl-feat-codes','Secret codes'],['pl-feat-maps','Maps + lore'],['pl-feat-cast','Cast files']]],
  ['Poll: which code they picked (favorite had no code)',[['pl-pick-unsealed','Unsealed'],['pl-pick-eight-worlds','Eight Worlds'],['pl-pick-eighth-sin','Eighth Sin']]]];
+/* Extra tracking (js/nq-more.js, since Dec 16): listening habits, browser language, cast file opens */
+var NQM_LANG=[["lang-en", "English"], ["lang-es", "Spanish"], ["lang-pt", "Portuguese"], ["lang-fr", "French"], ["lang-de", "German"], ["lang-it", "Italian"], ["lang-ru", "Russian"], ["lang-ja", "Japanese"], ["lang-ko", "Korean"], ["lang-zh", "Chinese"], ["lang-id", "Indonesian"], ["lang-tl", "Filipino"], ["lang-vi", "Vietnamese"], ["lang-th", "Thai"], ["lang-ar", "Arabic"], ["lang-tr", "Turkish"], ["lang-pl", "Polish"], ["lang-nl", "Dutch"], ["lang-other", "Other"]];
+var NQM_LISTEN=[['rp-any','Replayed any song'],['ls-5','Finished 5+ songs'],['ls-10','10+'],['ls-25','25+'],['ls-50','50+']];
+S.forEach(function(s){if(!PLS[s.id])return;var g=[['Visitor language (once per browser, since Dec 16)',NQM_LANG]];
+ var pc=PLS[s.id].filter(function(x){return /favorite character/.test(x[0]);})[0];
+ if(pc)g.unshift(['Cast files opened (once per visit per character, since Dec 16)',pc[1].filter(function(t){return t[0]!=='pl-c-none';}).map(function(t){return ['cf-'+t[0].slice(5),t[1]];})]);
+ if(s.songs)g.unshift(['Listening habits (per browser, since Dec 16)',NQM_LISTEN]);
+ s.extra=(s.extra||[]).concat(g);});
+PLH=PLH.concat([['Listening habits on the hub (per browser, since Dec 16)',NQM_LISTEN],['Visitor language on the hub (once per browser, since Dec 16)',NQM_LANG]]);
 function plGroups(ns,G){return G.map(function(g){return '<div class="grp"><h2>'+g[0]+'</h2><div class="chips">'+g[1].map(function(t){return '<span class="chip">'+esc(t[1])+'<b>'+slot(ns+'/'+t[0])+'</b></span>';}).join('')+'</div></div>';}).join('');}
 /* Character titles. OOC hides a character's numbers while it's private. Public characters on her profile are added automatically;
    private ones need their id (the character id, not the content id) listed here. */
@@ -493,7 +502,7 @@ html+='<section id="s-hub"><div class="links"><a href="/" target="_blank" rel="n
  plGroups(HUB.ns,PLH)+'<div class="grp"><h2>Poll: favorite song</h2><div class="tw songs"><table><thead><tr><th>#</th><th>Song</th><th>Votes</th></tr></thead><tbody id="pq-hub"><tr><td colspan="3" class="sub">Waiting...</td></tr></tbody></table></div><div class="note" id="pqp-hub"></div></div>'+
  '<div class="grp"><h2>Clicks on each story from the hub</h2><div class="tw"><table><thead><tr><th>Story</th><th>Play on OOC</th><th>Story website</th></tr></thead><tbody>'+
  S.map(function(s){return '<tr><td>'+esc(s.t)+'</td><td>'+slot(HUB.ns+'/play-'+s.id)+'</td><td>'+slot(HUB.ns+'/site-'+s.id)+'</td></tr>';}).join('')+'</tbody></table></div></div>'+
- '<div class="grp"><h2>Songs played on the hub</h2><div class="tw songs"><table><thead><tr><th>#</th><th>Song</th><th>Started</th><th>Listened to the end</th><th>Finish rate</th></tr></thead><tbody id="sg-hub"><tr><td colspan="5" class="sub">Waiting...</td></tr></tbody></table></div><div class="note" id="pr-hub"></div></div>'+
+ '<div class="grp"><h2>Songs played on the hub</h2><div class="tw songs"><table><thead><tr><th>#</th><th>Song</th><th>Started</th><th>Listened to the end</th><th>Finish rate</th><th title="Browsers that finished it a 2nd time (since Dec 16)">Played again</th><th title="Browsers that finished it 3+ times (since Dec 16)">3+ times</th></tr></thead><tbody id="sg-hub"><tr><td colspan="5" class="sub">Waiting...</td></tr></tbody></table></div><div class="note" id="pr-hub"></div></div>'+
  '<div class="grp"><h2>Loved songs on the hub (♡)</h2><div class="tw songs"><table><thead><tr><th>#</th><th>Song</th><th>Loved by now</th><th>Hearts given</th><th>Hearts taken back</th></tr></thead><tbody id="lv-hub"><tr><td colspan="5" class="sub">Waiting...</td></tr></tbody></table></div><div class="note" id="lp-hub"></div></div></section>';
 
 /* Story tabs */
@@ -512,7 +521,7 @@ S.forEach(function(s){
   if((s.extra||[]).some(function(g){return /easter/i.test(g[0]);}))h+='<div class="grp"><h2>Easter eggs, start to finish</h2><div class="chips" id="eg-'+s.id+'"></div></div>';
   (s.extra||[]).forEach(function(g){h+='<div class="grp"><h2>'+esc(g[0])+'</h2><div class="chips">'+g[1].map(function(t){return '<span class="chip">'+t[1]+'<b>'+slot(s.ns+'/'+t[0])+'</b></span>';}).join('')+'</div></div>';});
   if((s.extra||[]).some(function(g){return /Song previews on cast cards/.test(g[0]);}))h+='<div class="grp"><h2>Song previews per song (cast-card clips)</h2><div class="tw songs"><table><thead><tr><th>#</th><th>Song</th><th>Started</th><th>Heard to the end</th><th>Unlocked secret</th><th>Pressed Full song</th><th>Finish rate</th></tr></thead><tbody id="hk-'+s.id+'"><tr><td colspan="7" class="sub">Waiting...</td></tr></tbody></table></div><div class="note" id="hp-'+s.id+'"></div></div>';
-  if(s.songs)h+='<div class="grp"><h2>Songs played on this site</h2><div class="tw songs"><table><thead><tr><th>#</th><th>Song</th><th>Started</th><th>Listened to the end</th><th>Finish rate</th></tr></thead><tbody id="sg-'+s.id+'"><tr><td colspan="5" class="sub">Waiting...</td></tr></tbody></table></div><div class="note" id="pr-'+s.id+'"></div></div>';
+  if(s.songs)h+='<div class="grp"><h2>Songs played on this site</h2><div class="tw songs"><table><thead><tr><th>#</th><th>Song</th><th>Started</th><th>Listened to the end</th><th>Finish rate</th><th title="Browsers that finished it a 2nd time (since Dec 16)">Played again</th><th title="Browsers that finished it 3+ times (since Dec 16)">3+ times</th></tr></thead><tbody id="sg-'+s.id+'"><tr><td colspan="5" class="sub">Waiting...</td></tr></tbody></table></div><div class="note" id="pr-'+s.id+'"></div></div>';
   html+=h+'</section>';
 });
 main.innerHTML=html;
@@ -562,12 +571,12 @@ function detailKeys(){
 async function songList(grp,ns,list,tbId,prId,my){
   var tb=document.getElementById(tbId),pr=document.getElementById(prId),out=[],args=[].slice.call(arguments);
   function draw(){var o=out.slice().sort(function(a,b){return b.p-a.p||b.f-a.f;});
-    tb.innerHTML=o.length?o.map(function(x,i){return '<tr><td class="sub">'+(i+1)+'</td><td>'+esc(x.t)+(x.tag?'<span class="tag">'+esc(x.tag)+'</span>':'')+(x.who?'<div class="sub">'+esc(x.who)+'</div>':'')+'</td><td>'+x.p+delta(ns+'/p-'+x.k,x.p)+'</td><td>'+x.f+'</td><td>'+(x.p?Math.min(100,Math.round(x.f/x.p*100))+'%':'-')+'</td></tr>';}).join(''):'<tr><td colspan="5" class="sub">No song plays yet.</td></tr>';}
-  list.forEach(function(x){var cp=C[ns+'/p-'+x.k];if(cp>0){x.p=cp;x.f=C[ns+'/f-'+x.k]||0;out.push(x);}});draw();
+    tb.innerHTML=o.length?o.map(function(x,i){return '<tr><td class="sub">'+(i+1)+'</td><td>'+esc(x.t)+(x.tag?'<span class="tag">'+esc(x.tag)+'</span>':'')+(x.who?'<div class="sub">'+esc(x.who)+'</div>':'')+'</td><td>'+x.p+delta(ns+'/p-'+x.k,x.p)+'</td><td>'+x.f+'</td><td>'+(x.p?Math.min(100,Math.round(x.f/x.p*100))+'%':'-')+'</td><td>'+(x.r||0)+'</td><td>'+(x.r3||0)+'</td></tr>';}).join(''):'<tr><td colspan="7" class="sub">No song plays yet.</td></tr>';}
+  list.forEach(function(x){var cp=C[ns+'/p-'+x.k];if(cp>0){x.p=cp;x.f=C[ns+'/f-'+x.k]||0;x.r=C[ns+'/rp-'+x.k]||0;x.r3=C[ns+'/rp3-'+x.k]||0;out.push(x);}});draw();
   if(LAZY&&!LIVEG[grp]){JOBS[grp]=args;pr.textContent='Saved '+ago(CT)+'. Updates live when this tab is open.';var t=(location.hash||'#all').slice(1);if(grp===t+'-songs')liveTab(t,my);return;}
   for(var i=0;i<list.length;i++){var x=list[i];pr.textContent='Updating live: '+(i+1)+' of '+list.length+' songs...';
     if(my!==GEN)return;var lp=await get(ns,'p-'+x.k,grp);if(my!==GEN)return;var had=out.indexOf(x)>=0;
-    if(lp>0){x.p=lp;x.f=await get(ns,'f-'+x.k,grp);if(my!==GEN)return;if(!had)out.push(x);draw();saveCache();}else if(had){out.splice(out.indexOf(x),1);draw();}}
+    if(lp>0){x.p=lp;x.f=await get(ns,'f-'+x.k,grp);if(my!==GEN)return;if(x.f>0){x.r=await get(ns,'rp-'+x.k,grp);if(my!==GEN)return;if(x.r>0){x.r3=await get(ns,'rp3-'+x.k,grp);if(my!==GEN)return;}}if(!had)out.push(x);draw();saveCache();}else if(had){out.splice(out.indexOf(x),1);draw();}}
   if(!out.length)draw();
   pr.textContent='All '+list.length+' songs checked'+(out.length<list.length?' ('+(list.length-out.length)+' with no plays are hidden).':'.');
 }
