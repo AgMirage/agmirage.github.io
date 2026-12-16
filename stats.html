@@ -527,12 +527,15 @@ S.forEach(function(s){
 main.innerHTML=html;
 /* ---------- short sections inside each tab (no long scrolling) ---------- */
 var PANES={all:[['Summary',/Totals|All stories/],['New & busy times',/New since|What time/],['Graphs',/over time|First days/i],['Site → OOC',/Site → OOC/],['Profile',/OOC profile/]],
-  hub:[['Summary',/^$/],['Graphs',/Over time/],['Visitors',/Visitors in detail|Where visits|Tab opens/],['Clicks',/Clicks on each/],['Songs',/Songs played|Loved songs/]],
-  story:[['Summary',/On OOC|How engaged|From my hub|^Website/],['Graphs',/Over time/],['Visitors',/Visitors in detail|Where visits|Tab opens/],['Clicks & extras',/./],['Songs',/Songs played|Song previews per song/]]};
+  hub:[['Summary',/^$/],['Graphs',/Over time/],['Visitors',/Visitors in detail|Where visits|Tab opens|Visitor language/],['Codes & secrets',/Secret page|Listening codes/],['Poll',/poll/i],['Clicks',/Clicks on each/],['Songs',/Songs played|Loved songs|Listening habits/]],
+  story:[['Summary',/On OOC|How engaged|From my hub|^Website/],['Graphs',/Over time/],['Visitors',/Visitors in detail|Where visits|Tab opens|Visitor language/],['Eggs & quizzes',/Easter egg|Secret page|quiz|Textbook|exam|guide/i],['Poll',/poll/i],['Clicks & extras',null],['Songs',/Songs played|Song previews|Listening habits/]]};
 function setupPanes(){document.querySelectorAll('section').forEach(function(sec){var id=sec.id.slice(2);if(id==='chars')return;var P=PANES[id]||PANES.story;
   var grps=[].slice.call(sec.querySelectorAll(':scope > .grp')),used={};
-  grps.forEach(function(g){var h=(g.querySelector('h2')||{}).textContent||'',k=P.findIndex(function(p){return p[1].test(h);});if(k<0)k=0;
-    if(id!=='all'&&id!=='hub'&&k===3&&/Songs played|Song previews per song/.test(h))k=4;g.dataset.pane=k;used[k]=1;});
+  grps.forEach(function(g){var h=(g.querySelector('h2')||{}).textContent||'',k=-1;
+    /* Songs first (so 'Song previews' isn't caught by other panes), then the rest in order; no match = the catch-all pane */
+    var order=P.map(function(p,i){return i;}).sort(function(a,b){return (P[b][0]==='Songs')-(P[a][0]==='Songs');});
+    order.some(function(i){if(P[i][1]&&P[i][1].test(h)){k=i;return true;}});
+    if(k<0){k=P.findIndex(function(p){return p[1]===null;});if(k<0)k=0;}g.dataset.pane=k;used[k]=1;});
   /* loose notes/tiles that sit between groups belong to the group before them */
   var last=0;[].slice.call(sec.children).forEach(function(el){if(el.classList.contains('grp'))last=el.dataset.pane;else if(!el.classList.contains('links')&&!el.classList.contains('shead')&&!el.dataset.vis&&el.dataset.pane==null&&!el.classList.contains('panes'))el.dataset.pane=last;});
   /* hub summary = top tiles */
