@@ -32,6 +32,12 @@
       : /^(Australia|Pacific)\//.test(tz) ? 'oceania'
       : /^Africa\//.test(tz) ? 'africa' : 'other';
     hit('r-' + r);
+    /* US + Canada split by time zone (standard-time offset, so daylight saving doesn't matter) */
+    if (r === 'na') {
+      var off = -new Date(new Date().getFullYear(), 0, 1).getTimezoneOffset() / 60;
+      hit('r-na-' + (off === -5 ? 'east' : off === -6 ? 'central' : off === -7 ? 'mountain' : off === -8 ? 'pacific'
+        : off === -9 ? 'alaska' : off === -10 ? 'hawaii' : off === -4 || off === -3.5 ? 'atlantic' : 'other'));
+    }
 
     /* came back on a later day */
     var LK = 'nqLast-' + NS, today = new Date().toDateString(), last = localStorage.getItem(LK);

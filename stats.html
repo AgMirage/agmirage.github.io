@@ -219,12 +219,14 @@ var DEV=[['d-phone','Phone'],['d-tablet','Tablet'],['d-computer','Computer']];
 var REG=[['r-na','US + Canada'],['r-latam','Latin America'],['r-europe','Europe'],['r-asia','Asia'],['r-oceania','Australia + Pacific'],['r-africa','Africa'],['r-other','Unknown']];
 var STAY=[['m-1','1+ min'],['m-3','3+ min'],['m-10','10+ min'],['m-30','30+ min']];
 var BACK=[['back','Return visits on a later day'],['back-people','People who came back']];
-var DKEYS=[].concat(DEV,REG,STAY,BACK).map(function(x){return x[0];});
+var NAZ=[['r-na-east','Eastern'],['r-na-central','Central'],['r-na-mountain','Mountain'],['r-na-pacific','Pacific'],['r-na-alaska','Alaska'],['r-na-hawaii','Hawaii'],['r-na-atlantic','Atlantic (east Canada)']];
+var DKEYS=[].concat(DEV,REG,NAZ,STAY,BACK).map(function(x){return x[0];});
 function detailBlock(ns){var dv=DEV.map(function(d){return ns+'/'+d[0];}).join(',');
   function ch(list,of){return '<div class="chips pg"'+(of?' data-of="'+of+'"':'')+'>'+list.map(function(t){return '<span class="chip">'+t[1]+'<b>'+slot(ns+'/'+t[0])+'</b></span>';}).join('')+'</div>';}
   return '<div class="grp"><h2>Visitors in detail (since Dec 14 evening)</h2>'+
    '<div class="sub" style="margin:0 0 6px">Device</div>'+ch(DEV)+
    '<div class="sub" style="margin:12px 0 6px">Where they are (from their time zone)</div>'+ch(REG)+
+   '<div class="sub" style="margin:12px 0 6px">US + Canada by time zone (counted from Dec 15 evening)</div>'+ch(NAZ)+
    '<div class="sub" style="margin:12px 0 6px">How long they stayed (tab open and on screen; % of visits)</div>'+ch(STAY,dv)+
    '<div class="sub" style="margin:12px 0 6px">Coming back</div><div class="chips">'+BACK.map(function(t){return '<span class="chip">'+t[1]+'<b>'+slot(ns+'/'+t[0])+'</b></span>';}).join('')+'</div></div>';}
 /* adds "NN%" next to every number in a .pg group once all of its numbers are in */
@@ -591,7 +593,7 @@ async function loadAll(){
 document.getElementById('ref').onclick=function(){FORCE=true;loadAll();};
 loadAll();
 /* World clocks: where it's day, evening (prime play time) or night right now */
-(function(){var Z=[['US West','America/Los_Angeles'],['US East','America/New_York'],['Brazil','America/Sao_Paulo'],['UK','Europe/London'],['Europe','Europe/Berlin'],['India','Asia/Kolkata'],['Philippines','Asia/Manila'],['Japan / Korea','Asia/Tokyo'],['Australia','Australia/Sydney']];
+(function(){var Z=[['US Pacific','America/Los_Angeles'],['US Mountain','America/Denver'],['US Central','America/Chicago'],['US Eastern','America/New_York'],['Brazil','America/Sao_Paulo'],['UK','Europe/London'],['Europe','Europe/Berlin'],['India','Asia/Kolkata'],['Philippines','Asia/Manila'],['Japan / Korea','Asia/Tokyo'],['Australia','Australia/Sydney']];
  var el=document.getElementById('clocks');if(!el)return;
  function tick(){var n=new Date();el.innerHTML=Z.map(function(z){var h=+new Intl.DateTimeFormat('en-US',{timeZone:z[1],hour:'numeric',hourCycle:'h23'}).format(n),t=n.toLocaleTimeString('en-US',{timeZone:z[1],hour:'numeric',minute:'2-digit'}),c=h>=18?'eve':h<7?'zz':'',i=h>=18?'🌙':h<7?'💤':'☀';return '<span class="clk '+c+'">'+i+' '+z[0]+'<b>'+t+'</b></span>';}).join('');}
  tick();setInterval(tick,30000);})();
