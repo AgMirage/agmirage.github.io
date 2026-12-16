@@ -24,14 +24,42 @@
   var got = function () { try { return JSON.parse(localStorage.getItem(SK()) || '{}'); } catch (e) { return {}; } };
 
   /* where the chorus starts: first line after the first "Chorus" heading (not Pre-Chorus) */
+  /* start just before a line, never inside the previous line's last word */
+  function startAt(L, i) {
+    var t = L[i].t, pe = -1;
+    for (var k = i - 1; k >= 0; k--) if (typeof L[k].e === 'number') { pe = L[k].e; break; }
+    return Math.max(0, pe > t - 0.6 ? Math.min(t - 0.1, Math.max(pe + 0.05, t - 0.3)) : t - 0.6);
+  }
+  /* end right after a whole line (never mid word or mid line): the latest line ending 12-21 s in,
+     preferring one followed by a breath/gap; fade only after its last word. Returns [end, fadeFrom]. */
+  function endAt(s, t0) {
+    var L = (s.lines || []).filter(function (x) { return typeof x.t === 'number' && typeof x.e === 'number'; });
+    function pick(lo, hi, minGap) {
+      var best = null;
+      for (var i = 0; i < L.length; i++) {
+        var e = L[i].e, d = e - t0; if (d < lo || d > hi) continue;
+        var nx = Infinity; for (var k = i + 1; k < L.length; k++) if (L[k].t > L[i].t) { nx = L[k].t; break; }
+        var gap = nx - e; if (gap < minGap) continue;
+        var c = { e: e, gap: gap, ok: gap >= 1.2, d: Math.abs(d - 18) };
+        if (!best || (c.ok && !best.ok) || (c.ok === best.ok && (c.ok ? c.e > best.e : c.gap > best.gap))) best = c;
+      }
+      return best;
+    }
+    /* a line followed by a breath, 12-21 s in; else a wider 10-26 s window; else a line end even if the next line follows straight on */
+    var b = pick(12, 21, 0.16) || pick(10, 26, 0.4) || pick(12, 21, -0.3);
+    if (!b) return [t0 + CFG.len, t0 + CFG.len - 1.6]; /* no lyrics: plain fade */
+    if (b.gap < 0.16) return [b.e + Math.max(0.1, Math.min(0.25, b.gap + 0.1)), b.e - 0.05]; /* next line starts right away: quick fade right after the last word */
+    var tail = Math.min(b.gap - 0.1, 2.2);
+    return [b.e + tail, b.e + Math.min(0.15, tail / 2)];
+  }
   function chorusAt(s) {
     var L = s.lines || [], on = false;
     for (var i = 0; i < L.length; i++) {
       var x = L[i];
       if (x.tag != null) { on = /chorus|hook|drop/i.test(x.tag) && !/pre/i.test(x.tag); continue; }
-      if (on && typeof x.t === 'number') return Math.max(0, x.t - 0.6);
+      if (on && typeof x.t === 'number') return startAt(L, i);
     }
-    for (var j = 0; j < L.length; j++) if (typeof L[j].t === 'number' && L[j].t > 25) return Math.max(0, L[j].t - 0.6);
+    for (var j = 0; j < L.length; j++) if (typeof L[j].t === 'number' && L[j].t > 25) return startAt(L, j);
     return s.start != null ? s.start : 30;
   }
 
@@ -48,7 +76,7 @@
     '#nqh .nqh-egg{grid-column:1/-1;margin:0;font-size:12px;opacity:.75}';
 
   (function () { var st = document.createElement('style'); st.id = 'nqh-css'; st.textContent = css; (document.head || document.documentElement).appendChild(st); })();
-  var au, box, cur = null, t0 = 0, t1 = 0, raf = 0, fadeT = 0, ended = false;
+  var au, box, cur = null, t0 = 0, t1 = 0, fadeFrom = 0, raf = 0, fadeT = 0, ended = false;
   function ui() {
     if (box) return;
     document.documentElement.style.setProperty('--nqh', CFG.accent);
@@ -66,12 +94,12 @@
     var p = Math.min(1, Math.max(0, (au.currentTime - t0) / (t1 - t0)));
     var bar = box.querySelector('.nqh-bar i'); if (bar) bar.style.width = (p * 100).toFixed(1) + '%';
     var left = t1 - au.currentTime;
-    if (left < 1.6) au.volume = Math.max(0, left / 1.6);
+    if (au.currentTime > fadeFrom) au.volume = Math.max(0, Math.min(1, left / Math.max(0.05, t1 - fadeFrom)));
     if (au.currentTime >= t1) { au.pause(); finish(); }
   }
   function fadeIn() {
     clearInterval(fadeT); au.volume = 0; var v = 0;
-    fadeT = setInterval(function () { v += 0.08; if (v >= 1 || au.currentTime > t1 - 1.6) { clearInterval(fadeT); if (au.currentTime <= t1 - 1.6) au.volume = 1; return; } au.volume = v; }, 50);
+    fadeT = setInterval(function () { v += 0.08; if (v >= 1 || au.currentTime > fadeFrom) { clearInterval(fadeT); if (au.currentTime <= fadeFrom) au.volume = 1; return; } au.volume = v; }, 50);
   }
   function finish() {
     if (!cur || ended) return; ended = true; hit('hook-end');
@@ -94,7 +122,7 @@
     var keep = box.parentNode && box.parentNode.closest && box.parentNode.closest('dialog[open]'), host = (from && from.closest && from.closest('dialog[open]')) || (!from && keep) || document.body; if (box.parentNode !== host) host.appendChild(box);
     /* pause everything else first */
     document.querySelectorAll('audio,video').forEach(function (m) { if (m !== au && !m.paused) try { m.pause(); } catch (e) {} });
-    cur = s; ended = false; t0 = chorusAt(s); t1 = t0 + CFG.len;
+    cur = s; ended = false; t0 = chorusAt(s); var ea = endAt(s, t0); t1 = ea[0]; fadeFrom = ea[1];
     var unl = got()[s.id];
     box.innerHTML = '<button class="nqh-x" data-a="x" aria-label="Close preview">×</button>' +
       (s.art ? '<img src="' + esc(s.art) + '" alt="">' : '<span></span>') +
@@ -111,7 +139,7 @@
     var go = function () { try { au.currentTime = t0; } catch (e) {} fadeIn(); au.play().catch(function () {});
       /* some browsers drop the first seek while buffering: put it back once */
       setTimeout(function () { if (cur === s && au.currentTime < t0 - 1) try { au.currentTime = t0; } catch (e) {} }, 700); };
-    if (au.readyState >= 1) go(); else au.addEventListener('loadedmetadata', function f() { au.removeEventListener('loadedmetadata', f); if (au.duration && t1 > au.duration) { t1 = au.duration - 0.2; t0 = Math.max(0, t1 - CFG.len); } go(); });
+    if (au.readyState >= 1) go(); else au.addEventListener('loadedmetadata', function f() { au.removeEventListener('loadedmetadata', f); if (au.duration && t1 > au.duration) { t1 = au.duration - 0.2; fadeFrom = Math.min(fadeFrom, t1 - 0.5); } go(); });
     if (!again) { hit('hook'); hit('hook-' + s.id); }
     document.querySelectorAll('.nqh-pill').forEach(function (p) { p.classList.toggle('on', p.dataset.hook === s.id); });
   }
@@ -138,6 +166,6 @@
     has: function (id) { return !!SONGS[id]; },
     pill: function (id, label, cls) { if (!SONGS[id]) return ''; PILLED[id] = 1; return '<span class="nqh-pill' + (cls ? ' ' + cls : '') + '" role="button" tabindex="0" data-hook="' + esc(id) + '" aria-label="Play a chorus preview of ' + esc(SONGS[id].title) + '"><i>▶</i>' + esc(label || 'Her song') + '</span>'; },
     label: function (id) { var s = SONGS[id]; return s ? (s.voice === 'm' ? 'His song' : s.voice === 'f' ? 'Her song' : 'Their song') : 'Song'; },
-    play: play, close: close, chorusAt: chorusAt, _au: function () { return au; }
+    play: play, close: close, chorusAt: chorusAt, endAt: endAt, _au: function () { return au; }
   };
 })();
