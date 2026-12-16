@@ -12,7 +12,7 @@
    Kaia's own browser is skipped (owner keys set by stats.html). */
 (function () {
   if (window.NQHook) return;
-  var OWN = ['hubOwner', 'encOwner', 'czOwner', 'esOwner', 'igOwner', 'sgOwner', 'ewOwner', 'elOwner'];
+  var OWN = ['hubOwner', 'encOwner', 'czOwner', 'esOwner', 'igOwner', 'sgOwner', 'ewOwner', 'elOwner', 'wtOwner'];
   var mine = false; try { mine = OWN.some(function (k) { return localStorage.getItem(k); }); } catch (e) {}
   var CFG = { ns: '', full: null, egg: '', accent: '#e8c574', len: 18 }, SONGS = {}, LIST = [], PILLED = {};
   var hit = function (k) {

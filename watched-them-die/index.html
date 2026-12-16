@@ -316,7 +316,79 @@ dialog::backdrop{background:rgba(4,4,12,.84);backdrop-filter:blur(4px)}
 footer.site{border-top:1px solid var(--line);position:relative;z-index:1}
 footer.site .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;font-size:14px;color:var(--mute)}
 
+/* music */
+.mtop{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;margin-top:14px}
+.sgroup{margin-top:26px}
+.egg{margin-top:30px;padding:16px 18px;border:1px dashed rgba(159,216,255,.45);border-radius:14px;background:linear-gradient(135deg,rgba(159,216,255,.08),rgba(143,123,255,.06))}
+.egg .k{font:600 12px Cinzel,serif;letter-spacing:.14em;color:var(--ice)}
+.egg .bar{height:6px;border-radius:9px;background:rgba(239,237,248,.1);margin:10px 0 6px;overflow:hidden}.egg .bar i{display:block;height:100%;background:linear-gradient(90deg,var(--ice),var(--vio));border-radius:9px}
+.egg .code{display:block;margin:10px 0 6px;font:italic 600 26px/1.2 Cinzel,serif;color:var(--ice2)}
+.egg p{margin:4px 0 0;font-size:15px;color:var(--mute)}
+.egg.got{border-style:solid;box-shadow:0 0 30px rgba(159,216,255,.18)}
+.sgroup h3{font-size:20px;margin-bottom:4px}
+.slist{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:10px;margin-top:12px}
+.song{all:unset;cursor:pointer;display:grid;grid-template-columns:62px minmax(0,1fr) auto;gap:12px;align-items:center;padding:8px 12px 8px 8px;border-radius:12px;background:rgba(20,18,42,.8);border:1px solid var(--line)}
+.song:hover,.song:focus-visible{border-color:var(--gold)}
+.song.on{border-color:var(--vio);background:rgba(138,108,255,.14)}
+.song img{width:62px;height:62px;border-radius:8px;object-fit:cover}
+.song b{display:block;font:600 16px/1.25 Cinzel,serif}
+.song span{font-size:13px;color:var(--mute);display:block}
+.song em{font-style:normal;font-size:12px;color:var(--mute)}
+.song b .star{font-style:normal;color:var(--gold)}
+.pbar{position:fixed;left:0;right:0;bottom:0;z-index:30;display:none;grid-template-columns:auto minmax(0,1fr) auto;gap:12px;align-items:center;padding:10px max(3vw,12px);background:rgba(11,10,26,.96);backdrop-filter:blur(12px);border-top:1px solid var(--line)}
+.pbar.on{display:grid}
+.pbar .ar{display:flex;gap:10px;align-items:center;cursor:pointer;min-width:0}
+.pbar img{width:48px;height:48px;border-radius:8px;object-fit:cover}
+.pbar b{display:block;font:600 15px Cinzel,serif;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pbar small{color:var(--mute);font-size:13px}
+.pbar .mid{display:flex;align-items:center;gap:10px}
+.pbar input[type=range],.np input[type=range]{width:100%;accent-color:var(--vio)}
+.pbar .t{font-size:12px;color:var(--mute);font-variant-numeric:tabular-nums;white-space:nowrap}
+.ctl{display:flex;gap:6px;align-items:center}
+.ctl button{border:0;background:transparent;cursor:pointer;width:38px;height:38px;border-radius:50%;font-size:17px;display:grid;place-items:center}
+.ctl button.pp{background:var(--gold2);color:#1c1630;width:44px;height:44px;font-size:18px}
+.ctl button:hover{background:rgba(255,255,255,.08)}
+.ctl button.pp:hover{background:#fff}
+.ctl button.ly{width:auto;padding:0 12px;border-radius:999px;font-size:13px;border:1px solid var(--line)}
+body.playing .page{padding-bottom:80px}
+.np{position:fixed;inset:0;z-index:50;display:none;background:var(--ink);overflow:hidden}
+.np.on{display:grid;grid-template-rows:auto minmax(0,1fr) auto}
+.np .bgimg{position:absolute;inset:-40px;background:var(--bg) center/cover;filter:blur(40px) brightness(.35) saturate(1.2);z-index:-1}
+.np header{display:flex;justify-content:space-between;align-items:center;padding:12px max(3vw,14px)}
+.np header button{border:1px solid var(--line);background:rgba(11,10,26,.5);border-radius:999px;padding:7px 14px;cursor:pointer;font-size:14px}
+.np .body{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr) minmax(0,.55fr);gap:clamp(16px,3vw,40px);padding:0 max(3vw,14px);min-height:0}
+.np .left{display:flex;flex-direction:column;justify-content:center;gap:14px;min-height:0}
+.np .left img{width:100%;max-height:44svh;object-fit:cover;border-radius:14px;box-shadow:0 0 0 4px rgba(247,226,166,.7),0 24px 60px rgba(0,0,0,.6)}
+.np .left h2{font-size:clamp(26px,2.8vw,38px)}
+.np .left .who{color:var(--gold2);font-weight:700}
+.np .left .gen{font-size:13px;color:var(--mute)}
+.np .feel{font-size:14px;color:#d9dcec}
+.np .lyrics{overflow-y:auto;padding:30svh 6px 40svh;mask-image:linear-gradient(transparent,#000 18%,#000 75%,transparent);scrollbar-width:none}
+.np .lyrics p{font:600 clamp(22px,2.4vw,32px)/1.25 "Cormorant Garamond",serif;margin:0 0 14px;color:rgba(239,237,248,.32);transition:color .25s,transform .25s;transform-origin:left center;cursor:pointer}
+.np .lyrics p.tg{font:italic 400 13px "Nunito Sans",sans-serif;letter-spacing:.08em;text-transform:uppercase;color:rgba(201,191,255,.55);margin:26px 0 8px;cursor:default}
+.np .lyrics p.cur{color:#fff;transform:scale(1.03)}
+.np .lyrics p.done{color:rgba(239,237,248,.55)}
+.np.kara .lyrics p.cur w{color:rgba(239,237,248,.35);transition:color .15s}
+.np.kara .lyrics p.cur w.on{color:#fff;text-shadow:0 0 18px rgba(247,226,166,.6)}
+.np .nolyr{color:var(--mute);font-style:italic}
+.np .side{overflow-y:auto;padding-bottom:20px;scrollbar-width:thin}
+.np .side h3{font-size:16px;margin:6px 0 10px}
+.np .up{display:grid;gap:6px}
+.np .up button{all:unset;cursor:pointer;display:grid;grid-template-columns:40px minmax(0,1fr);gap:8px;align-items:center;padding:5px;border-radius:8px}
+.np .up button:hover{background:rgba(255,255,255,.06)}
+.np .up img{width:40px;height:40px;border-radius:6px;object-fit:cover}
+.np .up b{font-size:14px;display:block;line-height:1.25}
+.np .up span{font-size:12px;color:var(--mute)}
+.np footer{padding:10px max(3vw,14px) 16px;display:grid;grid-template-columns:minmax(0,1fr);gap:6px}
+.np footer .row{display:flex;align-items:center;gap:12px;justify-content:center}
+.np footer .seek{display:flex;align-items:center;gap:10px}
+.chipb{border:1px solid var(--line);background:rgba(11,10,26,.5);border-radius:999px;padding:5px 11px;font-size:12.5px;cursor:pointer}
+.chipb[aria-pressed=true]{background:var(--vio);border-color:var(--vio);color:#fff}
+.songlink{margin-top:14px;font-size:14px}
+.songlink button{border:1px solid var(--line);background:transparent;border-radius:999px;padding:6px 12px;cursor:pointer;margin:4px 4px 0 0}
+.songlink button:hover{border-color:var(--gold)}
 @media (max-width:1520px){nav .brand span{display:none}}
+@media (min-width:1101px) and (max-width:1420px){nav a.l{padding:7px 7px;font-size:14px}nav .nl{gap:2px}}
 @media (max-width:1100px){.places{grid-template-columns:repeat(3,minmax(0,1fr))}.regions{grid-template-columns:repeat(5,minmax(0,1fr))}}
 @media (max-width:980px){
  .hero,.two,.mapw,.rgcard{grid-template-columns:1fr}
@@ -328,10 +400,19 @@ footer.site .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:
  .arc,.arc:nth-child(even){grid-template-columns:1fr}.arc:nth-child(even) .ai{order:0}
  .dbox{grid-template-columns:1fr}
  .qres{grid-template-columns:1fr}.qres .cardart{max-width:360px}
+ .np .body{grid-template-columns:1fr;grid-template-rows:auto minmax(0,1fr)}
+ .np .left{flex-direction:row;align-items:center}
+ .np .left img{width:84px;height:84px;max-height:none;box-shadow:0 0 0 3px rgba(247,226,166,.7)}
+ .np .left .feel,.np .left .gen,.np .side{display:none}
+ .np .lyrics{padding-top:12svh}
+ .np .left{flex-wrap:wrap;gap:10px 14px}.np .left>div:not(.secret){flex:1 1 0;min-width:0}.np .left h2{font-size:24px}.np .left .secret{flex:1 1 100%;padding:8px 12px}.np .left .secret span{font-size:14px}
+ .np footer{background:var(--ink);position:relative;z-index:2}
+ .pbar .mid .t{display:none}
 }
-@media (max-width:560px){.ends{grid-template-columns:1fr 1fr}.facts{grid-template-columns:1fr 1fr}.end{aspect-ratio:auto;min-height:300px}.fac,.places,.routes,.echolv{grid-template-columns:1fr}.regions{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:560px){.pbar{grid-template-columns:minmax(0,1fr) auto}.pbar .mid{display:none}.ends{grid-template-columns:1fr 1fr}.facts{grid-template-columns:1fr 1fr}.end{aspect-ratio:auto;min-height:300px}.fac,.places,.routes,.echolv{grid-template-columns:1fr}.regions{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
 </style>
+<script src="/js/nq-hook.js?v=4"></script>
 </head>
 <body>
 <canvas id="sky" aria-hidden="true"></canvas>
@@ -342,6 +423,7 @@ footer.site .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:
     <a class="l" href="#world">The world</a>
     <a class="l" href="#cast">The cast</a>
     <a class="l" href="#story">The story</a>
+    <a class="l" href="#music">Soundtrack</a>
     <a class="l" href="#play">How to play</a>
     <a class="l" href="#endings">Endings</a>
     <a class="l" href="#quiz">Who you'd lose</a>
@@ -464,6 +546,18 @@ footer.site .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:
 </section>
 </div>
 
+<div class="page" data-page="music" hidden>
+<section class="band">
+  <div class="wrap">
+    <h2>The soundtrack</h2>
+    <p class="lede" style="margin-top:14px">Every song belongs to someone in the story, and every one hides a secret in its bridge. OOC can't play music, so it lives here. Lyrics scroll along as they're sung.</p>
+    <div class="mtop"><div class="chips"><button class="btn gold" type="button" id="playAll">▶ Play all</button><button class="btn" type="button" id="shuf">Shuffle</button><a class="btn" href="https://agmirage.github.io/#music" target="_blank" rel="noopener" data-hit="hub-music">More songs from NightQuill →</a></div><span class="mute" style="font-size:14px" id="mcount"></span></div>
+    <div id="songs"></div>
+    <div class="egg" id="egg" hidden></div>
+  </div>
+</section>
+</div>
+
 <div class="page" data-page="play" hidden>
 <section class="band">
   <div class="wrap">
@@ -538,6 +632,25 @@ footer.site .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:
 </div>
 
 <footer class="band site" style="padding-block:22px"><div class="wrap"><span>I Watched Them Die in Every Playthrough · an 18+ story on OOC by NightQuill</span><a href="https://agmirage.github.io/" target="_blank" rel="noopener">All my stories and songs</a></div></footer>
+<div class="pbar" id="pbar">
+  <div class="ar" id="pbArt" role="button" tabindex="0" aria-label="Open the lyrics"><img id="pbImg" alt=""><div style="min-width:0"><b id="pbT"></b><small id="pbS"></small></div></div>
+  <div class="mid"><span class="t" id="pbC">0:00</span><input type="range" id="pbSeek" min="0" max="1000" value="0" aria-label="Seek"><span class="t" id="pbD">0:00</span></div>
+  <div class="ctl"><button type="button" id="pbPrev" aria-label="Previous">⏮</button><button type="button" class="pp" id="pbPP" aria-label="Play or pause">▶</button><button type="button" id="pbNext" aria-label="Next">⏭</button><button type="button" class="ly" id="pbLy">Lyrics</button></div>
+</div>
+<div class="np" id="np" role="dialog" aria-label="Now playing">
+  <div class="bgimg" id="npBg"></div>
+  <header><span class="mute" style="font-size:14px">I Watched Them Die in Every Playthrough</span><div style="display:flex;gap:8px"><button type="button" class="chipb" id="npKara" aria-pressed="false">Karaoke fill</button><button type="button" id="npX">Close ✕</button></div></header>
+  <div class="body">
+    <div class="left"><img id="npImg" alt=""><div><span class="who" id="npWho"></span><h2 id="npT"></h2><div class="gen" id="npG"></div></div><p class="feel" id="npF"></p><div class="secret" id="npSec" role="button" tabindex="0"><b>The secret in the bridge · tap</b><span id="npSecT"></span></div></div>
+    <div class="lyrics" id="npL"></div>
+    <aside class="side"><h3>Up next</h3><div class="up" id="npUp"></div></aside>
+  </div>
+  <footer>
+    <div class="seek"><span class="t mute" id="npC" style="font-size:12px">0:00</span><input type="range" id="npSeek" min="0" max="1000" value="0" aria-label="Seek"><span class="t mute" id="npD" style="font-size:12px">0:00</span></div>
+    <div class="row ctl"><button type="button" id="npPrev" aria-label="Previous">⏮</button><button type="button" class="pp" id="npPP" aria-label="Play or pause">▶</button><button type="button" id="npNext" aria-label="Next">⏭</button></div>
+  </footer>
+</div>
+<audio id="au" preload="none"></audio>
 <dialog id="dlg" aria-labelledby="dn"></dialog>
 
 <script>
@@ -608,13 +721,17 @@ const C=[
 ];
 const G=[['all','Everyone'],['core','The core six'],['main','Main cast'],['w','Women'],['m','Men']];
 const fl=c=>c[8]||{};
+/* chorus previews on cast cards (shared player /js/nq-hook.js) */
+const NQ=window.NQHook||{add(){},pill(){return''},label(){return''},setup(){}};
+const songOf=c=>{const s=(typeof SONGS!=='undefined'?SONGS:[]).find(x=>x.who===c[0]&&x.group==='main'&&NQ.has&&NQ.has(x.key));return s?s.key:''};
+NQ.setup({ns:'agmirage-watched',accent:'#f2cf7a',egg:'Songs hide /Code codes too: hear one song all the way through on the Soundtrack tab and your first one turns up in the Strategy guide tab.',full:id=>{if(dlg.open)dlg.close();location.hash='#music';setTimeout(()=>playKey(id),60)}});
 const PIC=c=>'img/'+c[0]+'.jpg',TH=c=>'img/th/'+c[0]+'.jpg';
 const tabs=$('tabs'),rtabs=$('rtabs'),grid=$('grid'),dlg=$('dlg');
 let cur='all',curR='',VIEW=[],idx=0;
 const inG=(c,g)=>g==='all'||(g==='m'?fl(c).m:g==='w'?!fl(c).m:c[2]===g);
 tabs.innerHTML=G.map(([k,l])=>`<button type="button" data-f="${k}" aria-pressed="${k===cur}">${l} <span>${C.filter(c=>inG(c,k)).length}</span></button>`).join('');
 rtabs.innerHTML=Object.keys(R).map(k=>`<button type="button" data-r="${k}" aria-pressed="false"><i style="display:inline-block;width:9px;height:9px;border-radius:50%;background:${R[k][1]};margin-right:6px"></i>${R[k][0]}</button>`).join('');
-const draw=()=>{VIEW=C.filter(c=>inG(c,cur)&&(!curR||c[3]===curR));grid.innerHTML=VIEW.map(c=>`<button class="card" type="button" data-k="${c[0]}" style="--rc:${R[c[3]][1]}" aria-label="Open ${esc(c[1])}'s file"><div class="pic"><img src="${TH(c)}" alt="" loading="lazy"><span class="tag"><i style="background:${R[c[3]][1]}"></i>${R[c[3]][0]}</span>${fl(c).f?'<span class="fb">FORBIDDEN</span>':c[2]==='core'?'<span class="fb core">CORE SIX</span>':''}</div><div class="tx"><h3>${esc(c[1])}</h3><p class="ln">${esc(c[4])}</p></div></button>`).join('');fade(grid)};
+const draw=()=>{VIEW=C.filter(c=>inG(c,cur)&&(!curR||c[3]===curR));grid.innerHTML=VIEW.map(c=>`<button class="card" type="button" data-k="${c[0]}" style="--rc:${R[c[3]][1]}" aria-label="Open ${esc(c[1])}'s file"><div class="pic"><img src="${TH(c)}" alt="" loading="lazy"><span class="tag"><i style="background:${R[c[3]][1]}"></i>${R[c[3]][0]}</span>${fl(c).f?'<span class="fb">FORBIDDEN</span>':c[2]==='core'?'<span class="fb core">CORE SIX</span>':''}</div><div class="tx"><h3>${esc(c[1])}</h3><p class="ln">${esc(c[4])}</p>${songOf(c)?NQ.pill(songOf(c),NQ.label(songOf(c))):''}</div></button>`).join('');fade(grid)};
 tabs.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;cur=b.dataset.f;tabs.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));draw()});
 rtabs.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;curR=curR===b.dataset.r?'':b.dataset.r;rtabs.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x.dataset.r===curR));draw()});
 const ok18=()=>localStorage.getItem('wt18')==='1';
@@ -622,7 +739,7 @@ const ok18=()=>localStorage.getItem('wt18')==='1';
 const AHS=['thea','isadora','carmen','winnie','camille','ellis','corinne','briony','valentina','juliet','phaedra','kaede','lucienne','sofia','yuki','ivory'];
 const show=(c,view)=>{
  idx=VIEW.indexOf(c);if(idx<0){VIEW=C.slice();idx=VIEW.indexOf(c)}
- const f=fl(c),sc=c[9]||[];view=view||'portrait';let media;
+ const f=fl(c),sc=c[9]||[];view=view||'portrait';let media;const sg=SONGS.filter(s=>s.who===c[0]);
  if(view==='glam')media=`<img src="img/${c[0]}-glam.jpg" alt="${esc(c[1])}, after hours">`;
  else if(view.startsWith('s:')){const s=sc[+view.slice(2)];media=`<img src="img/${s[0]}.jpg" alt="${esc(s[1])}"><span class="cap">${esc(s[1])}</span>`}
  else media=`<img src="${PIC(c)}" alt="${esc(c[1])}">`;
@@ -631,13 +748,15 @@ const show=(c,view)=>{
  <div class="db"><div class="views">${V.map(([k,l])=>`<button type="button" class="${k==='glam'?'g':''}" data-v="${k}" aria-pressed="${k===view}">${esc(l)}</button>`).join('')}</div>
  <h2 id="dn">${esc(c[1])}</h2><div class="meta"><b>${esc(c[4])}</b> · ${c[3]==='beyond'?'from beyond the game':'from '+R[c[3]][0]}</div>
  <p>${esc(c[6])}</p><div class="traits"><span>${esc(c[5])}</span>${f.f?`<span>${esc(f.f)}</span>`:''}${c[2]==='core'?'<span>One of the core six</span>':''}</div>
- <div class="secret" role="button" tabindex="0"><b>${c[0]==='thea'||c[0]==='ellis'?'What you know':'Your past routes'} · tap to reveal</b><span>${esc(c[7])}</span></div></div></div>`;
+ <div class="secret" role="button" tabindex="0"><b>${c[0]==='thea'||c[0]==='ellis'?'What you know':'Your past routes'} · tap to reveal</b><span>${esc(c[7])}</span></div>
+ ${sg.length?`<div class="songlink">${songOf(c)?NQ.pill(songOf(c),NQ.label(songOf(c))+' · chorus preview')+'<br>':''}<span class="mute">${sg.length>1?'Their songs':'Their song'}:</span><br>${sg.map(s=>`<button type="button" data-song="${s.key}">▶ ${esc(s.title)}</button>`).join('')}</div>`:''}</div></div>`;
  if(view==='glam'&&!ok18()){dlg.querySelector('.dz').innerHTML=`<div style="padding:30px;text-align:center;width:100%"><h3>18+ only</h3><p class="mute">This view shows the cast dressed to tempt.</p><button class="btn gold" type="button" id="dok">I'm 18 or older</button></div><button class="x" type="button" id="dx" aria-label="Close">×</button>`;const ok=$('dok');ok&&ok.addEventListener('click',()=>{localStorage.setItem('wt18','1');openAH();show(c,'glam')})}
  if(!dlg.open)dlg.showModal();
  $('dx').onclick=()=>dlg.close();
  const p=$('dp'),n=$('dn2');p&&(p.onclick=()=>show(VIEW[(idx-1+VIEW.length)%VIEW.length]));n&&(n.onclick=()=>show(VIEW[(idx+1)%VIEW.length]));
  dlg.querySelectorAll('.views [data-v]').forEach(b=>b.onclick=()=>show(c,b.dataset.v));
  dlg.querySelector('.secret').onclick=e=>e.currentTarget.classList.add('on');
+ dlg.querySelectorAll('[data-song]').forEach(b=>b.onclick=()=>{dlg.close();playKey(b.dataset.song)});
 };
 grid.addEventListener('click',e=>{const b=e.target.closest('.card');if(b)show(C.find(c=>c[0]===b.dataset.k))});
 dlg.addEventListener('click',e=>{if(e.target===dlg)dlg.close()});
@@ -751,9 +870,9 @@ const CODES=[['exam5','Load my old save','Score 5 or more on the strategy guide 
  ['exam10','Hell mode, no deaths','Get a perfect 10 out of 10.'],
  ['ties-half','We were married once','Open half the ties on the Past routes map, by hand.'],
  ['ties','I watched you die','Open every tie on the Past routes map, by hand.'],
- ['song1','Press start','Hear one song from the soundtrack. (The soundtrack arrives soon.)'],
- ['song5','Thea, log in','Hear five songs from the soundtrack. (The soundtrack arrives soon.)'],
- ['songall','Every route, every ending','Hear every song from the soundtrack. (The soundtrack arrives soon.)']];
+ ['song1','Press start','Hear one song from the soundtrack all the way through.'],
+ ['song5','Thea, log in','Hear five songs from the soundtrack all the way through.'],
+ ['songall','Every route, every ending','Hear every song from the soundtrack all the way through.']];
 const eggTest=/[?&]eggtest\b/.test(location.search)&&!!localStorage.getItem('wtOwner');
 let got=new Set(LS.get('wtCodes',[]));
 const award=k=>{if(got.has(k))return;got.add(k);LS.set('wtCodes',[...got]);hit('egg-'+k);drawCodes();const c=CODES.find(x=>x[0]===k);if(k.startsWith('ties')){const box=document.createElement('div');box.className='newcode sys';box.innerHTML=`<span class="hd">Code unlocked</span><span class="c">${esc(c[1])}</span><span class="mute" style="font-size:14px">Type /Code in the story and enter it. It's saved in the Strategy guide tab.</span>`;mapside.appendChild(box)}};
@@ -762,6 +881,76 @@ const drawCodes=()=>{const n=CODES.filter(c=>got.has(c[0])||eggTest).length;
  $('codes').innerHTML=`<div class="hd2"><h3>Codes found: ${n} / ${CODES.length}</h3><span class="mute" style="font-size:14px">Type <b style="color:var(--ice)">/Code</b> in the story (pick it from the slash menu) and enter a code for a hidden scene.</span></div><ol>${CODES.map(([k,c,h])=>{const on=got.has(k)||eggTest;return`<li class="${on?'':'lock'}"><div><span class="h">${esc(h)}</span><span class="c">${on?esc(c):'LOCKED'}</span></div><button type="button" data-c="${esc(c)}">Copy</button></li>`}).join('')}</ol>`;
  $('codes').querySelectorAll('[data-c]').forEach(b=>b.onclick=()=>copy(b.dataset.c,b))};
 drawCodes();
+
+/* ---------- soundtrack ---------- */
+const au=$('au');let SONGS=[],QU=[],qp=-1,curS=null,lineEls=[],lastLine=-1,finished={};
+const fmt=t=>!isFinite(t)?'0:00':Math.floor(t/60)+':'+String(Math.floor(t%60)).padStart(2,'0');
+const GROUPS=[['main','The soundtrack','The songs made for this story. More are on the way.'],['spare','Spare songs','Extra songs from the story that didn\'t make the main list.']];
+async function loadSongs(){
+ const site=await fetch('data/site.json',{cache:'no-cache'}).then(r=>r.json()).catch(()=>({songs:[]}));
+ SONGS=(site.songs||[]).map(s=>({key:s.id,id:s.id,title:s.title,singer:s.singer,who:s.who,group:s.group,art:s.art,audio:'audio/'+s.id+'.mp3',lines:s.lines||[],genre:s.genre||'',feel:s.feel||'',secret:s.secret||'',dur:s.dur||0}));
+  $('mcount').textContent=SONGS.length+' songs';drawEgg();
+ NQ.add(SONGS.filter(x=>x.group==='main').map(x=>({id:x.key,title:x.title,who:x.singer,src:x.audio,lines:x.lines,secret:x.secret,art:'img/th/'+x.art+'.jpg',voice:x.who&&C.some(c=>c[0]===x.who&&fl(c).m)?'m':'f'})));if(VIEW.length)draw();
+ $('songs').innerHTML=GROUPS.map(([g,t,d])=>{const L=SONGS.filter(s=>s.group===g);if(!L.length)return'';return`<div class="sgroup"><h3>${t}</h3><p class="mute" style="font-size:14.5px;margin:0">${d}</p><div class="slist">${L.map(s=>`<button class="song" type="button" data-key="${s.key}"><img src="img/th/${s.art}.jpg" alt="" loading="lazy"><div style="min-width:0"><b>${esc(s.title)}</b><span>${esc(s.singer)}</span></div><em>${s.dur?fmt(s.dur):''}</em></button>`).join('')}</div></div>`}).join('');
+ if(pendingKey){const k=pendingKey;pendingKey=null;playKey(k)}
+}
+let pendingKey=null;
+const byKey=k=>SONGS.find(s=>s.key===k);
+function playKey(k,list){if(!SONGS.length){pendingKey=k;location.hash='#music';return}const s=byKey(k);if(!s)return;QU=(list||SONGS.filter(x=>x.group===s.group).concat(SONGS.filter(x=>x.group!==s.group))).map(x=>x.key);qp=QU.indexOf(k);load(s,true);openNP()}
+function load(s,play){curS=s;au.src=s.audio;au.currentTime=0;lastLine=-1;lis=0;lisT=0;
+ document.body.classList.add('playing');$('pbar').classList.add('on');
+ $('pbImg').src='img/th/'+s.art+'.jpg';$('pbT').textContent=s.title;$('pbS').textContent=s.singer;
+ $('npImg').src='img/'+s.art+'.jpg';$('npBg').style.setProperty('--bg',`url('img/th/${s.art}.jpg')`);$('npT').textContent=s.title;$('npWho').textContent=s.singer;$('npG').textContent=s.genre;$('npF').textContent=s.feel?'The scene: '+s.feel:'';
+ $('npSec').classList.remove('on');$('npSecT').textContent=s.secret||'';$('npSec').hidden=!s.secret;
+ const L=$('npL');L.innerHTML=s.lines.length?s.lines.map((x,i)=>x.tag?`<p class="tg">${esc(x.tag)}</p>`:`<p data-i="${i}">${x.l.split(' ').map(w=>`<w>${esc(w)}</w>`).join(' ')}</p>`).join(''):'<p class="nolyr">No lyrics for this one.</p>';
+ lineEls=[...L.querySelectorAll('p[data-i]')].map(el=>({el,ln:s.lines[+el.dataset.i],ws:[...el.querySelectorAll('w')]}));L.scrollTop=0;
+ document.querySelectorAll('.song').forEach(b=>b.classList.toggle('on',b.dataset.key===s.key));
+ drawUp();
+ if(play){au.play().catch(()=>{});hit('plays');hit('p-'+s.key)}}
+function drawUp(){const up=[];for(let i=1;i<=QU.length-1&&up.length<8;i++){const s=byKey(QU[(qp+i)%QU.length]);if(s)up.push(s)}$('npUp').innerHTML=up.map(s=>`<button type="button" data-key="${s.key}"><img src="img/th/${s.art}.jpg" alt=""><div style="min-width:0"><b>${esc(s.title)}</b><span>${esc(s.singer)}</span></div></button>`).join('')}
+$('npUp').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;qp=QU.indexOf(b.dataset.key);load(byKey(b.dataset.key),true)});
+const step=d=>{if(!QU.length)return;qp=(qp+d+QU.length)%QU.length;load(byKey(QU[qp]),true)};
+au.addEventListener('timeupdate',()=>{if(curS&&!finished[curS.key]&&au.duration&&au.currentTime/au.duration>.8){finished[curS.key]=1;hit('f-'+curS.key)}});
+/* song codes: hear songs all the way through (85% of real listening time; skipping ahead doesn't count). Spare songs don't count. Codes land in the Strategy guide tab list. */
+let heard=LS.get('wtHeard',{}),lis=0,lisT=0;
+function drawEgg(){const el=$('egg');if(!el)return;const L=SONGS.filter(x=>x.group!=='spare');if(!L.length)return;
+ const n=L.filter(x=>heard[x.key]).length,N5=5,allOk=L.length>N5;
+ if(n>=1)award('song1');if(n>=N5)award('song5');if(allOk&&n>=L.length)award('songall');
+ el.hidden=false;el.classList.toggle('got',got.has('song1')||eggTest);
+ const row=(k,need,txt)=>{const on=got.has(k)||eggTest,c=CODES.find(x=>x[0]===k);return`<div style="margin-top:12px"><span class="k">${esc(txt)}</span>${on?`<span class="code">${esc(c[1])}</span><div class="chips" style="margin-top:6px"><button class="btn" type="button" data-c="${esc(c[1])}">Copy the code</button></div>`:`<div class="bar"><i style="width:${Math.min(1,n/need)*100}%"></i></div><p>Songs heard all the way through: <b>${Math.min(n,need)} / ${need}</b></p>`}</div>`};
+ el.innerHTML=`<span class="k">SECRET CODES IN THE SOUNDTRACK</span><p>Hear songs all the way through and codes for the story turn up here. In the story, pick the /Code command and type a code after it.</p>`+row('song1',1,'ONE SONG')+row('song5',N5,'FIVE SONGS')+(allOk?row('songall',L.length,'EVERY SONG'):`<div style="margin-top:12px"><span class="k">EVERY SONG</span><p>One more code waits here once the rest of the soundtrack is out.</p></div>`);
+ el.querySelectorAll('[data-c]').forEach(b=>b.onclick=()=>copy(b.dataset.c,b))}
+au.addEventListener('timeupdate',()=>{const t=au.currentTime,dt=t-lisT;lisT=t;if(dt>0&&dt<1.5)lis+=dt;
+ if(curS&&curS.group!=='spare'&&!heard[curS.key]&&au.duration&&lis>=au.duration*.85){heard[curS.key]=1;LS.set('wtHeard',heard);drawEgg()}});
+au.addEventListener('ended',()=>step(1));
+au.addEventListener('play',()=>{$('pbPP').textContent=$('npPP').textContent='❚❚'});
+au.addEventListener('pause',()=>{$('pbPP').textContent=$('npPP').textContent='▶'});
+const pp=()=>{if(!curS)return;if(au.paused)au.play();else au.pause()};
+$('pbPP').onclick=$('npPP').onclick=pp;$('pbNext').onclick=$('npNext').onclick=()=>step(1);$('pbPrev').onclick=$('npPrev').onclick=()=>{if(au.currentTime>4)au.currentTime=0;else step(-1)};
+const openNP=()=>{$('np').classList.add('on');document.body.style.overflow='hidden';setTimeout(sync,50)};
+const closeNP=()=>{$('np').classList.remove('on');document.body.style.overflow=''};
+addEventListener('hashchange',()=>{if($('np').classList.contains('on'))closeNP()});
+$('pbLy').onclick=openNP;$('pbArt').onclick=openNP;$('pbArt').onkeydown=e=>{if(e.key==='Enter')openNP()};$('npX').onclick=closeNP;
+addEventListener('keydown',e=>{if(e.key==='Escape'&&$('np').classList.contains('on'))closeNP()});
+$('npSec').onclick=()=>$('npSec').classList.add('on');
+$('npKara').onclick=()=>{const on=$('np').classList.toggle('kara');$('npKara').setAttribute('aria-pressed',on);localStorage.setItem('wtKara',on?'1':'')};
+if(localStorage.getItem('wtKara')){$('np').classList.add('kara');$('npKara').setAttribute('aria-pressed','true')}
+$('npL').addEventListener('click',e=>{const p=e.target.closest('p[data-i]');if(!p||!curS)return;const ln=curS.lines[+p.dataset.i];if(ln&&ln.t!=null){au.currentTime=Math.max(0,ln.t-.15);if(au.paused)au.play()}});
+['pbSeek','npSeek'].forEach(id=>$(id).addEventListener('input',e=>{if(au.duration)au.currentTime=e.target.value/1000*au.duration}));
+function sync(){const t=au.currentTime,d=au.duration||curS&&curS.dur||0;
+ ['pbSeek','npSeek'].forEach(id=>{const r=$(id);if(document.activeElement!==r)r.value=d?t/d*1000:0});
+ $('pbC').textContent=$('npC').textContent=fmt(t);$('pbD').textContent=$('npD').textContent=fmt(d);
+ if(!lineEls.length)return;let li=-1;for(let i=0;i<lineEls.length;i++){const ln=lineEls[i].ln;if(ln.t!=null&&t>=ln.t-.12)li=i}
+ if(li!==lastLine){lineEls.forEach((x,i)=>{x.el.classList.toggle('cur',i===li);x.el.classList.toggle('done',i<li)});lastLine=li;
+  if(li>=0&&$('np').classList.contains('on')){const L=$('npL'),el=lineEls[li].el;L.scrollTo({top:el.offsetTop-L.clientHeight*.36,behavior:'smooth'})}}
+ if(li>=0){const x=lineEls[li];if(x.ln.w)x.ws.forEach((w,j)=>w.classList.toggle('on',t>=x.ln.w[j]-.05))}}
+au.addEventListener('timeupdate',sync);
+(function tick(){if(!au.paused)sync();requestAnimationFrame(tick)})();
+$('songs').addEventListener('click',e=>{const b=e.target.closest('.song');if(b)playKey(b.dataset.key)});
+$('playAll').onclick=()=>{const L=SONGS.filter(s=>s.group!=='spare');if(L.length)playKey(L[0].key,L.concat(SONGS.filter(s=>s.group==='spare')))};
+$('shuf').onclick=()=>{const L=qShuf(SONGS.slice());if(L.length)playKey(L[0].key,L)};
+document.addEventListener('click',e=>{const a=e.target.closest('[data-song]');if(a&&!a.closest('dialog')){e.preventDefault();playKey(a.dataset.song)}});
+loadSongs();
 
 /* ---------- strategy guide exam: 10 random questions, graded F to S ---------- */
 const QB=[
