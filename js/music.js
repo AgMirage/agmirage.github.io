@@ -54,6 +54,7 @@ const V = Object.assign({ coll: 'start', q: '', sort: 'default', style: '', sing
 const saveV = () => store.set('nqView', { coll: V.coll, q: V.q, sort: V.sort, style: V.style, singer: V.singer, takes: V.takes });
 let Q = store.get('nqQueue', { list: [], base: [], pos: -1, shuffle: false, repeat: 'off', t: 0 });
 const savePL = () => store.set('nqPlaylists', PL);
+let SEL = null; /* select mode: a Set of picked song keys (kept while you switch lists) */
 const saveQ = () => store.set('nqQueue', { ...Q, t: audio.currentTime || 0 });
 const styleOf = g => { g = (g || '').toLowerCase(); return STYLES.filter(([, r]) => r.test(g)).map(([n]) => n); };
 const nrm = t => String(t || '').toLowerCase();
@@ -121,7 +122,7 @@ function renderLib() {
     <button class="lb new" id="newPl">+ New playlist</button>`;
 }
 $('#lib').addEventListener('click', e => {
-  if (e.target.closest('#newPl')) return askName('New playlist', '', 'Create', name => { const p = { id: Date.now().toString(36), name, songs: [] }; PL.push(p); savePL(); V.coll = 'pl:' + p.id; renderAll(); });
+  if (e.target.closest('#newPl')) return askName('New playlist', '', 'Create', (name, from) => { const p = { id: Date.now().toString(36), name, songs: [] }; addKeys(p, collKeys(from)); PL.push(p); savePL(); V.coll = 'pl:' + p.id; renderAll(); if (p.songs.length) toast(`Made ${name} with ${p.songs.length} song${p.songs.length === 1 ? '' : 's'}`); }, true);
   const b = e.target.closest('[data-c]'); if (!b) return;
   V.coll = b.dataset.c; if (V.coll.startsWith('pl:') || V.coll === 'liked') V.sort = 'default';
   $('#sort').value = V.sort; renderAll(); $('#rows').scrollTop = 0;
@@ -130,6 +131,34 @@ const ownKeys = () => { const pl = curPL(); return pl ? pl.songs.slice() : [...L
 const setOwnKeys = keys => { const pl = curPL(); if (pl) { pl.songs = keys; savePL(); } else { LOVED = new Set(keys); store.set('nqLoved', keys); } };
 const ownList = () => V.coll === 'liked' || V.coll.startsWith('pl:'); /* lists the listener orders themselves */
 const curPL = () => V.coll.startsWith('pl:') ? PL.find(p => 'pl:' + p.id === V.coll) : null;
+/* every song in a list, ignoring search/filters (for "start a new playlist from...") */
+const collKeys = id => !id ? [] : id === 'start' ? STARTER.filter(k => BY[k]) : id === 'all' ? LIB.map(s => s.key) : id === 'liked' ? [...LOVED].filter(k => BY[k])
+  : id.startsWith('pl:') ? ((PL.find(p => 'pl:' + p.id === id) || {}).songs || []).slice() : LIB.filter(s => s.coll === id).map(s => s.key);
+function addKeys(p, keys) {
+  let n = 0; const t = Date.now(); p.added = p.added || {};
+  keys.forEach(k => { if (BY[k] && !p.songs.includes(k)) { p.songs.push(k); p.added[k] = t; n++; } });
+  return n;
+}
+/* pick a playlist for a bunch of songs at once */
+function openPicker(btn, keys, after) {
+  const m = $('#menu'), cur = curPL(), n = keys.length;
+  m.innerHTML = `<div class="msep first">Add ${n} song${n === 1 ? '' : 's'} to</div>
+    ${PL.filter(p => p !== cur).map(p => { const have = keys.filter(k => p.songs.includes(k)).length; return `<button data-p="${p.id}">${esc(p.name)}${have === n ? ' ✓' : have ? ` <small>(${have} already in)</small>` : ''}</button>`; }).join('')}
+    <button data-p="new">+ New playlist</button>`;
+  m.hidden = false;
+  const r = btn.getBoundingClientRect(), mw = m.offsetWidth, mh = m.offsetHeight;
+  m.style.left = Math.max(8, Math.min(innerWidth - mw - 8, r.left)) + 'px';
+  m.style.top = (r.bottom + mh + 8 > innerHeight ? Math.max(8, r.top - mh - 4) : r.bottom + 4) + 'px';
+  m.onclick = e => {
+    const b = e.target.closest('[data-p]'); if (!b) return; closeMenu();
+    if (b.dataset.p === 'new') return askName('New playlist', '', 'Create', name => { const p = { id: Date.now().toString(36), name, songs: [] }; addKeys(p, keys); PL.push(p); savePL(); renderLib(); toast(`Made ${name} with ${p.songs.length} song${p.songs.length === 1 ? '' : 's'}`); after && after(); });
+    const p = PL.find(x => x.id === b.dataset.p), added = addKeys(p, keys); savePL(); renderLib();
+    toast(added ? `Added ${added} song${added === 1 ? '' : 's'} to ${p.name}${added < n ? ` (${n - added} already there)` : ''}` : `All of these are already in ${p.name}`);
+    after && after();
+  };
+  const f = m.querySelector('button'); f && f.focus();
+}
+function endSelect() { SEL = null; document.body.classList.remove('sel-mode'); renderRows(); }
 
 /* ---------- song list ---------- */
 function fillSelects() {
@@ -167,9 +196,24 @@ function renderHead() {
       <button class="btn solid" id="mPlay" ${L.length ? '' : 'disabled'}>▶ Play</button>
       <button class="btn ghost" id="mShuf" ${L.length ? '' : 'disabled'}>⤮ Shuffle</button>
       ${pl ? '<button class="btn ghost small" id="plRen">Rename</button><button class="btn ghost small" id="plDel">Delete</button>' : ''}
-    </div>`;
+      ${L.length ? `<button class="btn ghost small" id="mAddAll">+ Add ${L.length === 1 ? 'it' : `all ${L.length}`} to a playlist</button><button class="btn ghost small" id="mSel">Select songs</button>` : ''}
+    </div>${SEL ? `<div class="selbar" role="toolbar" aria-label="Selected songs"><b>${SEL.size} selected</b>
+      <button class="btn ghost small" id="sAll">${L.length && L.every(s => SEL.has(s.key)) ? 'Unselect these' : 'Select all shown'}</button>
+      <button class="btn solid small" id="sAdd" ${SEL.size ? '' : 'disabled'}>Add to playlist ▾</button>
+      ${pl ? `<button class="btn ghost small" id="sRm" ${SEL.size ? '' : 'disabled'}>Remove from this playlist</button>` : ''}
+      <button class="btn ghost small" id="sDone">Done</button>
+      <span class="selhint">Tap songs to pick them. You can switch to other lists and keep picking.</span></div>` : ''}`;
   $('#mPlay') && ($('#mPlay').onclick = () => playList(L.map(s => s.key), 0, false));
   $('#mShuf') && ($('#mShuf').onclick = () => playList(L.map(s => s.key), Math.floor(Math.random() * L.length), true));
+  $('#mAddAll') && ($('#mAddAll').onclick = e => { e.stopPropagation(); openPicker(e.currentTarget, L.map(s => s.key)); });
+  $('#mSel') && ($('#mSel').onclick = () => { if (SEL) return endSelect(); SEL = new Set(); document.body.classList.add('sel-mode'); renderRows(); });
+  if (SEL) {
+    $('#mSel').textContent = 'Stop selecting';
+    $('#sAll').onclick = () => { const all = L.length && L.every(s => SEL.has(s.key)); L.forEach(s => all ? SEL.delete(s.key) : SEL.add(s.key)); renderRows(); };
+    $('#sAdd').onclick = e => { e.stopPropagation(); openPicker(e.currentTarget, [...SEL].filter(k => BY[k]), endSelect); };
+    $('#sDone').onclick = endSelect;
+    if (pl) $('#sRm').onclick = () => { const n = pl.songs.filter(k => SEL.has(k)).length; pl.songs = pl.songs.filter(k => !SEL.has(k)); savePL(); SEL = null; document.body.classList.remove('sel-mode'); renderAll(); toast(`Removed ${n} song${n === 1 ? '' : 's'}`); };
+  }
   if (pl) {
     $('#plRen').onclick = () => askName('Rename playlist', pl.name, 'Save', n => { pl.name = n; savePL(); renderAll(); });
     $('#plDel').onclick = () => askName(`Delete "${pl.name}"? Type DELETE to confirm`, '', 'Delete', n => { if (n.trim().toUpperCase() !== 'DELETE') return; PL = PL.filter(p => p !== pl); savePL(); V.coll = 'all'; renderAll(); });
@@ -181,12 +225,12 @@ function renderRows(soft) {
   saveV();
   renderHead();
   const L = visible(), pl = curPL(), cur = Q.list[Q.pos];
-  const own = ownList(), drag = own && V.sort === 'default' && !V.q && !V.style && !V.singer;
+  const own = ownList(), drag = own && !SEL && V.sort === 'default' && !V.q && !V.style && !V.singer;
   const so = $('#sort'); so.options[0].text = own ? 'My order' : 'Story order'; so.querySelector('[value=added]').hidden = !own;
   if (!own && V.sort === 'added') { V.sort = 'default'; so.value = 'default'; }
   const html = L.length ? L.map((s, i) => `
-    <div class="row${s.key === cur ? ' playing' : ''}" role="listitem" data-k="${s.key}" data-i="${i}">
-      ${drag ? '<span class="grip" title="Drag to reorder" aria-hidden="true">⠿</span>' : ''}
+    <div class="row${s.key === cur ? ' playing' : ''}${SEL && SEL.has(s.key) ? ' picked' : ''}" role="listitem" data-k="${s.key}" data-i="${i}">
+      ${drag ? '<span class="grip" title="Drag to reorder" aria-hidden="true">⠿</span>' : ''}${SEL ? `<span class="r-chk" role="checkbox" aria-checked="${SEL.has(s.key)}" aria-label="Pick ${esc(s.title)}"></span>` : ''}
       <button class="r-play" aria-label="Play ${esc(s.title)}"><img src="${esc(s.thumb)}" alt="" loading="lazy" onerror="this.onerror=null;this.src='${esc(s.full)}'"><span class="eq" aria-hidden="true"><i></i><i></i><i></i></span></button>
       <div class="r-main"><b>${esc(s.title)}${s.spare ? ' <em class="tag">extra take</em>' : ''}</b><span>${esc(s.singer)}</span></div>
       <span class="r-story" style="--c:${s.color}">${esc(s.story)}</span>
@@ -194,7 +238,7 @@ function renderRows(soft) {
       <button class="r-love${LOVED.has(s.key) ? ' on' : ''}" aria-label="${LOVED.has(s.key) ? 'Unlove' : 'Love'} ${esc(s.title)}">${HEART}</button>
       <span class="r-dur">${fmt(s.dur)}</span>
       <button class="r-more" aria-label="More for ${esc(s.title)}" aria-haspopup="menu">⋯</button>
-    </div>`).join('') : `<p class="empty">${pl ? 'This playlist is empty. Use the ⋯ button on any song to add it here.' : V.coll === 'liked' ? 'Tap ♡ on any song to keep it here.' : 'No songs match. Try clearing the search or filters.'}</p>`;
+    </div>`).join('') : `<p class="empty">${pl ? 'This playlist is empty. Open any story or Loved songs and tap “+ Add all to a playlist”, or “Select songs” to pick a few. The ⋯ button on a song works too.' : V.coll === 'liked' ? 'Tap ♡ on any song to keep it here.' : 'No songs match. Try clearing the search or filters.'}</p>`;
   if (soft && html === lastRows) return;
   lastRows = html; $('#rows').innerHTML = html;
   const tip = own && L.length > 1 ? (drag ? '<p class="ord-tip">Drag ⠿ to put these songs in your own order.</p>'
@@ -232,6 +276,7 @@ $('#rows').addEventListener('click', e => {
   if (e.target.closest('.r-more')) return openMenu(e.target.closest('.r-more'), k);
   if (e.target.closest('.r-love')) { LOVED.has(k) ? LOVED.delete(k) : LOVED.add(k); store.set('nqLoved', [...LOVED]); renderAll(); return; }
   if (e.target.closest('.grip')) return;
+  if (SEL) { SEL.has(k) ? SEL.delete(k) : SEL.add(k); row.classList.toggle('picked', SEL.has(k)); const c = row.querySelector('.r-chk'); c && c.setAttribute('aria-checked', SEL.has(k)); renderHead(); return; }
   const L = visible(); playList(L.map(s => s.key), +row.dataset.i, Q.shuffle);
 });
 $('#rows').addEventListener('dblclick', e => e.preventDefault());
@@ -269,17 +314,22 @@ function openMenu(btn, k) {
   m.querySelector('button').focus();
 }
 function closeMenu() { $('#menu').hidden = true; }
-document.addEventListener('click', e => { if (!e.target.closest('#menu') && !e.target.closest('.r-more')) closeMenu(); });
-document.addEventListener('keydown', e => { if (e.key === 'Escape') { closeMenu(); closeModal(); } });
+document.addEventListener('click', e => { if (!e.target.closest('#menu') && !e.target.closest('.r-more') && !e.target.closest('#mAddAll,#sAdd')) closeMenu(); });
+document.addEventListener('keydown', e => { if (e.key === 'Escape') { if (SEL && $('#menu').hidden && $('#modal').hidden) endSelect(); closeMenu(); closeModal(); } });
 
 /* ---------- name dialog (no browser prompts) ---------- */
 let modalCb = null;
-function askName(title, val, ok, cb) {
+function askName(title, val, ok, cb, from) {
   $('#mtitle').textContent = title; $('#minput').value = val; $('#mok').textContent = ok; modalCb = cb;
+  const fl = $('#mfromL'); if (fl) { fl.hidden = !from; if (from) {
+    const cnt = id => collKeys(id).length, opt = (v, n) => `<option value="${esc(v)}">${esc(n)} (${cnt(v)})</option>`;
+    $('#mfrom').innerHTML = '<option value="">Nothing yet (empty)</option>' + opt('liked', 'Loved songs') + COLLS.filter(c => c.id !== 'liked' && cnt(c.id)).map(c => opt(c.id, c.name)).join('') + PL.map(p => opt('pl:' + p.id, 'Copy of ' + p.name)).join('');
+    $('#mfrom').value = V.coll !== 'start' && V.coll !== 'all' && [...$('#mfrom').options].some(o => o.value === V.coll) ? V.coll : '';
+  } }
   $('#modal').hidden = false; setTimeout(() => $('#minput').focus(), 30);
 }
 function closeModal() { $('#modal').hidden = true; modalCb = null; }
-$('#mform').onsubmit = e => { e.preventDefault(); const v = $('#minput').value.trim(); const cb = modalCb; closeModal(); if (v && cb) cb(v); };
+$('#mform').onsubmit = e => { e.preventDefault(); const v = $('#minput').value.trim(); const cb = modalCb; closeModal(); const fl = $('#mfromL'); if (v && cb) cb(v, fl && !fl.hidden ? $('#mfrom').value : ''); };
 $('#mcancel').onclick = closeModal;
 $('#modal').onclick = e => { if (e.target.id === 'modal') closeModal(); };
 
