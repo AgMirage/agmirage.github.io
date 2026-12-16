@@ -403,6 +403,7 @@ footer.site .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:
 @media (max-width:560px){.ends{grid-template-columns:1fr 1fr}.facts{grid-template-columns:1fr 1fr}.end{aspect-ratio:auto;min-height:300px}.pbar{grid-template-columns:minmax(0,1fr) auto}.pbar .mid{display:none}.hall{grid-template-columns:repeat(3,minmax(0,1fr))}.fac,.places{grid-template-columns:1fr}}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
 </style>
+<script src="/js/nq-hook.js?v=1"></script>
 </head>
 <body>
 <canvas id="sky" aria-hidden="true"></canvas>
@@ -697,13 +698,17 @@ const C=[
 ];
 const G=[['all','Everyone'],['core','The core five'],['students','Students'],['staff','Teachers and staff'],['others','Church, Hunters and envoys'],['imp','The impostors']];
 const fl=c=>c[11]||{};
+/* chorus previews on cast cards (shared player /js/nq-hook.js) */
+const NQ=window.NQHook||{add(){},pill(){return''},label(){return''},setup(){}};
+const songOf=c=>{const s=(typeof SONGS!=='undefined'?SONGS:[]).find(x=>x.who===c[0]&&x.group==='main'&&NQ.has&&NQ.has(x.key));return s?s.key:''};
+NQ.setup({ns:'agmirage-eightworlds',accent:'#e8c574',egg:'Songs hide a secret too: hear 5 soundtrack songs all the way through, plus the song for the sea, and a /Code for the story turns up on the Soundtrack tab.',full:id=>{if(dlg.open)dlg.close();location.hash='#music';setTimeout(()=>playKey(id),60)}});
 const PIC=c=>'img/'+c[0]+'-portrait.jpg',TH=c=>'img/th/'+c[0]+'-portrait.jpg';
 const tabs=$('tabs'),wtabs=$('wtabs'),grid=$('grid'),dlg=$('dlg');
 let cur='all',curW='',VIEW=[],idx=0;
 const inG=(c,g)=>g==='all'||(g==='imp'?fl(c).imp:c[2]===g);
 tabs.innerHTML=G.map(([k,l])=>`<button type="button" data-f="${k}" aria-pressed="${k===cur}">${l} <span>${C.filter(c=>inG(c,k)).length}</span></button>`).join('');
 wtabs.innerHTML=Object.keys(W).map(k=>`<button type="button" data-w="${k}" aria-pressed="false"><i style="display:inline-block;width:9px;height:9px;border-radius:50%;background:${W[k][1]};margin-right:6px"></i>${k==='hub'?'Hub-born and others':WN(k)}</button>`).join('');
-const draw=()=>{VIEW=C.filter(c=>inG(c,cur)&&(!curW||c[3]===curW));grid.innerHTML=VIEW.map(c=>`<button class="card" type="button" data-k="${c[0]}" style="--wc:${W[c[3]][1]}" aria-label="Open ${esc(c[1])}'s file"><div class="pic"><img src="${TH(c)}" alt="" loading="lazy"><span class="tag"><i style="background:${W[c[3]][1]}"></i>${c[3]==='hub'?'Academy':WN(c[3])}</span>${fl(c).imp?'<span class="fb imp">IMPOSTOR</span>':fl(c).f?'<span class="fb">FORBIDDEN</span>':''}${fl(c).v?'<span class="mv">▶ animated</span>':''}</div><div class="tx"><h3>${esc(c[1])}</h3><p class="ln">${esc(c[4])}</p></div></button>`).join('');fade(grid)};
+const draw=()=>{VIEW=C.filter(c=>inG(c,cur)&&(!curW||c[3]===curW));grid.innerHTML=VIEW.map(c=>`<button class="card" type="button" data-k="${c[0]}" style="--wc:${W[c[3]][1]}" aria-label="Open ${esc(c[1])}'s file"><div class="pic"><img src="${TH(c)}" alt="" loading="lazy"><span class="tag"><i style="background:${W[c[3]][1]}"></i>${c[3]==='hub'?'Academy':WN(c[3])}</span>${fl(c).imp?'<span class="fb imp">IMPOSTOR</span>':fl(c).f?'<span class="fb">FORBIDDEN</span>':''}${fl(c).v?'<span class="mv">▶ animated</span>':''}</div><div class="tx"><h3>${esc(c[1])}</h3><p class="ln">${esc(c[4])}</p>${songOf(c)?NQ.pill(songOf(c),NQ.label(songOf(c))):''}</div></button>`).join('');fade(grid)};
 tabs.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;cur=b.dataset.f;tabs.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));draw()});
 wtabs.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;curW=curW===b.dataset.w?'':b.dataset.w;wtabs.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x.dataset.w===curW));draw()});
 const ok18=()=>localStorage.getItem('ew18')==='1';
@@ -721,7 +726,7 @@ const show=(c,view)=>{
  <p>${esc(c[8])}</p><div class="traits"><span>${esc(c[6])}</span><span>${esc(c[7])}</span><span>${c[10]==='No'?'Not a love interest':'Love interest: '+esc(c[10])}</span></div>
  <div class="secret" role="button" tabindex="0"><b>Secret · tap to reveal</b><span>${esc(c[9])}</span></div>
  ${lg.length?`<div class="songlink"><span class="mute">Knew you as:</span><br>${lg.map(l=>`<button type="button" data-leg="${l[0]}">${esc(l[1])}</button>`).join('')}</div>`:''}
- ${sg.length?`<div class="songlink"><span class="mute">${sg.length>1?'Their songs':'Their song'}:</span><br>${sg.map(s=>`<button type="button" data-song="${s.key}">▶ ${esc(s.title)}</button>`).join('')}</div>`:''}</div></div>`;
+ ${sg.length?`<div class="songlink">${songOf(c)?NQ.pill(songOf(c),NQ.label(songOf(c))+' · chorus preview')+'<br>':''}<span class="mute">${sg.length>1?'Their songs':'Their song'}:</span><br>${sg.map(s=>`<button type="button" data-song="${s.key}">▶ ${esc(s.title)}</button>`).join('')}</div>`:''}</div></div>`;
  if(view==='glam'&&!ok18()){dlg.querySelector('.dz').innerHTML=`<div style="padding:30px;text-align:center;width:100%"><h3>18+ only</h3><p class="mute">This view shows the cast dressed to tempt.</p><button class="btn gold" type="button" id="dok">I'm 18 or older</button></div><button class="x" type="button" id="dx" aria-label="Close">×</button>`;const ok=$('dok');ok&&ok.addEventListener('click',()=>{localStorage.setItem('ew18','1');openAH();show(c,'glam')})}
  if(!dlg.open)dlg.showModal();
  $('dx').onclick=()=>dlg.close();
@@ -894,6 +899,7 @@ async function loadSongs(){
  SONGS=(site.songs||[]).map(s=>({key:s.id,id:s.id,title:s.title,singer:s.singer,who:s.who,group:s.group,art:s.art,audio:'audio/'+s.id+'.mp3',lines:s.lines||[],genre:s.genre||'',feel:s.feel||'',secret:s.secret||'',dur:s.dur||0}));
  $('songCount').textContent=SONGS.filter(s=>s.group!=='spare').length;
  $('mcount').textContent=SONGS.length+' songs';drawEgg();
+ NQ.add(SONGS.filter(x=>x.group==='main').map(x=>({id:x.key,title:x.title,who:x.singer,src:x.audio,lines:x.lines,secret:x.secret,art:'img/th/'+x.art+'.jpg',voice:['marcus','brennan'].includes(x.who)?'m':'f'})));if(VIEW.length)draw();
  $('songs').innerHTML=GROUPS.map(([g,t,d])=>{const L=SONGS.filter(s=>s.group===g);if(!L.length)return'';return`<div class="sgroup"><h3>${t}</h3><p class="mute" style="font-size:14.5px;margin:0">${d}</p><div class="slist">${L.map(s=>`<button class="song" type="button" data-key="${s.key}"><img src="img/th/${s.art}.jpg" alt="" loading="lazy"><div style="min-width:0"><b>${s.id==='every-legend-is-me'?'<i class="star" aria-label="Main theme">★</i> ':''}${esc(s.title)}</b><span>${esc(s.singer)}</span></div><em>${s.dur?fmt(s.dur):''}</em></button>`).join('')}</div></div>`}).join('');
  if(pendingKey){const k=pendingKey;pendingKey=null;playKey(k)}
 }

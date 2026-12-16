@@ -323,6 +323,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between}
 @media(max-width:600px){nav{gap:6px}nav .brand{margin-right:0;width:100%}nav .nl{width:100%}nav a.hub{display:none}.places,.go{grid-template-columns:minmax(0,1fr)}}
 @media(prefers-reduced-motion:reduce){#fx{display:none}.places img,.card .pic img,.arc img,.ah img{transition:none}}
 </style>
+<script src="/js/nq-hook.js?v=1"></script>
 </head>
 <body>
 <canvas id="fx" aria-hidden="true"></canvas>
@@ -602,7 +603,12 @@ const tabs=document.getElementById('tabs'),grid=document.getElementById('grid'),
 let cur='all',VIEW=[],idx=0;
 tabs.innerHTML=G.map(([k,l])=>`<button type="button" data-f="${k}" aria-pressed="${k===cur}">${l} <span>${k==='all'?C.length:k==='anim'?C.filter(c=>(c[9]||{}).v).length:C.filter(c=>c[2]===k).length}</span></button>`).join('');
 const fl=c=>c[9]||{};
-const draw=()=>{VIEW=C.filter(c=>cur==='all'||(cur==='anim'?fl(c).v:c[2]===cur));grid.innerHTML=VIEW.map(c=>`<button class="card${fl(c).d?' d':''}" type="button" data-k="${c[0]}" aria-label="Open ${c[1]}'s file"><div class="pic"><img src="${TH(c)}" alt="" loading="lazy"><span class="tag">${c[3]}</span>${fl(c).f?'<span class="fb">FORBIDDEN</span>':''}${fl(c).v?'<span class="mv">▶ animated</span>':''}</div><div class="tx"><h3>${c[1]}</h3><div class="ab">${c[5]}</div><p class="ln">${c[4]}</p></div></button>`).join('');fade(grid)};
+/* chorus previews: this story's songs live on the hub's Music tab (/data/eighth-sin.json, /audio/es-*.mp3) */
+const NQ=window.NQHook||{add(){},pill(){return''},has(){return false},setup(){}};
+const ES_SONG={cecily:'es-forgive-me',cressida:'es-take-it-back'};
+NQ.setup({ns:'agmirage-eighth3',accent:'#e8c574',egg:'Songs hide codes too: hear them all the way through on the Music tab of my hub and /Code codes for the story turn up there.',full:()=>window.open('/#eighth-sin-songs','_blank','noopener')});
+fetch('/data/eighth-sin.json',{cache:'no-cache'}).then(r=>r.json()).then(d=>{NQ.add((d.songs||[]).map(x=>({id:x.id,title:x.title,who:x.singer,src:'/audio/'+x.id+'.mp3',lines:x.lines,secret:x.secret,voice:'f',art:x.id==='es-forgive-me'?'img/th/cecily.jpg':x.id==='es-take-it-back'?'img/th/cressida.jpg':'/img/es-th.jpg'})));if(typeof VIEW!=='undefined'&&VIEW.length)draw()}).catch(()=>{});
+const draw=()=>{VIEW=C.filter(c=>cur==='all'||(cur==='anim'?fl(c).v:c[2]===cur));grid.innerHTML=VIEW.map(c=>`<button class="card${fl(c).d?' d':''}" type="button" data-k="${c[0]}" aria-label="Open ${c[1]}'s file"><div class="pic"><img src="${TH(c)}" alt="" loading="lazy"><span class="tag">${c[3]}</span>${fl(c).f?'<span class="fb">FORBIDDEN</span>':''}${fl(c).v?'<span class="mv">▶ animated</span>':''}</div><div class="tx"><h3>${c[1]}</h3><div class="ab">${c[5]}</div><p class="ln">${c[4]}</p>${ES_SONG[c[0]]&&NQ.has(ES_SONG[c[0]])?NQ.pill(ES_SONG[c[0]],'Her song'):''}</div></button>`).join('');fade(grid)};
 tabs.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;cur=b.dataset.f;tabs.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));draw()});
 const ok18=()=>localStorage.getItem('es18')==='1';
 const show=(c,view)=>{
@@ -611,7 +617,7 @@ const show=(c,view)=>{
  const media=view==='video'?`<video src="video/${c[0]}.mp4" poster="video/${c[0]}.jpg" autoplay muted loop playsinline></video>`:`<img src="${view==='glam'?GL(c):PIC(c)}" alt="${c[1]}">`;
  const views=[`<button type="button" data-v="portrait" aria-pressed="${view==='portrait'}">Portrait</button>`,f.v?`<button type="button" data-v="video" aria-pressed="${view==='video'}">Animated</button>`:'',hasGlam(c)?`<button type="button" class="g" data-v="glam" aria-pressed="${view==='glam'}">After hours · 18+</button>`:''].join('');
  dlg.innerHTML=`<div class="dz">${media}<button class="x" type="button" id="dx" aria-label="Close">×</button><button class="nv p" type="button" id="dp" aria-label="Previous">‹</button><button class="nv n" type="button" id="dnx" aria-label="Next">›</button><div class="views" id="views">${views}</div></div>
- <div class="db"><div><h2 id="dn">${c[1]}</h2><div class="meta"><b>${c[3]}</b> · ${c[4]}</div><p>${c[7]}</p><div class="traits">${c[6].map(t=>`<span>${t}</span>`).join('')}</div>${f.f?'<p class="mute" style="margin-top:14px;font-size:14px"><b style="color:var(--red)">Forbidden.</b> A love interest both sides would punish you for. Slower to open, and worth it.</p>':''}</div>
+ <div class="db"><div><h2 id="dn">${c[1]}</h2><div class="meta"><b>${c[3]}</b> · ${c[4]}</div><p>${c[7]}</p><div class="traits">${c[6].map(t=>`<span>${t}</span>`).join('')}</div>${ES_SONG[c[0]]&&NQ.has(ES_SONG[c[0]])?NQ.pill(ES_SONG[c[0]],'Her song · chorus preview'):''}${f.f?'<p class="mute" style="margin-top:14px;font-size:14px"><b style="color:var(--red)">Forbidden.</b> A love interest both sides would punish you for. Slower to open, and worth it.</p>':''}</div>
  <div class="facts"><div class="fact"><small>Power</small><b>${c[5]}</b></div><div class="fact"><small>Group</small><b>${G.find(g=>g[0]===c[2])[1]}</b></div><button class="secret" type="button" aria-pressed="false"><small>Secret · tap to break the seal</small><span class="s">${c[8]}</span></button></div></div>`;
  if(!dlg.open)dlg.showModal();dlg.scrollTop=0;
  document.getElementById('dx').onclick=()=>dlg.close();

@@ -360,6 +360,7 @@ footer.site .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:
 @media (max-width:560px){.ends{grid-template-columns:1fr 1fr}.facts{grid-template-columns:1fr 1fr}.end{aspect-ratio:auto;min-height:300px}.pbar{grid-template-columns:minmax(0,1fr) auto}.pbar .mid{display:none}}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
 </style>
+<script src="/js/nq-hook.js?v=1"></script>
 </head>
 <body>
 <canvas id="sky" aria-hidden="true"></canvas>
@@ -626,12 +627,16 @@ const C=[
 ];
 const G=[['all','Everyone'],['core','The core five'],['academy','Starlight Academy'],['order','The Order'],['hunters','The Hunters'],['grey','The grey and the sky']];
 const fl=c=>c[11]||{};
+/* chorus previews on cast cards (shared player /js/nq-hook.js) */
+const NQ=window.NQHook||{add(){},pill(){return''},label(){return''},setup(){}};
+const songOf=c=>{const s=(typeof SONGS!=='undefined'?SONGS:[]).find(x=>x.who===c[0]&&x.group==='main'&&NQ.has&&NQ.has(x.key));return s?s.key:''};
+NQ.setup({ns:'agmirage-stars',accent:'#e8c574',egg:'Songs hide a secret too: hear 5 soundtrack songs all the way through, plus Still Yours, and a /Code for the story turns up on the Soundtrack tab.',full:id=>{if(dlg.open)dlg.close();location.hash='#music';setTimeout(()=>playKey(id),60)}});
 const MOODS=['happy','sad','angry','flustered','determined'];
 const PIC=c=>'img/'+c[0]+'-portrait.jpg',TH=c=>'img/th/'+c[0]+'-portrait.jpg';
 const tabs=$('tabs'),grid=$('grid'),dlg=$('dlg');
 let cur='all',VIEW=[],idx=0;
 tabs.innerHTML=G.map(([k,l])=>`<button type="button" data-f="${k}" aria-pressed="${k===cur}">${l} <span>${k==='all'?C.length:C.filter(c=>c[2]===k).length}</span></button>`).join('');
-const draw=()=>{VIEW=C.filter(c=>cur==='all'||c[2]===cur);grid.innerHTML=VIEW.map(c=>`<button class="card" type="button" data-k="${c[0]}" aria-label="Open ${esc(c[1])}'s file"><div class="pic"><img src="${TH(c)}" alt="" loading="lazy"><span class="tag"><i style="background:${c[6]}"></i>${c[5]}</span>${fl(c).f?'<span class="fb">FORBIDDEN</span>':''}${fl(c).v?'<span class="mv">▶ animated</span>':''}</div><div class="tx"><h3>${esc(c[1])}</h3><p class="ln">${esc(c[3])}</p></div></button>`).join('');fade(grid)};
+const draw=()=>{VIEW=C.filter(c=>cur==='all'||c[2]===cur);grid.innerHTML=VIEW.map(c=>`<button class="card" type="button" data-k="${c[0]}" aria-label="Open ${esc(c[1])}'s file"><div class="pic"><img src="${TH(c)}" alt="" loading="lazy"><span class="tag"><i style="background:${c[6]}"></i>${c[5]}</span>${fl(c).f?'<span class="fb">FORBIDDEN</span>':''}${fl(c).v?'<span class="mv">▶ animated</span>':''}</div><div class="tx"><h3>${esc(c[1])}</h3><p class="ln">${esc(c[3])}</p>${songOf(c)?NQ.pill(songOf(c),NQ.label(songOf(c))):''}</div></button>`).join('');fade(grid)};
 tabs.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;cur=b.dataset.f;tabs.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));draw()});
 const ok18=()=>localStorage.getItem('sg18')==='1';
 const show=(c,view,mood)=>{
@@ -650,7 +655,7 @@ const show=(c,view,mood)=>{
  <h2 id="dn">${esc(c[1])}</h2><div class="meta"><b>${esc(c[3])}</b> · ${esc(c[4])} · ${esc(c[10])}</div>
  <p>${esc(c[8])}</p><div class="traits">${c[7].map(t=>`<span>${esc(t)}</span>`).join('')}<span><i style="display:inline-block;width:9px;height:9px;border-radius:50%;background:${c[6]};margin-right:5px"></i>${c[5]} cards</span></div>
  <div class="secret" role="button" tabindex="0"><b>Secret · tap to reveal</b><span>${esc(c[9])}</span></div>
- ${sg.length?`<div class="songlink"><span class="mute">${sg.length>1?'Their songs':'Their song'}:</span><br>${sg.map(s=>`<button type="button" data-song="${s.key}">▶ ${esc(s.title)}</button>`).join('')}</div>`:''}</div></div>`;
+ ${sg.length?`<div class="songlink">${songOf(c)?NQ.pill(songOf(c),NQ.label(songOf(c))+' · chorus preview')+'<br>':''}<span class="mute">${sg.length>1?'Their songs':'Their song'}:</span><br>${sg.map(s=>`<button type="button" data-song="${s.key}">▶ ${esc(s.title)}</button>`).join('')}</div>`:''}</div></div>`;
  if(view==='spicy'&&!ok18()){dlg.querySelector('.dz').innerHTML=`<div style="padding:30px;text-align:center;width:100%"><h3>18+ only</h3><p class="mute">This view shows the cast in lingerie.</p><button class="btn gold" type="button" id="dok">I'm 18 or older</button></div><button class="x" type="button" id="dx" aria-label="Close">×</button>`;const ok=$('dok');ok&&ok.addEventListener('click',()=>{localStorage.setItem('sg18','1');openAH(true);show(c,'spicy')})}
  if(!dlg.open)dlg.showModal();
  $('dx').onclick=()=>dlg.close();
@@ -813,6 +818,7 @@ async function loadSongs(){
  SONGS=(site.songs||[]).map(s=>{const src=s.hub?H[s.hub]:s;if(!src)return null;return{key:s.id,id:s.id,title:s.title||src.title,singer:s.singer,who:s.who,group:s.group,art:s.art,audio:s.hub?'/audio/'+s.hub+'.mp3':'audio/'+s.id+'.mp3',lines:src.lines||[],genre:s.genre||src.genre||'',feel:('feel' in s?s.feel:src.feel)||'',secret:('secret' in s?s.secret:src.secret)||'',dur:src.dur||s.dur||0}}).filter(Boolean);
  $('songCount').textContent=SONGS.filter(s=>s.group!=='spare').length;
  $('mcount').textContent=SONGS.length+' songs';drawEgg();
+ NQ.add(SONGS.filter(x=>x.group==='main').map(x=>({id:x.key,title:x.title,who:x.singer,src:x.audio,lines:x.lines,secret:x.secret,art:'img/th/'+x.art+'.jpg',voice:['harlan','rhys'].includes(x.who)?'m':'f'})));if(VIEW.length)draw();
  $('songs').innerHTML=GROUPS.map(([g,t,d])=>{const L=SONGS.filter(s=>s.group===g);if(!L.length)return'';return`<div class="sgroup"><h3>${t}</h3><p class="mute" style="font-size:14.5px;margin:0">${d}</p><div class="slist">${L.map(s=>`<button class="song" type="button" data-key="${s.key}"><img src="img/th/${s.art}.jpg" alt="" loading="lazy"><div style="min-width:0"><b>${s.id==='still-yours'?'<i class="star" aria-label="Main theme">★</i> ':''}${esc(s.title)}</b><span>${esc(s.singer)}</span></div><em>${s.dur?fmt(s.dur):''}</em></button>`).join('')}</div></div>`}).join('');
  if(pendingKey){const k=pendingKey;pendingKey=null;playKey(k)}
 }
