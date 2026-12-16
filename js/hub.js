@@ -425,7 +425,7 @@ function openMenu(btn, k) {
     const a = b.dataset.a; closeMenu();
     if (a === 'next') { insertNext(k); toast(`"${s.title}" plays next`); }
     if (a === 'later') { appendQ(k); toast(`Added "${s.title}" to Up Next`); }
-    if (a === 'pl') { const p = PL.find(x => x.id === b.dataset.p); if (!p.songs.includes(k)) { p.songs.push(k); (p.added = p.added || {})[k] = Date.now(); savePL(); renderLib(); toast(`Added to ${p.name}`); } }
+    if (a === 'pl') { const p = PL.find(x => x.id === b.dataset.p); if (!p.songs.includes(k)) { p.songs.push(k); (p.added = p.added || {})[k] = Date.now(); savePL(); renderLib(); toast(`Added to ${p.name}`); } else toast(`"${s.title}" is already in ${p.name}`); }
     if (a === 'newpl') askName('New playlist', '', 'Create', name => { PL.push({ id: Date.now().toString(36), name, songs: [k] }); savePL(); renderLib(); toast(`Made ${name}`); });
     if (a === 'top' || a === 'bottom' || a === 'pos') {
       const keys = ownKeys(), from = keys.indexOf(k);
