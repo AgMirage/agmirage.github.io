@@ -631,7 +631,8 @@ function drawGoal(){var el=document.getElementById('goal');if(!el)return;
 /* totals across stories */
 function drawKpis(){drawGoal();var el=document.getElementById('kpis');if(!el)return;var sum=function(f){var t=0,ok=false;S.forEach(function(s){var d=OO[s.ooc];if(d){t+=d[f]||0;ok=true;}});return ok?t:'…';};
   var sv=0,miss=false;S.forEach(function(s){if(!s.ns)return;var v=cval(s.ns+'/visits');if(v==null)miss=true;sv+=v||0;});
-  el.innerHTML=[[sum('chatUserCount'),'OOC players'],[sum('chatCount'),'OOC chats'],[sum('totalMessageCount'),'OOC messages'],[sum('likeCount'),'OOC likes'],[PROF?PROF.followerCount:'…','followers'],[miss?'…':sv,'story site visits']].map(function(x){return '<div class="tile"><div class="v">'+x[0]+'</div><div class="l">'+x[1]+'</div></div>';}).join('');}
+  var sp=0,sf=0,spm=false;S.filter(function(s){return s.ns&&s.songs;}).map(function(s){return s.ns;}).concat([HUB.ns]).forEach(function(n){var v=cval(n+'/plays');if(v==null)spm=true;sp+=v||0;sf+=cmpSum(n,'f-');});if(spm)sp='…';
+  el.innerHTML=[[sum('chatUserCount'),'OOC players'],[sum('chatCount'),'OOC chats'],[sum('totalMessageCount'),'OOC messages'],[sum('likeCount'),'OOC likes'],[PROF?PROF.followerCount:'…','followers'],[miss?'…':sv,'story site visits'],[sp,'songs played (hub + all story sites)'],[sf,'songs heard to the end']].map(function(x){return '<div class="tile"><div class="v">'+x[0]+'</div><div class="l">'+x[1]+'</div></div>';}).join('');}
 
 /* ---------- tabs ---------- */
 function route(){var t=(location.hash||'#all').slice(1);if(!document.getElementById('s-'+t))t='all';
