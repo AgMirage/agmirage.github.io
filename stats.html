@@ -611,14 +611,14 @@ var GOAL={end:new Date('2027-01-15T23:59:00-08:00').getTime(),fol:500,ply:1000};
 function goalPlayers(){var t=0,ok=false;S.forEach(function(s){var d=OO[s.ooc];if(d){t+=d.chatUserCount||0;ok=true;}});return ok?t:null;}
 function rowPlayers(r){var t=0,m=(HIST&&HIST.meta)||{};S.forEach(function(s){var v=(r.o||{})[s.id];if(!v)return;var mm=m[s.id]||{};
   if(!mm.public||r.t<mm.public||(v[0]||0)<=1)return;t+=Math.max(0,(v[0]||0)-((mm.own||[])[0]||0)-((OWN_FIX[s.id]||[])[0]||0));});return t;}
-function gainSince(pts,ms){if(pts.length<2)return null;var now=pts[pts.length-1],cut=now[0]-ms,b=null;pts.forEach(function(q){if(q[0]<=cut)b=q;});if(!b)b=pts[0];var span=(now[0]-b[0])/864e5;return span>0.2?[now[1]-b[1],span]:null;}
+function goalGain(pts,ms){if(pts.length<2)return null;var now=pts[pts.length-1],cut=now[0]-ms,b=null;pts.forEach(function(q){if(q[0]<=cut)b=q;});if(!b)b=pts[0];var span=(now[0]-b[0])/864e5;return span>0.2?[now[1]-b[1],span]:null;}
 function drawGoal(){var el=document.getElementById('goal');if(!el)return;
   var now=Date.now(),left=Math.max(0,(GOAL.end-now)/864e5),dl=Math.max(0,Math.ceil(left));
   var fol=PROF?PROF.followerCount:null,ply=goalPlayers();
   var pp=[];((HIST&&HIST.rows)||[]).forEach(function(r){pp.push([r.t*1000,rowPlayers(r),pp.length&&r.t*1000-pp[pp.length-1][0]>3*3600e3]);});if(ply!=null)pp.push([now,ply,false]);
   var fp=fpts();
   function row(name,sub,v,goal,pts){var pct=v==null?0:Math.min(100,v/goal*100),need=v==null?null:Math.max(0,goal-v),per=need==null?null:(left>0?Math.ceil(need/Math.max(left,1)):need);
-    var g=gainSince(pts,864e5),pace='';if(g){var d=g[1]>=1.5?' in the last '+Math.round(g[1])+' days':' in the last day';pace=' · you got <b>+'+g[0]+'</b>'+d;}
+    var g=goalGain(pts,864e5),pace='';if(g){var d=g[1]>=1.5?' in the last '+Math.round(g[1])+' days':' in the last day';pace=' · you got <b>+'+g[0]+'</b>'+d;}
     return '<div class="gr"><div class="gn">'+name+'<small>'+sub+'</small></div><div class="gbar"><i style="width:'+pct.toFixed(1)+'%"></i></div><div class="gv">'+(v==null?'…':v.toLocaleString())+' <small>/ '+goal.toLocaleString()+'</small></div>'+
       '<div class="gp">'+(v==null?'Loading...':need===0?'<b>Goal reached!</b>':Math.round(pct)+'% there · '+need.toLocaleString()+' to go · need about <b style="color:var(--gold)">'+per+'/day</b>'+pace)+'</div></div>';}
   el.innerHTML='<div class="gh"><b>Certified creator goal</b><span>Hit either one by the end of winter break (Jan 15)</span><span class="gd">'+dl+' day'+(dl===1?'':'s')+' left</span></div>'+
