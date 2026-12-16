@@ -800,7 +800,7 @@ const qDraw=()=>{const [q,o]=QZ[qi];qz.innerHTML=`<div class="qprog">${QZ.map((_
 const playHTML=()=>{const p=$('playBtn');if(!p)return'';const c=p.cloneNode(true);c.removeAttribute('id');c.dataset.hit='play-quiz';return c.outerHTML};
 const qEnd=()=>{const order=['violet','red','blue','gold','green','white','grey'];let best=order[0];order.forEach(k=>{if((qs[k]||0)>(qs[best]||0))best=k});
  const [n,col,who,t]=QR[best],c=C.find(x=>x[0]===who);hit('q-'+best);
- if(!qEggs.includes(col)){qEggs.push(col);try{localStorage.setItem('sgEggQ',JSON.stringify(qEggs))}catch(e){}hit('egg-quiz');if(qEggs.length===7)hit('egg-quiz-all')}
+ if(!qEggs.includes(col)){qEggs.push(col);try{localStorage.setItem('sgEggQ',JSON.stringify(qEggs))}catch(e){}hit('egg-quiz');if(qEggs.length===7)hit('egg-quiz-all');window.NQS&&NQS.reveal('q-'+col.toLowerCase())}
  qz.innerHTML=`<div class="qres"><div class="cardart"><img src="img/th/${who}-portrait.jpg" alt=""><b>${col} · ${n}</b></div><div><span class="k">Your cards are</span><h3>${col}: ${n}</h3><p>${esc(t)}</p><p class="mute" style="font-size:15px">Same color as <b style="color:var(--gold2)">${esc(c[1])}</b>, ${esc(c[3].charAt(0).toLowerCase()+c[3].slice(1))}.</p><div class="cta" style="margin-top:14px">${playHTML()}<button class="btn" type="button" id="qMeet">Meet ${esc(c[1].split(' ')[0])}</button><button class="btn" type="button" id="qShare">Share</button><button class="btn" type="button" id="qAgain">Again</button></div></div></div>`+qEggHTML(col);
  $('qMeet').onclick=()=>show(c);$('qAgain').onclick=qStart;$('qEggCopy').onclick=()=>eggCopy($('qEggCopy'),`*My cards are ${col}*`);
  $('qShare').onclick=async()=>{hit('q-share');const txt=`My cards are ${col}: ${n}. What color are yours?`,u=location.origin+location.pathname+'#quiz';try{if(navigator.share)await navigator.share({title:'The Stars Are Going Out',text:txt,url:u});else{await navigator.clipboard.writeText(txt+' '+u);$('qShare').textContent='Link copied'}}catch(e){}}};
@@ -834,8 +834,8 @@ function drawEgg(){const el=$('egg');if(!el)return;const L=SONGS.filter(x=>x.gro
  const nAll=L.filter(x=>heard[x.key]).length,full=eggTest||nAll>=L.length;
  el.innerHTML=`<span class="k">YOU HEARD THE SOUNDTRACK</span><span class="code">${esc(EGG)}</span><p>A secret code. In either story (<b>${STORY2}</b>), pick the /Code command and type this after it exactly, stars included, and Kalista sings you the song she wrote while she waited. It plays best on the Superb model.</p><div class="chips" style="margin-top:12px"><button class="btn" type="button" id="eggCopy">Copy the code</button></div>`+(full?`<span class="k" style="display:block;margin-top:22px">YOU HEARD EVERY SONG</span><span class="code">${esc(EGG2)}</span><p>One more code. Use it the same way, and this time you're the one who remembers.</p><div class="chips" style="margin-top:12px"><button class="btn" type="button" id="eggCopy2">Copy the code</button></div>`:`<div class="bar" style="margin-top:18px"><i style="width:${nAll/L.length*100}%"></i></div><p>Songs heard all the way through: <b>${nAll} / ${L.length}</b>. Hear every one for one more code.</p>`);
  $('eggCopy').onclick=()=>eggCopy($('eggCopy'),EGG);
- if(full){$('eggCopy2').onclick=()=>eggCopy($('eggCopy2'),EGG2);if(!eggTest&&!localStorage.getItem('sgEggSongsAll')){try{localStorage.setItem('sgEggSongsAll','1')}catch(e){}hit('egg-songs-all')}}
- if(!eggTest&&!localStorage.getItem('sgEggSongs')){try{localStorage.setItem('sgEggSongs','1')}catch(e){}hit('egg-songs')}}
+ if(full){$('eggCopy2').onclick=()=>eggCopy($('eggCopy2'),EGG2);if(!eggTest&&!localStorage.getItem('sgEggSongsAll')){try{localStorage.setItem('sgEggSongsAll','1')}catch(e){}hit('egg-songs-all');window.NQS&&NQS.reveal('songsall')}}
+ if(!eggTest&&!localStorage.getItem('sgEggSongs')){try{localStorage.setItem('sgEggSongs','1')}catch(e){}hit('egg-songs');window.NQS&&NQS.reveal('songs')}}
 au.addEventListener('timeupdate',()=>{const t=au.currentTime,dt=t-lisT;lisT=t;if(dt>0&&dt<1.5)lis+=dt;
  if(curS&&curS.group==='main'&&!heard[curS.key]&&au.duration&&lis>=au.duration*.85){heard[curS.key]=1;try{localStorage.setItem('sgHeard',JSON.stringify(heard))}catch(e){}drawEgg()}});
 au.addEventListener('play',()=>{if(curS&&curS.key==='still-yours'&&!heard['_theme']){heard['_theme']=1;try{localStorage.setItem('sgHeard',JSON.stringify(heard))}catch(e){}drawEgg()}});
@@ -900,5 +900,7 @@ if(!sessionStorage.getItem('sgV')){sessionStorage.setItem('sgV','1');hit('visits
 if(!localStorage.getItem('sgS')){localStorage.setItem('sgS','1');hit('visitors');}var tab=function(){var h=(location.hash.slice(1)||'home').split(/[\/?]/)[0];var k='sgT-'+h;if(h&&!sessionStorage.getItem(k)){sessionStorage.setItem(k,'1');hit('t-'+h);}};tab();addEventListener('hashchange',tab);}catch(e){}})();
 </script>
 <script src="/js/nq-detail.js?v=1" data-ns="agmirage-stars" defer></script>
+<script src="/js/nq-secret.js?v=1"></script>
+<script src="/stars-going-out/secret.js?v=1"></script>
 </body>
 </html>

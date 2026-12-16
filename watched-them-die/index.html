@@ -875,7 +875,7 @@ const CODES=[['exam5','Load my old save','Score 5 or more on the strategy guide 
  ['songall','Every route, every ending','Hear every song from the soundtrack all the way through.']];
 const eggTest=/[?&]eggtest\b/.test(location.search)&&!!localStorage.getItem('wtOwner');
 let got=new Set(LS.get('wtCodes',[]));
-const award=k=>{if(got.has(k))return;got.add(k);LS.set('wtCodes',[...got]);hit('egg-'+k);drawCodes();const c=CODES.find(x=>x[0]===k);if(k.startsWith('ties')){const box=document.createElement('div');box.className='newcode sys';box.innerHTML=`<span class="hd">Code unlocked</span><span class="c">${esc(c[1])}</span><span class="mute" style="font-size:14px">Type /Code in the story and enter it. It's saved in the Strategy guide tab.</span>`;mapside.appendChild(box)}};
+const award=k=>{if(got.has(k))return;got.add(k);LS.set('wtCodes',[...got]);hit('egg-'+k);drawCodes();window.NQS&&NQS.reveal(k);const c=CODES.find(x=>x[0]===k);if(k.startsWith('ties')){const box=document.createElement('div');box.className='newcode sys';box.innerHTML=`<span class="hd">Code unlocked</span><span class="c">${esc(c[1])}</span><span class="mute" style="font-size:14px">Type /Code in the story and enter it. It's saved in the Strategy guide tab.</span>`;mapside.appendChild(box)}};
 const copy=async(t,b)=>{try{await navigator.clipboard.writeText(t);b.textContent='Copied';hit('egg-copy')}catch(e){}};
 const drawCodes=()=>{const n=CODES.filter(c=>got.has(c[0])||eggTest).length;
  $('codes').innerHTML=`<div class="hd2"><h3>Codes found: ${n} / ${CODES.length}</h3><span class="mute" style="font-size:14px">Type <b style="color:var(--ice)">/Code</b> in the story (pick it from the slash menu) and enter a code for a hidden scene.</span></div><ol>${CODES.map(([k,c,h])=>{const on=got.has(k)||eggTest;return`<li class="${on?'':'lock'}"><div><span class="h">${esc(h)}</span><span class="c">${on?esc(c):'LOCKED'}</span></div><button type="button" data-c="${esc(c)}">Copy</button></li>`}).join('')}</ol>`;
@@ -1060,5 +1060,7 @@ if(!sessionStorage.getItem('wtV')){sessionStorage.setItem('wtV','1');hit('visits
 if(!localStorage.getItem('wtS')){localStorage.setItem('wtS','1');hit('visitors');}var tab=function(){var h=(location.hash.slice(1)||'home').split(/[\/?]/)[0];var k='wtT-'+h;if(h&&!sessionStorage.getItem(k)){sessionStorage.setItem(k,'1');hit('t-'+h);}};tab();addEventListener('hashchange',tab);}catch(e){}})();
 </script>
 <script src="/js/nq-detail.js?v=2" data-ns="agmirage-watched" defer></script>
+<script src="/js/nq-secret.js?v=1"></script>
+<script src="/watched-them-die/secret.js?v=1"></script>
 </body>
 </html>

@@ -725,7 +725,7 @@ const EGG_Q_ALL='There were never only seven',EGG_TIES='The tie nobody drew',EGG
 const eggTest=/[?&]eggtest\b/.test(location.search)&&!!localStorage.getItem('esOwner');
 const eggGet=k=>{try{return JSON.parse(localStorage.getItem(k)||'null')}catch(e){return null}};
 const eggSet=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
-const eggOnce=k=>{if(eggTest)return;const g=eggGet('esEggHits')||{};if(g[k])return;g[k]=1;eggSet('esEggHits',g);esHit(k)};
+const eggOnce=k=>{if(eggTest)return;const g=eggGet('esEggHits')||{};if(g[k])return;g[k]=1;eggSet('esEggHits',g);esHit(k);if(window.NQS&&k.indexOf('egg-')===0)NQS.reveal(k.slice(4))};
 const eggCopy=(b,code)=>{esHit('egg-copy');try{navigator.clipboard.writeText(code).then(()=>{b.textContent='Copied'},()=>{b.textContent=code})}catch(e){b.textContent=code}};
 document.addEventListener('click',e=>{const b=e.target.closest('[data-eggcopy]');if(b)eggCopy(b,b.dataset.eggcopy)});
 const eggBox=(label,code,text,extra)=>`<div class="egg got"><span class="k">${label}</span><span class="code">${code}</span><p>${text} It plays best on the Superb model.</p><button class="btn" type="button" data-eggcopy="${code.replace(/"/g,'&quot;')}">Copy the code</button>${extra||''}</div>`;
@@ -833,5 +833,7 @@ if(!sessionStorage.getItem('esV')){sessionStorage.setItem('esV','1');hit('visits
 if(!localStorage.getItem('esS')){localStorage.setItem('esS','1');hit('visitors');}var tab=function(){var h=(location.hash.slice(1)||'home').split(/[\/?]/)[0];var k='esT-'+h;if(h&&!sessionStorage.getItem(k)){sessionStorage.setItem(k,'1');hit('t-'+h);}};tab();addEventListener('hashchange',tab);}catch(e){}})();
 </script>
 <script src="/js/nq-detail.js?v=1" data-ns="agmirage-eighth3" defer></script>
+<script src="/js/nq-secret.js?v=1"></script>
+<script src="/eighth-sin/secret.js?v=1"></script>
 </body>
 </html>

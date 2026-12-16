@@ -930,8 +930,8 @@ function drawEgg(){const el=$('egg');if(!el)return;const L=SONGS.filter(x=>x.gro
  const nAll=L.filter(x=>heard[x.key]).length,full=eggTest||nAll>=L.length;
  el.innerHTML=`<span class="k">YOU HEARD THE SOUNDTRACK</span><span class="code">${esc(EGG)}</span><p>A secret code. In the story, pick the /Code command and type this after it exactly, stars included, and someone sings for you, the song she once sang the Drowned Star to sleep with. It plays best on the Superb model.</p><div class="chips" style="margin-top:12px"><button class="btn" type="button" id="eggCopy">Copy the code</button></div>`+(full?`<span class="k" style="display:block;margin-top:22px">YOU HEARD EVERY SONG</span><span class="code">${esc(EGG2)}</span><p>One more code. Use it the same way, and this time you're the one who knows how her song goes.</p><div class="chips" style="margin-top:12px"><button class="btn" type="button" id="eggCopy2">Copy the code</button></div>`:`<div class="bar" style="margin-top:18px"><i style="width:${nAll/L.length*100}%"></i></div><p>Songs heard all the way through: <b>${nAll} / ${L.length}</b>. Hear every one for one more code.</p>`);
  $('eggCopy').onclick=()=>{hit('egg-copy');try{navigator.clipboard.writeText(EGG).then(()=>{$('eggCopy').textContent='Copied'})}catch(e){}};
- if(full){$('eggCopy2').onclick=()=>{hit('egg-copy');try{navigator.clipboard.writeText(EGG2).then(()=>{$('eggCopy2').textContent='Copied'})}catch(e){}};if(!eggTest&&!localStorage.getItem('ewEggSongsAll')){try{localStorage.setItem('ewEggSongsAll','1')}catch(e){}hit('egg-songs-all')}}
- if(!eggTest&&!localStorage.getItem('ewEggSongs')){try{localStorage.setItem('ewEggSongs','1')}catch(e){}hit('egg-songs')}}
+ if(full){$('eggCopy2').onclick=()=>{hit('egg-copy');try{navigator.clipboard.writeText(EGG2).then(()=>{$('eggCopy2').textContent='Copied'})}catch(e){}};if(!eggTest&&!localStorage.getItem('ewEggSongsAll')){try{localStorage.setItem('ewEggSongsAll','1')}catch(e){}hit('egg-songs-all');window.NQS&&NQS.reveal('songsall')}}
+ if(!eggTest&&!localStorage.getItem('ewEggSongs')){try{localStorage.setItem('ewEggSongs','1')}catch(e){}hit('egg-songs');window.NQS&&NQS.reveal('songs')}}
 au.addEventListener('timeupdate',()=>{const t=au.currentTime,dt=t-lisT;lisT=t;if(dt>0&&dt<1.5)lis+=dt;
  if(curS&&curS.group!=='spare'&&!heard[curS.key]&&au.duration&&lis>=au.duration*.85){heard[curS.key]=1;try{localStorage.setItem('ewHeard',JSON.stringify(heard))}catch(e){}drawEgg()}});
 au.addEventListener('play',()=>{if(curS&&curS.key==='the-world-that-forgot'&&!heard['_sea']){heard['_sea']=1;try{localStorage.setItem('ewHeard',JSON.stringify(heard))}catch(e){}drawEgg()}});
@@ -982,5 +982,7 @@ if(!sessionStorage.getItem('ewV')){sessionStorage.setItem('ewV','1');hit('visits
 if(!localStorage.getItem('ewS')){localStorage.setItem('ewS','1');hit('visitors');}var tab=function(){var h=(location.hash.slice(1)||'home').split(/[\/?]/)[0];var k='ewT-'+h;if(h&&!sessionStorage.getItem(k)){sessionStorage.setItem(k,'1');hit('t-'+h);}};tab();addEventListener('hashchange',tab);}catch(e){}})();
 </script>
 <script src="/js/nq-detail.js?v=1" data-ns="agmirage-eightworlds" defer></script>
+<script src="/js/nq-secret.js?v=1"></script>
+<script src="/eight-worlds/secret.js?v=1"></script>
 </body>
 </html>

@@ -560,7 +560,7 @@ $('sheet').addEventListener('click',e=>{
   ex.dataset.n=+ex.dataset.n+1;if(ok)ex.dataset.ok=+ex.dataset.ok+1;
   if(+ex.dataset.n===10){const s=+ex.dataset.ok,g=GR.find(x=>s>=x[0]);once('tb-xd');if(s===10)once('tb-x10');
    $('grade').innerHTML=`<div class="grade"><span class="ch-k">YOUR SCORE · ${s} / 10</span><br><br><span class="big">${g[1]}</span><p>${esc(g[2])}</p><a class="startb" href="#exam" id="again">Take it again</a><a class="startb alt" href="./#legends">Back to the site</a></div>`+(s>=5?eggHTML(s):'');
-   if(s>=5){once('egg-exam');if(s>=8)once('egg-exam8');if(s>=10)once('egg-exam10');try{localStorage.setItem('ewEggExam',String(Math.max(s,+localStorage.getItem('ewEggExam')||0)))}catch(e){}$('grade').querySelectorAll('.eggCopy').forEach(cb=>cb.onclick=()=>{hit('egg-copy');try{navigator.clipboard.writeText(cb.dataset.c).then(()=>{cb.textContent='Copied'})}catch(e){}})}
+   if(s>=5){once('egg-exam');if(s>=8)once('egg-exam8');if(s>=10)once('egg-exam10');if(window.NQS)NQS.reveal(s>=10?'exam10':s>=8?'exam8':'exam5');try{localStorage.setItem('ewEggExam',String(Math.max(s,+localStorage.getItem('ewEggExam')||0)))}catch(e){}$('grade').querySelectorAll('.eggCopy').forEach(cb=>cb.onclick=()=>{hit('egg-copy');try{navigator.clipboard.writeText(cb.dataset.c).then(()=>{cb.textContent='Copied'})}catch(e){}})}
    $('again').onclick=e=>{e.preventDefault();startExam(true);scrollTo({top:0,behavior:'smooth'})};
    $('grade').scrollIntoView({behavior:'smooth',block:'center'})}
  }
@@ -571,5 +571,7 @@ route();
 }
 </script>
 <script src="/js/nq-detail.js?v=1" data-ns="agmirage-eightworlds" defer></script>
+<script src="/js/nq-secret.js?v=1"></script>
+<script src="/eight-worlds/secret.js?v=1"></script>
 </body>
 </html>
