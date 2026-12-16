@@ -442,6 +442,7 @@ body.playing .page{padding-bottom:80px}
     <div class="chips"><span class="chip r">18+</span><span class="chip"><b>30</b> cast · ♀22 ♂8</span><span class="chip"><b>100</b> days</span><span class="chip"><b>5</b> regions</span><span class="chip"><b>30</b> endings</span><span class="chip"><b>3</b> ways to start</span></div>
     <div class="cta">
       <span class="btn gold soon" id="playBtn" data-hit="play">Coming soon on OOC</span>
+      <a class="btn vio" href="#music" data-song="not-this-time">▶ Hear the theme</a>
       <a class="btn vio" href="#cast">Meet the cast</a>
       <a class="btn" href="#guide">Take the strategy guide exam</a>
     </div>
@@ -892,7 +893,7 @@ async function loadSongs(){
  SONGS=(site.songs||[]).map(s=>({key:s.id,id:s.id,title:s.title,singer:s.singer,who:s.who,group:s.group,art:s.art,audio:'audio/'+s.id+'.mp3',lines:s.lines||[],genre:s.genre||'',feel:s.feel||'',secret:s.secret||'',dur:s.dur||0}));
   $('mcount').textContent=SONGS.length+' songs';drawEgg();
  NQ.add(SONGS.filter(x=>x.group==='main').map(x=>({id:x.key,title:x.title,who:x.singer,src:x.audio,lines:x.lines,secret:x.secret,art:'img/th/'+x.art+'.jpg',voice:x.who&&C.some(c=>c[0]===x.who&&fl(c).m)?'m':'f'})));if(VIEW.length)draw();
- $('songs').innerHTML=GROUPS.map(([g,t,d])=>{const L=SONGS.filter(s=>s.group===g);if(!L.length)return'';return`<div class="sgroup"><h3>${t}</h3><p class="mute" style="font-size:14.5px;margin:0">${d}</p><div class="slist">${L.map(s=>`<button class="song" type="button" data-key="${s.key}"><img src="img/th/${s.art}.jpg" alt="" loading="lazy"><div style="min-width:0"><b>${esc(s.title)}</b><span>${esc(s.singer)}</span></div><em>${s.dur?fmt(s.dur):''}</em></button>`).join('')}</div></div>`}).join('');
+ $('songs').innerHTML=GROUPS.map(([g,t,d])=>{const L=SONGS.filter(s=>s.group===g);if(!L.length)return'';return`<div class="sgroup"><h3>${t}</h3><p class="mute" style="font-size:14.5px;margin:0">${d}</p><div class="slist">${L.map(s=>`<button class="song" type="button" data-key="${s.key}"><img src="img/th/${s.art}.jpg" alt="" loading="lazy"><div style="min-width:0"><b>${s.id==='not-this-time'?'<i class="star" aria-label="Main theme">★</i> ':''}${esc(s.title)}</b><span>${esc(s.singer)}</span></div><em>${s.dur?fmt(s.dur):''}</em></button>`).join('')}</div></div>`}).join('');
  if(pendingKey){const k=pendingKey;pendingKey=null;playKey(k)}
 }
 let pendingKey=null;
