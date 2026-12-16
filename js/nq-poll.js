@@ -24,6 +24,7 @@ function css(){if($('#nqp-css'))return;var a=C.accent||'#f2cf7a',s=document.crea
 '.nqp-ch{display:flex;flex-wrap:wrap;gap:8px}'+
 '.nqp-ch button{padding:9px 13px;border-radius:99px;border:1px solid rgba(255,255,255,.22);background:rgba(255,255,255,.05);color:#f3efe6;font-size:14px;cursor:pointer;font-family:inherit}'+
 '.nqp-ch button.on{background:'+a+';border-color:'+a+';color:#111;font-weight:700}'+
+'.nqp-find{margin-bottom:8px}.nqp-long{max-height:230px;overflow:auto;padding:2px;-webkit-overflow-scrolling:touch}.nqp-ch button[hidden]{display:none}.nqp-none{color:rgba(243,239,230,.55);font-size:14px;padding:6px 2px}'+
 '.nqp-sel{width:100%;padding:11px 12px;border-radius:12px;border:1px solid rgba(255,255,255,.25);background:#15151f;color:#fff;font-size:15px;font-family:inherit}'+
 '.nqp-b{padding:12px 20px;border-radius:12px;border:1px solid '+a+';background:'+a+';color:#111;font-weight:700;font-size:15px;cursor:pointer;font-family:inherit}'+
 '.nqp-b.ghost{background:transparent;color:'+a+'}'+
@@ -58,13 +59,14 @@ function form(prev){
  var A=Object.assign({},prev&&prev.a||{});
  var h='<p class="nqp-h">📝 Quick poll · '+esc(C.story)+'</p><h2 class="nqp-t">'+esc(C.title||'Got 30 seconds?')+'</h2><p class="nqp-p">'+esc(C.intro||'Skip any question you like. Finish it and you get a thank-you, plus a secret code for the story.')+'</p>';
  C.qs.forEach(function(q){var O=opts(q);if(!O.length)return;h+='<div class="nqp-q" data-q="'+esc(q.id)+'"><b>'+esc(q.q)+'<i>optional</i></b>';
-  if(O.length>10)h+='<select class="nqp-sel" data-qs="'+esc(q.id)+'"><option value="">Pick one…</option>'+O.map(function(o){return '<option value="'+esc(o[0])+'"'+(A[q.id]===o[0]?' selected':'')+'>'+esc(o[1])+'</option>'}).join('')+'</select>';
-  else h+='<div class="nqp-ch">'+O.map(function(o){return '<button type="button" data-k="'+esc(o[0])+'"'+(A[q.id]===o[0]?' class="on"':'')+'>'+esc(o[1])+'</button>'}).join('')+'</div>';
+  var long=O.length>10;
+  if(long)h+='<input type="search" class="nqp-sel nqp-find" placeholder="Search '+O.length+'…" aria-label="Search the choices" autocomplete="off">';
+  h+='<div class="nqp-ch'+(long?' nqp-long':'')+'">'+O.map(function(o){return '<button type="button" data-k="'+esc(o[0])+'" data-s="'+esc(String(o[1]).toLowerCase())+'"'+(A[q.id]===o[0]?' class="on"':'')+'>'+esc(o[1])+'</button>'}).join('')+'<span class="nqp-none" hidden>Nothing matches that.</span></div>';
   h+='</div>'});
  h+='<div class="nqp-go"><button type="button" class="nqp-b" data-nqpsend="1">Send my answers</button><small>No names, no sign-in. Answers are only counted.</small></div>';
  var o=overlay(h);
  o.querySelectorAll('.nqp-q').forEach(function(w){var id=w.dataset.q;w.querySelectorAll('.nqp-ch button').forEach(function(b){b.onclick=function(){var on=b.classList.contains('on');w.querySelectorAll('.nqp-ch button').forEach(function(x){x.classList.remove('on')});if(on)delete A[id];else{b.classList.add('on');A[id]=b.dataset.k}}});
-  var s=w.querySelector('select');if(s)s.onchange=function(){if(s.value)A[id]=s.value;else delete A[id]}});
+  var f=w.querySelector('.nqp-find');if(f)f.oninput=function(){var v=f.value.trim().toLowerCase(),n=0;w.querySelectorAll('.nqp-ch button').forEach(function(x){var m=!v||x.dataset.s.indexOf(v)>=0||x.classList.contains('on');x.hidden=!m;if(m)n++});w.querySelector('.nqp-none').hidden=n>0}});
  o.querySelector('[data-nqpsend]').onclick=function(){
   if(!prev){hit('pl-done');C.qs.forEach(function(q){var k=A[q.id];if(k!=null)hit('pl-'+q.id+'-'+slug(k))})}else hit('pl-redo');
   ls(LSK,JSON.stringify({a:A,t:Date.now()}));var p=$('.nqp-pill');if(p)p.remove();show()}}
