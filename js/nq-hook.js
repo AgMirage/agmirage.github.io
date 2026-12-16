@@ -102,10 +102,10 @@
     fadeT = setInterval(function () { v += 0.08; if (v >= 1 || au.currentTime > fadeFrom) { clearInterval(fadeT); if (au.currentTime <= fadeFrom) au.volume = 1; return; } au.volume = v; }, 50);
   }
   function finish() {
-    if (!cur || ended) return; ended = true; hit('hook-end');
+    if (!cur || ended) return; ended = true; hit('hook-end'); hit('hook-end-' + cur.id);
     var s = cur, g = got();
     if (s.secret) {
-      if (!g[s.id]) { g[s.id] = 1; try { localStorage.setItem(SK(), JSON.stringify(g)); } catch (e) {} hit('hook-secret'); }
+      if (!g[s.id]) { g[s.id] = 1; try { localStorage.setItem(SK(), JSON.stringify(g)); } catch (e) {} hit('hook-secret'); hit('hook-secret-' + s.id); }
       var sec = box.querySelector('.nqh-sec'); if (sec) { sec.classList.remove('nqh-lock'); sec.innerHTML = '<em>🔓 Secret unlocked:</em> <span>' + esc(s.secret) + '</span>' + count(); }
     }
     var rp = box.querySelector('[data-a=replay]'); if (rp) rp.hidden = false;
@@ -132,7 +132,7 @@
         : '<em>🔒 Listen to the end to unlock ' + pron(s) + ' secret:</em> <span>' + esc(s.secret.replace(/\S/g, 'x')) + '</span>') + '</p>' : '') +
       (CFG.egg ? '<p class="nqh-egg">🗝 ' + CFG.egg + '</p>' : '');
     box.querySelector('[data-a=x]').onclick = close;
-    box.querySelector('[data-a=full]').onclick = function () { hit('hook-full'); var at = au.currentTime; close(); if (CFG.full) CFG.full(s.id, at); };
+    box.querySelector('[data-a=full]').onclick = function () { hit('hook-full'); hit('hook-full-' + s.id); var at = au.currentTime; close(); if (CFG.full) CFG.full(s.id, at); };
     box.querySelector('[data-a=replay]').onclick = function () { hit('hook-replay'); play(s.id, true); };
     void box.offsetWidth; box.classList.add('open');
     if (au.getAttribute('src') !== s.src) au.src = s.src;

@@ -178,7 +178,8 @@ var LAZY=false,FORCE=false,LIVEG={},DET={},JOBS={};
 function liveTab(t,my){if(!LAZY)return;
   if(DET[t]&&!LIVEG[t]){LIVEG[t]=1;var d=DET[t];d[1].forEach(function(k){want(d[0],k,t);});}
   var g=t+'-songs';if(JOBS[g]&&!LIVEG[g]){LIVEG[g]=1;var j=JOBS[g];delete JOBS[g];songList.apply(null,j);}
-  front(t+'-songs');front(t);} /* the open tab's numbers jump the queue */
+  var hg=t+'-hooks';if(JOBS[hg]&&!LIVEG[hg]){LIVEG[hg]=1;var hj=JOBS[hg];delete JOBS[hg];hookList.apply(null,hj);}
+  front(t+'-songs');front(t+'-hooks');front(t);} /* the open tab's numbers jump the queue */
 var saveT=0;function saveCache(){if(DUMP)return;clearTimeout(saveT);saveT=setTimeout(function(){var v=Object.assign({},C,V);try{localStorage.setItem('statsCache',JSON.stringify({t:Date.now(),v:v}));}catch(e){}},1500);}
 var OO={};     // ooc id -> story data
 var esc=function(x){return String(x==null?'':x).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});};
@@ -462,6 +463,7 @@ S.forEach(function(s){
   h+='<div class="grp"><h2>Tab opens (once per visit)</h2><div class="chips">'+s.tabs.map(function(t){return '<span class="chip">'+t[1]+'<b>'+slot(s.ns+'/t-'+t[0])+'</b></span>';}).join('')+'</div></div>';
   if((s.extra||[]).some(function(g){return /easter/i.test(g[0]);}))h+='<div class="grp"><h2>Easter eggs, start to finish</h2><div class="chips" id="eg-'+s.id+'"></div></div>';
   (s.extra||[]).forEach(function(g){h+='<div class="grp"><h2>'+esc(g[0])+'</h2><div class="chips">'+g[1].map(function(t){return '<span class="chip">'+t[1]+'<b>'+slot(s.ns+'/'+t[0])+'</b></span>';}).join('')+'</div></div>';});
+  if((s.extra||[]).some(function(g){return /Song previews on cast cards/.test(g[0]);}))h+='<div class="grp"><h2>Song previews per song (cast-card clips)</h2><div class="tw songs"><table><thead><tr><th>#</th><th>Song</th><th>Started</th><th>Heard to the end</th><th>Unlocked secret</th><th>Pressed Full song</th><th>Finish rate</th></tr></thead><tbody id="hk-'+s.id+'"><tr><td colspan="7" class="sub">Waiting...</td></tr></tbody></table></div><div class="note" id="hp-'+s.id+'"></div></div>';
   if(s.songs)h+='<div class="grp"><h2>Songs played on this site</h2><div class="tw songs"><table><thead><tr><th>#</th><th>Song</th><th>Started</th><th>Listened to the end</th><th>Finish rate</th></tr></thead><tbody id="sg-'+s.id+'"><tr><td colspan="5" class="sub">Waiting...</td></tr></tbody></table></div><div class="note" id="pr-'+s.id+'"></div></div>';
   html+=h+'</section>';
 });
@@ -469,11 +471,11 @@ main.innerHTML=html;
 /* ---------- short sections inside each tab (no long scrolling) ---------- */
 var PANES={all:[['Summary',/Totals|All stories/],['New & busy times',/New since|What time/],['Graphs',/over time|First days/i],['Site → OOC',/Site → OOC/],['Profile',/OOC profile/]],
   hub:[['Summary',/^$/],['Graphs',/Over time/],['Visitors',/Visitors in detail|Where visits|Tab opens/],['Clicks',/Clicks on each/],['Songs',/Songs played/]],
-  story:[['Summary',/On OOC|How engaged|From my hub|^Website/],['Graphs',/Over time/],['Visitors',/Visitors in detail|Where visits|Tab opens/],['Clicks & extras',/./],['Songs',/Songs played/]]};
+  story:[['Summary',/On OOC|How engaged|From my hub|^Website/],['Graphs',/Over time/],['Visitors',/Visitors in detail|Where visits|Tab opens/],['Clicks & extras',/./],['Songs',/Songs played|Song previews per song/]]};
 function setupPanes(){document.querySelectorAll('section').forEach(function(sec){var id=sec.id.slice(2);if(id==='chars')return;var P=PANES[id]||PANES.story;
   var grps=[].slice.call(sec.querySelectorAll(':scope > .grp')),used={};
   grps.forEach(function(g){var h=(g.querySelector('h2')||{}).textContent||'',k=P.findIndex(function(p){return p[1].test(h);});if(k<0)k=0;
-    if(id!=='all'&&id!=='hub'&&k===3&&/Songs played/.test(h))k=4;g.dataset.pane=k;used[k]=1;});
+    if(id!=='all'&&id!=='hub'&&k===3&&/Songs played|Song previews per song/.test(h))k=4;g.dataset.pane=k;used[k]=1;});
   /* loose notes/tiles that sit between groups belong to the group before them */
   var last=0;[].slice.call(sec.children).forEach(function(el){if(el.classList.contains('grp'))last=el.dataset.pane;else if(!el.classList.contains('links')&&!el.classList.contains('shead')&&!el.dataset.vis&&el.dataset.pane==null&&!el.classList.contains('panes'))el.dataset.pane=last;});
   /* hub summary = top tiles */
@@ -521,10 +523,23 @@ async function songList(grp,ns,list,tbId,prId,my){
   if(!out.length)draw();
   pr.textContent='All '+list.length+' songs checked'+(out.length<list.length?' ('+(list.length-out.length)+' with no plays are hidden).':'.');
 }
+async function hookList(grp,ns,list,tbId,prId,my){
+  var tb=document.getElementById(tbId),pr=document.getElementById(prId),out=[],args=[].slice.call(arguments);if(!tb)return;
+  function pc(a,b){return b?Math.min(100,Math.round(a/b*100))+'%':'-';}
+  function draw(){var o=out.slice().sort(function(a,b){return b.p-a.p||b.e-a.e;});
+    tb.innerHTML=o.length?o.map(function(x,i){return '<tr><td class="sub">'+(i+1)+'</td><td>'+esc(x.t)+(x.who?'<div class="sub">'+esc(x.who)+'</div>':'')+'</td><td>'+x.p+delta(ns+'/hook-'+x.k,x.p)+'</td><td>'+x.e+'</td><td>'+x.s+'</td><td>'+x.f+'</td><td>'+pc(x.e,x.p)+'</td></tr>';}).join(''):'<tr><td colspan="7" class="sub">No previews played yet.</td></tr>';}
+  list.forEach(function(x){var cp=C[ns+'/hook-'+x.k];if(cp>0){x.p=cp;x.e=C[ns+'/hook-end-'+x.k]||0;x.s=C[ns+'/hook-secret-'+x.k]||0;x.f=C[ns+'/hook-full-'+x.k]||0;out.push(x);}});draw();
+  if(LAZY&&!LIVEG[grp]){JOBS[grp]=args;pr.textContent='Saved '+ago(CT)+'. Updates live when this tab is open.';var t=(location.hash||'#all').slice(1);if(grp===t+'-hooks')liveTab(t,my);return;}
+  for(var i=0;i<list.length;i++){var x=list[i];pr.textContent='Updating live: '+(i+1)+' of '+list.length+' songs...';
+    if(my!==GEN)return;var lp=await get(ns,'hook-'+x.k,grp);if(my!==GEN)return;var had=out.indexOf(x)>=0;
+    if(lp>0){x.p=lp;x.e=await get(ns,'hook-end-'+x.k,grp);x.s=await get(ns,'hook-secret-'+x.k,grp);x.f=await get(ns,'hook-full-'+x.k,grp);if(my!==GEN)return;if(!had)out.push(x);draw();saveCache();}else if(had){out.splice(out.indexOf(x),1);draw();}}
+  if(!out.length)draw();
+  pr.textContent='All '+list.length+' songs checked'+(out.length<list.length?' ('+(list.length-out.length)+' with no previews yet are hidden).':'.')+' Per-song counts started Dec 16, 2026 (Started has counted since Dec 15).';
+}
 async function jget(u){try{var r=await fetch(u,{cache:'no-store'});return r.ok?await r.json():{};}catch(e){return {};}}
 async function loadSongs(my){
   var enc=(await jget('/encore-academy/data/site.json')).songs||[],sp=(await jget('/encore-academy/data/spares.json')).songs||[];
-  var encAll=enc.map(function(s){return {k:s.id,t:s.title,who:s.singer};}).concat(sp.map(function(s){return {k:s.id,t:s.title,who:s.singer,tag:'spare'};}));
+  var encAll=enc.map(function(s){return {k:s.id,t:s.title,who:s.singer,v2:!!s.v2};}).concat(sp.map(function(s){return {k:s.id,t:s.title,who:s.singer,tag:'spare'};}));
   /* hub keys: same rules as the hub player */
   var H=[],SRC=[['enc',enc,false,'Encore'],['encx',sp,false,'Encore take'],['v2',enc,true,'Encore V2'],['v2x',sp,true,'Encore V2 take']];
   SRC.forEach(function(src){src[1].forEach(function(x){if(x.after)return;if(!!x.v2!==src[2])return;H.push({k:src[0]+'-'+x.id,t:x.title,tag:src[3]});});});
@@ -537,7 +552,11 @@ async function loadSongs(my){
   var ewo=((await jget('/eight-worlds/data/site.json')).songs||[]);ewo.forEach(function(x){if(!x.hub)H.push({k:'ew-'+x.id,t:x.title,tag:'Eight Worlds'});});
   var ewAll=ewo.map(function(s){return {k:s.id,t:s.title,who:s.singer,tag:s.group==='spare'?'spare':''};});
   var jobs=[['idol-gate-songs','agmirage-idolgate',igAll,'sg-idol-gate','pr-idol-gate'],['stars-going-out-songs','agmirage-stars',sgAll,'sg-stars-going-out','pr-stars-going-out'],['eight-worlds-songs','agmirage-eightworlds',ewAll,'sg-eight-worlds','pr-eight-worlds'],['hub-songs',HUB.ns,H,'sg-hub','pr-hub'],['encore-songs','agmirage-encore',encAll.map(function(x){return Object.assign({},x);}),'sg-encore','pr-encore'],['encore-v2-songs','agmirage-encorev2',encAll.map(function(x){return Object.assign({},x);}),'sg-encore-v2','pr-encore-v2']];
-  await Promise.all(jobs.map(function(j){return songList(j[0],j[1],j[2],j[3],j[4],my);}));
+  /* cast-card preview clips, per song (keys hook-<id>, hook-end-<id>, hook-secret-<id>, hook-full-<id>) */
+  var esg=((await jget('/data/eighth-sin.json')).songs||[]).filter(function(x){return x.id==='es-forgive-me'||x.id==='es-take-it-back';}).map(function(s){return {k:s.id,t:s.title,who:s.singer||''};});
+  var main=function(a,v){return a.filter(function(x){return x.tag!=='spare'&&(v==null||x.v2===v);}).map(function(x){return {k:x.k,t:x.t,who:x.who};});};
+  var hj=[['encore-hooks','agmirage-encore',main(encAll,false),'hk-encore','hp-encore'],['encore-v2-hooks','agmirage-encorev2',main(encAll,true),'hk-encore-v2','hp-encore-v2'],['idol-gate-hooks','agmirage-idolgate',main(igAll),'hk-idol-gate','hp-idol-gate'],['stars-going-out-hooks','agmirage-stars',main(sgAll),'hk-stars-going-out','hp-stars-going-out'],['eight-worlds-hooks','agmirage-eightworlds',main(ewAll),'hk-eight-worlds','hp-eight-worlds'],['eighth-sin-hooks','agmirage-eighth3',esg,'hk-eighth-sin','hp-eighth-sin']];
+  await Promise.all(jobs.map(function(j){return songList(j[0],j[1],j[2],j[3],j[4],my);}).concat(hj.map(function(j){return hookList(j[0],j[1],j[2],j[3],j[4],my);})));
 }
 var GEN=0;
 async function loadAll(){
