@@ -29,6 +29,7 @@ td .st{font-weight:600;white-space:normal}
 .lk a{font-size:12px;text-decoration:none;background:var(--card2);color:var(--mist);padding:2px 8px;border-radius:6px}
 .lk a:hover{color:var(--moon)}
 .d{display:block;font-size:12px;color:var(--up);font-weight:600}
+.d2{display:block;font-size:12px;color:var(--gold);font-weight:600}.chip .d2{display:inline;margin-left:4px}
 .n0{color:var(--mist)}
 .grp{margin-top:18px}
 .grp h2{font-size:13px;font-weight:600;color:var(--mist);margin:0 0 8px;text-transform:uppercase;letter-spacing:.05em}
@@ -102,14 +103,22 @@ nav a.on{background:linear-gradient(135deg,#6d4fe0,#9b5bd8);border-color:transpa
 .shead h3{margin:0;font-size:20px}
 .clocks{display:flex;flex-wrap:wrap;gap:5px;overflow-x:auto;padding:8px 0 2px;scrollbar-width:none}.clocks::-webkit-scrollbar{display:none}
 .clk{flex:0 0 auto;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:3px 8px;font-size:12px;color:var(--mist);white-space:nowrap}
+.lay{display:grid;grid-template-columns:220px minmax(0,1fr);gap:8px;max-width:1440px;margin:0 auto;padding-left:clamp(14px,3vw,32px)}
+nav#nav{flex-direction:column;overflow:visible;position:sticky;top:calc(var(--hh,130px) + 16px);align-self:start;max-height:calc(100vh - var(--hh,130px) - 32px);overflow-y:auto;margin-top:18px;gap:4px}
+nav#nav a{white-space:normal;border-radius:10px;padding:8px 12px;line-height:1.3}
+nav#nav .navt{display:none}
+.lay main{margin:0;max-width:1180px}
+@media(max-width:820px){.lay{grid-template-columns:1fr;padding:0 14px}nav#nav{position:static;max-height:none;margin-top:12px}
+ nav#nav .navt{display:block;text-align:left;border:1px solid var(--line);border-radius:10px;padding:8px 12px;background:var(--card)}
+ nav#nav:not(.open) a:not(.on){display:none}.lay main{padding-left:0;padding-right:0}}
 .clk b{color:var(--moon);font-size:14px;margin-left:4px;font-variant-numeric:tabular-nums}.clk.eve{border-color:rgba(242,201,125,.55)}.clk.eve b{color:var(--gold)}.clk.zz{opacity:.55}@media(max-width:700px){.clocks{flex-wrap:nowrap}}
 </style></head><body>
 <header>
   <div class="hrow"><h1>NightQuill <span>stats</span></h1><span id="upd">Loading...</span><button id="ref">Refresh</button></div>
   <div class="clocks" id="clocks" title="☀ daytime · 🌙 evening (prime play time) · 💤 most people asleep"></div>
-  <nav id="nav"></nav>
 </header>
-<main id="main"></main>
+<div class="lay"><nav id="nav"></nav>
+<main id="main"></main></div>
 <script>
 /* Marks this browser as Kaia's on EVERY site (all share agmirage.github.io), so her own visits never count. */
 ['hubOwner','encOwner','czOwner','esOwner','igOwner','sgOwner','ewOwner','wtOwner'].forEach(function(k){try{localStorage.setItem(k,'1');}catch(e){}});
@@ -191,12 +200,16 @@ var esc=function(x){return String(x==null?'':x).replace(/[&<>"]/g,function(c){re
 /* ---------- "new since you last looked" ---------- */
 var BASE={},BASET=0;
 try{var bb=JSON.parse(localStorage.getItem('dashBase')||'null');if(bb){BASE=bb.v||{};BASET=bb.t||0;}}catch(e){}
-function delta(key,val){var b=BASE[key];if(b==null||val==null||val<=b)return '';return '<span class="d">+'+(val-b)+' new</span>';}
+var PREV={},PREVT=0;function loadPrev(){try{var pp=JSON.parse(localStorage.getItem('dashPrev')||'null');if(pp){PREV=pp.v||{};PREVT=pp.t||0;}}catch(e){}}loadPrev();
+function delta(key,val){var b=BASE[key],p=PREV[key],o='';if(b!=null&&val!=null&&val>b)o+='<span class="d">+'+(val-b)+' new</span>';if(p!=null&&val!=null&&val>p)o+='<span class="d2">+'+(val-p)+' since refresh</span>';return o;}
 function saveBase(){ /* a refresh within 30 min keeps the same "since" point */
-  var cur={};Object.keys(C).forEach(function(k){cur[k]=C[k];});Object.keys(V).forEach(function(k){cur[k]=V[k];});if(PROF)cur['ooc/followers']=PROF.followerCount;CH.forEach(function(c){var d=CO[c.id];if(d&&d.visibility==='public')['totalMessageCount','likeCount','commentCount'].forEach(function(f){cur['ch/'+c.id+'/'+f]=d[f];});});
-  Object.keys(OO).forEach(function(id){var d=OO[id];['chatUserCount','chatCount','totalMessageCount','likeCount','commentCount'].forEach(function(f){cur['ooc/'+id+'/'+f]=d[f];});});
+  var cur=snapNow();
   if(!BASET||Date.now()-BASET>30*60e3){try{localStorage.setItem('dashBase',JSON.stringify({t:Date.now(),v:cur}));}catch(e){}}
+  try{localStorage.setItem('dashPrev',JSON.stringify({t:Date.now(),v:cur}));}catch(e){} /* "since refresh" = since the last full load */
 }
+function snapNow(){var cur={};Object.keys(C).forEach(function(k){cur[k]=C[k];});Object.keys(V).forEach(function(k){cur[k]=V[k];});if(PROF)cur['ooc/followers']=PROF.followerCount;CH.forEach(function(c){var d=CO[c.id];if(d&&d.visibility==='public')['totalMessageCount','likeCount','commentCount'].forEach(function(f){cur['ch/'+c.id+'/'+f]=d[f];});});
+  Object.keys(OO).forEach(function(id){var d=OO[id];['chatUserCount','chatCount','totalMessageCount','likeCount','commentCount'].forEach(function(f){cur['ooc/'+id+'/'+f]=d[f];});});
+  return cur;}
 function ago(t){var m=Math.round((Date.now()-t)/60000);if(m<60)return m+' min ago';var h=Math.round(m/60);if(h<48)return h+' h ago';return Math.round(h/24)+' days ago';}
 
 /* ---------- counter queue: the service allows ~30 requests per few seconds ---------- */
@@ -427,7 +440,9 @@ function graphBlock(id){return '<div class="grp"><h2>Over time</h2><div class="g
 /* ---------- build the page ---------- */
 var nav=document.getElementById('nav'),main=document.getElementById('main');
 var TABS=[['all','All sites']].concat([['hub','My hub'],['chars','Character titles']]).concat(S.map(function(s){return [s.id,s.t];}));
-nav.innerHTML=TABS.map(function(t){return '<a href="#'+t[0]+'" data-t="'+t[0]+'">'+esc(t[1])+'</a>';}).join('');
+nav.innerHTML='<button class="navt" type="button">All tabs ▾</button>'+TABS.map(function(t){return '<a href="#'+t[0]+'" data-t="'+t[0]+'">'+esc(t[1])+'</a>';}).join('');
+nav.addEventListener('click',function(e){if(e.target.closest('.navt'))nav.classList.toggle('open');else if(e.target.closest('a'))nav.classList.remove('open');});
+function setHH(){document.documentElement.style.setProperty('--hh',document.querySelector('header').offsetHeight+'px');}setHH();addEventListener('resize',setHH);
 function links(s){return '<a href="'+s.site+'" target="_blank" rel="noopener">Website</a><a data-play="'+s.id+'" hidden target="_blank" rel="noopener">Play on OOC</a>';}
 
 /* Overview */
@@ -438,7 +453,7 @@ S.forEach(function(s){
    (s.ns?'<td>'+slot(s.ns+'/visitors')+'</td><td>'+slot(s.ns+'/visits')+'</td><td>'+(s.songs?slot(s.ns+'/plays'):'<span class="n0">-</span>')+'</td>':'<td colspan="3" class="sub" style="text-align:right">site has no counter</td>')+'</tr>';
 });
 ov+='<tr class="tot"><td><div class="st">My hub (all-stories site)</div><div class="lk"><a href="/" target="_blank" rel="noopener">Website</a></div></td><td colspan="5"></td><td>'+slot(HUB.ns+'/visitors')+'</td><td>'+slot(HUB.ns+'/visits')+'</td><td>'+slot(HUB.ns+'/plays')+'</td></tr>';
-ov+='</tbody></table></div><p class="note">Green "+N new" = growth since <span id="since">your last look</span>. OOC players = different people who started a chat; chats = chats started; messages = all messages sent in them. Site people = first-time visitors; visits = sessions. Your own browser is never counted on any site.</p></div>';
+ov+='</tbody></table></div><p class="note">Green "+N new" = growth since <span id="since">your last look</span>. Gold "+N since refresh" = growth since the last time this page finished loading or you hit Refresh (<span id="since2">…</span>). OOC players = different people who started a chat; chats = chats started; messages = all messages sent in them. Site people = first-time visitors; visits = sessions. Your own browser is never counted on any site.</p></div>';
 
 ov+='<div class="grp"><h2>Your OOC profile</h2><div class="tiles"><div class="tile"><div class="v" data-fol>…</div><div class="l">followers</div></div></div><div class="gbox" id="g-fol" style="margin-top:10px"></div></div>';
 ov+='<div class="grp"><h2>Site → OOC: who clicks Play</h2><div class="tw"><table><thead><tr><th>Story</th><th>Site visits</th><th>Play clicks on its site</th><th>Play clicks on my hub</th><th>All Play clicks</th><th>Site visits that clicked Play</th><th>OOC chats</th><th>Chats that came from a Play click (about)</th></tr></thead><tbody id="cv-body"></tbody></table></div><p class="note">Play clicks are counted from when each button\'s counter started, so the last column is a rough guide, not exact.</p></div>';
@@ -576,7 +591,7 @@ async function loadSongs(my){
 }
 var GEN=0;
 async function loadAll(){
-  var my=++GEN;
+  var my=++GEN;loadPrev();var s2=document.getElementById('since2');if(s2)s2.textContent=PREVT?ago(PREVT):'nothing yet (this is the first load)';
   Q=[];PEND={};V={};OO={};
   document.querySelectorAll('[data-k]').forEach(function(el){el.textContent='…';});
   document.getElementById('upd').textContent='Loading...';
