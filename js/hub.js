@@ -65,14 +65,19 @@ async function stories() {
   const fan = $('#fan'), n = all.length;
   fan.classList.add('slides');
   fan.innerHTML = all.map((s, i) => `<a href="#s-${s.id}" class="${i ? '' : 'on'}" style="--g:${s.glow}" tabindex="-1">${coverImg(s)}</a>`).join('') +
+    `<button type="button" class="sarr prev" data-sd="-1" aria-label="Previous story">&#8249;</button><button type="button" class="sarr next" data-sd="1" aria-label="Next story">&#8250;</button>` +
     `<div class="scap" id="scap"></div><div class="sdots">${all.map((s, i) => `<button type="button" data-si="${i}" aria-label="${esc(s.title)}"></button>`).join('')}</div>`;
-  let si = 0, sT = 0, sHold = false;
-  const sGo = i => { si = (i + n) % n; fan.querySelectorAll('a').forEach((a, j) => a.classList.toggle('on', j === si)); fan.querySelectorAll('.sdots button').forEach((b, j) => b.classList.toggle('on', j === si)); $('#scap').textContent = all[si].title; };
-  const sRun = () => { clearInterval(sT); sT = setInterval(() => { if (!sHold && !document.hidden) sGo(si + 1); }, 4000); };
-  fan.addEventListener('click', e => { const b = e.target.closest('[data-si]'); if (b) { sGo(+b.dataset.si); sRun(); } });
+  let si = 0, sT = 0, sHold = false, sLast = 0;
+  const sFit = () => { const a = fan.querySelector('a.on'); if (a && a.offsetWidth) fan.style.setProperty('--cw', a.offsetWidth + 'px'); };
+  const sGo = i => { si = (i + n) % n; fan.querySelectorAll('a').forEach((a, j) => a.classList.toggle('on', j === si)); fan.querySelectorAll('.sdots button').forEach((b, j) => b.classList.toggle('on', j === si)); $('#scap').textContent = all[si].title; sFit(); };
+  const sRun = () => { clearInterval(sT); sT = setInterval(() => { if (!sHold && !document.hidden && Date.now() - sLast > 10000) sGo(si + 1); }, 4000); };
+  const sMan = i => { sLast = Date.now(); sGo(i); sRun(); };
+  fan.addEventListener('click', e => { const b = e.target.closest('[data-si]'); if (b) sMan(+b.dataset.si); const r = e.target.closest('[data-sd]'); if (r) sMan(si + +r.dataset.sd); });
+  fan.addEventListener('keydown', e => { if (e.key === 'ArrowLeft' || e.key === 'ArrowRight') { e.preventDefault(); sMan(si + (e.key === 'ArrowRight' ? 1 : -1)); } });
   fan.addEventListener('mouseenter', () => { sHold = true; }); fan.addEventListener('mouseleave', () => { sHold = false; });
-  let sx = null; fan.addEventListener('touchstart', e => { sx = e.touches[0].clientX; }, { passive: true });
-  fan.addEventListener('touchend', e => { if (sx == null) return; const d = e.changedTouches[0].clientX - sx; sx = null; if (Math.abs(d) > 40) { sGo(si + (d < 0 ? 1 : -1)); sRun(); } });
+  fan.querySelectorAll('a img').forEach(im => im.addEventListener('load', sFit)); addEventListener('resize', sFit);
+  let sx = null; fan.addEventListener('touchstart', e => { sx = e.touches[0].clientX; sLast = Date.now(); }, { passive: true });
+  fan.addEventListener('touchend', e => { if (sx == null) return; const d = e.changedTouches[0].clientX - sx; sx = null; if (Math.abs(d) > 40) sMan(si + (d < 0 ? 1 : -1)); });
   sGo(0); sRun();
   requestAnimationFrame(() => fan.classList.add('ready'));
   if (location.hash.startsWith('#s-')) route();

@@ -441,9 +441,14 @@ body.np-open .bar{display:none}
 .fan.slides a{left:50%;bottom:auto;top:2%;height:calc(96% - 70px);width:auto;max-width:min(30vw,320px);transform:translateX(-50%) scale(.96);transform-origin:50% 50%;opacity:0;transition:opacity .9s ease,transform 1.2s ease,box-shadow .3s;z-index:1;pointer-events:none}
 .fan.slides.ready a.on{opacity:1;transform:translateX(-50%) scale(1);z-index:2;pointer-events:auto;box-shadow:0 24px 70px rgba(0,0,0,.6),0 0 46px var(--g,#9b7bff)}
 .fan.slides .scap{position:absolute;left:0;right:0;bottom:30px;text-align:center;font-size:15px;color:var(--mist);padding:0 10px}
-.fan.slides .sdots{position:absolute;left:0;right:0;bottom:6px;display:flex;justify-content:center;gap:8px}
-.fan.slides .sdots button{width:8px;height:8px;padding:0;border:0;border-radius:50%;background:rgba(255,255,255,.25);cursor:pointer}
-.fan.slides .sdots button.on{background:var(--quill,#f2c97d);width:22px;border-radius:4px}
+.fan.slides .sdots{position:absolute;left:0;right:0;bottom:0;display:flex;justify-content:center;gap:2px}
+.fan.slides .sdots button{box-sizing:content-box;width:8px;height:8px;padding:7px;border:0;border-radius:50%;background:rgba(255,255,255,.25);background-clip:content-box;cursor:pointer;transition:width .3s}
+.fan.slides .sdots button:hover{background-color:rgba(255,255,255,.5)}
+.fan.slides .sarr{position:absolute;top:calc(2% + (96% - 70px) / 2);transform:translateY(-50%);z-index:3;width:44px;height:44px;border-radius:50%;border:1px solid rgba(255,255,255,.22);background:rgba(14,10,34,.55);color:#fff;font-size:30px;line-height:1;padding:0 0 4px;cursor:pointer;backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);transition:background .2s,border-color .2s,color .2s}
+.fan.slides .sarr.prev{left:max(2px,calc(50% - var(--cw,220px) / 2 - 58px))}
+.fan.slides .sarr.next{right:max(2px,calc(50% - var(--cw,220px) / 2 - 58px))}
+.fan.slides .sarr:hover,.fan.slides .sarr:focus-visible{background:rgba(242,201,125,.18);border-color:var(--quill,#f2c97d);color:var(--quill,#f2c97d)}
+.fan.slides .sdots button.on{background-color:var(--quill,#f2c97d);width:22px;border-radius:4px}
 @media (max-width:860px){.fan.slides{height:400px}.fan.slides a{max-width:none}}
 /* bulk add to playlists: select mode + "Start it with" */
 .selbar{flex-basis:100%;display:flex;flex-wrap:wrap;align-items:center;gap:8px;padding:10px 12px;border:1px solid rgba(242,201,125,.4);border-radius:12px;background:rgba(242,201,125,.07)}
