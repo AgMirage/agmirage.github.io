@@ -66,8 +66,11 @@ td .st{font-weight:600;white-space:normal}
 .pc{color:var(--mist);font-weight:500;font-size:12px;margin-left:5px}
 .tile .x{font-size:12px;color:var(--mist);margin-top:2px}
 .bars{display:flex;align-items:flex-end;gap:3px;height:120px;padding:10px 12px 0;background:var(--card);border-radius:12px 12px 0 0}
-.bars div{flex:1;background:#5b4bc4;border-radius:3px 3px 0 0;min-height:2px;position:relative}
-.bars div:hover{background:var(--gold)}
+.bars{position:relative}
+.bars .bc{flex:1;height:100%;display:flex;align-items:flex-end;cursor:default}
+.bars .bc i{display:block;width:100%;background:#5b4bc4;border-radius:3px 3px 0 0;min-height:2px}
+.bars .bc.on i{background:var(--gold)}
+.bars .gtip{top:6px}
 .blab{display:flex;gap:3px;padding:4px 12px 8px;background:var(--card);border-radius:0 0 12px 12px;font-size:10px;color:var(--mist)}
 .blab span{flex:1;text-align:center}
 .gempty{display:flex;align-items:center;justify-content:center;color:var(--mist);font-size:13px;text-align:center;padding:0 16px}
@@ -386,7 +389,15 @@ function drawHours(){var el=document.getElementById('hr-bars');if(!el)return;var
   var tot=function(r){var a=0,ok=false;Object.keys(r[g]||{}).forEach(function(id){var v=(r[g][id]||[])[i];if(v!=null){a+=v;ok=true;}});return ok?a:null;};
   for(var j=1;j<rows.length;j++){var a=rows[j-1],b=rows[j];if((b.t-a.t)>3600)continue;var x=tot(a),y=tot(b);if(x==null||y==null||y<x)continue;H[new Date(b.t*1000).getHours()]+=y-x;n++;}
   var mx=Math.max.apply(null,H.concat([1]));
-  el.innerHTML=H.map(function(v,h){return '<div style="height:'+Math.max(2,v/mx*100)+'%" title="'+((h%12)||12)+(h<12?' AM':' PM')+': +'+v+'"></div>';}).join('');
+  var sig=H.join(',');if(el.dataset.sig!==sig||!el.querySelector('.bc')){el.dataset.sig=sig;
+  el.innerHTML=H.map(function(v,h){return '<div class="bc" data-h="'+h+'" data-v="'+v+'"><i style="height:'+Math.max(2,v/mx*100)+'%"></i></div>';}).join('')+'<div class="gtip" hidden></div>';
+  var tip=el.querySelector('.gtip'),cur=null;
+  function show(c){if(cur)cur.classList.remove('on');cur=c;c.classList.add('on');var h=+c.dataset.h,h2=(h+1)%24,f=function(x){return ((x%12)||12)+(x<12?' AM':' PM');};
+    tip.innerHTML='<div class="gth">'+f(h)+' to '+f(h2)+'</div><div><b>+'+c.dataset.v+'</b></div>';tip.hidden=false;
+    var x=c.offsetLeft+c.offsetWidth/2-tip.offsetWidth/2;x=Math.max(4,Math.min(x,el.clientWidth-tip.offsetWidth-4));tip.style.left=x+'px';}
+  function hide(){tip.hidden=true;if(cur)cur.classList.remove('on');cur=null;}
+  el.onpointermove=el.onpointerdown=function(e){var c=e.target.closest&&e.target.closest('.bc');if(c)show(c);};
+  el.onpointerleave=function(e){if(e.pointerType==='mouse')hide();};}
   document.getElementById('hr-note').textContent=n?'All stories added together, from '+Math.round(n/2)+' hours of snapshots. Gets more accurate every day. Hover a bar for the number.':'Needs a few hours of snapshots first.';
   document.querySelectorAll('[data-hm]').forEach(function(b){b.classList.toggle('on',b.dataset.hm===HM);});}
 function drawStory(s){var box=document.getElementById('gs-'+s.id);if(!box)return;var rx=rangeX();
