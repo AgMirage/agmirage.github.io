@@ -192,7 +192,8 @@ function liveTab(t,my){if(!LAZY)return;
   if(DET[t]&&!LIVEG[t]){LIVEG[t]=1;var d=DET[t];d[1].forEach(function(k){want(d[0],k,t);});}
   var g=t+'-songs';if(JOBS[g]&&!LIVEG[g]){LIVEG[g]=1;var j=JOBS[g];delete JOBS[g];songList.apply(null,j);}
   var hg=t+'-hooks';if(JOBS[hg]&&!LIVEG[hg]){LIVEG[hg]=1;var hj=JOBS[hg];delete JOBS[hg];hookList.apply(null,hj);}
-  front(t+'-songs');front(t+'-hooks');front(t);} /* the open tab's numbers jump the queue */
+  var lg=t+'-loves';if(JOBS[lg]&&!LIVEG[lg]){LIVEG[lg]=1;var lj=JOBS[lg];delete JOBS[lg];loveList.apply(null,lj);}
+  front(t+'-songs');front(t+'-hooks');front(t+'-loves');front(t);} /* the open tab's numbers jump the queue */
 var saveT=0;function saveCache(){if(DUMP)return;clearTimeout(saveT);saveT=setTimeout(function(){var v=Object.assign({},C,V);try{localStorage.setItem('statsCache',JSON.stringify({t:Date.now(),v:v}));}catch(e){}},1500);}
 var OO={};     // ooc id -> story data
 var esc=function(x){return String(x==null?'':x).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});};
@@ -475,7 +476,8 @@ html+='<section id="s-hub"><div class="links"><a href="/" target="_blank" rel="n
  '<div class="grp"><h2>Tab opens (once per visit, since Dec 14)</h2><div class="chips">'+[['home','Home'],['stories','Stories'],['music','Music']].map(function(t){return '<span class="chip">'+t[1]+'<b>'+slot(HUB.ns+'/t-'+t[0])+'</b></span>';}).join('')+'</div></div>'+
  '<div class="grp"><h2>Clicks on each story from the hub</h2><div class="tw"><table><thead><tr><th>Story</th><th>Play on OOC</th><th>Story website</th></tr></thead><tbody>'+
  S.map(function(s){return '<tr><td>'+esc(s.t)+'</td><td>'+slot(HUB.ns+'/play-'+s.id)+'</td><td>'+slot(HUB.ns+'/site-'+s.id)+'</td></tr>';}).join('')+'</tbody></table></div></div>'+
- '<div class="grp"><h2>Songs played on the hub</h2><div class="tw songs"><table><thead><tr><th>#</th><th>Song</th><th>Started</th><th>Listened to the end</th><th>Finish rate</th></tr></thead><tbody id="sg-hub"><tr><td colspan="5" class="sub">Waiting...</td></tr></tbody></table></div><div class="note" id="pr-hub"></div></div></section>';
+ '<div class="grp"><h2>Songs played on the hub</h2><div class="tw songs"><table><thead><tr><th>#</th><th>Song</th><th>Started</th><th>Listened to the end</th><th>Finish rate</th></tr></thead><tbody id="sg-hub"><tr><td colspan="5" class="sub">Waiting...</td></tr></tbody></table></div><div class="note" id="pr-hub"></div></div>'+
+ '<div class="grp"><h2>Loved songs on the hub (♡)</h2><div class="tw songs"><table><thead><tr><th>#</th><th>Song</th><th>Loved by now</th><th>Hearts given</th><th>Hearts taken back</th></tr></thead><tbody id="lv-hub"><tr><td colspan="5" class="sub">Waiting...</td></tr></tbody></table></div><div class="note" id="lp-hub"></div></div></section>';
 
 /* Story tabs */
 S.forEach(function(s){
@@ -499,7 +501,7 @@ S.forEach(function(s){
 main.innerHTML=html;
 /* ---------- short sections inside each tab (no long scrolling) ---------- */
 var PANES={all:[['Summary',/Totals|All stories/],['New & busy times',/New since|What time/],['Graphs',/over time|First days/i],['Site → OOC',/Site → OOC/],['Profile',/OOC profile/]],
-  hub:[['Summary',/^$/],['Graphs',/Over time/],['Visitors',/Visitors in detail|Where visits|Tab opens/],['Clicks',/Clicks on each/],['Songs',/Songs played/]],
+  hub:[['Summary',/^$/],['Graphs',/Over time/],['Visitors',/Visitors in detail|Where visits|Tab opens/],['Clicks',/Clicks on each/],['Songs',/Songs played|Loved songs/]],
   story:[['Summary',/On OOC|How engaged|From my hub|^Website/],['Graphs',/Over time/],['Visitors',/Visitors in detail|Where visits|Tab opens/],['Clicks & extras',/./],['Songs',/Songs played|Song previews per song/]]};
 function setupPanes(){document.querySelectorAll('section').forEach(function(sec){var id=sec.id.slice(2);if(id==='chars')return;var P=PANES[id]||PANES.story;
   var grps=[].slice.call(sec.querySelectorAll(':scope > .grp')),used={};
@@ -529,7 +531,7 @@ function drawKpis(){var el=document.getElementById('kpis');if(!el)return;var sum
 function route(){var t=(location.hash||'#all').slice(1);if(!document.getElementById('s-'+t))t='all';
   document.querySelectorAll('section').forEach(function(x){x.classList.toggle('on',x.id==='s-'+t);});
   document.querySelectorAll('nav a').forEach(function(a){a.classList.toggle('on',a.dataset.t===t);});
-  front(t);front(t+'-songs');liveTab(t,GEN);if(GRREADY)drawCur();}
+  front(t);front(t+'-songs');front(t+'-loves');liveTab(t,GEN);if(GRREADY)drawCur();}
 addEventListener('hashchange',route);
 
 /* ---------- loading order: overview first, then each tab's details, then song lists ---------- */
@@ -565,6 +567,19 @@ async function hookList(grp,ns,list,tbId,prId,my){
   if(!out.length)draw();
   pr.textContent='All '+list.length+' songs checked'+(out.length<list.length?' ('+(list.length-out.length)+' with no previews yet are hidden).':'.')+' Per-song counts started Dec 16, 2026 (Started has counted since Dec 15).';
 }
+/* hub ♡ per song: lv-<key> = hearts given, ulv-<key> = taken back (each browser counts once per song). ulv is only checked when lv>0, to keep requests low. */
+async function loveList(grp,ns,list,tbId,prId,my){
+  var tb=document.getElementById(tbId),pr=document.getElementById(prId),out=[],args=[].slice.call(arguments);if(!tb)return;
+  function draw(){var o=out.filter(function(x){return x.l>0;}).sort(function(a,b){return (b.l-b.u)-(a.l-a.u)||b.l-a.l;});
+    tb.innerHTML=o.length?o.map(function(x,i){var n=Math.max(0,x.l-x.u);return '<tr><td class="sub">'+(i+1)+'</td><td>'+esc(x.t)+(x.tag?'<span class="tag">'+esc(x.tag)+'</span>':'')+'</td><td><b>'+n+'</b></td><td>'+x.l+delta(ns+'/lv-'+x.k,x.l)+'</td><td>'+x.u+'</td></tr>';}).join(''):'<tr><td colspan="5" class="sub">No songs loved yet.</td></tr>';}
+  list.forEach(function(x){var cl=C[ns+'/lv-'+x.k];if(cl>0){x.l=cl;x.u=C[ns+'/ulv-'+x.k]||0;out.push(x);}});draw();
+  var tail=' Counting started Dec 16, 2026 (hearts people saved earlier get counted the next time they open the hub). Your own browser is never counted.';
+  if(LAZY&&!LIVEG[grp]){JOBS[grp]=args;pr.textContent='Saved '+ago(CT)+'. Updates live when this tab is open.'+tail;var t=(location.hash||'#all').slice(1);if(grp===t+'-loves')liveTab(t,my);return;}
+  for(var i=0;i<list.length;i++){var x=list[i];pr.textContent='Updating live: '+(i+1)+' of '+list.length+' songs...';
+    if(my!==GEN)return;var ll=await get(ns,'lv-'+x.k,grp);if(my!==GEN)return;var had=out.indexOf(x)>=0;
+    if(ll>0){x.l=ll;x.u=await get(ns,'ulv-'+x.k,grp);if(my!==GEN)return;if(!had)out.push(x);draw();saveCache();}else if(had){out.splice(out.indexOf(x),1);draw();}}
+  draw();pr.textContent='All '+list.length+' songs checked.'+tail;
+}
 async function jget(u){try{var r=await fetch(u,{cache:'no-store'});return r.ok?await r.json():{};}catch(e){return {};}}
 async function loadSongs(my){
   var enc=(await jget('/encore-academy/data/site.json')).songs||[],sp=(await jget('/encore-academy/data/spares.json')).songs||[];
@@ -587,7 +602,7 @@ async function loadSongs(my){
   var esg=((await jget('/data/eighth-sin.json')).songs||[]).filter(function(x){return x.id==='es-forgive-me'||x.id==='es-take-it-back';}).map(function(s){return {k:s.id,t:s.title,who:s.singer||''};});
   var main=function(a,v){return a.filter(function(x){return x.tag!=='spare'&&(v==null||x.v2===v);}).map(function(x){return {k:x.k,t:x.t,who:x.who};});};
   var hj=[['encore-hooks','agmirage-encore',main(encAll,false),'hk-encore','hp-encore'],['encore-v2-hooks','agmirage-encorev2',main(encAll,true),'hk-encore-v2','hp-encore-v2'],['idol-gate-hooks','agmirage-idolgate',main(igAll),'hk-idol-gate','hp-idol-gate'],['stars-going-out-hooks','agmirage-stars',main(sgAll),'hk-stars-going-out','hp-stars-going-out'],['eight-worlds-hooks','agmirage-eightworlds',main(ewAll),'hk-eight-worlds','hp-eight-worlds'],['watched-them-die-hooks','agmirage-watched',main(wtAll),'hk-watched-them-die','hp-watched-them-die'],['eighth-sin-hooks','agmirage-eighth3',esg,'hk-eighth-sin','hp-eighth-sin']];
-  await Promise.all(jobs.map(function(j){return songList(j[0],j[1],j[2],j[3],j[4],my);}).concat(hj.map(function(j){return hookList(j[0],j[1],j[2],j[3],j[4],my);})));
+  await Promise.all(jobs.map(function(j){return songList(j[0],j[1],j[2],j[3],j[4],my);}).concat(hj.map(function(j){return hookList(j[0],j[1],j[2],j[3],j[4],my);})).concat([loveList('hub-loves',HUB.ns,H.map(function(x){return Object.assign({},x);}),'lv-hub','lp-hub',my)]));
 }
 var GEN=0;
 async function loadAll(){

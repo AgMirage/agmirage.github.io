@@ -51,6 +51,24 @@ const store = {
 let LIB = [], BY = {};
 let PL = store.get('nqPlaylists', []);
 let LOVED = new Set(store.get('nqLoved', []));
+/* love counts per song (abacus lv-<key> / ulv-<key>): each browser adds at most +1 net per song; also counts loves saved before Dec 16 */
+let loveQ = [], loveT = 0;
+function syncLoveHits() {
+  if (!LIVE || OWNER) return;
+  const sent = store.get('nqLoveSent', {});
+  loveQ = [];
+  LOVED.forEach(k => { if (!sent[k]) loveQ.push([k, 1]); });
+  Object.keys(sent).forEach(k => { if (!LOVED.has(k)) loveQ.push([k, 0]); });
+  if (!loveT) loveStep();
+}
+function loveStep() {
+  const it = loveQ.shift(); if (!it) { loveT = 0; return; }
+  const sent = store.get('nqLoveSent', {}), k = it[0], on = it[1];
+  if (on ? !sent[k] && LOVED.has(k) : sent[k] && !LOVED.has(k)) { hit((on ? 'lv-' : 'ulv-') + k); if (on) sent[k] = 1; else delete sent[k]; store.set('nqLoveSent', sent); }
+  loveT = setTimeout(loveStep, 400);
+}
+{ const ss = store.set; store.set = (k, v) => { ss(k, v); if (k === 'nqLoved') syncLoveHits(); }; }
+setTimeout(syncLoveHits, 3000);
 let DUR = store.get('nqDur', {});
 const V = Object.assign({ coll: 'start', q: '', sort: 'default', style: '', singer: '', takes: true }, store.get('nqView', {}), { panel: 'queue' }); /* the list you were on survives a refresh */
 const saveV = () => store.set('nqView', { coll: V.coll, q: V.q, sort: V.sort, style: V.style, singer: V.singer, takes: V.takes });
