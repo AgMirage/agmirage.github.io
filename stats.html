@@ -17,6 +17,19 @@ nav a{white-space:nowrap;text-decoration:none;color:var(--mist);font-weight:600;
 nav a.on{color:var(--moon);background:var(--card)}
 main{max-width:1180px;margin:0 auto;padding:18px clamp(14px,3vw,32px) 40px}
 section{display:none}section.on{display:block}
+.goal{background:linear-gradient(135deg,#2a1f5e,#1d1642);border:1px solid rgba(242,201,125,.35);border-radius:14px;padding:14px 16px 12px;margin-bottom:16px}
+.goal .gh{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;margin-bottom:10px}
+.goal .gh b{font-size:16px;color:var(--gold)}.goal .gh span{font-size:13px;color:var(--mist)}
+.goal .gd{margin-left:auto;font-size:13px;font-weight:700;color:var(--moon);background:var(--card2);padding:3px 10px;border-radius:999px}
+.goal .gr{display:grid;grid-template-columns:120px minmax(0,1fr) auto;align-items:center;gap:6px 12px;margin:8px 0}
+.goal .gn{font-size:14px;font-weight:600}.goal .gn small{display:block;font-size:12px;color:var(--mist);font-weight:400}
+.goal .gbar{height:14px;background:rgba(238,233,255,.1);border-radius:999px;overflow:hidden}
+.goal .gbar i{display:block;height:100%;border-radius:999px;background:linear-gradient(90deg,#9887ef,#f2c97d);min-width:4px;transition:width .6s}
+.goal .gv{font-size:14px;font-weight:700;font-variant-numeric:tabular-nums;text-align:right}.goal .gv small{color:var(--mist);font-weight:400}
+.goal .gp{grid-column:2/4;font-size:12px;color:var(--mist);margin-top:-2px}.goal .gp b{color:var(--up)}
+.goal .gnote{font-size:12px;color:var(--mist);margin-top:6px}
+.goal{min-width:0;overflow:hidden}.goal .gbox{overflow:hidden;margin-top:8px;background:rgba(20,15,46,.5)}
+@media(max-width:600px){.goal .gr{grid-template-columns:1fr auto}.goal .gbar{grid-column:1/3;grid-row:2}.goal .gp{grid-column:1/3}}
 .tw{overflow-x:auto;background:var(--card);border-radius:12px}
 table{width:100%;border-collapse:collapse}
 th{font-size:12px;font-weight:600;color:var(--mist);text-align:right;padding:10px 12px;border-bottom:1px solid var(--line);white-space:nowrap}
@@ -565,7 +578,7 @@ S.forEach(function(s){
   if(s.songs)h+='<div class="grp"><h2>Songs played on this site</h2><div class="tw songs"><table><thead><tr><th>#</th><th>Song</th><th>Started</th><th>Listened to the end</th><th>Finish rate</th><th title="Browsers that finished it a 2nd time (since Dec 16)">Played again</th><th title="Browsers that finished it 3+ times (since Dec 16)">3+ times</th></tr></thead><tbody id="sg-'+s.id+'"><tr><td colspan="5" class="sub">Waiting...</td></tr></tbody></table></div><div class="note" id="pr-'+s.id+'"></div></div>';
   html+=h+'</section>';
 });
-main.innerHTML=html;
+main.innerHTML='<div id="goal" class="goal"></div>'+html;
 /* ---------- short sections inside each tab (no long scrolling) ---------- */
 var PANES={all:[['Summary',/Totals|All stories/],['Compare',/^Compare stories/],['New & busy times',/New since|What time/],['Graphs',/over time|First days/i],['Site → OOC',/Site → OOC/],['Profile',/OOC profile/]],
   hub:[['Summary',/^$/],['Graphs',/Over time/],['Visitors',/Visitors in detail|Where visits|Tab opens|Visitor language|Visit path/],['Codes & secrets',/Secret page|Listening codes/],['Poll',/poll/i],['Clicks',/Clicks on each/],['Songs',/Songs played|Loved songs|Listening habits/]],
@@ -592,8 +605,31 @@ function showPane(sec,k){if(!sec.querySelector('[data-pane-go="'+k+'"]'))k=0;
 document.addEventListener('click',function(e){var b=e.target.closest('[data-pane-go]');if(!b)return;var sec=b.closest('section');showPane(sec,+b.dataset.paneGo);scrollTo({top:0});if(GRREADY)drawCur();});
 setupPanes();
 function hh(){document.documentElement.style.setProperty('--hh',document.querySelector('header').offsetHeight+'px');}hh();addEventListener('resize',hh);
+/* Certified creator goal (Kaia, Dec 16): 500 followers OR 1,000 unique players by the end of winter break.
+   Players = OOC players summed across stories, minus Kaia's own tests (an upper bound: one person who plays two stories counts twice). */
+var GOAL={end:new Date('2027-01-15T23:59:00-08:00').getTime(),fol:500,ply:1000};
+function goalPlayers(){var t=0,ok=false;S.forEach(function(s){var d=OO[s.ooc];if(d){t+=d.chatUserCount||0;ok=true;}});return ok?t:null;}
+function rowPlayers(r){var t=0,m=(HIST&&HIST.meta)||{};S.forEach(function(s){var v=(r.o||{})[s.id];if(!v)return;var mm=m[s.id]||{};
+  if(!mm.public||r.t<mm.public||(v[0]||0)<=1)return;t+=Math.max(0,(v[0]||0)-((mm.own||[])[0]||0)-((OWN_FIX[s.id]||[])[0]||0));});return t;}
+function gainSince(pts,ms){if(pts.length<2)return null;var now=pts[pts.length-1],cut=now[0]-ms,b=null;pts.forEach(function(q){if(q[0]<=cut)b=q;});if(!b)b=pts[0];var span=(now[0]-b[0])/864e5;return span>0.2?[now[1]-b[1],span]:null;}
+function drawGoal(){var el=document.getElementById('goal');if(!el)return;
+  var now=Date.now(),left=Math.max(0,(GOAL.end-now)/864e5),dl=Math.max(0,Math.ceil(left));
+  var fol=PROF?PROF.followerCount:null,ply=goalPlayers();
+  var pp=[];((HIST&&HIST.rows)||[]).forEach(function(r){pp.push([r.t*1000,rowPlayers(r),pp.length&&r.t*1000-pp[pp.length-1][0]>3*3600e3]);});if(ply!=null)pp.push([now,ply,false]);
+  var fp=fpts();
+  function row(name,sub,v,goal,pts){var pct=v==null?0:Math.min(100,v/goal*100),need=v==null?null:Math.max(0,goal-v),per=need==null?null:(left>0?Math.ceil(need/Math.max(left,1)):need);
+    var g=gainSince(pts,864e5),pace='';if(g){var d=g[1]>=1.5?' in the last '+Math.round(g[1])+' days':' in the last day';pace=' · you got <b>+'+g[0]+'</b>'+d;}
+    return '<div class="gr"><div class="gn">'+name+'<small>'+sub+'</small></div><div class="gbar"><i style="width:'+pct.toFixed(1)+'%"></i></div><div class="gv">'+(v==null?'…':v.toLocaleString())+' <small>/ '+goal.toLocaleString()+'</small></div>'+
+      '<div class="gp">'+(v==null?'Loading...':need===0?'<b>Goal reached!</b>':Math.round(pct)+'% there · '+need.toLocaleString()+' to go · need about <b style="color:var(--gold)">'+per+'/day</b>'+pace)+'</div></div>';}
+  el.innerHTML='<div class="gh"><b>Certified creator goal</b><span>Hit either one by the end of winter break (Jan 15)</span><span class="gd">'+dl+' day'+(dl===1?'':'s')+' left</span></div>'+
+    row('Followers','on OOC',fol,GOAL.fol,fp)+row('Unique players','all stories',ply,GOAL.ply,pp)+
+    '<div class="gbox" id="gc-goal"></div>'+
+    '<div class="gnote">Graph = % of each goal over time. Players are added up across stories with your own test chats taken out, so someone who played two stories counts twice (OOC doesn\'t say who played what).</div>';
+  var box=document.getElementById('gc-goal');
+  if(GRREADY&&box)chart(box,[{n:'Followers % of 500',c:'#f2c97d',p:fp.map(function(q){return [q[0],Math.round(q[1]/GOAL.fol*1000)/10,q[2]];})},{n:'Players % of 1,000',c:'#9887ef',p:pp.map(function(q){return [q[0],Math.round(q[1]/GOAL.ply*1000)/10,q[2]];})}],{h:130,empty:'The graph fills in as snapshots come in.'});
+  else if(box)box.style.display='none';}
 /* totals across stories */
-function drawKpis(){var el=document.getElementById('kpis');if(!el)return;var sum=function(f){var t=0,ok=false;S.forEach(function(s){var d=OO[s.ooc];if(d){t+=d[f]||0;ok=true;}});return ok?t:'…';};
+function drawKpis(){drawGoal();var el=document.getElementById('kpis');if(!el)return;var sum=function(f){var t=0,ok=false;S.forEach(function(s){var d=OO[s.ooc];if(d){t+=d[f]||0;ok=true;}});return ok?t:'…';};
   var sv=0,miss=false;S.forEach(function(s){if(!s.ns)return;var v=cval(s.ns+'/visits');if(v==null)miss=true;sv+=v||0;});
   el.innerHTML=[[sum('chatUserCount'),'OOC players'],[sum('chatCount'),'OOC chats'],[sum('totalMessageCount'),'OOC messages'],[sum('likeCount'),'OOC likes'],[PROF?PROF.followerCount:'…','followers'],[miss?'…':sv,'story site visits']].map(function(x){return '<div class="tile"><div class="v">'+x[0]+'</div><div class="l">'+x[1]+'</div></div>';}).join('');}
 
@@ -700,7 +736,7 @@ async function loadAll(){
   LAZY=!DUMP&&!FORCE&&CT&&Date.now()-CT<45*60000;FORCE=false;LIVEG={};JOBS={};DET={};
   prefill();pcts();if(CT)document.getElementById('upd').textContent='Showing numbers saved '+ago(CT)+' · updating live...';
   route();
-  HP=loadHist();var hp=HP,o=loadOOC();loadProfile().then(drawKpis);loadChars();o.then(function(){drawConv();drawKpis();});Promise.all([o,hp]).then(function(){GRREADY=true;drawCur();});
+  HP=loadHist();var hp=HP,o=loadOOC();loadProfile().then(drawKpis);loadChars();o.then(function(){drawConv();drawKpis();});Promise.all([o,hp]).then(function(){GRREADY=true;drawCur();drawGoal();});
   var first=[];
   S.forEach(function(s){if(!s.ns)return;first.push(want(s.ns,'visitors','all'),want(s.ns,'visits','all'));if(s.songs)first.push(want(s.ns,'plays','all'));});
   ['visitors','visits','plays'].forEach(function(k){first.push(want(HUB.ns,k,'all'));});
