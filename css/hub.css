@@ -445,3 +445,20 @@ body.np-open .bar{display:none}
 .fan.slides .sdots button{width:8px;height:8px;padding:0;border:0;border-radius:50%;background:rgba(255,255,255,.25);cursor:pointer}
 .fan.slides .sdots button.on{background:var(--quill,#f2c97d);width:22px;border-radius:4px}
 @media (max-width:860px){.fan.slides{height:400px}.fan.slides a{max-width:none}}
+/* bulk add to playlists: select mode + "Start it with" */
+.selbar{flex-basis:100%;display:flex;flex-wrap:wrap;align-items:center;gap:8px;padding:10px 12px;border:1px solid rgba(242,201,125,.4);border-radius:12px;background:rgba(242,201,125,.07)}
+.selbar b{color:var(--quill);margin-right:4px}
+.selbar .btn[disabled]{opacity:.45;cursor:default}
+.selhint{flex-basis:100%;font-size:13px;color:var(--mist)}
+.r-chk{width:22px;height:22px;border-radius:7px;border:2px solid rgba(238,233,255,.45);display:grid;place-items:center}
+.row.picked{background:rgba(155,123,255,.18)}
+.row.picked .r-chk{background:var(--quill);border-color:var(--quill)}
+.row.picked .r-chk::after{content:"✓";color:#1a1238;font-weight:800;font-size:14px;line-height:1}
+.sel-mode .row{cursor:pointer}
+.row:has(.r-chk){grid-template-columns:22px auto minmax(0,2.2fr) minmax(0,1.1fr) minmax(0,1.3fr) 32px 46px 34px}
+@media (max-width:1100px){.row:has(.r-chk){grid-template-columns:22px auto minmax(0,2fr) minmax(0,1fr) 32px 46px 34px}}
+@media (max-width:860px){.row:has(.r-chk){grid-template-columns:22px auto minmax(0,1fr) 32px 34px}}
+.menu .msep.first{border-top:0;margin-top:0}
+.menu small{color:var(--mist);font-size:12px}
+.mfrom{display:block;margin-top:12px;font-size:14px;color:var(--mist)}
+.mfrom select{display:block;width:100%;margin-top:6px;font:15px var(--sans);color:var(--moon);background:#2a1f5c;border:1px solid var(--line);border-radius:10px;padding:9px 10px}
