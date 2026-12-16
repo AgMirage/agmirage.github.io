@@ -205,6 +205,10 @@ async function loadLibrary() {
   out.sort((a, b) => a.order - b.order);
   // "newest first" = later in each site's own list
   LIB = out; BY = Object.fromEntries(LIB.map(s => [s.key, s]));
+  /* All songs default order (Kaia Dec 16: not story order): Start here picks first, then one song from each story in turn, so the list mixes stories. Spares go last, mixed the same way. */
+  (() => { let n = 0; const st = out.filter(x => x.order < 0); st.forEach(x => x.mix = n++);
+    [false, true].forEach(sp => { const by = {}; out.filter(x => x.order >= 0 && x.spare === sp).forEach(x => (by[x.coll] = by[x.coll] || []).push(x));
+      const cols = Object.values(by); for (let i = 0; cols.some(c => c[i]); i++) cols.forEach(c => { if (c[i]) c[i].mix = n++; }); }); })();
   Q.list = Q.list.filter(k => BY[k]); Q.base = (Q.base || []).filter(k => BY[k]);
   if (Q.pos >= Q.list.length) Q.pos = Q.list.length - 1;
   PL.forEach(p => p.songs = p.songs.filter(k => BY[k]));
@@ -300,6 +304,7 @@ function visible() {
     const ts = pl ? (k => (pl.added && pl.added[k]) || pl.songs.indexOf(k)) : (k => [...LOVED].indexOf(k));
     L.sort((a, b) => ts(b.key) - ts(a.key));
   } else if (by[V.sort]) L.sort(by[V.sort]);
+  else if (V.sort === 'default' && V.coll === 'all' && !pl) L.sort((a, b) => a.mix - b.mix);
   return L;
 }
 const fmt = s => (s && isFinite(s)) ? `${Math.floor(s / 60)}:${String(Math.floor(s % 60)).padStart(2, '0')}` : '';
@@ -312,6 +317,7 @@ function renderHead() {
     <div class="mh-btns">
       <button class="btn solid" id="mPlay" ${L.length ? '' : 'disabled'}>▶ Play</button>
       <button class="btn ghost" id="mShuf" ${L.length ? '' : 'disabled'}>⤮ Shuffle</button>
+      ${!pl && (V.coll === 'start' || V.coll === 'all') ? '<button class="btn ghost" id="mQuiz">🎧 Find my song</button>' : ''}
       ${pl ? '<button class="btn ghost small" id="plRen">Rename</button><button class="btn ghost small" id="plDel">Delete</button>' : ''}
       ${L.length ? `<button class="btn ghost small" id="mAddAll">+ Add ${L.length === 1 ? 'it' : `all ${L.length}`} to a playlist</button><button class="btn ghost small" id="mSel">Select songs</button>` : ''}
     </div>${SEL ? `<div class="selbar" role="toolbar" aria-label="Selected songs"><b>${SEL.size} selected</b>
@@ -321,6 +327,7 @@ function renderHead() {
       <button class="btn ghost small" id="sDone">Done</button>
       <span class="selhint">Tap songs to pick them. You can switch to other lists and keep picking.</span></div>` : ''}${V.coll === 'es' ? esEggHTML() : ''}${V.coll === 'start' || V.coll === 'all' ? stEggHTML() : ''}`;
   $('#mPlay') && ($('#mPlay').onclick = () => playList(L.map(s => s.key), 0, false));
+  $('#mQuiz') && ($('#mQuiz').onclick = () => window.SQ && SQ.open());
   $('#mShuf') && ($('#mShuf').onclick = () => playList(L.map(s => s.key), Math.floor(Math.random() * L.length), true));
   $('#mAddAll') && ($('#mAddAll').onclick = e => { e.stopPropagation(); openPicker(e.currentTarget, L.map(s => s.key)); });
   $('#mSel') && ($('#mSel').onclick = () => { if (SEL) return endSelect(); SEL = new Set(); document.body.classList.add('sel-mode'); renderRows(); });
@@ -343,7 +350,7 @@ function renderRows(soft) {
   renderHead();
   const L = visible(), pl = curPL(), cur = Q.list[Q.pos];
   const own = ownList(), drag = own && !SEL && V.sort === 'default' && !V.q && !V.style && !V.singer;
-  const so = $('#sort'); so.options[0].text = own ? 'My order' : 'Story order'; so.querySelector('[value=added]').hidden = !own;
+  const so = $('#sort'); so.options[0].text = own ? 'My order' : V.coll === 'all' ? 'Recommended (mixed)' : 'Story order'; so.querySelector('[value=added]').hidden = !own;
   if (!own && V.sort === 'added') { V.sort = 'default'; so.value = 'default'; }
   const html = L.length ? L.map((s, i) => `
     <div class="row${s.key === cur ? ' playing' : ''}${SEL && SEL.has(s.key) ? ' picked' : ''}" role="listitem" data-k="${s.key}" data-i="${i}">
