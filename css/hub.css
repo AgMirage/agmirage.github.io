@@ -467,3 +467,12 @@ body.np-open .bar{display:none}
 .menu small{color:var(--mist);font-size:12px}
 .mfrom{display:block;margin-top:12px;font-size:14px;color:var(--mist)}
 .mfrom select{display:block;width:100%;margin-top:6px;font:15px var(--sans);color:var(--moon);background:#2a1f5c;border:1px solid var(--line);border-radius:10px;padding:9px 10px}
+
+.mhead .egg .st-tiers{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:10px;margin:10px 0 6px}
+.mhead .egg .st-t{padding:10px 12px;border-radius:10px;border:1px solid rgba(238,233,255,.14);background:rgba(0,0,0,.18)}
+.mhead .egg .st-t b{display:block;font-size:13px;font-weight:600}
+.mhead .egg .st-t:not(.got){opacity:.7}
+.mhead .egg .st-t .code{font-size:20px;margin:6px 0 2px}
+.mhead .egg .st-t p{font-size:13px}
+.mhead .egg .st-t .btn{margin-top:8px}
+.mhead .egg .st-how{font-size:13px;opacity:.8}

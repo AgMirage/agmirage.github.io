@@ -319,7 +319,7 @@ function renderHead() {
       <button class="btn solid small" id="sAdd" ${SEL.size ? '' : 'disabled'}>Add to playlist ▾</button>
       ${pl ? `<button class="btn ghost small" id="sRm" ${SEL.size ? '' : 'disabled'}>Remove from this playlist</button>` : ''}
       <button class="btn ghost small" id="sDone">Done</button>
-      <span class="selhint">Tap songs to pick them. You can switch to other lists and keep picking.</span></div>` : ''}${V.coll === 'es' ? esEggHTML() : ''}`;
+      <span class="selhint">Tap songs to pick them. You can switch to other lists and keep picking.</span></div>` : ''}${V.coll === 'es' ? esEggHTML() : ''}${V.coll === 'start' ? stEggHTML() : ''}`;
   $('#mPlay') && ($('#mPlay').onclick = () => playList(L.map(s => s.key), 0, false));
   $('#mShuf') && ($('#mShuf').onclick = () => playList(L.map(s => s.key), Math.floor(Math.random() * L.length), true));
   $('#mAddAll') && ($('#mAddAll').onclick = e => { e.stopPropagation(); openPicker(e.currentTarget, L.map(s => s.key)); });
@@ -534,6 +534,42 @@ function esTrack(t, d) {
   }
 }
 
+/* ---------- Start here listening codes: hear 1, 5, 10, then every Start here song all the way through (real listening, seeking doesn't count)
+   -> /Code codes for the most-played stories. OOC side: Eighth Sin + Eight Worlds keyword notes, Unsealed /Code. Stats (agmirage-hub): lc-1, lc-5, lc-10, lc-all, lc-copy ---------- */
+const ST_TIERS = [
+  [1, 'The Eighth Deadly Sin', 'Sing it again, Saintess', 'Cecily, the Saintess, sings for you alone in an empty chapel.'],
+  [5, 'I Saved Eight Worlds', 'Suzu, sing at the shrine', 'Suzu sings the old shrine song for you in the Deepwood.'],
+  [10, 'Class Zero Unsealed', 'Vesna, dance with me', 'Vesna turns gravity down on a rooftop at night.'],
+  [0, 'Class Zero Unsealed', "Vesna, don't let go", 'Vesna, the one who never lost, admits she is losing to you. It keeps going until you leave it.']
+];
+let stHeard = store.get('nqStartHeard', {}), stLis = 0, stLast = -1;
+const stSongs = () => STARTER.filter(k => BY[k]);
+const stNeed = (t, L) => t[0] || L.length;
+function stEggHTML() {
+  const L = stSongs(), n = L.filter(k => stHeard[k]).length; if (!L.length) return '';
+  const next = ST_TIERS.find(t => !(esTest || n >= stNeed(t, L)));
+  const rows = ST_TIERS.map((t, i) => {
+    const need = stNeed(t, L), got = esTest || n >= need, lab = t[0] ? `${need} song${need === 1 ? '' : 's'}` : `All ${need} songs`;
+    return got ? `<div class="st-t got"><b>${lab} · ${esc(t[1])}</b><span class="code">${esc(t[2])}</span><p>${esc(t[3])}</p><button class="btn ghost small" type="button" data-stcopy="${i}">Copy the code</button></div>`
+      : `<div class="st-t"><b>🔒 ${lab} · ${esc(t[1])}</b><p>Hear ${need - n} more all the way through to unlock it.</p></div>`;
+  }).join('');
+  return `<div class="egg${n ? ' got' : ''}"><span class="k">🗝 LISTENING CODES</span><div class="bar"><i style="width:${Math.min(1, n / L.length) * 100}%"></i></div><p>Songs on this list heard all the way through: <b>${n} / ${L.length}</b>. ${next ? 'Each step unlocks a secret code for one of my stories.' : 'You heard every one. All four codes are yours.'}</p><div class="st-tiers">${rows}</div><p class="st-how">In the story on OOC, pick /Code from the command menu, then type the code after it. They play best on the Superb model.</p></div>`;
+}
+document.addEventListener('click', e => { const b = e.target.closest('[data-stcopy]'); if (!b) return; const c = ST_TIERS[+b.dataset.stcopy][2]; hit('lc-copy'); try { navigator.clipboard.writeText(c).then(() => { b.textContent = 'Copied'; }, () => { b.textContent = c; }); } catch (er) { b.textContent = c; } });
+function stTrack(t, d) {
+  const k = Q.list[Q.pos];
+  if (!k || !STARTER.includes(k) || stHeard[k]) { stLast = t; return; }
+  if (stLast >= 0 && t > stLast && t - stLast < 1.5) stLis += t - stLast;
+  stLast = t;
+  if (d && stLis >= d * .85) {
+    stHeard[k] = 1; store.set('nqStartHeard', stHeard);
+    const L = stSongs(), n = L.filter(x => stHeard[x]).length, sent = store.get('nqStartSent', {});
+    ST_TIERS.forEach(tr => { const need = stNeed(tr, L), key = tr[0] ? 'lc-' + tr[0] : 'lc-all'; if (n >= need && !sent[key]) { sent[key] = 1; hit(key); toast(`🗝 New listening code unlocked: ${tr[2]}`); } });
+    store.set('nqStartSent', sent);
+    if (V.coll === 'start') renderHead();
+  }
+}
+
 /* ---------- player ---------- */
 let counted = {};
 function start(autoplay, at) {
@@ -544,7 +580,7 @@ function start(autoplay, at) {
   $('#barTitle').textContent = s.title; $('#barSub').textContent = `${s.singer} · ${s.story}`;
   document.body.classList.add('has-song');
   if ('mediaSession' in navigator && window.MediaMetadata) navigator.mediaSession.metadata = new MediaMetadata({ title: s.title, artist: s.singer, album: s.story, artwork: [{ src: new URL(s.thumb, location.href).href, sizes: '360x360', type: 'image/jpeg' }] });
-  esLis = 0; esLast = -1;
+  esLis = 0; esLast = -1; stLis = 0; stLast = -1;
   counted = {}; if (autoplay) { hit('plays'); hit('p-' + s.key); }
   saveQ(); paintToggles(); renderRows(true); renderSide(); markPlaying(); renderNP(); paintLove();
 }
@@ -568,7 +604,7 @@ audio.addEventListener('timeupdate', () => {
   $('#tcur').textContent = fmt(t) || '0:00';
   if (d && t / d > .8 && !counted.f) { counted.f = 1; hit('f-' + Q.list[Q.pos]); }
   if (Date.now() - lastSave > 5000) { lastSave = Date.now(); saveQ(); }
-  syncLyrics(t); npTick(t, d); esTrack(t, d);
+  syncLyrics(t); npTick(t, d); esTrack(t, d); stTrack(t, d);
 });
 audio.addEventListener('ended', () => next(true));
 let seeking = false;

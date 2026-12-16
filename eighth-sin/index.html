@@ -596,6 +596,7 @@ const C=[
  // Abyss
  ['salome','Salome','abyss','The Black Abbess','Abyss cult leader · 36','Unsealing',['Calm','Fanatic','Certain'],'Long black hair fading to red, one side shaved, one white eye and one red. Preaches to the Abyss and has been waiting for you longer than the Church has.','She wants to use you as the key to every seal.',{d:1}],
 ];
+window.NQ_CAST=C.map(c=>[c[0],c[1]]);
 const G=[['all','Everyone'],['anim','Animated'],['sins','The Seven Sins'],['virtues','The Seven Virtues'],['marked','The Marked'],['students','Students'],['staff','Staff and the Church'],['abyss','The Abyss']];
 const PIC=c=>'img/'+c[0]+'.jpg',TH=c=>'img/th/'+c[0]+'.jpg',GL=c=>'img/'+c[0]+'-glam.jpg';
 const hasGlam=c=>c[0]!=='gregorius';
@@ -835,5 +836,7 @@ if(!localStorage.getItem('esS')){localStorage.setItem('esS','1');hit('visitors')
 <script src="/js/nq-detail.js?v=1" data-ns="agmirage-eighth3" defer></script>
 <script src="/js/nq-secret.js?v=1"></script>
 <script src="/eighth-sin/secret.js?v=1"></script>
+<script src="/js/nq-poll.js?v=1"></script>
+<script src="/eighth-sin/poll.js?v=1"></script>
 </body>
 </html>

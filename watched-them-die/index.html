@@ -719,6 +719,7 @@ const C=[
  ['percival','Emperor Percival','main','sky','The dying emperor','White beard, tired blue eyes','The Empire\'s ruler, and the heir war is already starting around his bed.','He dies on Day 30 in every route. Who kills him changes.',{m:1},[['the-dying-emperor','His sickbed']]],
  ['damon','Damon','main','hollow','The Pale Knight, Phaedra\'s champion','Ash-blond hair, red eyes','The Hollow Faithful\'s sword.','The final boss on the villain route.',{m:1},[['hollow-faithful','The Hollow Faithful, with Phaedra']]]
 ];
+window.NQ_CAST=C.map(c=>[c[0],c[1]]);
 const G=[['all','Everyone'],['core','The core six'],['main','Main cast'],['w','Women'],['m','Men']];
 const fl=c=>c[8]||{};
 /* chorus previews on cast cards (shared player /js/nq-hook.js) */
@@ -1062,5 +1063,7 @@ if(!localStorage.getItem('wtS')){localStorage.setItem('wtS','1');hit('visitors')
 <script src="/js/nq-detail.js?v=2" data-ns="agmirage-watched" defer></script>
 <script src="/js/nq-secret.js?v=1"></script>
 <script src="/watched-them-die/secret.js?v=1"></script>
+<script src="/js/nq-poll.js?v=1"></script>
+<script src="/watched-them-die/poll.js?v=1"></script>
 </body>
 </html>

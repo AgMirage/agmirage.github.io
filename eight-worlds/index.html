@@ -696,6 +696,7 @@ const C=[
  ['jade','Jade Whitlock','others','hub','Legend Hunters captain','30','Short black undercut, emerald eyes','Tracking magic','Tests students for legend tells.','You\'re on her list.','Yes',{}],
  ['diane','Diane Wexley','others','hub','Council chancellor','52','Silver bob, black eyes','Gate magic','Runs the Academy Council.','She wants a living legend locked up to power the gates.','No',{ng:1}],
 ];
+window.NQ_CAST=C.map(c=>[c[0],c[1]]);
 const G=[['all','Everyone'],['core','The core five'],['students','Students'],['staff','Teachers and staff'],['others','Church, Hunters and envoys'],['imp','The impostors']];
 const fl=c=>c[11]||{};
 /* chorus previews on cast cards (shared player /js/nq-hook.js) */
@@ -984,5 +985,7 @@ if(!localStorage.getItem('ewS')){localStorage.setItem('ewS','1');hit('visitors')
 <script src="/js/nq-detail.js?v=1" data-ns="agmirage-eightworlds" defer></script>
 <script src="/js/nq-secret.js?v=1"></script>
 <script src="/eight-worlds/secret.js?v=1"></script>
+<script src="/js/nq-poll.js?v=1"></script>
+<script src="/eight-worlds/poll.js?v=1"></script>
 </body>
 </html>
