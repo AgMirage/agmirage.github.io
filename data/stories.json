@@ -211,6 +211,33 @@
      "siteLabel": "Visit the site"
     }
    ]
+  },
+  {
+   "id": "watched-them-die",
+   "name": "I Watched Them Die",
+   "color": "#f2cf7a",
+   "glow": "#5a8fd6",
+   "stories": [
+    {
+     "id": "watched-them-die",
+     "title": "I Watched Them Die in Every Playthrough",
+     "adult": true,
+     "isNew": true,
+     "soon": true,
+     "cover": "img/watched-them-die.jpg",
+     "hook": "You loved them in every route. Now they don't know you.",
+     "line": "You beat your favorite RPG on Hell mode and watched everyone you loved die in every route. Now you wake up inside it on Day 1.",
+     "facts": [
+      "18+",
+      "♀22 ♂8",
+      "100 days",
+      "30 endings",
+      "3 ways to start"
+     ],
+     "site": "https://agmirage.github.io/watched-them-die/",
+     "siteLabel": "Visit the site"
+    }
+   ]
   }
  ]
 }

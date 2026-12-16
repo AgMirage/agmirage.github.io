@@ -8,7 +8,7 @@
   try {
     var me = document.currentScript, NS = me && me.getAttribute('data-ns');
     if (!NS || location.hostname !== 'agmirage.github.io') return;
-    var OWN = ['hubOwner', 'encOwner', 'czOwner', 'esOwner', 'igOwner', 'sgOwner', 'ewOwner', 'elOwner'];
+    var OWN = ['hubOwner', 'encOwner', 'czOwner', 'esOwner', 'igOwner', 'sgOwner', 'ewOwner', 'elOwner', 'wtOwner'];
     if (OWN.some(function (k) { return localStorage.getItem(k); })) return;
     var B = 'https://abacus.jasoncameron.dev/hit/' + NS + '/';
     var hit = function (k) { try { fetch(B + k, { keepalive: true, mode: 'no-cors' }).catch(function () {}); } catch (e) {} };

@@ -1,0 +1,875 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>I Watched Them Die in Every Playthrough · LASTLIGHT</title>
+<meta name="description" content="You loved them in every route. Now they don't know you. The world of LASTLIGHT, the cast of 30, the past routes and the endings of the 18+ OOC story I Watched Them Die in Every Playthrough.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="I Watched Them Die in Every Playthrough">
+<meta property="og:description" content="You loved them in every route. Now they don't know you.">
+<meta property="og:image" content="https://agmirage.github.io/watched-them-die/img/title.jpg">
+<meta property="og:url" content="https://agmirage.github.io/watched-them-die/">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0b0a1a">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Nunito+Sans:wght@400;600;700&family=Share+Tech+Mono&display=swap" rel="stylesheet">
+<style>
+/* IDEA: LASTLIGHT, the game you cleared on Hell mode. Night over the Sky Capital, white ash falling from the Hollow,
+   gold motes rising like save points. The site itself wears faint game UI: system windows with corner brackets,
+   achievement pop-ups, a Day counter. Now and then a gold light burns out and turns to ash. */
+:root{color-scheme:dark;--ink:#0b0a1a;--ink2:#14122a;--bone:#efedf8;--mute:#a9a6c3;--line:rgba(239,237,248,.14);--gold:#f2cf7a;--gold2:#ffe6a8;--ice:#9fd8ff;--ice2:#cdeeff;--vio:#8a6cff;--vio2:#c8bcff;--red:#ff5f6d;
+ --sky:#f3d27a;--iron:#e98a4c;--wilds:#5fd38a;--dusk:#ff9a5c;--hollow:#b9b2ff;--beyond:#fff1b8}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--ink);color:var(--bone);font:400 17px/1.6 "Nunito Sans",system-ui,sans-serif;
+ background-image:radial-gradient(900px 650px at 8% 0%,rgba(242,207,122,.13),transparent 62%),radial-gradient(800px 650px at 100% 35%,rgba(159,216,255,.10),transparent 60%),radial-gradient(1000px 700px at 40% 120%,rgba(138,108,255,.13),transparent 60%);background-attachment:fixed}
+body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:40;opacity:.07;mix-blend-mode:overlay;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.65' numOctaves='3'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+img,video{max-width:100%;display:block}
+h1,h2,h3,.cz{font-family:Cinzel,Georgia,serif;font-weight:600;line-height:1.1;margin:0;letter-spacing:.01em}
+h2{font-size:clamp(30px,4vw,46px);text-wrap:balance}
+h3{font-size:22px}
+.mono{font-family:"Share Tech Mono",ui-monospace,monospace}
+p{margin:0 0 12px}
+a{color:var(--gold)}
+button{font:inherit;color:inherit}
+.band{padding:clamp(30px,5vw,64px) max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.lede{font-size:18px;color:#dcdaea;max-width:66ch}
+.mute{color:var(--mute)}
+.panel{background:rgba(20,18,42,.74);backdrop-filter:blur(8px);border:1px solid var(--line);border-radius:14px}
+/* system window: the game UI only you can see */
+.sys{position:relative;background:linear-gradient(180deg,rgba(14,22,44,.86),rgba(12,14,34,.86));border:1px solid rgba(159,216,255,.38);border-radius:6px;box-shadow:0 0 24px rgba(159,216,255,.10),inset 0 0 30px rgba(159,216,255,.05)}
+.sys::before,.sys::after{content:"";position:absolute;width:14px;height:14px;border:2px solid var(--ice);pointer-events:none}
+.sys::before{left:-2px;top:-2px;border-right:0;border-bottom:0}
+.sys::after{right:-2px;bottom:-2px;border-left:0;border-top:0}
+.sys .hd{font:13px "Share Tech Mono",monospace;letter-spacing:.12em;color:var(--ice);text-transform:uppercase;display:block;margin-bottom:6px}
+#sky{position:fixed;inset:0;width:100%;height:100%;z-index:0;pointer-events:none}
+.page{position:relative;z-index:1;min-height:calc(100svh - 150px)}
+.page[hidden]{display:none}
+
+/* nav */
+nav{position:sticky;top:0;z-index:20;display:flex;align-items:center;gap:14px;flex-wrap:wrap;padding:10px max(5vw,16px);background:rgba(11,10,26,.88);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+nav .brand{display:flex;align-items:center;gap:10px;font:600 17px Cinzel,serif;color:var(--bone);text-decoration:none;margin-right:auto;white-space:nowrap}
+nav .brand i{display:inline-grid;place-items:center;height:26px;padding:0 8px;border-radius:4px;border:1.5px solid var(--ice);font:13px "Share Tech Mono",monospace;font-style:normal;color:var(--ice);box-shadow:0 0 12px rgba(159,216,255,.35)}
+nav .nl{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none;flex:0 1 auto}
+@media (min-width:1101px){nav{flex-wrap:nowrap}nav .brand{flex:none}nav a.hub{flex:none}}
+nav a.l{flex:none;color:var(--mute);text-decoration:none;font-size:14.5px;padding:7px 10px;border-radius:999px;white-space:nowrap}
+nav a.l:hover{color:var(--bone)}
+nav a.l[aria-current=page]{color:#1c1630;background:var(--gold2)}
+nav a.l.ahl[aria-current=page]{background:var(--vio);color:#fff}
+nav a.hub{font-size:13px;color:var(--mute);text-decoration:none;border:1px solid var(--line);border-radius:999px;padding:6px 12px;white-space:nowrap}
+nav a.hub:hover{border-color:var(--gold);color:var(--gold)}
+
+/* hero */
+.hero{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr);gap:clamp(24px,4vw,56px);align-items:center;max-width:1240px;margin:0 auto;padding:clamp(26px,4.5vw,60px) max(5vw,16px) 18px}
+.hero h1{font-size:clamp(36px,5.2vw,72px);line-height:1.02;font-weight:700}
+.hero h1 em{font-style:normal;color:var(--gold2);text-shadow:0 0 30px rgba(255,230,168,.35)}
+.hero .kick{font:14px "Share Tech Mono",monospace;letter-spacing:.14em;color:var(--ice);margin-bottom:14px;display:block;text-transform:uppercase}
+.hero .sub{font:italic 500 clamp(22px,2.4vw,28px)/1.3 "Cormorant Garamond",serif;max-width:40ch;margin:20px 0 18px;color:#efedf8}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{border:1px solid var(--line);background:rgba(20,18,42,.8);padding:6px 12px;border-radius:999px;font-size:14px}
+.chip b{color:var(--gold);font-weight:700}
+.chip.r{border-color:var(--red);color:#ffd5da}
+.cta{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+.btn{display:inline-flex;align-items:center;gap:8px;text-decoration:none;border-radius:999px;padding:12px 20px;font-weight:700;font-size:15px;border:1px solid var(--line);color:var(--bone);background:rgba(20,18,42,.8);cursor:pointer}
+.btn.gold{background:var(--gold2);color:#1c1630;border-color:var(--gold2)}
+.btn.vio{background:var(--vio);border-color:var(--vio);color:#fff}
+.btn.soon{cursor:default;opacity:.85}
+.btn small{font-weight:600;opacity:.75;font-size:12px}
+.frame{position:relative;border-radius:16px;overflow:hidden;box-shadow:0 30px 80px rgba(0,0,0,.55),0 0 0 6px rgba(255,230,168,.7),0 0 40px 12px rgba(159,216,255,.22);aspect-ratio:2/3;max-height:min(76svh,720px);justify-self:center;width:100%;max-width:440px;margin:12px}
+.frame img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.toast{position:absolute;left:50%;top:16px;transform:translate(-50%,-140%);width:88%;padding:10px 14px 10px 52px;opacity:0;transition:transform .6s cubic-bezier(.2,.9,.3,1.2),opacity .4s}
+.toast.on{transform:translate(-50%,0);opacity:1}
+.toast .ic{position:absolute;left:12px;top:50%;transform:translateY(-50%);width:30px;height:30px;border-radius:50%;display:grid;place-items:center;background:radial-gradient(circle,#fff3c8,#e9b94a);color:#3a2a08;font-size:16px;box-shadow:0 0 16px rgba(242,207,122,.7)}
+.toast .hd{margin:0;font-size:11px}
+.toast b{display:block;font:600 16px Cinzel,serif;color:var(--gold2)}
+.voice{position:absolute;left:0;right:0;bottom:0;padding:60px 18px 18px;background:linear-gradient(0deg,rgba(6,6,16,.9),transparent);text-align:center}
+.voice .ln{font:14px "Share Tech Mono",monospace;color:var(--ice);min-height:1.4em}
+.voice .q{font:italic 600 24px "Cormorant Garamond",serif;color:#fff;min-height:1.3em;opacity:0;transition:opacity .8s}
+.voice .q.on{opacity:1}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(22px,4vw,52px);align-items:center}
+.quote{font:italic 500 clamp(26px,2.8vw,34px)/1.25 "Cormorant Garamond",serif;border-left:3px solid var(--gold);padding-left:20px;margin:0 0 16px}
+.clipbox{position:relative;border-radius:14px;overflow:hidden;aspect-ratio:16/9;box-shadow:0 20px 60px rgba(0,0,0,.5)}
+.clipbox img{width:100%;height:100%;object-fit:cover}
+.clipbox span{position:absolute;left:12px;bottom:10px;font-size:12px;color:#fff;background:rgba(11,10,26,.6);padding:3px 10px;border-radius:999px}
+.facts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:26px}
+.facts>div{padding:16px}
+.facts b{display:block;font:600 30px Cinzel,serif;color:var(--gold2)}
+.facts span{font-size:14px;color:var(--mute)}
+
+/* world */
+.regions{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;margin-top:22px}
+.rg{all:unset;cursor:pointer;position:relative;border-radius:12px;overflow:hidden;aspect-ratio:3/4;border:2px solid transparent;box-shadow:0 10px 30px rgba(0,0,0,.35)}
+.rg img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .4s;opacity:0}
+.rg img.in{opacity:1}
+.rg:hover img{transform:scale(1.05)}
+.rg span{position:absolute;left:0;right:0;bottom:0;padding:30px 10px 10px;background:linear-gradient(0deg,rgba(6,6,16,.92),transparent);font:600 16px Cinzel,serif;text-align:center}
+.rg[aria-pressed=true]{border-color:var(--rc)}
+.rg:focus-visible{outline:2px solid var(--gold2);outline-offset:3px}
+.rgcard{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:0;overflow:hidden;padding:0;margin-top:16px}
+.rgcard img{width:100%;height:100%;object-fit:cover;min-height:260px}
+.rgcard .tx{padding:20px 22px}
+.rgcard .feel{font:13px "Share Tech Mono",monospace;color:var(--mute);margin:-4px 0 10px;letter-spacing:.06em}
+.from{margin-top:10px;font-size:14px}
+.from button{border:1px solid var(--line);background:transparent;border-radius:999px;padding:4px 10px;cursor:pointer;margin:4px 4px 0 0;font-size:13px}
+.from button:hover{border-color:var(--gold)}
+.places{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-top:16px}
+.pl{padding:0;overflow:hidden}
+.pl img{width:100%;aspect-ratio:16/9;object-fit:cover;opacity:0;transition:opacity .4s}
+.pl img.in{opacity:1}
+.pl .tx{padding:12px 14px 14px}
+.pl h3{font-size:17px;margin-bottom:4px}
+.pl p{font-size:14.5px;margin:0;color:#d6d3e6}
+.fac{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:16px}
+.fac>div{padding:16px}
+.fac h3{font-size:17px;margin-bottom:6px}
+.fac p{font-size:15px;margin:0;color:#d6d3e6}
+.modes{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-top:14px}
+.modes div{padding:14px 16px}
+.modes b{display:block;font:15px "Share Tech Mono",monospace;letter-spacing:.08em;color:var(--ice)}
+.modes div.hell{border-color:rgba(255,95,109,.6)}
+.modes div.hell b{color:var(--red)}
+.modes span{font-size:14.5px;color:#d6d3e6}
+
+/* cast */
+.tabs{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0 20px}
+.tabs button{border:1px solid var(--line);background:rgba(20,18,42,.8);border-radius:999px;padding:8px 14px;cursor:pointer;font-size:14px}
+.tabs button span{opacity:.6;margin-left:4px}
+.tabs button[aria-pressed=true]{background:var(--gold2);color:#1c1630;border-color:var(--gold2)}
+.tabs .rv{background:transparent}
+.cview{display:inline-flex;gap:4px;border:1px solid var(--line);border-radius:999px;padding:4px;margin-top:18px}
+.cview button{border:0;background:transparent;border-radius:999px;padding:7px 14px;cursor:pointer;font-size:14px;color:var(--mute)}
+.cview button[aria-pressed=true]{background:var(--vio);color:#fff}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:16px}
+.card{all:unset;cursor:pointer;display:block;border-radius:14px;overflow:hidden;background:rgba(20,18,42,.85);border:1px solid var(--line);box-shadow:0 10px 30px rgba(0,0,0,.35);transition:transform .2s,border-color .2s}
+.card:hover,.card:focus-visible{transform:translateY(-3px);border-color:var(--rc,var(--gold))}
+.card:focus-visible{outline:2px solid var(--gold2);outline-offset:3px}
+.card .pic{position:relative;aspect-ratio:16/10;overflow:hidden}
+.card .pic img{width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .4s}
+.card .pic img.in{opacity:1}
+.card .pic::after{content:"";position:absolute;inset:auto 0 0 0;height:4px;background:var(--rc)}
+.card .tag{position:absolute;left:8px;top:8px;font-size:11px;font-weight:700;padding:3px 9px;border-radius:999px;background:rgba(11,10,26,.75);color:#fff}
+.card .tag i{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:5px;vertical-align:-1px}
+.card .fb{position:absolute;right:8px;top:8px;font-size:10px;font-weight:700;letter-spacing:.06em;padding:3px 8px;border-radius:999px;background:#5a1830;color:#ffd5e0}
+.card .fb.core{background:#163a5a;color:var(--ice2)}
+.card .tx{padding:10px 14px 14px}
+.card h3{font-size:18px}
+.card .ln{font-size:13.5px;color:var(--mute);margin:4px 0 0;line-height:1.4}
+.mapw{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:14px;margin-top:18px}
+.mapsc{padding:8px}
+.mapsc svg{width:100%;height:auto;display:block}
+.mapsc .nd{cursor:pointer}
+.mapsc .nd:focus{outline:none}
+.mapsc .ed{stroke:rgba(239,237,248,.16);stroke-width:1.3;fill:none}
+.mapsc .ed.on{stroke:var(--gold2);stroke-width:2.6}
+.mapsc .ed.seen{stroke:rgba(159,216,255,.42)}
+.mapsc .nd.dim{opacity:.25}
+.mapside{padding:18px}
+.mapside .sub{color:var(--mute);font-size:14px}
+.ties{display:grid;gap:8px;margin-top:10px}
+.tie{border:1px solid var(--line);border-radius:10px;padding:10px 12px;font-size:14px;cursor:pointer;background:rgba(11,10,26,.4);text-align:left}
+.tie b{display:block;color:var(--gold2);font-weight:700;font-size:13px}
+.tie span{filter:blur(5px);transition:filter .3s}
+.tie.on span,.rv .tie span{filter:none}
+.tcount{font:13px "Share Tech Mono",monospace;color:var(--ice);margin-top:10px}
+
+/* dialog */
+dialog{border:0;padding:0;background:transparent;color:var(--bone);max-width:min(1180px,94vw);width:100%}
+dialog::backdrop{background:rgba(4,4,12,.84);backdrop-filter:blur(4px)}
+.dbox{background:var(--ink2);border:1px solid var(--line);border-radius:18px;overflow:hidden;display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr)}
+.dz{position:relative;background:#040410;min-height:300px;display:flex;align-items:center}
+.dz img{width:100%;height:100%;max-height:82svh;object-fit:contain}
+.dz .x,.dz .nv{position:absolute;border:0;background:rgba(11,10,26,.7);color:#fff;border-radius:999px;width:40px;height:40px;cursor:pointer;font-size:22px;line-height:1}
+.dz .x{right:10px;top:10px}
+.dz .nv{top:50%;transform:translateY(-50%)}
+.dz .p{left:10px}.dz .n{right:10px}
+.dz .cap{position:absolute;left:12px;bottom:10px;font-size:12px;background:rgba(11,10,26,.7);padding:3px 10px;border-radius:999px}
+.db{padding:22px 24px;overflow-y:auto;max-height:82svh}
+.db h2{font-size:32px}
+.db .meta{color:var(--mute);font-size:14px;margin:6px 0 14px}
+.db .meta b{color:var(--gold2)}
+.views{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 14px}
+.views button{border:1px solid var(--line);background:transparent;border-radius:999px;padding:5px 11px;font-size:13px;cursor:pointer}
+.views button[aria-pressed=true]{background:var(--gold2);color:#1c1630;border-color:var(--gold2)}
+.views button.g[aria-pressed=true]{background:var(--vio);color:#fff;border-color:var(--vio)}
+.traits{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0 14px}
+.traits span{font-size:12.5px;border:1px solid var(--line);border-radius:999px;padding:3px 10px}
+.secret{border:1px dashed rgba(200,188,255,.5);border-radius:12px;padding:12px 14px;cursor:pointer;background:rgba(138,108,255,.07)}
+.secret b{display:block;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--vio2);margin-bottom:4px}
+.secret span{filter:blur(6px);transition:filter .3s}
+.secret.on span{filter:none}
+.echo{margin-top:14px;padding:12px 14px}
+.echo .bars{display:flex;gap:5px;margin:6px 0 4px}
+.echo .bars i{flex:1;height:8px;border-radius:2px;background:rgba(159,216,255,.15)}
+.echo .bars i.on{background:linear-gradient(90deg,var(--ice),var(--vio2));box-shadow:0 0 8px rgba(159,216,255,.5)}
+.echo small{color:var(--mute);font-size:13px}
+
+/* story */
+.arcs{display:grid;gap:16px;margin-top:22px}
+.arc{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:0;overflow:hidden;padding:0}
+.arc:nth-child(even){grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr)}
+.arc:nth-child(even) .ai{order:2}
+.arc .ai{position:relative;min-height:220px}
+.arc .ai img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.arc .at{padding:22px 24px}
+.arc .n{font:14px "Share Tech Mono",monospace;letter-spacing:.1em;color:var(--ice)}
+.arc h3{font-size:25px;margin:4px 0 8px}
+.routes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:14px}
+.routes div{padding:16px 18px}
+.routes h3{font-size:19px;margin-bottom:6px}
+.echolv{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:14px}
+.echolv div{padding:14px 16px}
+.echolv b{display:block;font:15px "Share Tech Mono",monospace;color:var(--ice);letter-spacing:.08em}
+.reveals{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-top:14px}
+.reveals div{padding:14px;font-size:15px}
+
+/* play */
+.scen{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:22px}
+.sc{padding:0;overflow:hidden;display:flex;flex-direction:column}
+.sc img{width:100%;aspect-ratio:16/9;object-fit:cover}
+.sc .tx{padding:16px 18px 18px;display:flex;flex-direction:column;gap:8px;flex:1}
+.sc h3{font-size:22px}
+.sc .who{color:var(--gold2);font-size:14px;font-weight:700}
+.sc p{font-size:15px;margin:0}
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-top:16px}
+.stats div{padding:14px 16px}
+.stats b{display:block;color:var(--ice);font:16px "Share Tech Mono",monospace;letter-spacing:.06em}
+.stats span{font-size:14px;color:#d6d3e6}
+.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:16px;counter-reset:s}
+.steps div{padding:16px}
+.steps div::before{counter-increment:s;content:counter(s);display:inline-grid;place-items:center;width:28px;height:28px;border-radius:50%;background:var(--vio);color:#fff;font-weight:700;margin-bottom:8px}
+.cmds{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.cmds code{font:13px "Share Tech Mono",monospace;background:rgba(11,10,26,.6);border:1px solid var(--line);border-radius:8px;padding:4px 9px;color:var(--ice2)}
+.cmds code span{color:var(--mute);font-family:"Nunito Sans",sans-serif;margin-left:6px}
+
+/* endings */
+.ends{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:14px;margin-top:6px}
+.end{position:relative;border-radius:14px;overflow:hidden;aspect-ratio:2/3.2;padding:16px;display:flex;flex-direction:column;justify-content:flex-end;background:var(--bg) center/cover,#222;isolation:isolate}
+.end::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(0deg,rgba(11,10,26,.95) 32%,rgba(11,10,26,.35) 70%,rgba(11,10,26,.2))}
+.end .lk{font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--mute);display:flex;justify-content:space-between}
+.end .lk i{font-style:normal;font-weight:700;color:var(--gold2)}
+.end .lk i.SSR{color:#ffd27a}.end .lk i.SR{color:var(--vio2)}.end .lk i.R{color:var(--ice)}.end .lk i.N{color:#c9c6d0}
+.end h3{font-size:18px;margin:6px 0}
+.end .hw{font-size:13px;margin:8px 0 0;color:#cbc7d9}
+.end .hw b{display:block;color:var(--gold2);font-size:11px;letter-spacing:.06em;text-transform:uppercase}
+
+/* quizzes */
+.qbox{max-width:780px;padding:26px;margin-top:22px}
+.qprog{display:flex;gap:6px;margin-bottom:16px}
+.qprog i{flex:1;height:4px;border-radius:2px;background:rgba(239,237,248,.15)}
+.qprog i.on{background:var(--gold2)}
+.qq{font-size:24px;margin-bottom:16px}
+.qopts{display:grid;gap:10px}
+.qopts button{text-align:left;border:1px solid var(--line);background:rgba(11,10,26,.5);border-radius:12px;padding:14px 16px;cursor:pointer;font-size:16px}
+.qopts button:hover,.qopts button:focus-visible{border-color:var(--gold2)}
+.qopts button.ok{border-color:#5fd38a;background:rgba(95,211,138,.14)}
+.qopts button.no{border-color:var(--red);background:rgba(255,95,109,.12)}
+.qopts button[disabled]{cursor:default}
+.qres{display:grid;grid-template-columns:300px minmax(0,1fr);gap:22px;align-items:start}
+.qres .cardart{border-radius:12px;overflow:hidden;box-shadow:0 14px 40px rgba(0,0,0,.4);border:2px solid var(--rc)}
+.qres .cardart img{width:100%;aspect-ratio:16/10;object-fit:cover}
+.qres .cardart b{display:block;padding:8px 10px;font:600 14px Cinzel,serif;text-align:center;background:rgba(11,10,26,.8)}
+.qres .k{font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--mute)}
+.qres h3{font-size:30px;margin:4px 0 10px}
+.grade{font:700 64px/1 Cinzel,serif;color:var(--gold2);text-shadow:0 0 30px rgba(255,230,168,.4)}
+.scale{font:13px "Share Tech Mono",monospace;color:var(--mute);margin-top:6px}
+.codes{margin-top:26px;padding:18px 20px}
+.codes .hd2{display:flex;justify-content:space-between;align-items:baseline;gap:10px;flex-wrap:wrap}
+.codes h3{font-size:20px}
+.codes ol{list-style:none;padding:0;margin:12px 0 0;display:grid;gap:8px}
+.codes li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;align-items:center;border:1px solid var(--line);border-radius:10px;padding:10px 12px;background:rgba(11,10,26,.4)}
+.codes li .h{font-size:14.5px;color:#d6d3e6}
+.codes li .c{display:block;font:italic 600 20px/1.25 Cinzel,serif;color:var(--gold2);margin-top:2px}
+.codes li.lock .c{color:var(--mute);font:13px "Share Tech Mono",monospace;font-style:normal;letter-spacing:.1em}
+.codes li button{border:1px solid var(--line);background:transparent;border-radius:999px;padding:5px 12px;font-size:13px;cursor:pointer}
+.codes li.lock button{display:none}
+.newcode{margin-top:16px;padding:14px 16px}
+.newcode .c{display:block;font:italic 600 26px/1.2 Cinzel,serif;color:var(--gold2);margin:4px 0}
+
+/* after hours */
+.gate{max-width:640px;padding:26px;margin-top:22px}
+.clips{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:14px}
+.clip{position:relative;border-radius:14px;overflow:hidden;aspect-ratio:16/9;cursor:pointer;background:#000}
+.clip img,.clip video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.clip video{opacity:0}
+.clip.on video{opacity:1}
+.clip img{filter:blur(18px) brightness(.7);transform:scale(1.1)}
+.clip .tap{position:absolute;inset:0;display:grid;place-items:center;font-weight:700;color:#fff;text-shadow:0 2px 8px #000}
+.clip.on .tap{display:none}
+.clip .ex{position:absolute;left:10px;top:10px;font-size:11px;padding:3px 9px;border-radius:999px;background:var(--vio);color:#fff;z-index:2}
+.clip .snd{position:absolute;right:10px;top:10px;z-index:2;border:0;border-radius:999px;font-size:11px;padding:4px 10px;background:rgba(11,10,26,.7);color:#fff;cursor:pointer;display:none}
+.clip.on .snd{display:block}
+.clip .t{position:absolute;left:0;right:0;bottom:0;padding:24px 12px 10px;background:linear-gradient(0deg,rgba(0,0,0,.8),transparent);font-size:13px;z-index:2}
+.clip .t b{display:block;font:600 17px Cinzel,serif}
+.ah-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:12px}
+.ah{position:relative;border-radius:12px;overflow:hidden;aspect-ratio:16/10;cursor:pointer;background:#000}
+.ah img{width:100%;height:100%;object-fit:cover;filter:blur(18px) brightness(.75);transform:scale(1.1);transition:filter .35s,transform .35s;opacity:0}
+.ah img.in{opacity:1}
+.ah.on img{filter:none;transform:none}
+.ah .tap{position:absolute;inset:0;display:grid;place-items:center;font-weight:700;color:#fff;text-shadow:0 2px 8px #000;font-size:14px}
+.ah.on .tap{display:none}
+.ah .t{position:absolute;left:0;right:0;bottom:0;padding:20px 10px 8px;background:linear-gradient(0deg,rgba(0,0,0,.8),transparent);font-size:12.5px}
+.ah .t b{display:block;font:600 15px Cinzel,serif}
+
+footer.site{border-top:1px solid var(--line);position:relative;z-index:1}
+footer.site .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;font-size:14px;color:var(--mute)}
+
+@media (max-width:1520px){nav .brand span{display:none}}
+@media (max-width:1100px){.places{grid-template-columns:repeat(3,minmax(0,1fr))}.regions{grid-template-columns:repeat(5,minmax(0,1fr))}}
+@media (max-width:980px){
+ .hero,.two,.mapw,.rgcard{grid-template-columns:1fr}
+ .facts,.stats,.steps,.reveals,.modes{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .fac,.places,.routes,.echolv{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .regions{grid-template-columns:repeat(3,minmax(0,1fr))}
+ .scen,.clips{grid-template-columns:1fr}
+ .ends{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .arc,.arc:nth-child(even){grid-template-columns:1fr}.arc:nth-child(even) .ai{order:0}
+ .dbox{grid-template-columns:1fr}
+ .qres{grid-template-columns:1fr}.qres .cardart{max-width:360px}
+}
+@media (max-width:560px){.ends{grid-template-columns:1fr 1fr}.facts{grid-template-columns:1fr 1fr}.end{aspect-ratio:auto;min-height:300px}.fac,.places,.routes,.echolv{grid-template-columns:1fr}.regions{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<canvas id="sky" aria-hidden="true"></canvas>
+<nav aria-label="Site">
+  <a class="brand" href="#home"><i>DAY 1/100</i><span>I Watched Them Die</span></a>
+  <div class="nl">
+    <a class="l" href="#home">Home</a>
+    <a class="l" href="#world">The world</a>
+    <a class="l" href="#cast">The cast</a>
+    <a class="l" href="#story">The story</a>
+    <a class="l" href="#play">How to play</a>
+    <a class="l" href="#endings">Endings</a>
+    <a class="l" href="#quiz">Who you'd lose</a>
+    <a class="l" href="#guide">Strategy guide</a>
+    <a class="l ahl" href="#after">After hours 18+</a>
+  </div>
+  <a class="hub" href="https://agmirage.github.io/" target="_blank" rel="noopener">All my stories ↗</a>
+</nav>
+
+<div class="page" data-page="home">
+<header class="hero">
+  <div>
+    <span class="kick">An 18+ story on OOC</span>
+    <h1>I Watched Them Die in <em>Every Playthrough</em></h1>
+    <p class="sub">You loved them in every route. Now they don't know you.</p>
+    <div class="chips"><span class="chip r">18+</span><span class="chip"><b>30</b> cast · ♀22 ♂8</span><span class="chip"><b>100</b> days</span><span class="chip"><b>5</b> regions</span><span class="chip"><b>30</b> endings</span><span class="chip"><b>3</b> ways to start</span></div>
+    <div class="cta">
+      <span class="btn gold soon" id="playBtn" data-hit="play">Coming soon on OOC</span>
+      <a class="btn vio" href="#cast">Meet the cast</a>
+      <a class="btn" href="#guide">Take the strategy guide exam</a>
+    </div>
+  </div>
+  <figure class="frame" style="margin:12px auto"><img src="img/cover.jpg" alt="Thea the goddess in the center, Crown Princess Isadora on her left and Captain Carmen Drake on her right, in front of a glowing golden gate">
+    <div class="toast sys" id="toast"><span class="ic">★</span><span class="hd">Achievement unlocked</span><b id="toastT">Every Ending</b></div>
+    <div class="voice"><div class="ln" id="vLine"></div><div class="q" id="vQ"></div></div>
+  </figure>
+</header>
+<section class="band" style="padding-top:18px">
+  <div class="wrap two">
+    <div>
+      <p class="quote">"You've seen them all. Now live one."</p>
+      <p class="lede">You beat your favorite open-world RPG, LASTLIGHT, on Hell difficulty. Over countless playthroughs you tried everything: hero, villain, bystander, every love interest romanced. Every route ended badly, and you watched the people you loved die each time.</p>
+      <p class="lede">When the last run ends, an achievement pops, a line of text appears in your vision, and a woman's voice speaks in your head. You wake up inside the game on Day 1. Now the people you loved get déjà vu when they see you. You love them. They don't know you.</p>
+      <p class="mute" style="font-size:15px">Plot first, romance on the side. You start at level 1, but you know every quest, every boss pattern and every betrayal.</p>
+      <p style="font:italic 500 19px 'Cormorant Garamond',serif;color:var(--gold2);margin-top:10px">🗝 The strategy guide on this site hides more than tips.</p>
+    </div>
+    <div class="clipbox"><img src="img/day-one.jpg" alt="Your hand reaching for a glowing game window on the morning of Day 1"><span>Day 1, again. For real this time.</span></div>
+  </div>
+  <div class="wrap facts">
+    <div class="sys"><span class="hd">Routes tried</span><b>Every one</b><span>hero, villain, bystander, every romance</span></div>
+    <div class="sys"><span class="hd">Happy endings</span><b>0</b><span>in every playthrough you ever finished</span></div>
+    <div class="sys"><span class="hd">Countdown</span><b>100</b><span>days until the Last Day</span></div>
+    <div class="sys"><span class="hd">Watching</span><b>1</b><span>goddess, and only you can hear her</span></div>
+  </div>
+</section>
+</div>
+
+<div class="page" data-page="world" hidden>
+<section class="band">
+  <div class="wrap">
+    <h2>The world of LASTLIGHT</h2>
+    <p class="lede" style="margin-top:14px">A magitech open world: magic and rune-machines side by side, airships over kingdoms, quests and guilds everywhere. Players used to joke that the "last light" never stays lit. Now it's real, and you know every inch of it. Tap a region.</p>
+    <div class="regions" id="regions"></div>
+    <div class="rgcard panel" id="rgcard"></div>
+    <h3 style="margin-top:38px;font-size:26px">How LASTLIGHT played</h3>
+    <p class="lede" style="margin-top:8px">Free roam, a main quest plus hundreds of side quests, and a 100-day calendar. Every run ends on Day 100, the Last Day.</p>
+    <div class="modes">
+      <div class="sys"><b>STORY</b><span>For people who just want the romance.</span></div>
+      <div class="sys"><b>NORMAL</b><span>The way most people played it.</span></div>
+      <div class="sys"><b>HARD</b><span>Where the forums started crying.</span></div>
+      <div class="sys hell"><b>HELL</b><span>No save scumming, permadeath for companions, and randomized betrayals. You cleared it.</span></div>
+    </div>
+    <h3 style="margin-top:38px;font-size:26px">Places you know by heart</h3>
+    <div class="places" id="places"></div>
+    <h3 style="margin-top:38px;font-size:26px">Who wants what</h3>
+    <div class="fac">
+      <div class="panel"><h3>The Empire</h3><p>The crown, the imperial knights, and the heir war.</p></div>
+      <div class="panel"><h3>The Conclave</h3><p>Mage-scholars who run the rune engines and hide what powers them.</p></div>
+      <div class="panel"><h3>The Iron Union</h3><p>Ironmarch rebels who want the engines shut down.</p></div>
+      <div class="panel"><h3>The Corsairs</h3><p>Sky pirates and smugglers of Duskport.</p></div>
+      <div class="panel"><h3>The Church of the Dawn</h3><p>Worships the goddess, without knowing she built all of this as a test.</p></div>
+      <div class="panel"><h3>The Hollow Faithful</h3><p>A cult that believes the Last Day is a mercy.</p></div>
+    </div>
+  </div>
+</section>
+</div>
+
+<div class="page" data-page="cast" hidden>
+<section class="band">
+  <div class="wrap">
+    <h2>The cast</h2>
+    <p class="lede" style="margin-top:14px">Thirty people, every one of them 18 or older. The core six are the ones you lost most often. Every main love interest carries memories from several of your past routes, some loving and some deadly. Tap anyone for their file; what happened in your past routes stays blurred until you tap it.</p>
+    <div class="cview" id="cview"><button type="button" data-v="files" aria-pressed="true">The files</button><button type="button" data-v="map" aria-pressed="false">Past routes</button></div>
+    <div id="filesV"><div class="tabs" id="tabs"></div><div class="tabs" id="rtabs" style="margin-top:-8px"></div><div class="grid" id="grid"></div></div>
+    <div id="mapV" hidden>
+      <div class="mapw"><div class="mapsc panel" id="mapsc"></div><aside class="mapside panel" id="mapside"></aside></div>
+    </div>
+  </div>
+</section>
+</div>
+
+<div class="page" data-page="story" hidden>
+<section class="band">
+  <div class="wrap">
+    <h2>The story</h2>
+    <p class="lede" style="margin-top:14px">Every playthrough ended on Day 100 the same way: the Hollow opens, the Sky Capital falls, and the world goes white. This is the shape of the hundred days, without the answers you'd rather find yourself.</p>
+    <div class="arcs" id="arcs"></div>
+    <h3 style="margin-top:34px;font-size:24px">How the Last Day came, route by route</h3>
+    <p class="lede" style="margin-top:8px">The ending never changed. The cause did.</p>
+    <div class="routes">
+      <div class="sys"><span class="hd">Hero route</span><h3>The Hero's sacrifice</h3><p style="margin:0">Camille gave her life, and that is what cracked the seal.</p></div>
+      <div class="sys"><span class="hd">Villain route</span><h3>Your own hands</h3><p style="margin:0">You broke the seal yourself.</p></div>
+      <div class="sys"><span class="hd">Bystander route</span><h3>Nobody knows</h3><p style="margin:0">It happened anyway, and nobody ever learned why.</p></div>
+    </div>
+    <h3 style="margin-top:34px;font-size:24px">Echoes</h3>
+    <p class="lede" style="margin-top:8px">Each main love interest has an Echo level from 0 to 5. The higher it goes, the more memories from past routes leak through. Echoes are mixed: a girl you married on one route may have killed you on your villain route, so an Echo can bring a hug, a flinch or a blade. Rising Echo is the romance meter and the danger meter at once.</p>
+    <div class="echolv">
+      <div class="sys"><b>ECHO 1</b><span>A familiar face. A name on the tip of the tongue.</span></div>
+      <div class="sys"><b>ECHO 3</b><span>Flashes of scenes they never lived, like dancing with you, or dying in your arms.</span></div>
+      <div class="sys"><b>ECHO 5</b><span>They remember a whole route.</span></div>
+    </div>
+    <h3 style="margin-top:34px;font-size:24px">Reveals you can hit in any order</h3>
+    <div class="reveals">
+      <div class="panel">Why the people you loved always died</div>
+      <div class="panel">Who else woke up on Day 1, and what they want</div>
+      <div class="panel">What really powers the rune engines</div>
+      <div class="panel">Who wrote Hell mode's betrayals</div>
+    </div>
+  </div>
+</section>
+</div>
+
+<div class="page" data-page="play" hidden>
+<section class="band">
+  <div class="wrap">
+    <h2>How to play</h2>
+    <p class="lede" style="margin-top:14px">Three ways in, all in the same world and the same hundred days.</p>
+    <div class="scen" id="scen"></div>
+    <h3 style="margin-top:34px;font-size:24px">Starting out</h3>
+    <div class="steps">
+      <div class="panel">Open the story on OOC and pick a scenario.</div>
+      <div class="panel">Wake up on Day 1 with every past route in your head.</div>
+      <div class="panel">Decide who you save first, and who you stay away from.</div>
+      <div class="panel">Play. Your stats sit at the bottom of every reply.</div>
+    </div>
+    <h3 style="margin-top:34px;font-size:24px">Your system window</h3>
+    <p class="lede" style="margin-top:8px">Only you see it: the quest log, the Day counter, Echo levels, a Route Memory list of scenes you remember from past runs (use them to win someone's trust, or break their heart), and the goddess's comments.</p>
+    <div class="stats" id="stats"></div>
+    <h3 style="margin-top:34px;font-size:24px">The catch</h3>
+    <p class="lede" style="margin-top:8px">The world is real now. People do things the script never had them do, and every change you make pushes events off the path you know. Push too far and your knowledge stops working.</p>
+    <h3 style="margin-top:34px;font-size:24px">Commands</h3>
+    <p class="mute" style="font-size:15px;margin-top:6px">Type a slash in OOC to see them all. A few favorites:</p>
+    <div class="cmds" id="cmds"></div>
+  </div>
+</section>
+</div>
+
+<div class="page" data-page="endings" hidden>
+<section class="band">
+  <div class="wrap">
+    <h2>Endings</h2>
+    <p class="lede" style="margin-top:14px">Ten endings for each way in, thirty in all. The first-ever happy endings are the rarest. The pictures stay blurred here. You see them clearly when you reach the ending in the story. Each one has a hint on how to get there, and a rarity, from N up to SSR.</p>
+    <div class="tabs" id="etabs"></div>
+    <div class="ends" id="ends"></div>
+  </div>
+</section>
+</div>
+
+<div class="page" data-page="quiz" hidden>
+<section class="band">
+  <div class="wrap">
+    <h2>Who would you lose first?</h2>
+    <p class="lede" style="margin-top:14px">In every playthrough, someone you loved died first. Eight questions. Answer the way you really would.</p>
+    <div class="qbox panel" id="quiz"></div>
+  </div>
+</section>
+</div>
+
+<div class="page" data-page="guide" hidden>
+<section class="band">
+  <div class="wrap">
+    <h2>The LASTLIGHT strategy guide</h2>
+    <p class="lede" style="margin-top:14px">You cleared Hell mode. Prove it. Ten questions about the world, the cast and the routes, drawn at random from the guide, graded F to S. Everything you need is somewhere on this site.</p>
+    <div class="qbox sys" id="exam"></div>
+    <div class="codes panel" id="codes"></div>
+  </div>
+</section>
+</div>
+
+<div class="page" data-page="after" hidden>
+<section class="band">
+  <div class="wrap">
+    <h2>After hours</h2>
+    <p class="lede" style="margin-top:14px">The cast off duty. Nothing explicit. For adults only.</p>
+    <div class="gate panel" id="ahGate"><h3>Are you 18 or older?</h3><p>This tab shows the cast dressed to tempt. Nothing explicit, but it is not for minors.</p><button class="btn gold" type="button" id="ahYes">I'm 18 or older</button> <a class="btn" href="#home">Take me back</a></div>
+    <div id="ahBody" hidden>
+      <div id="ahPairs"><h3 style="margin-top:22px">Pairs</h3><p class="mute" style="font-size:15px;margin:4px 0 0">Short clips with sound. Website only, not in the story.</p><div class="clips" id="clipsP"></div></div>
+      <div id="ahAnim"><h3 style="margin-top:28px">Animated</h3><div class="clips" id="clipsS"></div></div>
+      <div id="ahStills"><h3 style="margin-top:22px">Glam</h3><div class="tabs" id="ahTabs"></div><div class="ah-grid" id="ahGrid"></div></div>
+      <p class="mute" id="ahNone" hidden style="margin-top:22px">The cast's after-hours pictures are being painted right now. They show up here the moment they're done.</p>
+    </div>
+  </div>
+</section>
+</div>
+
+<footer class="band site" style="padding-block:22px"><div class="wrap"><span>I Watched Them Die in Every Playthrough · an 18+ story on OOC by NightQuill</span><a href="https://agmirage.github.io/" target="_blank" rel="noopener">All my stories and songs</a></div></footer>
+<dialog id="dlg" aria-labelledby="dn"></dialog>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+const hit=k=>{try{window.wtHit&&window.wtHit(k)}catch(e){}};
+const esc=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+function fade(root){root.querySelectorAll('img').forEach(im=>{if(im.complete&&im.naturalWidth)im.classList.add('in');else im.addEventListener('load',()=>im.classList.add('in'),{once:true})})}
+const LS={get:(k,d)=>{try{const v=localStorage.getItem(k);return v==null?d:JSON.parse(v)}catch(e){return d}},set:(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+
+/* ---------- regions ---------- */
+const R={sky:['The Sky Capital','#f3d27a'],iron:['Ironmarch','#e98a4c'],wilds:['The Wilds','#5fd38a'],dusk:['Duskport','#ff9a5c'],hollow:['The Hollow','#b9b2ff'],beyond:['Beyond the game','#fff1b8']};
+
+/* ---------- sky: white ash falling from the Hollow, gold motes rising like save points; now and then one burns out ---------- */
+(()=>{const cv=$('sky'),cx=cv.getContext('2d');let w,h,S=[];const red=matchMedia('(prefers-reduced-motion: reduce)').matches;
+ const rs=()=>{const d=devicePixelRatio;w=cv.width=innerWidth*d;h=cv.height=innerHeight*d;S=Array.from({length:Math.round(innerWidth*innerHeight/12000)},(_,i)=>{const g=i%4===0;return{x:Math.random()*w,y:Math.random()*h,r:(Math.random()*1.4+(g?.8:.4))*d,p:Math.random()*6,g,ash:0,vy:(g?-(Math.random()*.12+.04):(Math.random()*.16+.05))*d,vx:(Math.random()-.5)*.08*d}})};
+ rs();addEventListener('resize',rs);
+ const draw=t=>{cx.clearRect(0,0,w,h);for(const s of S){if(s.ash){s.ash=Math.min(1,s.ash+.006);s.vy+= .0008*devicePixelRatio;if(s.ash>=1&&s.vy>0){s.g=false;s.ash=0}}
+  s.y+=s.vy;s.x+=s.vx+Math.sin(t/3000+s.p)*.05;if(s.y<-5)s.y=h+5;if(s.y>h+5)s.y=-5;if(s.x<-5)s.x=w+5;if(s.x>w+5)s.x=-5;
+  const tw=.5+.5*Math.sin(t/900+s.p);
+  if(s.g){cx.globalAlpha=(.55+.45*tw)*(1-.7*s.ash);cx.fillStyle=s.ash>.4?'#d8d4e6':'#ffd98a';cx.shadowBlur=8*devicePixelRatio;cx.shadowColor='#f2cf7a'}else{cx.globalAlpha=.35+.3*tw;cx.fillStyle='#ecebf5';cx.shadowBlur=0}
+  cx.beginPath();cx.arc(s.x,s.y,s.r,0,7);cx.fill()}cx.shadowBlur=0;
+  if(Math.random()<.004){const s=S[Math.random()*S.length|0];if(s&&s.g&&!s.ash)s.ash=.01}if(!red)requestAnimationFrame(draw)};
+ requestAnimationFrame(draw)})();
+
+/* ---------- hero: achievement pop + system line + her voice ---------- */
+(()=>{const T=[['Every Ending','[Hell Difficulty cleared. Candidate accepted.]','"Now do it for real."'],['Hell Mode Cleared','[Achievement unlocked: Every Ending.]','"You\'ve seen them all. Now live one."'],['New Game+','[New Game+]','"This time, it counts."']];let i=0;
+ const toast=$('toast'),tt=$('toastT'),vl=$('vLine'),vq=$('vQ');
+ const type=(el,s,cb)=>{let n=0;el.textContent='';const st=setInterval(()=>{el.textContent=s.slice(0,++n);if(n>=s.length){clearInterval(st);cb&&cb()}},38)};
+ const run=()=>{const [a,b,c]=T[i%T.length];i++;tt.textContent=a;toast.classList.add('on');vq.classList.remove('on');
+  setTimeout(()=>type(vl,b,()=>{setTimeout(()=>{vq.textContent=c;vq.classList.add('on')},500)}),900);
+  setTimeout(()=>toast.classList.remove('on'),4200);setTimeout(run,9000)};
+ setTimeout(run,700)})();
+
+/* ---------- cast ----------
+ id, name, group, region, role, looks, blurb, your past routes, flags (m man, f forbidden note), scenes [[img,caption]] */
+const C=[
+ ['thea','Thea','core','beyond','The goddess who built the game','Long starlight-silver hair, gold eyes','Only a voice in your head at first, with system lines in brackets. Dry, smug, lonely, and a little in love with the one player who never quit. She can step into the world in a human body, which breaks the rules of her own test.','She watched every one of your runs. She\'s the only one who remembers them all.',{f:'Forbidden by design'},[['thea-at-the-market','In disguise at the market'],['achievement-unlocked','Achievement unlocked']]],
+ ['isadora','Crown Princess Isadora','core','sky','Ice queen heir of the Empire','Icy pale-blue hair in a crown braid, silver-blue eyes','Holds the capital\'s rune engines together. Cold to everyone, including the stranger she feels she should know.','Hero route: you were her knight and married her. Villain route: she signed your execution. She died holding the capital up.',{},[['isadora-dance-memory','Memory: your dance'],['isadora-snow-memory','Memory: the snow'],['the-dying-emperor','At the emperor\'s bedside']]],
+ ['carmen','Captain Carmen Drake','core','dusk','Redhead sky-pirate captain of Duskport','Wild crimson curls, amber eyes','Captain of the Corsairs out of Duskport. Loud, reckless, and the best pilot in the sky.','Villain route: your partner in crime and your lover. She died covering your escape, every time.',{},[['carmen-at-the-helm','At the helm'],['carmen-memory','Memory: the villain route']]],
+ ['winnie','Winnie Hale','core','iron','Gremlin rune-engineer of Ironmarch','Messy lilac bob with goggles, mint-green eyes','Builds bombs for fun. Ironmarch\'s best rune-engineer, and its most dangerous.','Bystander route: your best friend. She died in the factory blast on Day 61.',{},[['winnie-workshop','In the workshop with Tobias']]],
+ ['camille','Camille Bright','core','sky','The Chosen Hero, sword saint','Short golden hair, sky-blue eyes','Sunshine on the outside. The whole Empire is counting on her.','Every hero route: your rival, then your partner. Her sacrifice is what cracks the seal.',{},[['hero-vs-candidate','The Hero and the Other Candidate']]],
+ ['ellis','Ellis','core','beyond','The Other Candidate','Black hair with one white streak, grey eyes','Also cleared Hell mode, and also woke up on Day 1. Gender set by the player, female by default.','Never met in a run. Knows your old usernames.',{},[['hero-vs-candidate','The Hero and the Other Candidate'],['the-other-candidate','The Other Candidate']]],
+ ['corinne','Corinne Whitlock','main','sky','Archmage prodigy of the Conclave','Ink-black waves, violet eyes, round glasses','Tsundere genius of the Conclave.','Taught you magic in one run, fought you in another.',{}],
+ ['briony','Briony','main','wilds','Elf guardian of the Wilds','Pale green hair to the knees, emerald eyes','Centuries old, and the Wilds\' guardian.','Married you in a peaceful run. The Wilds burned on Day 100 anyway.',{},[['campfire-in-the-wilds','Campfire in the Wilds']]],
+ ['valentina','Commander Valentina Cross','main','sky','Imperial knight commander','Steel-grey ponytail, dark brown eyes, a scar on her cheek','Strict and loyal to the crown.','Arrested you in four runs. Died beside you in one.',{},[['valentina-duel','The duel']]],
+ ['juliet','Saintess Juliet','main','sky','The Church of the Dawn\'s living saint','White-gold hair, rose-pink eyes','Prays to Thea without knowing her.','Forbidden route: she ran away with you. The Church took her back.',{f:'Forbidden (the Church)'},[['juliet-praying','Praying']]],
+ ['phaedra','Phaedra, the Pale Mother','main','hollow','Leader of the Hollow Faithful','Deep plum-purple hair, black sclera with red eyes','Leads the cult that believes the Last Day is a mercy.','Every route: she was there on Day 100, smiling.',{},[['hollow-faithful','The Hollow Faithful, with Damon']]],
+ ['kaede','Kaede','main','sky','Imperial assassin','Dark navy hair in a high tail, crimson eyes','Quiet and deadly.','Villain route: your lover. Hero route: she killed you on Day 99.',{},[['kaede-on-the-rooftops','On the rooftops']]],
+ ['lucienne','Lucienne','main','dusk','Queen of Duskport\'s black market','Wine-red bob, dark green eyes, light brown skin','Flirty and dangerous.','She sold you out twice and saved you once.',{},[['lucienne-deal','The deal']]],
+ ['dara','Dara','main','iron','Leader of the Iron Union rebels','Short copper hair, hazel eyes, freckles','Wants the rune engines shut down, whatever it takes.','Bystander route: you led the revolt together.',{}],
+ ['bonnie','Bonnie','main','dusk','Carmen\'s first mate','Strawberry-blonde pigtails, green eyes','A cheerful brawler.','Always the first to die on the airship.',{}],
+ ['sofia','Princess Sofia','main','sky','Second princess, smiling schemer','Honey-blonde curls, lavender eyes','Sweet in public.','She poisoned Isadora in three routes. You never proved it.',{},[['imperial-ball','The imperial ball, with Prince Lucas']]],
+ ['yuki','Yuki','main','wilds','White fox spirit of the Wilds','Snow-white hair, fox ears, ice-blue eyes','A playful trickster.','She followed you through every run as a "random" fox.',{},[['campfire-in-the-wilds','Campfire in the Wilds']]],
+ ['molly','Molly','main','dusk','Adventurers\' Guild receptionist','Chestnut braid, warm brown eyes','Secretly a retired S-rank.','She handed you your first quest, every single time.',{},[['adventurers-guild','The Adventurers\' Guild']]],
+ ['ivory','Ivory','main','sky','White dragon in human form','Long rose-gold hair, molten gold slit eyes','Sealed under the capital.','You freed her on Hell mode. She burned the capital.',{},[['ivory-dragon','Her true form']]],
+ ['irena','Irena','main','iron','Ironmarch clinic doctor','Dark auburn hair in a bun, grey-blue eyes','Tired and kind.','She patched you up after every boss fight.',{}],
+ ['yvette','Yvette','main','sky','Palace maid','Chocolate-brown bob with a white headband, teal eyes','Serves tea in the palace. Really a Conclave spy.','She spied on you in every route. She fell for you in one.',{}],
+ ['talia','Talia','main','dusk','Sky courier and racer','Sun-bleached blonde, orange eyes, tan skin','An adrenaline junkie.','She raced you on the sky rails, and crashed on Day 100.',{}],
+ ['lucas','Prince Lucas','main','sky','Crown prince, Isadora\'s twin','Pale-blue hair like his twin, silver-blue eyes','The golden boy.','Your best friend in the hero route. He died first.',{m:1},[['imperial-ball','The imperial ball, with Princess Sofia']]],
+ ['roland','Sir Roland','main','sky','Isadora\'s knight','Brown hair, green eyes, broad','Your replacement in this run.','He was her knight in every route you didn\'t take.',{m:1}],
+ ['jasper','Jasper','main','dusk','Corsair rogue and gambler','Messy black hair, amber eyes','Never met a card game he didn\'t cheat at.','He cheated you at cards in every run.',{m:1}],
+ ['tobias','Tobias','main','iron','Union engineer','Sandy hair, brown eyes, soot on his face','Winnie\'s partner in chaos.','He died with Winnie on Day 61.',{m:1},[['winnie-workshop','In the workshop with Winnie']]],
+ ['cyrus','Archmage Cyrus','main','sky','Head of the Conclave','Silver hair, pale eyes, ageless','Knows what powers the engines.','He was behind the bystander-route ending.',{m:1},[['sky-engine','The Sky Engine']]],
+ ['lorne','Lorne','main','wilds','Elf ranger, Briony\'s sworn guard','Dark green hair, deep blue eyes','Guards Briony with his life.','He hated you in every run.',{m:1},[['campfire-in-the-wilds','Campfire in the Wilds']]],
+ ['percival','Emperor Percival','main','sky','The dying emperor','White beard, tired blue eyes','The Empire\'s ruler, and the heir war is already starting around his bed.','He dies on Day 30 in every route. Who kills him changes.',{m:1},[['the-dying-emperor','His sickbed']]],
+ ['damon','Damon','main','hollow','The Pale Knight, Phaedra\'s champion','Ash-blond hair, red eyes','The Hollow Faithful\'s sword.','The final boss on the villain route.',{m:1},[['hollow-faithful','The Hollow Faithful, with Phaedra']]]
+];
+const G=[['all','Everyone'],['core','The core six'],['main','Main cast'],['w','Women'],['m','Men']];
+const fl=c=>c[8]||{};
+const PIC=c=>'img/'+c[0]+'.jpg',TH=c=>'img/th/'+c[0]+'.jpg';
+const tabs=$('tabs'),rtabs=$('rtabs'),grid=$('grid'),dlg=$('dlg');
+let cur='all',curR='',VIEW=[],idx=0;
+const inG=(c,g)=>g==='all'||(g==='m'?fl(c).m:g==='w'?!fl(c).m:c[2]===g);
+tabs.innerHTML=G.map(([k,l])=>`<button type="button" data-f="${k}" aria-pressed="${k===cur}">${l} <span>${C.filter(c=>inG(c,k)).length}</span></button>`).join('');
+rtabs.innerHTML=Object.keys(R).map(k=>`<button type="button" data-r="${k}" aria-pressed="false"><i style="display:inline-block;width:9px;height:9px;border-radius:50%;background:${R[k][1]};margin-right:6px"></i>${R[k][0]}</button>`).join('');
+const draw=()=>{VIEW=C.filter(c=>inG(c,cur)&&(!curR||c[3]===curR));grid.innerHTML=VIEW.map(c=>`<button class="card" type="button" data-k="${c[0]}" style="--rc:${R[c[3]][1]}" aria-label="Open ${esc(c[1])}'s file"><div class="pic"><img src="${TH(c)}" alt="" loading="lazy"><span class="tag"><i style="background:${R[c[3]][1]}"></i>${R[c[3]][0]}</span>${fl(c).f?'<span class="fb">FORBIDDEN</span>':c[2]==='core'?'<span class="fb core">CORE SIX</span>':''}</div><div class="tx"><h3>${esc(c[1])}</h3><p class="ln">${esc(c[4])}</p></div></button>`).join('');fade(grid)};
+tabs.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;cur=b.dataset.f;tabs.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));draw()});
+rtabs.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;curR=curR===b.dataset.r?'':b.dataset.r;rtabs.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x.dataset.r===curR));draw()});
+const ok18=()=>localStorage.getItem('wt18')==='1';
+/* After hours art: filled in when it lands. AHS = cast ids with img/<id>-glam.jpg */
+const AHS=[];
+const show=(c,view)=>{
+ idx=VIEW.indexOf(c);if(idx<0){VIEW=C.slice();idx=VIEW.indexOf(c)}
+ const f=fl(c),sc=c[9]||[];view=view||'portrait';let media;
+ if(view==='glam')media=`<img src="img/${c[0]}-glam.jpg" alt="${esc(c[1])}, after hours">`;
+ else if(view.startsWith('s:')){const s=sc[+view.slice(2)];media=`<img src="img/${s[0]}.jpg" alt="${esc(s[1])}"><span class="cap">${esc(s[1])}</span>`}
+ else media=`<img src="${PIC(c)}" alt="${esc(c[1])}">`;
+ const V=[['portrait','Portrait'],...sc.map((s,i)=>['s:'+i,s[1]]),AHS.includes(c[0])&&['glam','After hours · 18+']].filter(Boolean);
+ dlg.innerHTML=`<div class="dbox"><div class="dz">${media}<button class="x" type="button" id="dx" aria-label="Close">×</button><button class="nv p" type="button" id="dp" aria-label="Previous">‹</button><button class="nv n" type="button" id="dn2" aria-label="Next">›</button></div>
+ <div class="db"><div class="views">${V.map(([k,l])=>`<button type="button" class="${k==='glam'?'g':''}" data-v="${k}" aria-pressed="${k===view}">${esc(l)}</button>`).join('')}</div>
+ <h2 id="dn">${esc(c[1])}</h2><div class="meta"><b>${esc(c[4])}</b> · ${c[3]==='beyond'?'from beyond the game':'from '+R[c[3]][0]}</div>
+ <p>${esc(c[6])}</p><div class="traits"><span>${esc(c[5])}</span>${f.f?`<span>${esc(f.f)}</span>`:''}${c[2]==='core'?'<span>One of the core six</span>':''}</div>
+ <div class="secret" role="button" tabindex="0"><b>${c[0]==='thea'||c[0]==='ellis'?'What you know':'Your past routes'} · tap to reveal</b><span>${esc(c[7])}</span></div></div></div>`;
+ if(view==='glam'&&!ok18()){dlg.querySelector('.dz').innerHTML=`<div style="padding:30px;text-align:center;width:100%"><h3>18+ only</h3><p class="mute">This view shows the cast dressed to tempt.</p><button class="btn gold" type="button" id="dok">I'm 18 or older</button></div><button class="x" type="button" id="dx" aria-label="Close">×</button>`;const ok=$('dok');ok&&ok.addEventListener('click',()=>{localStorage.setItem('wt18','1');openAH();show(c,'glam')})}
+ if(!dlg.open)dlg.showModal();
+ $('dx').onclick=()=>dlg.close();
+ const p=$('dp'),n=$('dn2');p&&(p.onclick=()=>show(VIEW[(idx-1+VIEW.length)%VIEW.length]));n&&(n.onclick=()=>show(VIEW[(idx+1)%VIEW.length]));
+ dlg.querySelectorAll('.views [data-v]').forEach(b=>b.onclick=()=>show(c,b.dataset.v));
+ dlg.querySelector('.secret').onclick=e=>e.currentTarget.classList.add('on');
+};
+grid.addEventListener('click',e=>{const b=e.target.closest('.card');if(b)show(C.find(c=>c[0]===b.dataset.k))});
+dlg.addEventListener('click',e=>{if(e.target===dlg)dlg.close()});
+dlg.addEventListener('close',()=>{dlg.innerHTML=''});
+let sx=0;dlg.addEventListener('touchstart',e=>{sx=e.touches[0].clientX},{passive:true});
+dlg.addEventListener('touchend',e=>{const dx=e.changedTouches[0].clientX-sx;if(Math.abs(dx)>60){const b=$(dx<0?'dn2':'dp');b&&b.click()}});
+addEventListener('keydown',e=>{if(!dlg.open)return;if(e.key==='ArrowLeft'){const b=$('dp');b&&b.click()}if(e.key==='ArrowRight'){const b=$('dn2');b&&b.click()}});
+const byId=k=>C.find(c=>c[0]===k);
+const nm=k=>k==='you'?'You':byId(k)[1].replace(/^(Crown Princess|Princess|Prince|Captain|Commander|Saintess|Sir|Archmage|Emperor) /,'').split(/[ ,]/)[0];
+
+/* ---------- past routes map (ties opened BY HAND count toward two codes) ---------- */
+const ME=[...C.map(c=>['you',c[0],c[7]]),
+ ['juliet','thea','She prays to Thea every day, without knowing who she is.'],
+ ['isadora','lucas','Twins. He\'s the crown prince; she\'s the heir who holds the capital up.'],
+ ['sofia','isadora','She poisoned Isadora in three routes.'],
+ ['roland','isadora','Her knight, in every route where it wasn\'t you.'],
+ ['percival','isadora','The dying emperor. The heir war starts around his bed.'],
+ ['bonnie','carmen','Carmen\'s first mate.'],
+ ['tobias','winnie','Partners in chaos. They died together on Day 61.'],
+ ['lorne','briony','Her sworn guard.'],
+ ['damon','phaedra','Her champion, the Pale Knight.'],
+ ['camille','ellis','In one ending they stop the Last Day back to back.'],
+ ['kaede','ellis','If Kaede ever remembers every route, she might choose Ellis.'],
+ ['phaedra','thea','Sisters. The goddess of endings wrote Hell mode\'s betrayals to prove no savior exists.'],
+ ['cyrus','corinne','The head of her Conclave.'],
+ ['yvette','cyrus','She spies on the palace for the Conclave.'],
+ ['dara','cyrus','The Iron Union wants his engines shut down.'],
+ ['valentina','isadora','Commands the knights who guard the crown.']];
+const ids=['you',...C.map(c=>c[0])];
+const xy=k=>{if(k==='you')return[450,345];const i=C.findIndex(c=>c[0]===k),r=i<6?165:300,j=i<6?(i+.5)/6*Math.PI*2-Math.PI/2:(i-6)/(C.length-6)*Math.PI*2-Math.PI/2;return[450+Math.cos(j)*r,345+Math.sin(j)*r]};
+const mapsc=$('mapsc'),mapside=$('mapside');let mapDrawn=false;
+let seen=new Set(LS.get('wtTies',[]));
+const tieId=t=>t[0]+'>'+t[1];
+const drawMap=()=>{if(mapDrawn)return;mapDrawn=true;const Rr=22;
+ const edges=ME.map(([a,b],i)=>{const[x1,y1]=xy(a),[x2,y2]=xy(b),mx=(x1+x2)/2+(450-(x1+x2)/2)*.3,my=(y1+y2)/2+(345-(y1+y2)/2)*.3;return`<path class="ed${seen.has(tieId(ME[i]))?' seen':''}" data-i="${i}" d="M${x1},${y1} Q${mx},${my} ${x2},${y2}"/>`}).join('');
+ const nodes=ids.map(k=>{const[x,y]=xy(k),r=k==='you'?40:Rr,c=byId(k);return`<g class="nd" data-k="${k}" tabindex="0" role="button" aria-label="${nm(k)}"><clipPath id="cp-${k}"><circle cx="${x}" cy="${y}" r="${r}"/></clipPath>${k==='you'?`<circle cx="${x}" cy="${y}" r="${r}" fill="#14122a" stroke="#9fd8ff" stroke-width="2"/><text x="${x}" y="${y+6}" text-anchor="middle" fill="#9fd8ff" font-family="Share Tech Mono" font-size="17">YOU</text>`:`<image href="img/th/${k}.jpg" x="${x-r*1.78}" y="${y-r}" width="${r*3.56}" height="${r*2}" clip-path="url(#cp-${k})" preserveAspectRatio="xMidYMid slice"/><circle cx="${x}" cy="${y}" r="${r}" fill="none" stroke="${R[c[3]][1]}" stroke-width="3"/><text x="${x}" y="${y+r+15}" text-anchor="middle" fill="#efedf8" font-size="12.5" font-family="Nunito Sans">${esc(nm(k))}</text>`}</g>`}).join('');
+ mapsc.innerHTML=`<svg viewBox="0 0 900 690" role="img" aria-label="Your past routes: who is tied to whom">${edges}${nodes}</svg>`;side()};
+const cnt=()=>`<p class="tcount">TIES OPENED BY HAND: ${seen.size} / ${ME.length}</p>`;
+const rvT=e=>{const on=mapside.classList.toggle('rv');e.target.textContent=on?'Blur them again':'Reveal every tie'};
+const openTie=(t,b)=>{b.classList.add('on');const id=tieId(t);if(seen.has(id))return;seen.add(id);LS.set('wtTies',[...seen]);
+ const ed=mapsc.querySelector(`.ed[data-i="${ME.indexOf(t)}"]`);ed&&ed.classList.add('seen');
+ const tc=mapside.querySelector('.tcount');if(tc)tc.outerHTML=cnt();
+ if(seen.size>=Math.ceil(ME.length/2))award('ties-half');if(seen.size>=ME.length)award('ties')};
+const side=k=>{const sv=mapsc.querySelector('svg');sv.querySelectorAll('.ed').forEach(e=>{const t=ME[e.dataset.i];e.classList.toggle('on',!!k&&(t[0]===k||t[1]===k))});
+ sv.querySelectorAll('.nd').forEach(n=>{const nk=n.dataset.k;n.classList.toggle('dim',!!k&&nk!==k&&!ME.some(t=>(t[0]===k&&t[1]===nk)||(t[1]===k&&t[0]===nk)))});
+ if(!k){mapside.innerHTML=`<h3>Tap anyone</h3><p class="sub">${ME.length} ties between ${ids.length} people: everything you remember from your past routes, and what ties them to each other. Each tie stays blurred until you tap it.</p>${cnt()}<button class="btn" type="button" id="rvAll" style="margin-top:12px">${mapside.classList.contains('rv')?'Blur them again':'Reveal every tie'}</button>`;$('rvAll').onclick=rvT;return}
+ const T=ME.filter(t=>t[0]===k||t[1]===k);
+ mapside.innerHTML=`<h3>${k==='you'?'You':esc(byId(k)[1])}</h3><p class="sub">${k==='you'?'The player who cleared Hell mode, back on Day 1 at level 1.':esc(byId(k)[4])}</p><div class="ties">${T.map(t=>{const o=t[0]===k?t[1]:t[0];return`<button type="button" class="tie${seen.has(tieId(t))?' on':''}" data-i="${ME.indexOf(t)}"><b>${esc(nm(o))}</b><span>${esc(t[2])}</span></button>`}).join('')}</div>${cnt()}${k!=='you'?`<button class="btn" type="button" id="openF" style="margin-top:12px">Open the file</button>`:''} <button class="btn" type="button" id="rvAll" style="margin-top:12px">${mapside.classList.contains('rv')?'Blur them again':'Reveal every tie'}</button> <button class="btn" type="button" id="clrM" style="margin-top:12px">Back to the full web</button>`;
+ mapside.querySelectorAll('.tie').forEach(b=>b.onclick=()=>openTie(ME[+b.dataset.i],b));
+ const of=$('openF');of&&(of.onclick=()=>show(byId(k)));$('clrM').onclick=()=>side();$('rvAll').onclick=rvT};
+mapsc.addEventListener('click',e=>{const n=e.target.closest('.nd');if(n)side(n.dataset.k)});
+mapsc.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){const n=e.target.closest('.nd');if(n){e.preventDefault();side(n.dataset.k)}}});
+$('cview').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;$('cview').querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));const m=b.dataset.v==='map';$('filesV').hidden=m;$('mapV').hidden=!m;if(m){drawMap();hit('map')}});
+
+/* ---------- world ---------- */
+const RG=[['sky','sky-capital','A floating imperial city held up by giant rune engines. Nobles, knights and palace intrigue.','Gold, white marble, airships'],
+ ['iron','ironmarch','The smog and rune-forge factory city under the capital, where a workers\' rebellion is brewing.','Copper, steam, neon runes'],
+ ['wilds','the-wilds','Ancient forests, beast spirits, and elven ruins older than the Empire.','Green, moonlight, glowing moss'],
+ ['dusk','duskport','The free port of smugglers, sky pirates and black markets, and home of the Adventurers\' Guild hall.','Sunset orange, lanterns, rope bridges'],
+ ['hollow','the-hollow','A crater at the edge of the map that grows every playthrough. The Last Day starts here.','Black sky, white ash, broken light']];
+$('regions').innerHTML=RG.map(([k,img])=>`<button class="rg" type="button" data-k="${k}" style="--rc:${R[k][1]}"><img src="img/th/${img}.jpg" alt="" loading="lazy"><span style="color:${R[k][1]}">${R[k][0]}</span></button>`).join('');fade($('regions'));
+const setR=k=>{const r=RG.find(x=>x[0]===k),who=C.filter(c=>c[3]===k);
+ $('rgcard').innerHTML=`<img src="img/${r[1]}.jpg" alt="${R[k][0]}"><div class="tx"><h3 style="color:${R[k][1]};font-size:28px;margin-bottom:8px">${R[k][0]}</h3><p class="feel">${r[3]}</p><p>${r[2]}</p>${who.length?`<div class="from"><span class="mute">Who you'll find here:</span><br>${who.map(c=>`<button type="button" data-who="${c[0]}">${esc(c[1])}</button>`).join('')}</div>`:''}</div>`;
+ $('regions').querySelectorAll('.rg').forEach(b=>b.setAttribute('aria-pressed',b.dataset.k===k))};
+$('regions').addEventListener('click',e=>{const b=e.target.closest('.rg');if(b){setR(b.dataset.k);hit('pin')}});
+$('rgcard').addEventListener('click',e=>{const w=e.target.closest('[data-who]');if(w)show(byId(w.dataset.who))});
+setR('sky');
+const PL=[['starting-village','The starter village','Where every run begins. You\'ve woken up here more times than you can count.'],
+ ['adventurers-guild','The Adventurers\' Guild','Duskport\'s guild hall. Molly hands you your first quest, every single time.'],
+ ['throne-room','The throne room','The heart of the Empire, and of the heir war.'],
+ ['sky-engine','The rune engines','Giant engines that hold the Sky Capital in the air. The Conclave hides what powers them.'],
+ ['cathedral-of-the-dawn','The Cathedral of the Dawn','Where the Church worships the goddess who built the test.'],
+ ['airship-deck','A Corsair airship','Carmen\'s deck, high over a sea of clouds.'],
+ ['black-market','The black market','Lucienne\'s kingdom under Duskport\'s lanterns.'],
+ ['iron-union-hideout','The Iron Union hideout','Where Ironmarch\'s rebels plan to shut the engines down.'],
+ ['elder-tree','The elder tree','Deep in the Wilds, older than the Empire.'],
+ ['between-playthroughs','Between playthroughs','The space where a run ends and the next one begins.'],
+ ['the-last-day','The Last Day','Day 100. The Hollow opens, the Sky Capital falls, and the world goes white.']];
+$('places').innerHTML=PL.map(([img,t,d])=>`<div class="pl panel"><img src="img/th/${img}.jpg" alt="" loading="lazy"><div class="tx"><h3>${t}</h3><p>${d}</p></div></div>`).join('');fade($('places'));
+
+/* ---------- story ---------- */
+const AR=[['DAY 1','You wake up','day-one','The last run ends, an achievement pops, and a goddess speaks in your head. You wake up in the starter village at level 1 with nothing but Hell-mode memories. Everyone you loved is alive. None of them know you.'],
+ ['DAY 30','The emperor dies','the-dying-emperor','Emperor Percival dies on Day 30 in every route. Who kills him changes. The heir war starts around his bed.'],
+ ['DAY 61','The factory blast','ironmarch','In the bystander route, Winnie and Tobias died in the factory blast on Day 61. Ironmarch never recovered.'],
+ ['DAY 99','The night before','kaede-on-the-rooftops','On the hero route, Kaede killed you on Day 99. Betrayals in Hell mode were randomized. This time, they aren\'t a game.'],
+ ['DAY 100','The Last Day','the-last-day','The Hollow opens, the Sky Capital falls, and the world goes white. It has never once gone any other way.']];
+$('arcs').innerHTML=AR.map(([n,t,img,d])=>`<div class="arc panel"><div class="ai"><img src="img/${img}.jpg" alt="" loading="lazy"></div><div class="at"><span class="n">${n}</span><h3>${t}</h3><p style="margin:0">${d}</p></div></div>`).join('');
+
+/* ---------- play ---------- */
+const SC=[['The Player','scenario-the-player','You, the one who cleared Hell mode','You wake on Day 1 in the starter village with Hell-mode memories, level 1 and nothing else.','Main route: save everyone this time.'],
+ ['The Other Candidate','scenario-the-other-candidate','Ellis, who also cleared Hell mode','You believe saving everyone is impossible, and plan to save only the one you love, whatever it costs.','Clash with the first candidate, or team up.'],
+ ['Play as the Cast','scenario-play-as-the-cast','Anyone: the princess, the pirate, the Hero, the assassin, the saint','Become anyone in the cast and live their side of the hundred days.','With flashes of the routes they can\'t remember.']];
+$('scen').innerHTML=SC.map(([t,img,w,o,d])=>`<div class="sc panel"><img src="img/${img}.jpg" alt="" loading="lazy"><div class="tx"><h3>${t}</h3><span class="who">${w}</span><p>${o}</p><p class="mute">${d}</p></div></div>`).join('');
+$('stats').innerHTML=[['DAY','The countdown, 1 to 100.'],['LEVEL','Your real power, from 1 up.'],['ECHO','The highest memory level any love interest has reached.'],['DEVIATION','How far the world has moved off the script you know. High means your knowledge stops working.'],['DOOM','How close the Last Day is to coming early.'],["THEA'S FAVOR",'How much the goddess is invested in you.'],['SUSPICION','How much others notice you know too much.']].map(([b,s])=>`<div class="sys"><b>${b}</b><span>${s}</span></div>`).join('');
+$('cmds').innerHTML=[['/Quest','what the quest log says'],['/Remember','a past-route memory with someone'],['/Route','which route you\'re drifting into'],['/Echo','check someone\'s Echo'],['/Thea','talk to the goddess'],['/Save','the old save point; she mocks you'],['/Achievement','what you just unlocked'],['/Day','how many days are left'],['/Status','your system window'],['/Code','type a code from this site']].map(([c,d])=>`<code>${c}<span>${d}</span></code>`).join('');
+
+/* ---------- endings (pictures pre-blurred; the sharp art is never on this site) ---------- */
+const E={p:['The Player',[['The Happy Ending','SSR','Day 100 passes and everyone you loved is still alive. Thea finally logs out of her own test.'],['Her Real Name','SSR','Thea steps into the world for good, and you choose her over going home.'],['Echo Five','SR','One love interest remembers every route and chooses you anyway.'],['Two Candidates','SR','You and Ellis save the world together and share the credit.'],['Bystander Again','R','You keep your head down. The world survives, but she doesn\'t know you.'],['The Knight\'s Oath','R','You save the capital and Isadora, but never tell her what you were to her.'],['Sky Pirates','R','You save Carmen and leave the Empire to burn its own way.'],['New Game Plus Plus','R','You fail, and Thea resets you to Day 1 again with one more memory.'],['The Villain Route','R','You become the one who breaks the seal, on purpose this time, to save one person.'],['Game Over','N','Day 100 comes and goes like every other run.']]],
+ c:['The Other Candidate',[['The One I Chose','SSR','Ellis gives up the goddess\'s prize to save one person, and the world survives anyway.'],['Candidate Two','SSR','Thea crowns Ellis as the savior her test was looking for.'],['Back to Back','SR','Ellis and the Hero Camille stop the Last Day together.'],['Echo Five Again','SR','Kaede remembers every route and chooses Ellis anyway.'],['Collateral','R','Ellis gets the ending she wanted, and only one person she loves is left.'],['The Rival','R','Ellis beats the first candidate and takes their place.'],['Her Sister\'s Pawn','R','Phaedra, the goddess of endings, turns Ellis into her piece.'],['Log Out','R','Ellis finds the way home and leaves the world behind.'],['Let Them Die','R','Ellis walks away from the Hollow and lets the Last Day happen.'],['Game Over','N','Day 100 takes Ellis too.']]],
+ k:['Play as the Cast',[['I Remember You','SSR','Your character reaches Echo 5 and remembers the Player from every route.'],['Day 101','SSR','Your character lives to see the first morning after the Last Day.'],['Off Script','SR','Your character breaks the role the game wrote for them.'],['Rewritten','SR','The Hero lays down the sword and chooses her own life.'],['Same Grave','R','Your character dies the way they always did, but at peace this time.'],['Wrong Love','R','Your character falls for someone the routes never paired them with.'],['The Faithful','R','Your character joins the Hollow Faithful.'],['Secret Kept','R','Your character learns the truth about the game and tells no one.'],['Traitor','R','Your character betrays the Player to save themselves.'],['Game Over','N','Day 100 comes, and your character\'s story ends like every run.']]]};
+const ek=n=>n.toLowerCase().replace(/'/g,'').replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
+let curE='p';
+const drawE=()=>{$('etabs').innerHTML=Object.entries(E).map(([k,[t]])=>`<button type="button" data-e="${k}" aria-pressed="${k===curE}">${t} <span>10</span></button>`).join('');
+ $('ends').innerHTML=E[curE][1].map(([n,r,w],i)=>`<div class="end" style="--bg:url('img/end/${curE}-${ek(n)}.jpg')"><span class="lk">Ending ${String(i+1).padStart(2,'0')}<i class="${r}">${r}</i></span><h3>${esc(n)}</h3><p class="hw"><b>How to get there</b>${esc(w)}</p></div>`).join('')};
+$('etabs').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;curE=b.dataset.e;drawE()});
+drawE();
+
+/* ---------- codes (typed into the story with /Code) ---------- */
+const CODES=[['exam5','Load my old save','Score 5 or more on the strategy guide exam.'],
+ ['exam8','I remember the knight','Score 8 or more on the strategy guide exam.'],
+ ['exam10','Hell mode, no deaths','Get a perfect 10 out of 10.'],
+ ['ties-half','We were married once','Open half the ties on the Past routes map, by hand.'],
+ ['ties','I watched you die','Open every tie on the Past routes map, by hand.'],
+ ['song1','Press start','Hear one song from the soundtrack. (The soundtrack arrives soon.)'],
+ ['song5','Thea, log in','Hear five songs from the soundtrack. (The soundtrack arrives soon.)'],
+ ['songall','Every route, every ending','Hear every song from the soundtrack. (The soundtrack arrives soon.)']];
+const eggTest=/[?&]eggtest\b/.test(location.search)&&!!localStorage.getItem('wtOwner');
+let got=new Set(LS.get('wtCodes',[]));
+const award=k=>{if(got.has(k))return;got.add(k);LS.set('wtCodes',[...got]);hit('egg-'+k);drawCodes();const c=CODES.find(x=>x[0]===k);if(k.startsWith('ties')){const box=document.createElement('div');box.className='newcode sys';box.innerHTML=`<span class="hd">Code unlocked</span><span class="c">${esc(c[1])}</span><span class="mute" style="font-size:14px">Type /Code in the story and enter it. It's saved in the Strategy guide tab.</span>`;mapside.appendChild(box)}};
+const copy=async(t,b)=>{try{await navigator.clipboard.writeText(t);b.textContent='Copied';hit('egg-copy')}catch(e){}};
+const drawCodes=()=>{const n=CODES.filter(c=>got.has(c[0])||eggTest).length;
+ $('codes').innerHTML=`<div class="hd2"><h3>Codes found: ${n} / ${CODES.length}</h3><span class="mute" style="font-size:14px">Type <b style="color:var(--ice)">/Code</b> in the story (pick it from the slash menu) and enter a code for a hidden scene.</span></div><ol>${CODES.map(([k,c,h])=>{const on=got.has(k)||eggTest;return`<li class="${on?'':'lock'}"><div><span class="h">${esc(h)}</span><span class="c">${on?esc(c):'LOCKED'}</span></div><button type="button" data-c="${esc(c)}">Copy</button></li>`}).join('')}</ol>`;
+ $('codes').querySelectorAll('[data-c]').forEach(b=>b.onclick=()=>copy(b.dataset.c,b))};
+drawCodes();
+
+/* ---------- strategy guide exam: 10 random questions, graded F to S ---------- */
+const QB=[
+ ['What was the game called?',['LASTLIGHT','LAST DAY','HOLLOWFALL','SKYFALL']],
+ ['On what day does every run end?',['Day 100','Day 30','Day 61','Day 99']],
+ ['Which difficulty did you clear?',['Hell','Hard','Nightmare','Story']],
+ ['Who dies on Day 30 in every route?',['Emperor Percival','Prince Lucas','Commander Valentina','Archmage Cyrus']],
+ ['Who died in the factory blast on Day 61?',['Winnie and Tobias','Dara and Irena','Bonnie and Jasper','Talia and Molly']],
+ ['On the hero route, who killed you on Day 99?',['Kaede','Princess Sofia','Damon','Lucienne']],
+ ['On the hero route, what cracked the seal?',['The Hero\'s sacrifice','You broke it yourself','The Conclave\'s engines','Nobody ever learned why']],
+ ['On the villain route, who broke the seal?',['You did','Phaedra','Camille','Archmage Cyrus']],
+ ['Where does the Last Day start?',['The Hollow','Ironmarch','Duskport','The Wilds']],
+ ['Who runs the rune engines and hides what powers them?',['The Conclave','The Iron Union','The Church of the Dawn','The Corsairs']],
+ ['Which faction wants the engines shut down?',['The Iron Union','The Conclave','The Empire','The Hollow Faithful']],
+ ['What does the Hollow Faithful believe about the Last Day?',['It\'s a mercy','It can be stopped','It never happens','It\'s a punishment from the goddess']],
+ ['Who handed you your first quest, every single time?',['Molly','Irena','Yvette','Briony']],
+ ['Who followed you through every run as a "random" fox?',['Yuki','Briony','Ivory','Talia']],
+ ['What did Ivory do after you freed her on Hell mode?',['Burned the capital','Married you','Sealed the Hollow','Left the world']],
+ ['Who poisoned Isadora in three routes?',['Princess Sofia','Kaede','Lucienne','Yvette']],
+ ['Who is Isadora\'s twin?',['Prince Lucas','Sir Roland','Jasper','Damon']],
+ ['How high does an Echo go?',['5','3','10','100']],
+ ['At Echo 5, a character...',['remembers a whole route','gets a familiar feeling','sees one flash','forgets you']],
+ ['Who always died first on the airship?',['Bonnie','Carmen','Talia','Jasper']],
+ ['Which ending is Game Over?',['Day 100 comes and goes like every other run','Thea resets you to Day 1','You save only Carmen','Ellis logs out']],
+ ['What is Thea?',['The goddess who built the game','The Chosen Hero','The leader of the Hollow Faithful','A palace maid']],
+ ['Who is the final boss on the villain route?',['Damon, the Pale Knight','Archmage Cyrus','Ivory','Commander Valentina']],
+ ['What was Yvette, really?',['A Conclave spy','An imperial assassin','A retired S-rank','A sky racer']],
+ ['What happened between you and Briony in a peaceful run?',['She married you','She killed you','She never spoke to you','She sold you out']]];
+let ex=null;const exS=LS.get('wtExam',{best:0,runs:0});
+const exIntro=()=>{$('exam').innerHTML=`<span class="hd">Strategy guide · final exam</span><h3 class="qq">Ten questions. No save scumming.</h3><p class="mute">${exS.runs?`Your best so far: ${exS.best} / 10. Codes you've earned stay earned.`:'Score 5 or more and the guide gives you something to type into the story.'}</p><p class="scale">S 10 · A 8–9 · B 6–7 · C 5 · D 3–4 · F 0–2</p><button class="btn gold" type="button" id="exGo">${exS.runs?'Try again':'Start'}</button>`;$('exGo').onclick=exStart};
+const exStart=()=>{hit('gd-start');const pool=QB.map(v=>[Math.random(),v]).sort((a,b)=>a[0]-b[0]).slice(0,10).map(v=>v[1]);ex={q:pool,i:0,s:0};exDraw()};
+const exDraw=()=>{const [q,o]=ex.q[ex.i];const opts=o.map((t,i)=>[Math.random(),t,i===0]).sort((a,b)=>a[0]-b[0]);
+ $('exam').innerHTML=`<div class="qprog">${ex.q.map((_,i)=>`<i class="${i<=ex.i?'on':''}"></i>`).join('')}</div><span class="hd">Question ${ex.i+1} of 10 · score ${ex.s}</span><h3 class="qq">${esc(q)}</h3><div class="qopts">${opts.map(([,t,ok])=>`<button type="button" data-ok="${ok?1:0}">${esc(t)}</button>`).join('')}</div>`};
+$('exam').addEventListener('click',e=>{const b=e.target.closest('.qopts button');if(!b||b.disabled)return;const ok=b.dataset.ok==='1';if(ok)ex.s++;
+ $('exam').querySelectorAll('.qopts button').forEach(x=>{x.disabled=true;if(x.dataset.ok==='1')x.classList.add('ok')});if(!ok)b.classList.add('no');
+ setTimeout(()=>{ex.i++;if(ex.i<10)exDraw();else exEnd()},ok?650:1300)});
+const exEnd=()=>{const s=ex.s,g=s===10?'S':s>=8?'A':s>=6?'B':s>=5?'C':s>=3?'D':'F';exS.runs++;exS.best=Math.max(exS.best,s);LS.set('wtExam',exS);hit('gd-done');
+ const nw=[];[['exam5',5],['exam8',8],['exam10',10]].forEach(([k,m])=>{if(s>=m&&!got.has(k)){award(k);nw.push(k)}});
+ const lines={S:'Hell mode, no deaths. Thea would be impressed, and she\'d never say so.',A:'You clearly played every route. Twice.',B:'Solid. You\'d survive to Day 60, probably.',C:'You read the wiki once.',D:'Story mode, huh?',F:'Day 1 again. Everyone dies.'};
+ $('exam').innerHTML=`<span class="hd">Run complete</span><div style="display:flex;gap:20px;align-items:center;flex-wrap:wrap;margin:8px 0 12px"><span class="grade">${g}</span><div><b style="font-size:20px">${s} / 10</b><p class="mute" style="margin:2px 0 0">${lines[g]}</p></div></div>${nw.length?nw.map(k=>{const c=CODES.find(x=>x[0]===k);return`<div class="newcode sys"><span class="hd">Code unlocked</span><span class="c">${esc(c[1])}</span><span class="mute" style="font-size:14px">Type /Code in the story and enter it.</span></div>`}).join(''):s<5?'<p class="mute">Score 5 or more to unlock a code.</p>':'<p class="mute">You already have the codes for this score. Go for a higher one.</p>'}<div class="cta">${playHTML()}<button class="btn" type="button" id="exAgain">Again</button></div>`;
+ $('exAgain').onclick=exStart};
+const playHTML=()=>{const p=$('playBtn');if(!p||p.classList.contains('soon'))return'';const c=p.cloneNode(true);c.removeAttribute('id');c.dataset.hit='play-quiz';return c.outerHTML};
+exIntro();
+
+/* ---------- quiz: who would you lose first? ---------- */
+const QZ=[
+ ['It\'s Day 1 again. Where do you go first?',[['isadora','The palace, to see her before anything else.'],['carmen','The docks. I need a ship.'],['winnie','Ironmarch. Something\'s about to explode.'],['camille','Wherever the Hero is. I know how her story ends.']]],
+ ['Pick a weapon.',[['kaede','Twin daggers, quiet ones.'],['camille','A holy sword.'],['winnie','A bomb I built myself.'],['carmen','A saber and a pistol.']]],
+ ['Your perfect night off?',[['briony','A moonlit forest and nobody else.'],['carmen','A tavern, a card game, a fight.'],['juliet','Somewhere nobody will ever find us.'],['thea','Watching the stars, saying nothing.']]],
+ ['Someone you love doesn\'t remember you. You...',[['isadora','Serve them anyway, and never say why.'],['kaede','Watch from the rooftops.'],['thea','Tease them until they do.'],['briony','Wait. I\'m good at waiting.']]],
+ ['What scares you most?',[['winnie','Being too late, again.'],['juliet','Being taken back.'],['camille','Being the one who has to die.'],['kaede','Being the one who does it.']]],
+ ['Pick a place.',[['isadora','The Sky Capital at night.'],['briony','The elder tree in the Wilds.'],['carmen','An airship deck above the clouds.'],['juliet','A quiet chapel at dawn.']]],
+ ['How do you break a rule?',[['thea','I wrote the rules.'],['kaede','Quietly, with a knife.'],['winnie','Loudly, with fire.'],['juliet','By running away.']]],
+ ['What do you want, really?',[['camille','To live my own life for once.'],['isadora','To put the crown down, just one night.'],['briony','For the Wilds to stop burning.'],['thea','For one person never to give up.']]]];
+const QR={isadora:'You\'d lose Isadora first. She held the capital up with her own magic and died doing it. In one route you were her knight and her husband. In another, she signed your execution.',carmen:'You\'d lose Carmen first. Partner in crime, lover, and the one who covered your escape every single time. She never made it out herself.',winnie:'You\'d lose Winnie first. Your best friend on the bystander route, gone in the factory blast on Day 61. You still flinch at loud noises.',camille:'You\'d lose Camille first. On every hero route she was your rival, then your partner, and her sacrifice is what cracked the seal.',kaede:'You\'d lose Kaede first. Your lover on the villain route. On the hero route, she was the one who killed you, on Day 99.',briony:'You\'d lose Briony first. She married you in a peaceful run, centuries old and in love for the first time. The Wilds burned on Day 100 anyway.',juliet:'You\'d lose Juliet first. On the forbidden route she ran away with you. The Church took her back.',thea:'You\'d lose Thea, and she was never yours to lose. She watched every run you ever played, and she\'s the only one who remembers them all.'};
+const qz=$('quiz');let qi=0,qs={};
+const qShuf=a=>a.map(v=>[Math.random(),v]).sort((x,y)=>x[0]-y[0]).map(v=>v[1]);
+const qStart=()=>{qi=0;qs={};qDraw()};
+const qIntro=()=>{qz.innerHTML=`<h3 class="qq">Somebody always died first.</h3><p class="mute">Isadora, Carmen, Winnie, Camille, Kaede, Briony, Juliet, or the goddess herself.</p><button class="btn gold" type="button" id="qGo">Start</button>`;$('qGo').onclick=()=>{hit('q-start');qStart()}};
+const qDraw=()=>{const [q,o]=QZ[qi];qz.innerHTML=`<div class="qprog">${QZ.map((_,i)=>`<i class="${i<=qi?'on':''}"></i>`).join('')}</div><p class="mute" style="font-size:14px;margin:0 0 6px">Question ${qi+1} of ${QZ.length}</p><h3 class="qq">${esc(q)}</h3><div class="qopts">${qShuf(o).map(([k,t])=>`<button type="button" data-k="${k}">${esc(t)}</button>`).join('')}</div>`;const b=qz.querySelector('.qopts button');if(qi>0&&b)b.focus({preventScroll:true})};
+const qEnd=()=>{const order=Object.keys(QR);let best=order[0];order.forEach(k=>{if((qs[k]||0)>(qs[best]||0))best=k});
+ const c=byId(best);hit('q-'+best);
+ qz.innerHTML=`<div class="qres"><div class="cardart" style="--rc:${R[c[3]][1]}"><img src="img/th/${best}.jpg" alt=""><b>${esc(c[1])}</b></div><div><span class="k">The one you'd lose first</span><h3>${esc(c[1])}</h3><p>${esc(QR[best])}</p><p class="mute" style="font-size:15px">This time, you know it's coming.</p><div class="cta" style="margin-top:14px">${playHTML()}<button class="btn" type="button" id="qMeet">Open ${esc(nm(best))}'s file</button><button class="btn" type="button" id="qShare">Share</button><button class="btn" type="button" id="qAgain">Again</button></div></div></div>`;
+ $('qMeet').onclick=()=>show(c);$('qAgain').onclick=qStart;
+ $('qShare').onclick=async()=>{hit('q-share');const txt=`I'd lose ${nm(best)} first. Who would you lose?`,u=location.origin+location.pathname+'#quiz';try{if(navigator.share)await navigator.share({title:'I Watched Them Die in Every Playthrough',text:txt,url:u});else{await navigator.clipboard.writeText(txt+' '+u);$('qShare').textContent='Link copied'}}catch(e){}}};
+qz.addEventListener('click',e=>{const b=e.target.closest('.qopts button');if(!b)return;qs[b.dataset.k]=(qs[b.dataset.k]||0)+1;qi++;if(qi<QZ.length)qDraw();else qEnd()});
+qIntro();
+
+/* ---------- after hours ---------- */
+const AHG=[['all','Everyone'],['w','Women'],['m','Men']];
+const CLP=[],CLS=[];
+let ahCur='all',ahAll=false;const ahTabs=$('ahTabs'),ahGrid=$('ahGrid'),gate=$('ahGate'),ahBody=$('ahBody');
+const ahDraw=()=>{const L=C.filter(c=>AHS.includes(c[0])&&(ahCur==='all'||(ahCur==='m')===!!fl(c).m));ahTabs.innerHTML=AHG.map(([k,l])=>`<button type="button" data-f="${k}" aria-pressed="${k===ahCur}">${l}</button>`).join('')+`<button type="button" class="rv" data-r="1" style="margin-left:auto">Reveal all</button><button type="button" class="rv" data-r="0">Hide all</button>`;
+ ahGrid.innerHTML=L.map(c=>`<div class="ah" data-k="${c[0]}" role="button" tabindex="0" aria-label="Reveal ${esc(c[1])}"><img src="img/th/${c[0]}-glam.jpg" alt="" loading="lazy"><span class="tap">Tap to reveal</span><div class="t"><b>${esc(c[1])}</b>${esc(c[4])}</div></div>`).join('');if(ahAll)ahGrid.querySelectorAll('.ah').forEach(a=>a.classList.add('on'));fade(ahGrid)};
+ahTabs.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.r!==undefined){ahAll=b.dataset.r==='1';ahGrid.querySelectorAll('.ah').forEach(a=>a.classList.toggle('on',ahAll));return}ahCur=b.dataset.f;ahDraw()});
+ahGrid.addEventListener('click',e=>{const a=e.target.closest('.ah');if(!a)return;if(!a.classList.contains('on')){a.classList.add('on');return}show(byId(a.dataset.k),'glam')});
+ahGrid.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){const a=e.target.closest('.ah');if(a){e.preventDefault();a.click()}}});
+const clipHTML=L=>L.map(([k,n,t])=>`<div class="clip" data-k="${k}" role="button" tabindex="0" aria-label="Play ${n}"><img src="extras/${k}.jpg" alt="" loading="lazy"><video src="extras/${k}.mp4" poster="extras/${k}.jpg" preload="none" loop playsinline></video><span class="ex">Website only · 18+</span><span class="tap">Tap to play</span><button class="snd" type="button" aria-pressed="true">Sound on</button><div class="t"><b>${n}</b>${t}</div></div>`).join('');
+$('clipsP').innerHTML=clipHTML(CLP);$('clipsS').innerHTML=clipHTML(CLS);
+$('ahPairs').hidden=!CLP.length;$('ahAnim').hidden=!CLS.length;$('ahStills').hidden=!AHS.length;$('ahNone').hidden=!!(CLP.length||CLS.length||AHS.length);
+const stopClips=ex=>document.querySelectorAll('.clip video').forEach(v=>{if(v!==ex){v.pause();v.closest('.clip').classList.remove('on')}});
+const clipClick=e=>{const c=e.target.closest('.clip');if(!c)return;const v=c.querySelector('video'),sb=c.querySelector('.snd');
+ if(e.target.closest('.snd')){v.muted=!v.muted;sb.textContent=v.muted?'Sound off':'Sound on';sb.setAttribute('aria-pressed',String(!v.muted));return}
+ if(c.classList.contains('on')){if(v.paused)v.play();else{v.pause();c.classList.remove('on')}return}
+ stopClips(v);c.classList.add('on');hit('c-'+c.dataset.k);v.muted=false;sb.textContent='Sound on';v.play().catch(()=>{v.muted=true;sb.textContent='Sound off';v.play().catch(()=>{})})};
+['clipsP','clipsS'].forEach(id=>{$(id).addEventListener('click',clipClick);$(id).addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){const c=e.target.closest('.clip');if(c){e.preventDefault();c.click()}}})});
+document.addEventListener('visibilitychange',()=>{if(document.hidden)stopClips()});
+addEventListener('hashchange',()=>stopClips());
+let ahOpen=false;function openAH(){if(ahOpen)return;ahOpen=true;gate.hidden=true;ahBody.hidden=false;ahDraw()}
+$('ahYes').addEventListener('click',()=>{localStorage.setItem('wt18','1');hit('ah-yes');openAH()});
+if(ok18())openAH();
+
+/* ---------- routing ---------- */
+const pages=[...document.querySelectorAll('.page')],links=[...document.querySelectorAll('nav a.l')];
+const route=()=>{let h=(location.hash.slice(1)||'home').split(/[\/?]/)[0];if(!pages.some(p=>p.dataset.page===h))h='home';
+ pages.forEach(p=>{const on=p.dataset.page===h;p.hidden=!on;if(on)p.querySelectorAll('video[autoplay]').forEach(v=>v.play().catch(()=>{}));else p.querySelectorAll('video').forEach(v=>v.pause())});
+ links.forEach(a=>{if(a.getAttribute('href')==='#'+h)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
+ if(h==='cast'&&!VIEW.length)draw();scrollTo({top:0,behavior:'instant'})};
+addEventListener('hashchange',route);route();if(!VIEW.length)draw();
+document.addEventListener('click',e=>{const a=e.target.closest('[data-hit]');if(a&&!a.classList.contains('soon'))hit(a.dataset.hit)});
+}
+</script>
+<script>
+/* Visitor counter (abacus.jasoncameron.dev, no account). Kaia's own browser is skipped (she's marked once she opens stats.html). */
+(function(){try{if(['wtOwner','ewOwner','sgOwner','esOwner','hubOwner','encOwner','czOwner','igOwner','elOwner'].some(function(k){return localStorage.getItem(k)})){try{localStorage.setItem('wtOwner','1')}catch(e){}return;}var B='https://abacus.jasoncameron.dev/hit/agmirage-watched/';var hit=function(k){fetch(B+k,{keepalive:true}).catch(function(){});};window.wtHit=hit;
+if(!sessionStorage.getItem('wtV')){sessionStorage.setItem('wtV','1');hit('visits');try{var __r=document.referrer||'',__h=__r?new URL(__r).hostname:'';var __hub=/agmirage\.github\.io$/.test(__h);if(!(__hub&&/^\/watched-them-die\//.test(new URL(__r).pathname)))hit('from-'+(!__h?'direct':__hub?'hub':/ooc\.ai$/.test(__h)?'ooc':/discord/.test(__h)?'discord':/google|bing|duckduckgo/.test(__h)?'search':'other'));}catch(e){}}
+if(!localStorage.getItem('wtS')){localStorage.setItem('wtS','1');hit('visitors');}var tab=function(){var h=(location.hash.slice(1)||'home').split(/[\/?]/)[0];var k='wtT-'+h;if(h&&!sessionStorage.getItem(k)){sessionStorage.setItem(k,'1');hit('t-'+h);}};tab();addEventListener('hashchange',tab);}catch(e){}})();
+</script>
+<script src="/js/nq-detail.js?v=2" data-ns="agmirage-watched" defer></script>
+</body>
+</html>

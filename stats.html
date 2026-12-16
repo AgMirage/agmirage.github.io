@@ -109,7 +109,7 @@ nav a.on{background:linear-gradient(135deg,#6d4fe0,#9b5bd8);border-color:transpa
 <main id="main"></main>
 <script>
 /* Marks this browser as Kaia's on EVERY site (all share agmirage.github.io), so her own visits never count. */
-['hubOwner','encOwner','czOwner','esOwner','igOwner','sgOwner','ewOwner'].forEach(function(k){try{localStorage.setItem(k,'1');}catch(e){}});
+['hubOwner','encOwner','czOwner','esOwner','igOwner','sgOwner','ewOwner','wtOwner'].forEach(function(k){try{localStorage.setItem(k,'1');}catch(e){}});
 
 var AB='https://abacus.jasoncameron.dev/get/';
 var OOC='https://api.ooc.ai/ooc-api/stories/';
@@ -152,7 +152,13 @@ var S=[
          ['Textbook: read to the end',[['tb-r-intro','Intro'],['tb-r-saint','Saint'],['tb-r-witch','Witch'],['tb-r-duke','Duke'],['tb-r-sword','Sword'],['tb-r-zero','Zero'],['tb-r-pilot','Pilot'],['tb-r-bride','Bride'],['tb-r-star','Star'],['tb-r-compare','Comparing the eight'],['tb-r-unmaking','Unmaking'],['tb-r-ninth','Ninth statue'],['tb-r-glossary','Glossary'],['tb-r-exam','Final exam']]],
          ['Textbook: how nerdy',[['tb-link','Opened from the Legends tab'],['tb-m-2','Read 2+ min'],['tb-m-5','Read 5+ min'],['tb-m-15','Read 15+ min'],['tb-margin','Margin notes revealed'],['tb-q','Answered a review question'],['tb-xd','Finished the final exam'],['tb-x10','Perfect exam score']]],
          ['Easter eggs',[['egg-exam','Got the exam code (5+)'],['egg-exam8','Got the exam code (8+)'],['egg-exam10','Got the exam code (10/10)'],['egg-songs','Got the songs code (5 songs + sea song)'],['egg-songs-all','Got the all-songs code'],['egg-copy','Copied a code'],['tb-peek',"Peeked at Penny's notes (exam hint)"]]],
-         ['Other clicks',[['map','Relationship map opened'],['pin','World gates tapped'],['truth','Textbook truths revealed'],['ninth','Ninth statue tapped'],['ah-yes','After hours 18+ yes'],['play-quiz','Play button after the quiz'],['hub-music','More songs from NightQuill (to hub Music)'],['play','Play on OOC']]]]}
+         ['Other clicks',[['map','Relationship map opened'],['pin','World gates tapped'],['truth','Textbook truths revealed'],['ninth','Ninth statue tapped'],['ah-yes','After hours 18+ yes'],['play-quiz','Play button after the quiz'],['hub-music','More songs from NightQuill (to hub Music)'],['play','Play on OOC']]]]},
+ {id:'watched-them-die',t:'I Watched Them Die in Every Playthrough',ooc:'',site:'/watched-them-die/',ns:'agmirage-watched',since:'Dec 15, 2026',
+  tabs:[['home','Home'],['world','The world'],['cast','The cast'],['story','The story'],['play','How to play'],['endings','Endings'],['quiz',"Who you'd lose"],['guide','Strategy guide'],['after','After hours']],
+  extra:[["Who you'd lose quiz",[['q-start','Started'],['q-isadora','Isadora'],['q-carmen','Carmen'],['q-winnie','Winnie'],['q-camille','Camille'],['q-kaede','Kaede'],['q-briony','Briony'],['q-juliet','Juliet'],['q-thea','Thea'],['q-share','Shared']]],
+         ['Strategy guide exam',[['gd-start','Started the exam'],['gd-done','Finished the exam']]],
+         ['Easter eggs',[['egg-exam5','Exam code (5+)'],['egg-exam8','Exam code (8+)'],['egg-exam10','Exam code (10/10)'],['egg-ties-half','Opened half the ties'],['egg-ties','Opened every tie'],['egg-copy','Copied a code']]],
+         ['Other clicks',[['map','Past routes map opened'],['pin','Regions tapped'],['ah-yes','After hours 18+ yes'],['play-quiz','Play button after a quiz'],['play','Play on OOC']]]]}
 ];
 var HUB={ns:'agmirage-hub'};
 /* Character titles. OOC hides a character's numbers while it's private. Public characters on her profile are added automatically;
@@ -267,7 +273,7 @@ function drawEggs(){S.forEach(function(s){var el=document.getElementById('eg-'+s
   var rev=0,miss=false;g[1].forEach(function(t){if(t[0]==='egg-copy'||!/^egg-/.test(t[0]))return;var v=cval(s.ns+'/'+t[0]);if(v==null)miss=true;rev+=v||0;});
   var cp=cval(s.ns+'/egg-copy'),st=cval(s.ns+'/visits');
   el.innerHTML='<span class="chip">Site visits<b>'+(st==null?'…':st)+'</b></span><span class="chip">Codes revealed<b>'+rev+(miss?'…':'')+'</b>'+'</span><span class="chip">Codes copied<b>'+(cp==null?'…':cp)+'</b>'+(rev&&cp!=null?'<span class="pc">'+Math.round(cp/rev*100)+'% of reveals</span>':'')+'</span>';});}
-function loadOOC(){return Promise.all([HP].concat(S.map(function(s){return fetch(OOC+s.ooc,{cache:'no-store'}).then(function(r){return r.ok?r.json():null;}).then(function(j){if(j&&j.data){var d=j.data,own=ownOf(s,d);d._own=own;OF.forEach(function(f,i){d['_raw_'+f]=d[f];d[f]=Math.max(0,(d[f]||0)-own[i]);});OO[s.ooc]=d;}}).catch(function(){});}))).then(function(){
+function loadOOC(){return Promise.all([HP].concat(S.map(function(s){if(!s.ooc)return null;return fetch(OOC+s.ooc,{cache:'no-store'}).then(function(r){return r.ok?r.json():null;}).then(function(j){if(j&&j.data){var d=j.data,own=ownOf(s,d);d._own=own;OF.forEach(function(f,i){d['_raw_'+f]=d[f];d[f]=Math.max(0,(d[f]||0)-own[i]);});OO[s.ooc]=d;}}).catch(function(){});}))).then(function(){
   S.forEach(function(s){var d=OO[s.ooc];['chatUserCount','chatCount','totalMessageCount','likeCount','commentCount'].forEach(function(f){fill('ooc/'+s.ooc+'/'+f,d?d[f]:null,true);});
     var pl=document.querySelectorAll('[data-play="'+s.id+'"]');pl.forEach(function(a){if(d&&d.shareUrl&&d.visibility==='public'){a.href=d.shareUrl;a.hidden=false;}else{a.hidden=true;}});
     var en=document.getElementById('en-'+s.id);if(en&&d){var r=function(a,b,dp){return b?(Math.round(a/b*Math.pow(10,dp))/Math.pow(10,dp)):'-';};
@@ -450,7 +456,7 @@ S.forEach(function(s){
   if(!s.ns&&s.via){h+='<p class="note">This story shares the website of '+esc(s.viaT)+', so its visitors and song plays are on that tab. Its easter egg codes are counted below.</p>';(s.extra||[]).forEach(function(g){h+='<div class="grp"><h2>'+esc(g[0])+'</h2><div class="chips">'+g[1].map(function(t){return '<span class="chip">'+t[1]+'<b>'+slot(s.via+'/'+t[0])+'</b></span>';}).join('')+'</div></div>';});html+=h+'</section>';return;}
   if(!s.ns){h+='<p class="note">This story\'s website doesn\'t have a visitor counter, so only the OOC numbers are here.</p></section>';html+=h;return;}
   h+='<div class="grp"><h2>Website</h2><div class="tiles">'+[['visitors','people (first visits)'],['visits','visits']].concat(s.songs?[['plays','song plays']]:[]).map(function(k){return '<div class="tile"><div class="v">'+slot(s.ns+'/'+k[0])+'</div><div class="l">'+k[1]+'</div></div>';}).join('')+'</div></div>';
-  var fr=(s.id==='eighth-sin'||s.id==='idol-gate'||s.id==='stars-going-out'||s.id==='eight-worlds')?FROM:FROM.slice(1);
+  var fr=(s.id==='eighth-sin'||s.id==='idol-gate'||s.id==='stars-going-out'||s.id==='eight-worlds'||s.id==='watched-them-die')?FROM:FROM.slice(1);
   if(s.since)h+='<p class="note" style="margin-top:0">This site\'s counter started '+s.since+'.</p>';h+='<div class="grp"><h2>Where visits came from (since Dec 13)</h2><div class="chips pg">'+fr.map(function(f){return '<span class="chip">'+f[1]+'<b>'+slot(s.ns+'/from-'+f[0])+'</b></span>';}).join('')+'</div></div>';
   h+=detailBlock(s.ns);
   h+='<div class="grp"><h2>Tab opens (once per visit)</h2><div class="chips">'+s.tabs.map(function(t){return '<span class="chip">'+t[1]+'<b>'+slot(s.ns+'/t-'+t[0])+'</b></span>';}).join('')+'</div></div>';
@@ -500,7 +506,7 @@ function detailKeys(){
   var L=[];
   L.push(['hub',HUB.ns,FROM.slice(1).map(function(f){return 'from-'+f[0];}).concat(['t-home','t-stories','t-music']).concat(DKEYS).concat([].concat.apply([],S.map(function(s){return ['play-'+s.id,'site-'+s.id];})))]);
   S.forEach(function(s){if(!s.ns&&s.via){var vk=[];(s.extra||[]).forEach(function(g){g[1].forEach(function(t){vk.push(t[0]);});});L.push([s.id,s.via,vk]);}});
-  S.forEach(function(s){if(!s.ns)return;var ks=((s.id==='eighth-sin'||s.id==='idol-gate'||s.id==='stars-going-out'||s.id==='eight-worlds')?FROM:FROM.slice(1)).map(function(f){return 'from-'+f[0];}).concat(s.tabs.map(function(t){return 't-'+t[0];}));(s.extra||[]).forEach(function(g){g[1].forEach(function(t){ks.push(t[0]);});});L.push([s.id,s.ns,ks.concat(DKEYS)]);});
+  S.forEach(function(s){if(!s.ns)return;var ks=((s.id==='eighth-sin'||s.id==='idol-gate'||s.id==='stars-going-out'||s.id==='eight-worlds'||s.id==='watched-them-die')?FROM:FROM.slice(1)).map(function(f){return 'from-'+f[0];}).concat(s.tabs.map(function(t){return 't-'+t[0];}));(s.extra||[]).forEach(function(g){g[1].forEach(function(t){ks.push(t[0]);});});L.push([s.id,s.ns,ks.concat(DKEYS)]);});
   return L;
 }
 async function songList(grp,ns,list,tbId,prId,my){
