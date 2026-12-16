@@ -67,48 +67,6 @@
      "play": "https://ooc.ai/s/6b19e93b82eb6f126aebfe00",
      "site": "https://agmirage.github.io/encore-academy/",
      "siteLabel": "Play the soundtrack"
-    },
-    {
-     "id": "encore-v2",
-     "title": "I Became the Doomed Extra at Encore Academy",
-     "cover": "img/encore-v2.jpg",
-     "hook": "You woke up inside your favorite game as the extra who dies on day 14.",
-     "line": "You know the whole plot. Nobody else does. Rewrite it before the fire.",
-     "facts": [
-      "PG-13",
-      "♀37 ♂11",
-      "Transmigration",
-      "Death flags",
-      "Hidden system window"
-     ],
-     "site": "https://agmirage.github.io/encore-academy/v2/",
-     "siteLabel": "Visit the V2 site",
-     "play": "https://ooc.ai/s/6b1e779de0b0829e2d6c29bf"
-    }
-   ]
-  },
-  {
-   "id": "idol-gate",
-   "name": "Idol Gate",
-   "color": "#ff8ad8",
-   "glow": "#5b4bff",
-   "stories": [
-    {
-     "id": "idol-gate",
-     "title": "Idol Gate Academy",
-     "cover": "img/idol-gate.jpg",
-     "hook": "Monsters come out of the sky. Idols sing them back.",
-     "line": "Debut as an F-rank idol. Nobody needs to know you're secretly SSS.",
-     "facts": [
-      "♀30 ♂10",
-      "Original songs",
-      "321 images",
-      "30 endings",
-      "3 ways to start"
-     ],
-     "play": "https://ooc.ai/s/6b1cedde0d02d30e0071241a",
-     "site": "https://agmirage.github.io/idol-gate-academy/",
-     "siteLabel": "Visit the site"
     }
    ]
   },
