@@ -87,10 +87,13 @@ async function stories() {
 /* visitor counter (no account, same service as the Encore site) */
 (function count() {
   if (OWNER || !LIVE) return;
-  hit('visits');
+  /* once per tab session, same rule as the story sites (a refresh or coming back to the hub in the same tab isn't a new visit) */
+  let fresh = true;
+  try { if (sessionStorage.getItem('hubV')) fresh = false; else sessionStorage.setItem('hubV', '1'); } catch (e) {}
+  if (fresh) hit('visits');
   /* where the visit came from (only what the browser tells us) */
   try { const r = document.referrer || ''; const h = r ? new URL(r).hostname : '';
-    if (!h.endsWith('agmirage.github.io')) hit('from-' + (!h ? 'direct' : /ooc\.ai$/.test(h) ? 'ooc' : /discord/.test(h) ? 'discord' : /google|bing|duckduckgo/.test(h) ? 'search' : 'other')); } catch (e) {}
+    if (fresh && !h.endsWith('agmirage.github.io')) hit('from-' + (!h ? 'direct' : /ooc\.ai$/.test(h) ? 'ooc' : /discord/.test(h) ? 'discord' : /google|bing|duckduckgo/.test(h) ? 'search' : 'other')); } catch (e) {}
   try { if (!localStorage.getItem('hubSeen')) { localStorage.setItem('hubSeen', '1'); hit('visitors'); } } catch (e) {}
 })();
 
