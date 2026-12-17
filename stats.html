@@ -469,7 +469,7 @@ function drawHours(){var el=document.getElementById('hr-bars');if(!el)return;var
   function hide(){tip.hidden=true;if(cur)cur.classList.remove('on');cur=null;}
   el.onpointermove=el.onpointerdown=function(e){var c=e.target.closest&&e.target.closest('.bc');if(c)show(c);};
   el.onpointerleave=function(e){if(e.pointerType==='mouse')hide();};}
-  document.getElementById('hr-note').textContent=n?'All stories added together, from '+Math.round(n/2)+' hours of snapshots. Gets more accurate every day. Hover a bar for the number.':'Needs a few hours of snapshots first.';
+  document.getElementById('hr-note').textContent=n?'All stories added together, from all '+Math.round(n/2)+' hours of snapshots so far (it never resets, each day adds more). Gets more accurate every day. Hover a bar for the number.':'Needs a few hours of snapshots first.';
   document.querySelectorAll('[data-hm]').forEach(function(b){b.classList.toggle('on',b.dataset.hm===HM);});}
 function drawStory(s){var box=document.getElementById('gs-'+s.id);if(!box)return;var rx=rangeX();
   var list=[['o0','Players'],['o1','Chats'],['o2','Messages'],['o3','Likes']].concat(s.ns?[['a0','Site people'],['a1','Site visits']].concat(s.songs?[['a2','Song plays']]:[]):[]);
