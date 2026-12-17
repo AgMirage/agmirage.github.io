@@ -268,6 +268,7 @@ var Q=[],INF=0,WN=0,LAST=0,QT=0,WMAX=28,QUIET=10300;
 function pump(){clearTimeout(QT);QT=0;if(!Q.length)return;
   if(!INF&&Date.now()-LAST>=QUIET)WN=0;
   if(WN>=WMAX){if(INF)return;QT=setTimeout(pump,Math.max(30,LAST+QUIET-Date.now()));return;}
+  if(DUMP&&window.DUMP_KT){var KT=window.DUMP_KT;Q.sort(function(a,b){return (KT[a.ns+'/'+a.k]||0)-(KT[b.ns+'/'+b.k]||0);});} /* saver: oldest saved numbers first, so each run refreshes the stalest ones */
   while(Q.length&&WN<WMAX&&INF<14){WN++;INF++;send(Q.shift());}}
 function send(it){
   fetch(AB+it.ns+'/'+it.k,{cache:'no-store'}).then(function(r){
