@@ -261,20 +261,20 @@ function snapNow(){var cur={};Object.keys(C).forEach(function(k){cur[k]=C[k];});
   return cur;}
 function ago(t){var m=Math.round((Date.now()-t)/60000);if(m<60)return m+' min ago';var h=Math.round(m/60);if(h<48)return h+' h ago';return Math.round(h/24)+' days ago';}
 
-/* ---------- counter queue: the service allows 30 requests per 10 seconds per IP (fixed window) ----------
-   Sends up to 28 at once, then waits for the next window, instead of one at a time (about 2x faster).
+/* ---------- counter queue: the service allows 30 requests, then needs 10 quiet seconds after the last one (per IP) ----------
+   Sends up to 28 at once, waits 10 s after the last answer, then the next 28 (was one at a time with long 429 stalls).
    A failed request is retried; if it still fails, the saved number stays instead of a wrong 0. */
-var Q=[],INF=0,WIN=0,WN=0,QT=0,WMAX=28,WLEN=10600;
-function pump(){clearTimeout(QT);QT=0;var now=Date.now();
-  if(now-WIN>=WLEN){WIN=now;WN=0;}
-  while(Q.length&&WN<WMAX&&INF<12){WN++;INF++;send(Q.shift());}
-  if(Q.length&&!QT)QT=setTimeout(pump,WN>=WMAX?Math.max(50,WIN+WLEN-Date.now()):150);}
+var Q=[],INF=0,WN=0,LAST=0,QT=0,WMAX=28,QUIET=10300;
+function pump(){clearTimeout(QT);QT=0;if(!Q.length)return;
+  if(!INF&&Date.now()-LAST>=QUIET)WN=0;
+  if(WN>=WMAX){if(INF)return;QT=setTimeout(pump,Math.max(30,LAST+QUIET-Date.now()));return;}
+  while(Q.length&&WN<WMAX&&INF<14){WN++;INF++;send(Q.shift());}}
 function send(it){
   fetch(AB+it.ns+'/'+it.k,{cache:'no-store'}).then(function(r){
-    if(r.status===429){INF--;Q.unshift(it);WIN=Date.now();WN=WMAX;pump();return;}
-    if(r.status>=500)throw new Error('server');
+    if(r.status===429){INF--;Q.unshift(it);WN=WMAX;LAST=Math.max(LAST,Date.now());pump();return;}
+    LAST=Date.now();if(r.status>=500)throw new Error('server');
     return (r.ok?r.json():{value:0}).then(function(j){done(it,(j&&j.value)||0);});
-  }).catch(function(){
+  }).catch(function(){LAST=Date.now();
     if((it.tries=(it.tries||0)+1)<3){INF--;Q.push(it);pump();return;}
     var key=it.ns+'/'+it.k;done(it,C[key]!=null?C[key]:0,true);});
   function done(it,v,saved){INF--;if(!saved)V[it.ns+'/'+it.k]=v;it.res(v);pump();}
