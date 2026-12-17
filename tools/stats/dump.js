@@ -6,7 +6,7 @@ const fs = require('fs'); const { chromium } = require('playwright');
   const b = await chromium.launch(); const pg = await b.newPage();
   await pg.goto((process.env.STATS_URL || 'https://agmirage.github.io/stats.html') + '?dump=1&t=' + Date.now(), { waitUntil: 'load', timeout: 60000 });
   const t0 = Date.now();
-  while (Date.now() - t0 < 14 * 60000) { if (await pg.evaluate(() => !!window.STATS_DONE)) break; await pg.waitForTimeout(5000); }
+  while (Date.now() - t0 < 20 * 60000) { if (await pg.evaluate(() => !!window.STATS_DONE)) break; await pg.waitForTimeout(5000); }
   const v = await pg.evaluate(() => V), done = await pg.evaluate(() => !!window.STATS_DONE);
   fs.writeFileSync(out, JSON.stringify({ t: Date.now(), done, v: Object.assign(old, v) }));
   console.log('counters:', Object.keys(v).length, 'done:', done, 'secs:', Math.round((Date.now() - t0) / 1000));

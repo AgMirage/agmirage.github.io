@@ -1,7 +1,8 @@
 name: Stats snapshot (for stats.html graphs)
-# GitHub's own timer (schedule) never fired for this repo, so the job keeps itself going:
-# it saves a snapshot every 30 min for ~5.5 hours, then starts the next run of itself.
-# The schedule stays as a backup in case the chain ever breaks.
+# GitHub's own timer (schedule) fires rarely for this repo, so the job keeps itself going:
+# each run saves 2 snapshots 30 min apart (1 hour; long runs kept losing their runner),
+# then starts the next run of itself unless one is already waiting.
+# Every run chains the same way, so a schedule run that bumps a waiting run can't break the chain.
 on:
   schedule:
     - cron: '3,33 * * * *'
@@ -15,7 +16,7 @@ concurrency:
 jobs:
   snap:
     runs-on: ubuntu-latest
-    timeout-minutes: 350
+    timeout-minutes: 90
     steps:
       - uses: actions/checkout@v4
         with: { path: site }
@@ -23,7 +24,7 @@ jobs:
         run: npm i --no-save --prefix site/tools/stats playwright@1 && npx --prefix site/tools/stats playwright install --with-deps chromium
       - name: Snapshots every 30 min
         run: |
-          rounds=11; [ "${{ github.event_name }}" = "schedule" ] && rounds=1
+          rounds=2
           for i in $(seq 1 $rounds); do
             st=$(date +%s)
             rm -rf data
@@ -31,12 +32,16 @@ jobs:
               mkdir data && cd data && git init -q -b stats-data && git remote add origin "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" && cd ..; }
             (cd site && git pull -q origin main || true)
             python3 site/tools/stats/collect.py site/stats.html data/history.json || true
-            timeout 900 node site/tools/stats/dump.js data/counts.json || true
+            timeout 1300 node site/tools/stats/dump.js data/counts.json || true
             (cd data && git config user.name "stats-bot" && git config user.email "41898282+github-actions[bot]@users.noreply.github.com" \
               && git add -A && git commit -q -m "snapshot $(date -u +%FT%H:%MZ)" && git push -q origin stats-data) || echo "save failed"
-            w=$((1795 - $(date +%s) + st)); [ $i -lt $rounds ] && [ $w -gt 0 ] && sleep $w
+            w=$((1795 - $(date +%s) + st)); if [ $w -gt 0 ]; then sleep $w; fi
           done
+          true
       - name: Start the next run
-        if: always() && github.event_name != 'schedule'
+        if: always()
         env: { GH_TOKEN: "${{ github.token }}" }
-        run: gh workflow run stats-snapshot.yml --repo "${{ github.repository }}" --ref main
+        run: |
+          n=0; for st in queued pending waiting requested; do
+            c=$(gh api "repos/${{ github.repository }}/actions/workflows/stats-snapshot.yml/runs?status=$st&per_page=5" --jq '.total_count' || echo 0); n=$((n + c)); done
+          if [ "$n" -gt 0 ]; then echo "a run is already waiting, it will carry on"; else gh workflow run stats-snapshot.yml --repo "${{ github.repository }}" --ref main; fi

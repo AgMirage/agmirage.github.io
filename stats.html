@@ -233,7 +233,7 @@ try{var lc=JSON.parse(localStorage.getItem('statsCache')||'null');if(lc&&lc.v){C
 async function loadCache(){if(DUMP)return;try{var r=await fetch('https://raw.githubusercontent.com/AgMirage/agmirage.github.io/stats-data/counts.json?t='+Math.floor(Date.now()/60000));if(!r.ok)return;var j=await r.json();
   if(j&&j.v&&j.t>CT){C=j.v;CT=j.t;}}catch(e){}}
 function prefill(){Object.keys(C).forEach(function(k){if(V[k]!=null)return;document.querySelectorAll('[data-k="'+k.replace(/"/g,'')+'"]').forEach(function(el){if(el.textContent==='…')el.innerHTML=C[k]+delta(k,C[k]);});});}
-/* LAZY: the saved copy is fresh, so only what's on screen is fetched live; other tabs go live when opened. Refresh = everything. */
+/* LAZY: there is a saved copy from the last 12 hours, so only what's on screen is fetched live; other tabs go live when opened. Refresh = everything. */
 var LAZY=false,FORCE=false,LIVEG={},DET={},JOBS={};
 function liveTab(t,my){if(!LAZY)return;
   if(DET[t]&&!LIVEG[t]){LIVEG[t]=1;var d=DET[t];d[1].forEach(function(k){want(d[0],k,t);});}
@@ -261,14 +261,23 @@ function snapNow(){var cur={};Object.keys(C).forEach(function(k){cur[k]=C[k];});
   return cur;}
 function ago(t){var m=Math.round((Date.now()-t)/60000);if(m<60)return m+' min ago';var h=Math.round(m/60);if(h<48)return h+' h ago';return Math.round(h/24)+' days ago';}
 
-/* ---------- counter queue: the service allows ~30 requests per few seconds ---------- */
-var Q=[],busy=false;
-function pump(){if(busy||!Q.length)return;busy=true;var it=Q.shift();
+/* ---------- counter queue: the service allows 30 requests per 10 seconds per IP (fixed window) ----------
+   Sends up to 28 at once, then waits for the next window, instead of one at a time (about 2x faster).
+   A failed request is retried; if it still fails, the saved number stays instead of a wrong 0. */
+var Q=[],INF=0,WIN=0,WN=0,QT=0,WMAX=28,WLEN=10600;
+function pump(){clearTimeout(QT);QT=0;var now=Date.now();
+  if(now-WIN>=WLEN){WIN=now;WN=0;}
+  while(Q.length&&WN<WMAX&&INF<12){WN++;INF++;send(Q.shift());}
+  if(Q.length&&!QT)QT=setTimeout(pump,WN>=WMAX?Math.max(50,WIN+WLEN-Date.now()):150);}
+function send(it){
   fetch(AB+it.ns+'/'+it.k,{cache:'no-store'}).then(function(r){
-    if(r.status===429){Q.unshift(it);setTimeout(function(){busy=false;pump();},3000);return;}
+    if(r.status===429){INF--;Q.unshift(it);WIN=Date.now();WN=WMAX;pump();return;}
+    if(r.status>=500)throw new Error('server');
     return (r.ok?r.json():{value:0}).then(function(j){done(it,(j&&j.value)||0);});
-  }).catch(function(){done(it,0);});
-  function done(it,v){V[it.ns+'/'+it.k]=v;it.res(v);setTimeout(function(){busy=false;pump();},380);}
+  }).catch(function(){
+    if((it.tries=(it.tries||0)+1)<3){INF--;Q.push(it);pump();return;}
+    var key=it.ns+'/'+it.k;done(it,C[key]!=null?C[key]:0,true);});
+  function done(it,v,saved){INF--;if(!saved)V[it.ns+'/'+it.k]=v;it.res(v);pump();}
 }
 function get(ns,k,grp){var key=ns+'/'+k;if(V[key]!=null)return Promise.resolve(V[key]);
   if(PEND[key])return PEND[key];
@@ -734,7 +743,7 @@ async function loadAll(){
   document.getElementById('since').textContent=BASET?ago(BASET)+' ('+new Date(BASET).toLocaleString([], {month:'short',day:'numeric',hour:'numeric',minute:'2-digit'})+')':'your last look (this is your first, so no "new" marks yet)';
   prefill();pcts();
   await Promise.race([loadCache(),new Promise(function(r){setTimeout(r,3000);})]);if(my!==GEN)return;
-  LAZY=!DUMP&&!FORCE&&CT&&Date.now()-CT<45*60000;FORCE=false;LIVEG={};JOBS={};DET={};
+  LAZY=!DUMP&&!FORCE&&CT&&Date.now()-CT<12*3600000;FORCE=false;LIVEG={};JOBS={};DET={};
   prefill();pcts();if(CT)document.getElementById('upd').textContent='Showing numbers saved '+ago(CT)+' · updating live...';
   route();
   HP=loadHist();var hp=HP,o=loadOOC();loadProfile().then(drawKpis);loadChars();o.then(function(){drawConv();drawKpis();});Promise.all([o,hp]).then(function(){GRREADY=true;drawCur();drawGoal();});
