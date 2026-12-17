@@ -468,19 +468,3 @@ body.np-open .bar{display:none}
 .mfrom{display:block;margin-top:12px;font-size:14px;color:var(--mist)}
 .mfrom select{display:block;width:100%;margin-top:6px;font:15px var(--sans);color:var(--moon);background:#2a1f5c;border:1px solid var(--line);border-radius:10px;padding:9px 10px}
 
-.mhead .egg .st-tiers{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:10px;margin:10px 0 6px}
-.mhead .egg .st-t{padding:10px 12px;border-radius:10px;border:1px solid rgba(238,233,255,.14);background:rgba(0,0,0,.18)}
-.mhead .egg .st-t b{display:block;font-size:13px;font-weight:600}
-.mhead .egg .st-t:not(.got){opacity:.7}
-.mhead .egg .st-t .code{font-size:20px;margin:6px 0 2px}
-.mhead .egg .st-t p{font-size:13px}
-.mhead .egg .st-t .btn{margin-top:8px}
-.mhead .egg .st-how{font-size:13px;opacity:.8}
-
-.mhead .egg.st-egg{position:relative}
-.mhead .egg .st-min{position:absolute;top:8px;right:10px;background:rgba(238,233,255,.08);border:1px solid rgba(238,233,255,.18);color:#eee9ff;border-radius:999px;font-size:12px;padding:4px 10px;cursor:pointer}
-.mhead .egg .st-mini{display:none;font-style:normal;letter-spacing:.04em;color:#eee9ff;opacity:.8}
-.mhead .egg.st-egg.min{padding:8px 14px}
-.mhead .egg.st-egg.min>*:not(.k):not(.st-min){display:none}
-.mhead .egg.st-egg.min .st-mini{display:inline}
-.mhead .egg.st-egg.min .st-min{top:50%;transform:translateY(-50%)}
