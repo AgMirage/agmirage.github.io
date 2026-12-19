@@ -25,7 +25,7 @@ h1{font-size:clamp(36px,6vw,64px)}h2{font-size:30px}
 .btn{display:inline-block;padding:11px 20px;border-radius:999px;border:1px solid #ffffff2a;color:var(--ink);text-decoration:none;font-weight:700;background:#ffffff0d;cursor:pointer;font:inherit;font-weight:700}
 .btn.p{background:var(--gold);color:#201a05;border-color:var(--gold)}
 .btn:hover{filter:brightness(1.15)}
-.soon{opacity:.6;border-style:dashed}
+.soon{opacity:.6;border-style:dashed}.author{grid-template-columns:1fr}.author h2{margin-top:.3em}
 .codebox{display:flex;gap:10px;margin:20px 0;flex-wrap:wrap}
 .codebox input{flex:1;min-width:220px;padding:14px 18px;border-radius:999px;border:1px solid #a99bff55;background:#0d0b1c;color:var(--ink);font:inherit;font-size:18px;letter-spacing:.06em}
 .msg{min-height:24px;color:var(--mute)}
@@ -77,6 +77,10 @@ footer{text-align:center;color:var(--mute);font-size:13px;padding:30px}
  <button class="btn" type="button" onclick="show('music')">Soundtrack</button>
  <button class="btn" type="button" onclick="show('codes')">Secret codes</button></div></div>
 </div>
+<div class="story author"><div style="grid-column:1/-1"><span class="badge">ABOUT THE AUTHOR</span>
+<h2>NightQuill</h2>
+<p>I write interactive stories: big casts, hidden identities, original soundtracks, and the kind of slow reveals that make you gasp at your screen. Every story gets a companion page here with the cast, the songs and a few secrets. Thank you for playing.</p>
+<p class="found">Find me on IsekaiZero as <b>nightquill</b>.</p></div></div>
 <div class="story soon"><div style="grid-column:1/-1"><h2>More stories are on the way</h2><p class="lead">New ones will land here as they go live.</p></div></div>
 </section>
 <section id="codes">
