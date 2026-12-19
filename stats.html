@@ -250,7 +250,7 @@ function liveTab(t,my){if(!LAZY)return;
   var lg=t+'-loves';if(JOBS[lg]&&!LIVEG[lg]){LIVEG[lg]=1;var lj=JOBS[lg];delete JOBS[lg];loveList.apply(null,lj);}
   var pg=t+'-pollsongs';if(JOBS[pg]&&!LIVEG[pg]){LIVEG[pg]=1;var pj=JOBS[pg];delete JOBS[pg];pollSongs.apply(null,pj);}
   front(t+'-songs');front(t+'-hooks');front(t+'-loves');front(t+'-pollsongs');front(t);} /* the open tab's numbers jump the queue */
-var saveT=0;function saveCache(){if(DUMP)return;clearTimeout(saveT);saveT=setTimeout(function(){var v=Object.assign({},C,V);try{localStorage.setItem('statsCache',JSON.stringify({t:Date.now(),v:v}));}catch(e){}},1500);}
+var saveT=0;function saveCache(){if(DUMP)return;clearTimeout(saveT);saveT=setTimeout(function(){var v=Object.assign({},C,V);try{localStorage.setItem('statsCache',JSON.stringify({t:(FULL||!CT)?Date.now():CT,v:v}));}catch(e){}},1500);}
 var OO={};     // ooc id -> story data
 var esc=function(x){return String(x==null?'':x).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});};
 
@@ -288,7 +288,9 @@ function send(it){
     var key=it.ns+'/'+it.k;done(it,C[key]!=null?C[key]:0,true);});
   function done(it,v,saved){INF--;if(!saved)V[it.ns+'/'+it.k]=v;it.res(v);pump();}
 }
+var NOLIVE=false,FULL=false; /* NOLIVE: the saved copy is under 45 min old, so counters come straight from it (no slow counter-service calls) */
 function get(ns,k,grp){var key=ns+'/'+k;if(V[key]!=null)return Promise.resolve(V[key]);
+  if(NOLIVE&&C[key]!=null){V[key]=C[key];return Promise.resolve(C[key]);}
   if(PEND[key])return PEND[key];
   return PEND[key]=new Promise(function(res){Q.push({ns:ns,k:k,g:grp||'',res:function(v){delete PEND[key];res(v);}});pump();});}
 var PEND={};
@@ -752,8 +754,8 @@ async function loadAll(){
   document.getElementById('since').textContent=BASET?ago(BASET)+' ('+new Date(BASET).toLocaleString([], {month:'short',day:'numeric',hour:'numeric',minute:'2-digit'})+')':'your last look (this is your first, so no "new" marks yet)';
   prefill();pcts();
   await Promise.race([loadCache(),new Promise(function(r){setTimeout(r,3000);})]);if(my!==GEN)return;
-  LAZY=!DUMP&&!FORCE&&CT&&Date.now()-CT<12*3600000;FORCE=false;LIVEG={};JOBS={};DET={};
-  prefill();pcts();if(CT)document.getElementById('upd').textContent='Showing numbers saved '+ago(CT)+' · updating live...';
+  LAZY=!DUMP&&!FORCE&&CT&&Date.now()-CT<12*3600000;NOLIVE=!DUMP&&!FORCE&&CT&&Date.now()-CT<45*60000;FULL=!NOLIVE&&!LAZY;FORCE=false;LIVEG={};JOBS={};DET={};
+  prefill();pcts();if(CT)document.getElementById('upd').textContent=NOLIVE?'Numbers saved '+ago(CT)+' · checking the rest...':'Showing numbers saved '+ago(CT)+' · updating live...';
   route();
   HP=loadHist();var hp=HP,o=loadOOC();loadProfile().then(drawKpis);loadChars();o.then(function(){drawConv();drawKpis();});Promise.all([o,hp]).then(function(){GRREADY=true;drawCur();drawGoal();});
   var first=[];
@@ -765,12 +767,12 @@ async function loadAll(){
   route();
   await Promise.all(first.concat([o]));
   await hp;if(my!==GEN)return;GRREADY=true;drawCur();
-  var t=new Date();document.getElementById('upd').textContent='Top numbers live as of '+t.toLocaleTimeString([], {hour:'numeric',minute:'2-digit'})+' · the rest updating in the background';
+  var t=new Date();if(!NOLIVE)document.getElementById('upd').textContent='Top numbers live as of '+t.toLocaleTimeString([], {hour:'numeric',minute:'2-digit'})+' · the rest updating in the background';
   await Promise.all(det);if(my!==GEN)return;
   drawCur();
   await songsP;if(my!==GEN)return;
   if(!DUMP)saveBase();
-  document.getElementById('upd').textContent=LAZY?'Top numbers live as of '+t.toLocaleTimeString([], {hour:'numeric',minute:'2-digit'})+' · details saved '+ago(CT)+' (each tab updates live when opened; Refresh = all live)':'Updated '+t.toLocaleTimeString([], {hour:'numeric',minute:'2-digit'})+' · everything loaded';
+  document.getElementById('upd').textContent=NOLIVE?'Numbers saved '+ago(CT)+' (saved every 30 min) · press Refresh for live counts':LAZY?'Top numbers live as of '+t.toLocaleTimeString([], {hour:'numeric',minute:'2-digit'})+' · details saved '+ago(CT)+' (each tab updates live when opened; Refresh = all live)':'Updated '+t.toLocaleTimeString([], {hour:'numeric',minute:'2-digit'})+' · everything loaded';
   window.STATS_DONE=true;
 }
 document.getElementById('ref').onclick=function(){FORCE=true;loadAll();};
