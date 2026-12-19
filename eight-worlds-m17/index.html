@@ -821,13 +821,13 @@ qIntro();
 /* ---------- soundtrack ---------- */
 const au=$('au');let SONGS=[],QU=[],qp=-1,curS=null,lineEls=[],lastLine=-1,finished={};
 const fmt=t=>!isFinite(t)?'0:00':Math.floor(t/60)+':'+String(Math.floor(t%60)).padStart(2,'0');
-const GROUPS=[['main','The soundtrack','The songs made for this story. More are on the way.'],['spare','Other takes','Different takes of the story\'s songs.']];
+const GROUPS=[['suno','Suno songs','The newest songs, made in Suno.'],['main','More songs','The first songs made for this story.'],['spare','Other takes','Different takes of the story\'s songs.']];
 async function loadSongs(){
  const site=await fetch('data/site.json',{cache:'no-cache'}).then(r=>r.json()).catch(()=>({songs:[]}));
  SONGS=(site.songs||[]).map(s=>({key:s.id,id:s.id,title:s.title,singer:s.singer,who:s.who,group:s.group,art:s.art,audio:'audio/'+s.id+'.mp3',lines:s.lines||[],genre:s.genre||'',feel:s.feel||'',secret:s.secret||'',dur:s.dur||0}));
  $('songCount').textContent=SONGS.filter(s=>s.group!=='spare').length;
  $('mcount').textContent=SONGS.length+' songs';drawEgg();
- NQ.add(SONGS.filter(x=>x.group==='main').map(x=>({id:x.key,title:x.title,who:x.singer,src:x.audio,lines:x.lines,secret:x.secret,art:'img/th/'+x.art+'.jpg',voice:['marcus','brennan'].includes(x.who)?'m':'f'})));if(VIEW.length)draw();
+ NQ.add(SONGS.filter(x=>x.group==='main'||x.group==='suno').map(x=>({id:x.key,title:x.title,who:x.singer,src:x.audio,lines:x.lines,secret:x.secret,art:'img/th/'+x.art+'.jpg',voice:['marcus','brennan'].includes(x.who)?'m':'f'})));if(VIEW.length)draw();
  $('songs').innerHTML=GROUPS.map(([g,t,d])=>{const L=SONGS.filter(s=>s.group===g);if(!L.length)return'';return`<div class="sgroup"><h3>${t}</h3><p class="mute" style="font-size:14.5px;margin:0">${d}</p><div class="slist">${L.map(s=>`<button class="song" type="button" data-key="${s.key}"><img src="img/th/${s.art}.jpg" alt="" loading="lazy"><div style="min-width:0"><b>${s.id==='every-legend-is-me'?'<i class="star" aria-label="Main theme">★</i> ':''}${esc(s.title)}</b><span>${esc(s.singer)}</span></div><em>${s.dur?fmt(s.dur):''}</em></button>`).join('')}</div></div>`}).join('');
  if(pendingKey){const k=pendingKey;pendingKey=null;playKey(k)}
 }
