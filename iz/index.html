@@ -90,7 +90,7 @@ footer{text-align:center;color:var(--mute);font-size:13px;padding:30px}
 <h1>Soundtrack</h1>
 <p class="lead">Original songs for the story, with lyrics that follow along.</p>
 <div class="player"><div class="sl" id="sl"></div>
-<div class="np" id="np"><div class="top"><img id="npI" alt="" hidden><div><b id="npT">Pick a song</b><div class="found" id="npS"></div></div><button class="kb" id="kb" type="button" aria-pressed="false">Karaoke fill</button></div><audio id="au" preload="none"></audio><div class="ctl"><button id="pp" type="button" aria-label="Play or pause">▶</button><span id="cT">0:00</span><input id="sk" type="range" min="0" max="1000" value="0" aria-label="Seek"><span id="dT">0:00</span><button id="pv" type="button" aria-label="Previous">⏮</button><button id="nx" type="button" aria-label="Next">⏭</button></div><div class="ly" id="ly"></div></div></div>
+<div class="np" id="np"><div class="top"><img id="npI" alt="" hidden><div><b id="npT">Pick a song</b><div class="found" id="npS"></div></div><button class="kb" id="kb" type="button" aria-pressed="true">Karaoke fill</button></div><audio id="au" preload="none"></audio><div class="ctl"><button id="pp" type="button" aria-label="Play or pause">▶</button><span id="cT">0:00</span><input id="sk" type="range" min="0" max="1000" value="0" aria-label="Seek"><span id="dT">0:00</span><button id="pv" type="button" aria-label="Previous">⏮</button><button id="nx" type="button" aria-label="Next">⏭</button></div><div class="ly" id="ly"></div></div></div>
 </section>
 </main>
 <footer>Fan-made companion hub. Everything here is rated M17.</footer>
@@ -147,8 +147,8 @@ const step=d=>{const n=SONGS.filter(s=>s.group==='suno'||s.group==='main');if(!c
 $('#nx').onclick=()=>step(1);$('#pv').onclick=()=>step(-1);
 au.addEventListener('timeupdate',()=>{const d=au.duration||0;if(document.activeElement!==$('#sk'))$('#sk').value=d?au.currentTime/d*1000:0;$('#cT').textContent=fmt(au.currentTime);$('#dT').textContent=fmt(d)});
 $('#sk').addEventListener('input',e=>{if(au.duration)au.currentTime=e.target.value/1000*au.duration});
-const NP=$('#np');if(localStorage.getItem('izKara')){NP.classList.add('kara');$('#kb').setAttribute('aria-pressed','true')}
-$('#kb').onclick=()=>{const on=NP.classList.toggle('kara');$('#kb').setAttribute('aria-pressed',on);localStorage.setItem('izKara',on?'1':'')};
+const NP=$('#np');if(localStorage.getItem('izKara')!=='0'){NP.classList.add('kara');$('#kb').setAttribute('aria-pressed','true')}
+$('#kb').onclick=()=>{const on=NP.classList.toggle('kara');$('#kb').setAttribute('aria-pressed',on);localStorage.setItem('izKara',on?'1':'0')};
 document.querySelector('nav').addEventListener('click',()=>setTimeout(()=>{last=-1;sync()},60));
 })();
 
