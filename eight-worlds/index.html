@@ -953,8 +953,8 @@ addEventListener('hashchange',()=>{if($('np').classList.contains('on'))closeNP()
 $('pbLy').onclick=openNP;$('pbArt').onclick=openNP;$('pbArt').onkeydown=e=>{if(e.key==='Enter')openNP()};$('npX').onclick=closeNP;
 addEventListener('keydown',e=>{if(e.key==='Escape'&&$('np').classList.contains('on'))closeNP()});
 $('npSec').onclick=()=>$('npSec').classList.add('on');
-$('npKara').onclick=()=>{const on=$('np').classList.toggle('kara');$('npKara').setAttribute('aria-pressed',on);localStorage.setItem('ewKara',on?'1':'')};
-if(localStorage.getItem('ewKara')){$('np').classList.add('kara');$('npKara').setAttribute('aria-pressed','true')}
+$('npKara').onclick=()=>{const on=$('np').classList.toggle('kara');$('npKara').setAttribute('aria-pressed',on);localStorage.setItem('ewKara2',on?'1':'')};
+if(localStorage.getItem('ewKara2')){$('np').classList.add('kara');$('npKara').setAttribute('aria-pressed','true')}
 $('npL').addEventListener('click',e=>{const p=e.target.closest('p[data-i]');if(!p||!curS)return;const ln=curS.lines[+p.dataset.i];if(ln&&ln.t!=null){au.currentTime=Math.max(0,ln.t-.15);if(au.paused)au.play()}});
 ['pbSeek','npSeek'].forEach(id=>$(id).addEventListener('input',e=>{if(au.duration)au.currentTime=e.target.value/1000*au.duration}));
 function sync(){const t=au.currentTime,d=au.duration||curS&&curS.dur||0;
