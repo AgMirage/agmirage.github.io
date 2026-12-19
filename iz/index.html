@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Stories on IsekaiZero · Hub</title>
+<meta name="description" content="Companion hub for stories on IsekaiZero: cast, soundtrack and secret codes. M17.">
+<style>
+:root{--bg:#07060f;--ink:#eef0f7;--mute:#9aa0b8;--gold:#f7e2a6;--vio:#a99bff;--card:rgba(20,18,40,.72)}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Nunito Sans",system-ui,sans-serif;min-height:100vh;overflow-x:hidden}
+canvas#sky{position:fixed;inset:0;z-index:-1}
+header{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:18px 5vw;position:sticky;top:0;background:linear-gradient(#07060fee,#07060f00);backdrop-filter:blur(6px);z-index:5}
+.logo{font:700 20px "Cormorant Garamond",Georgia,serif;letter-spacing:.04em;color:var(--gold)}
+nav{display:flex;gap:6px;flex-wrap:wrap}
+nav button{background:none;border:1px solid transparent;color:var(--mute);padding:8px 14px;border-radius:999px;font:inherit;cursor:pointer}
+nav button.on,nav button:hover{color:var(--ink);border-color:#a99bff55;background:#a99bff18}
+main{max-width:1060px;margin:0 auto;padding:10px 5vw 80px}
+section{display:none;animation:in .5s}section.on{display:block}
+@keyframes in{from{opacity:0;transform:translateY(8px)}}
+h1,h2{font-family:"Cormorant Garamond",Georgia,serif;font-weight:700;margin:.4em 0 .2em}
+h1{font-size:clamp(36px,6vw,64px)}h2{font-size:30px}
+.lead{color:var(--mute);max-width:640px}
+.badge{display:inline-block;border:1px solid #f7e2a666;color:var(--gold);border-radius:999px;padding:2px 12px;font-size:13px;letter-spacing:.08em}
+.story{display:grid;grid-template-columns:minmax(0,320px) 1fr;gap:28px;background:var(--card);border:1px solid #ffffff14;border-radius:22px;padding:22px;margin:26px 0;box-shadow:0 0 60px #6f5cff22}
+.story img{width:100%;border-radius:16px;display:block;aspect-ratio:2/3;object-fit:cover;box-shadow:0 0 40px #f7e2a633}
+.btns{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
+.btn{display:inline-block;padding:11px 20px;border-radius:999px;border:1px solid #ffffff2a;color:var(--ink);text-decoration:none;font-weight:700;background:#ffffff0d;cursor:pointer;font:inherit;font-weight:700}
+.btn.p{background:var(--gold);color:#201a05;border-color:var(--gold)}
+.btn:hover{filter:brightness(1.15)}
+.soon{opacity:.6;border-style:dashed}
+.codebox{display:flex;gap:10px;margin:20px 0;flex-wrap:wrap}
+.codebox input{flex:1;min-width:220px;padding:14px 18px;border-radius:999px;border:1px solid #a99bff55;background:#0d0b1c;color:var(--ink);font:inherit;font-size:18px;letter-spacing:.06em}
+.msg{min-height:24px;color:var(--mute)}
+.reveal{background:var(--card);border:1px solid #f7e2a644;border-radius:18px;padding:20px;margin:14px 0;display:grid;grid-template-columns:140px 1fr;gap:18px;box-shadow:0 0 40px #f7e2a61a;animation:in .5s}
+.reveal img{width:140px;border-radius:12px;aspect-ratio:2/3;object-fit:cover}
+.reveal h3{margin:.1em 0;font:700 24px "Cormorant Garamond",Georgia,serif;color:var(--gold)}
+.reveal small{color:var(--vio);letter-spacing:.1em}
+.found{color:var(--mute);font-size:14px}
+.songs a{display:block;padding:14px 18px;margin:8px 0;border-radius:14px;background:var(--card);border:1px solid #ffffff14;color:var(--ink);text-decoration:none}
+.songs a:hover{border-color:#a99bff66}
+footer{text-align:center;color:var(--mute);font-size:13px;padding:30px}
+@media(max-width:720px){.story{grid-template-columns:1fr}.reveal{grid-template-columns:1fr}.reveal img{width:100px}}
+</style></head><body>
+<canvas id="sky"></canvas>
+<header><div class="logo">✦ Stories on IsekaiZero</div>
+<nav id="nav"><button data-t="stories" class="on">Stories</button><button data-t="codes">Secret codes</button><button data-t="music">Soundtrack</button></nav></header>
+<main>
+<section id="stories" class="on">
+<span class="badge">M17</span>
+<h1>Companion hub</h1>
+<p class="lead">Cast, soundtrack and secrets for the stories I write on IsekaiZero. Play in the story, then come here for the extras.</p>
+<div class="story">
+ <img src="../eight-worlds-m17/img/cover.jpg" alt="I Saved Eight Worlds and Now I Am an F Rank cover">
+ <div><span class="badge">ACADEMY · HIDDEN POWER</span>
+ <h2>I Saved Eight Worlds and Now I Am an F Rank</h2>
+ <p>You saved eight worlds under eight faces. Now you're an F-rank at the Academy of Worlds, where everyone studies your legends wrong. 36 characters, eight worlds, a tournament inside your own old battles.</p>
+ <div class="btns"><a class="btn p" href="https://www.isekaizero.ai/storylines/6b24d725ebaf404ee3acba8d" target="_blank" rel="noopener">Play on IsekaiZero</a>
+ <a class="btn" href="../eight-worlds-m17/">Story site: cast &amp; worlds</a>
+ <a class="btn" href="../eight-worlds-m17/#music">Soundtrack</a>
+ <button class="btn" type="button" onclick="show('codes')">Secret codes</button></div></div>
+</div>
+<div class="story soon"><div style="grid-column:1/-1"><h2>More stories are on the way</h2><p class="lead">New ones will land here as they go live.</p></div></div>
+</section>
+<section id="codes">
+<h1>Secret codes</h1>
+<p class="lead">Type a code to unlock something from the story: a page of the textbook, a legend's file, a hidden note. Hint: the Academy teaches eight legends, and some of them have names worth trying.</p>
+<div class="codebox"><input id="code" placeholder="Enter a code" autocomplete="off" spellcheck="false"><button class="btn p" id="go" type="button">Unlock</button></div>
+<div class="msg" id="msg"></div><div id="out"></div>
+<p class="found" id="count"></p>
+</section>
+<section id="music">
+<h1>Soundtrack</h1>
+<p class="lead">Original songs for the story. Open the full player, with synced lyrics, on the story site.</p>
+<div class="songs"><a href="../eight-worlds-m17/#music">▶ Open the full soundtrack player</a></div>
+</section>
+</main>
+<footer>Fan-made companion hub. Everything here is rated M17.</footer>
+<script>
+const $=s=>document.querySelector(s);
+function show(t){document.querySelectorAll('section').forEach(s=>s.classList.toggle('on',s.id===t));document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('on',b.dataset.t===t));history.replaceState(null,'','#'+t);scrollTo(0,0)}
+$('#nav').onclick=e=>{const b=e.target.closest('button');if(b)show(b.dataset.t)};
+if(location.hash.slice(1)&&$('#'+location.hash.slice(1)))show(location.hash.slice(1));
+const I='../eight-worlds-m17/img/';
+const CODES={
+'FORTY':{k:'Textbook, page forty',t:'The Silent Saint',img:'legend-saint.jpg',b:'"The Silent Saint froze a plague for a hundred years and died a martyr in the cathedral. Page forty." That is what Professor Voss teaches. The textbook leaves out how you really left: through the back door, with a little girl on your back.'},
+'BACKROW':{k:'Hidden track',t:'Page Forty',img:'scene-lecture.jpg',b:'The song of the F-rank in the back row, taking notes on their own life. Open the soundtrack and find it under New and improved.',link:['../eight-worlds-m17/#music','Open the soundtrack']},
+'SILENTSAINT':{k:'Legend file · Frost',t:'The Silent Saint',img:'legend-saint.jpg',b:'Frost, the ice kingdom of frozen cathedrals. The textbook says martyr. The statue has a veil and no smile. The girl you carried out of that city is now teaching the class.'},
+'WITCH':{k:'Legend file · The Red Moon',t:'The Witch of the Red Moon',img:'legend-witch.jpg',b:'A demon abyss under a red moon, and a throne that someone ruled for a year without a single border war. The ledger of that year is still studied by the people who lost it.'},
+'MASKEDDUKE':{k:'Legend file · The Sky Isles',t:'The Masked Duke',img:'legend-duke.jpg',b:'The floating-island empire put a reward on the Duke\'s true name. It has never been collected.'},
+'NAMELESSSWORD':{k:'Legend file · The Sun Empire',t:'The Nameless Sword',img:'legend-sword.jpg',b:'He beat the Sun Tyrant hand to hand and left without a name. A carving on the palace gate still shows a giant with no face. Plenty of students claim to be him.'},
+'ZERO':{k:'Legend file · Neon City',t:'Zero, the Ghost in the Code',img:'legend-zero.jpg',b:'Eleven years of rumours and one very thick folder. The hacker keeping it has never seen a face.'},
+'LASTPILOT':{k:'Legend file · The Fleet',t:'The Last Pilot',img:'legend-pilot.jpg',b:'Starships run on star magic, and every cadet wants the Last Pilot\'s call sign.'},
+'SPIRITBRIDE':{k:'Legend file · The Deepwood',t:'The Spirit Bride',img:'legend-bride.jpg',b:'A living forest of spirits and a wedding nobody in the Academy remembers correctly.'},
+'DROWNEDSTAR':{k:'Legend file · The Tide',t:'The Drowned Star',img:'legend-star.jpg',b:'The newest legend, only five years old. The sea world still sings her to sleep, and some of the people who were there are still alive.'},
+'FRANK':{k:'Your file',t:'F-rank, first year',img:'scene-savior.jpg',b:'Enrolled at the Academy of Worlds. Seat: back row. Rank: F. Notes: "does not seem to try." Every legend in the textbook is you.'}
+};
+const norm=s=>s.toUpperCase().replace(/[^A-Z]/g,'');
+let got=[];try{got=JSON.parse(localStorage.getItem('izCodes')||'[]')}catch(e){}
+function card(k,c){const d=document.createElement('div');d.className='reveal';d.innerHTML=`<img src="${I+c.img}" alt=""><div><small>${c.k.toUpperCase()}</small><h3>${c.t}</h3><p>${c.b}</p>${c.link?`<a class="btn" href="${c.link[0]}">${c.link[1]}</a>`:''}</div>`;$('#out').prepend(d)}
+function count(){$('#count').textContent=`Codes found: ${got.length} of ${Object.keys(CODES).length}`}
+got.forEach(k=>CODES[k]&&card(k,CODES[k]));count();
+function tryCode(){const k=norm($('#code').value);if(!k)return;const c=CODES[k];
+ if(!c){$('#msg').textContent='Nothing happens. Try another.';return}
+ if(got.includes(k)){$('#msg').textContent='Already unlocked.';return}
+ got.push(k);try{localStorage.setItem('izCodes',JSON.stringify(got))}catch(e){}
+ $('#msg').textContent='Unlocked.';card(k,c);count();$('#code').value=''}
+$('#go').onclick=tryCode;$('#code').addEventListener('keydown',e=>{if(e.key==='Enter')tryCode()});
+// sky
+(function(){const c=$('#sky'),x=c.getContext('2d');let W,H,S=[];const r=()=>{W=c.width=innerWidth;H=c.height=innerHeight;S=Array.from({length:Math.min(140,W/9|0)},()=>({x:Math.random()*W,y:Math.random()*H,r:Math.random()*1.5+.3,v:Math.random()*.12+.02,p:Math.random()*6}))};r();addEventListener('resize',r);
+const red=matchMedia('(prefers-reduced-motion:reduce)').matches;
+function d(t){x.clearRect(0,0,W,H);const g=x.createRadialGradient(W*.7,H*.1,0,W*.7,H*.1,W*.8);g.addColorStop(0,'#2a1d5c88');g.addColorStop(1,'#07060f00');x.fillStyle=g;x.fillRect(0,0,W,H);
+const g2=x.createRadialGradient(W*.1,H*.9,0,W*.1,H*.9,W*.6);g2.addColorStop(0,'#5c1d4466');g2.addColorStop(1,'#07060f00');x.fillStyle=g2;x.fillRect(0,0,W,H);
+for(const s of S){s.y-=s.v;if(s.y<0)s.y=H;x.globalAlpha=.4+.6*Math.abs(Math.sin(t/1500+s.p));x.fillStyle='#f7e2a6';x.beginPath();x.arc(s.x,s.y,s.r,0,7);x.fill()}x.globalAlpha=1;if(!red)requestAnimationFrame(d)}
+requestAnimationFrame(d)})();
+</script></body></html>
