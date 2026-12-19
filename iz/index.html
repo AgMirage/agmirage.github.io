@@ -99,8 +99,18 @@ footer{text-align:center;color:var(--mute);font-size:13px;padding:30px}
 </main>
 <footer>Fan-made companion hub. Everything here is rated M17.</footer>
 <script>
+/* Visitor counter (abacus.jasoncameron.dev, no account). Kaia's own browser is skipped (she's marked once she opens stats.html). */
+(function(){try{if(['ewOwner','sgOwner','esOwner','hubOwner','encOwner','czOwner','igOwner','wtOwner','m17Owner','izOwner'].some(function(k){return localStorage.getItem(k)})){return;}var B='https://abacus.jasoncameron.dev/hit/agmirage-izhub/';var hit=function(k){fetch(B+k,{keepalive:true}).catch(function(){});};window.izHit=hit;
+if(!sessionStorage.getItem('izV')){sessionStorage.setItem('izV','1');hit('visits');try{var r=document.referrer||'',h=r?new URL(r).hostname:'';var hub=/agmirage\.github\.io$/.test(h);if(!(hub&&new URL(r).pathname.indexOf('/iz/')===0))hit('from-'+(!h?'direct':hub?'hub':/ooc\.ai$/.test(h)?'ooc':/isekaizero/.test(h)?'isekaizero':/discord/.test(h)?'discord':/google|bing|duckduckgo/.test(h)?'search':'other'));}catch(e){}}
+if(!localStorage.getItem('izS')){localStorage.setItem('izS','1');hit('visitors');}
+var tab=function(){var h=(location.hash.slice(1)||'stories').split(/[\/?]/)[0];var k='izT-'+h;if(h&&!sessionStorage.getItem(k)){sessionStorage.setItem(k,'1');hit('t-'+h);}};tab();addEventListener('hashchange',tab);
+}catch(e){}})();
+</script>
+<script>
 const $=s=>document.querySelector(s);
-function show(t){document.querySelectorAll('section').forEach(s=>s.classList.toggle('on',s.id===t));document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('on',b.dataset.t===t));history.replaceState(null,'','#'+t);scrollTo(0,0)}
+function izh(k){try{window.izHit&&window.izHit(k)}catch(e){}}
+function show(t){try{const k='izT-'+t;if(!sessionStorage.getItem(k)){sessionStorage.setItem(k,'1');izh('t-'+t)}}catch(e){}
+document.querySelectorAll('section').forEach(s=>s.classList.toggle('on',s.id===t));document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('on',b.dataset.t===t));history.replaceState(null,'','#'+t);scrollTo(0,0)}
 $('#nav').onclick=e=>{const b=e.target.closest('button');if(b)show(b.dataset.t)};
 if(location.hash.slice(1)&&$('#'+location.hash.slice(1)))show(location.hash.slice(1));
 const I='../eight-worlds-m17/img/';
@@ -125,8 +135,9 @@ got.forEach(k=>CODES[k]&&card(k,CODES[k]));count();
 function tryCode(){const k=norm($('#code').value);if(!k)return;const c=CODES[k];
  if(!c){$('#msg').textContent='Nothing happens. Try another.';return}
  if(got.includes(k)){$('#msg').textContent='Already unlocked.';return}
- got.push(k);try{localStorage.setItem('izCodes',JSON.stringify(got))}catch(e){}
+ izh('code-ok');izh('c-'+k.toLowerCase());got.push(k);try{localStorage.setItem('izCodes',JSON.stringify(got))}catch(e){}
  $('#msg').textContent='Unlocked.';card(k,c);count();$('#code').value=''}
+document.addEventListener('click',e=>{const a=e.target.closest('a.btn');if(!a)return;izh(/isekaizero/.test(a.href)?'play':/eight-worlds-m17/.test(a.href)?'to-site':'link')});
 $('#go').onclick=tryCode;$('#code').addEventListener('keydown',e=>{if(e.key==='Enter')tryCode()});
 // player
 (async function(){const B='../eight-worlds-m17/';let SONGS=[];try{SONGS=(await (await fetch(B+'data/site.json')).json()).songs}catch(e){$('#sl').textContent='Soundtrack unavailable right now.';return}
@@ -134,7 +145,7 @@ const au=$('#au'),L=$('#ly');let cur=null,els=[],last=-1;const esc=s=>s.replace(
 const G=[['suno','New and improved'],['main','More songs']];
 const fmt=s=>s?Math.floor(s/60)+':'+String(Math.round(s%60)).padStart(2,'0'):'';
 $('#sl').innerHTML=G.map(([g,t])=>{const l=SONGS.filter(s=>s.group===g);return l.length?`<h3>${t}</h3>`+l.map(s=>`<button data-id="${s.id}"><img src="${B}img/th/${s.art}.jpg" alt="" loading="lazy"><div><b>${esc(s.title)}</b><span>${esc(s.singer||'')}</span></div><em>${fmt(s.dur)}</em></button>`).join(''):''}).join('');
-function load(s){cur=s;last=-1;au.src=B+'audio/'+s.id+'.mp3';au.play().catch(()=>{});$('#npT').textContent=s.title;$('#npS').textContent=s.singer||'';const im=$('#npI');im.hidden=false;im.src=B+'img/th/'+s.art+'.jpg';
+function load(s){izh('plays');izh('p-'+s.id);cur=s;last=-1;au.src=B+'audio/'+s.id+'.mp3';au.play().catch(()=>{});$('#npT').textContent=s.title;$('#npS').textContent=s.singer||'';const im=$('#npI');im.hidden=false;im.src=B+'img/th/'+s.art+'.jpg';
 document.querySelectorAll('.sl button').forEach(b=>b.classList.toggle('on',b.dataset.id===s.id));
 L.innerHTML=s.lines.map((x,i)=>x.tag?`<p class="tg">${esc(x.tag)}</p>`:`<p data-i="${i}">${x.l.split(' ').map(w=>`<w>${esc(w)}</w>`).join(' ')}</p>`).join('');
 els=[...L.querySelectorAll('p[data-i]')].map(el=>({el,ln:s.lines[+el.dataset.i],ws:[...el.querySelectorAll('w')]}));L.scrollTop=0}
