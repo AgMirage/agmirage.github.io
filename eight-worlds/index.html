@@ -952,6 +952,8 @@ const closeNP=()=>{$('np').classList.remove('on');document.body.style.overflow='
 addEventListener('hashchange',()=>{if($('np').classList.contains('on'))closeNP()});
 $('pbLy').onclick=openNP;$('pbArt').onclick=openNP;$('pbArt').onkeydown=e=>{if(e.key==='Enter')openNP()};$('npX').onclick=closeNP;
 addEventListener('keydown',e=>{if(e.key==='Escape'&&$('np').classList.contains('on'))closeNP()});
+addEventListener('keydown',e=>{if(e.code!=='Space'&&e.key!==' ')return;const t=e.target;if(t&&(/^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName)&&t.type!=='range'||t.isContentEditable))return;if(!curS)return;e.preventDefault();pp()});
+
 $('npSec').onclick=()=>$('npSec').classList.add('on');
 $('npKara').onclick=()=>{const on=$('np').classList.toggle('kara');$('npKara').setAttribute('aria-pressed',on);localStorage.setItem('ewKara2',on?'1':'')};
 if(localStorage.getItem('ewKara2')){$('np').classList.add('kara');$('npKara').setAttribute('aria-pressed','true')}

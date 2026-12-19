@@ -151,6 +151,7 @@ const step=d=>{const n=SONGS.filter(s=>s.group==='suno'||s.group==='main');if(!c
 $('#nx').onclick=()=>step(1);$('#pv').onclick=()=>step(-1);
 au.addEventListener('timeupdate',()=>{const d=au.duration||0;if(document.activeElement!==$('#sk'))$('#sk').value=d?au.currentTime/d*1000:0;$('#cT').textContent=fmt(au.currentTime);$('#dT').textContent=fmt(d)});
 $('#sk').addEventListener('input',e=>{if(au.duration)au.currentTime=e.target.value/1000*au.duration});
+addEventListener('keydown',e=>{if(e.code!=='Space')return;const t=e.target;if(t&&(/^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName)&&t.type!=='range'||t.isContentEditable))return;if(!cur)return;e.preventDefault();au.paused?au.play():au.pause()});
 const NP=$('#np');if(localStorage.getItem('izKara')==='1'){NP.classList.add('kara');$('#kb').setAttribute('aria-pressed','true')}
 $('#kb').onclick=()=>{const on=NP.classList.toggle('kara');$('#kb').setAttribute('aria-pressed',on);localStorage.setItem('izKara',on?'1':'')};
 document.querySelector('nav').addEventListener('click',()=>setTimeout(()=>{last=-1;sync()},60));
