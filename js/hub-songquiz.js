@@ -1,9 +1,9 @@
-/* "Find my song": a 3-question mini quiz on the hub's music page (Kaia, Dec 16 2026).
+/* "Find my song": a 3-question mini quiz on the hub's music page (the owner, Dec 16 2026).
    Opens from the 🎧 Find my song button on Start here / All songs (or #findsong). Uses the hub's own LIB/BY/playList/hit from js/hub.js.
    Play it / a runner-up's ▶ = Up Next holds the picks then the next-best matches (12 songs); Play all N = just the shown picks.
    Scores every non-spare song on mood (its Style), world (its story) and feeling (words in its title, lyrics and "feel" line),
    with a small nudge for the Start here picks, then shows the best match + 2 runners-up.
-   Quick (3 questions, top 3) or Detailed (7 questions: + pace, sound, theme vs character song, length; top 5), Kaia Dec 16.
+   Quick (3 questions, top 3) or Detailed (7 questions: + pace, sound, theme vs character song, length; top 5), the owner Dec 16.
    Stats keys (agmirage-hub): sq-mode-quick, sq-mode-long, sq-pace-*, sq-sound-*, sq-who-*, sq-len-*, sq-open, sq-done, sq-play, sq-again, sq-mood-<k>, sq-world-<k>, sq-feel-<k>. */
 (function () {
   const MOOD = [

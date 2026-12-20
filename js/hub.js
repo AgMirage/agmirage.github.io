@@ -215,7 +215,7 @@ async function loadLibrary() {
   out.sort((a, b) => a.order - b.order);
   // "newest first" = later in each site's own list
   LIB = out; BY = Object.fromEntries(LIB.map(s => [s.key, s]));
-  /* All songs default order (Kaia Dec 16: not story order): Start here picks first, then one song from each story in turn, so the list mixes stories. Spares go last, mixed the same way. */
+  /* All songs default order (the owner Dec 16: not story order): Start here picks first, then one song from each story in turn, so the list mixes stories. Spares go last, mixed the same way. */
   (() => { let n = 0; const st = out.filter(x => x.order < 0); st.forEach(x => x.mix = n++);
     [false, true].forEach(sp => { const by = {}; out.filter(x => x.order >= 0 && x.spare === sp).forEach(x => (by[x.coll] = by[x.coll] || []).push(x));
       const cols = Object.values(by); for (let i = 0; cols.some(c => c[i]); i++) cols.forEach(c => { if (c[i]) c[i].mix = n++; }); }); })();

@@ -136,7 +136,7 @@ tbody tr.gh td{background:var(--ink);color:var(--gold);font-size:12px;font-weigh
 <div class="lay"><nav id="nav"></nav>
 <main id="main"></main></div>
 <script>
-/* Marks this browser as Kaia's on EVERY site (all share agmirage.github.io), so her own visits never count. */
+/* Marks this browser as the owner's on EVERY site (all share agmirage.github.io), so her own visits never count. */
 ['hubOwner','encOwner','czOwner','esOwner','igOwner','sgOwner','ewOwner','wtOwner','m17Owner','izOwner'].forEach(function(k){try{localStorage.setItem(k,'1');}catch(e){}});
 
 var AB='https://abacus.jasoncameron.dev/get/';
@@ -327,11 +327,11 @@ function pcts2(){document.querySelectorAll('.pg').forEach(function(g){var els=[]
   els.forEach(function(e){var p=e.parentNode.querySelector('.pc');if(!p){p=document.createElement('span');p.className='pc';e.parentNode.appendChild(p);}p.textContent=den?Math.round(val(e.dataset.k)/den*100)+'%':'';});});}
 
 /* ---------- OOC (public numbers, no sign-in) ---------- */
-/* Kaia's own test chats are taken out of every OOC number. While a story is private, all of its chats are hers;
+/* the owner's own test chats are taken out of every OOC number. While a story is private, all of its chats are hers;
    the snapshot job freezes that count (meta.own) when it goes public. OWN_FIX = extra own chats added by hand. */
 var OF=['chatUserCount','chatCount','totalMessageCount','likeCount','commentCount'];
-var OWN_FIX={'eight-worlds':[1,6,0,0,0]}; /* Kaia's Eight Worlds tests: snapshots showed 1 player/6 chats at 8:08 PM PT; the 2nd player arrived with the 7th chat */
-/* All of a story's chats count as Kaia's while it's private OR while she's still its only player (1 player).
+var OWN_FIX={'eight-worlds':[1,6,0,0,0]}; /* the owner's Eight Worlds tests: snapshots showed 1 player/6 chats at 8:08 PM PT; the 2nd player arrived with the 7th chat */
+/* All of a story's chats count as the owner's while it's private OR while she's still its only player (1 player).
    Once a real player shows up, her last count stays frozen (snapshot meta.own) and keeps being subtracted. */
 function ownOf(s,d){var m=(HIST&&HIST.meta&&HIST.meta[s.id])||{},fr=m.own||[0,0,0,0,0],x=OWN_FIX[s.id]||[];
   var o=(d&&(d.visibility!=='public'||(d.chatUserCount||0)<=1))?OF.map(function(f,i){return i<3?Math.max(d[f]||0,fr[i]||0):(fr[i]||0);}):fr; /* likes/comments are never assumed hers */
@@ -512,7 +512,7 @@ function graphBlock(id){return '<div class="grp"><h2>Over time</h2><div class="g
 /* ---------- build the page ---------- */
 var nav=document.getElementById('nav'),main=document.getElementById('main');
 var TABS=[['all','All sites']].concat([['hub','My hub'],['chars','Character titles']]).concat(S.map(function(s){return [s.id,s.t];}));
-/* Stories grouped by series in the side list and the All stories table (Kaia, Dec 16). A story missing here lands in "Other stories". */
+/* Stories grouped by series in the side list and the All stories table (the owner, Dec 16). A story missing here lands in "Other stories". */
 var GROUPS=[['Overview',['all','hub','chars']],['Class Zero',['misfits','unsealed']],['Music academies',['encore','encore-v2','idol-gate']],['The Stars',['stars-going-out','thousand-years']],['Standalones',['eighth-sin','eight-worlds','watched-them-die']],['IsekaiZero',['eight-worlds-m17','iz-hub']]];
 (function(){var seen={};GROUPS.forEach(function(g){g[1].forEach(function(id){seen[id]=1;});});var rest=TABS.filter(function(t){return !seen[t[0]];}).map(function(t){return t[0];});if(rest.length)GROUPS.push(['Other stories',rest]);})();
 var TNAME={};TABS.forEach(function(t){TNAME[t[0]]=t[1];});
@@ -543,7 +543,7 @@ ov+='<div class="grp"><h2>New since...</h2><div class="gctl">'+chips('gw',GW,'24
 var CMP=[['1','First day'],['3','First 3 days'],['7','First week']];
 ov+='<div class="grp"><h2 id="g-t1">Players over time</h2><div class="gctl">'+chips('metric',MET,GR.metric)+'</div><div class="gctl">'+chips('range',RANGES,GR.range)+'</div><div class="gleg" id="g-leg"></div><div class="gbox" id="g-time"><div class="gempty" style="height:260px">Loading graphs...</div></div></div>'+
  '<div class="grp"><h2>First days after launch, compared</h2><div class="gctl">'+chips('cmp',CMP,String(GR.cmp))+'</div><div class="gbox" id="g-cmp"></div><p class="note" id="g-cmpnote"></p></div><p class="note gnote"></p>';
-/* ---------- Compare stories side by side (Kaia, Dec 16): one table at a time, picked with chips ---------- */
+/* ---------- Compare stories side by side (the owner, Dec 16): one table at a time, picked with chips ---------- */
 var CMPX=[['ooc','On OOC'],['where','Where readers are'],['site','Site visits'],['songs','Songs'],['extras','Polls, eggs & secrets']],CMPV='ooc';
 ov+='<div class="grp"><h2>Compare stories</h2><div class="gctl cmpc">'+CMPX.map(function(c){return '<button type="button" class="chip cmpb'+(c[0]===CMPV?' on':'')+'" data-cmp="'+c[0]+'">'+c[1]+'</button>';}).join('')+'</div><div class="tw"><table class="cmpt"><thead id="cmpH"></thead><tbody id="cmpB"><tr><td class="sub">Loading...</td></tr></tbody></table></div><p class="note" id="cmpN"></p></div>';
 function cmpSum(ns,pre,skip){var t=0,seen={},p=ns+'/'+pre;[V,C].forEach(function(o){Object.keys(o).forEach(function(k){if(k.indexOf(p)===0&&!seen[k]&&!(skip&&skip.test(k))){seen[k]=1;t+=(cval(k)||0);}});});return t;}
@@ -629,8 +629,8 @@ function showPane(sec,k){if(!sec.querySelector('[data-pane-go="'+k+'"]'))k=0;
 document.addEventListener('click',function(e){var b=e.target.closest('[data-pane-go]');if(!b)return;var sec=b.closest('section');showPane(sec,+b.dataset.paneGo);scrollTo({top:0});if(GRREADY)drawCur();});
 setupPanes();
 function hh(){document.documentElement.style.setProperty('--hh',document.querySelector('header').offsetHeight+'px');}hh();addEventListener('resize',hh);
-/* Certified creator goal (Kaia, Dec 16): 500 followers OR 1,000 unique players by the end of winter break.
-   Players = OOC players summed across stories, minus Kaia's own tests (an upper bound: one person who plays two stories counts twice). */
+/* Certified creator goal (the owner, Dec 16): 500 followers OR 1,000 unique players by the end of winter break.
+   Players = OOC players summed across stories, minus the owner's own tests (an upper bound: one person who plays two stories counts twice). */
 var GOAL={end:new Date('2027-01-15T23:59:00-08:00').getTime(),fol:500,ply:1000};
 function goalPlayers(){var t=0,ok=false;S.forEach(function(s){var d=OO[s.ooc];if(d){t+=d.chatUserCount||0;ok=true;}});return ok?t:null;}
 function rowPlayers(r){var t=0,m=(HIST&&HIST.meta)||{};S.forEach(function(s){var v=(r.o||{})[s.id];if(!v)return;var mm=m[s.id]||{};

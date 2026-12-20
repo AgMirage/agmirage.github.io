@@ -1070,7 +1070,7 @@ document.addEventListener('click',e=>{const a=e.target.closest('[data-hit]');if(
 }
 </script>
 <script>
-/* Visitor counter (abacus.jasoncameron.dev, no account). Kaia's own browser is skipped (she's marked once she opens stats.html). */
+/* Visitor counter (abacus.jasoncameron.dev, no account). the owner's own browser is skipped (she's marked once she opens stats.html). */
 (function(){try{if(['wtOwner','ewOwner','sgOwner','esOwner','hubOwner','encOwner','czOwner','igOwner','elOwner'].some(function(k){return localStorage.getItem(k)})){try{localStorage.setItem('wtOwner','1')}catch(e){}return;}var B='https://abacus.jasoncameron.dev/hit/agmirage-watched/';var hit=function(k){fetch(B+k,{keepalive:true}).catch(function(){});};window.wtHit=hit;
 if(!sessionStorage.getItem('wtV')){sessionStorage.setItem('wtV','1');hit('visits');try{var __r=document.referrer||'',__h=__r?new URL(__r).hostname:'';var __hub=/agmirage\.github\.io$/.test(__h);if(!(__hub&&/^\/watched-them-die\//.test(new URL(__r).pathname)))hit('from-'+(!__h?'direct':__hub?'hub':/ooc\.ai$/.test(__h)?'ooc':/discord/.test(__h)?'discord':/google|bing|duckduckgo/.test(__h)?'search':'other'));}catch(e){}}
 if(!localStorage.getItem('wtS')){localStorage.setItem('wtS','1');hit('visitors');}var tab=function(){var h=(location.hash.slice(1)||'home').split(/[\/?]/)[0];var k='wtT-'+h;if(h&&!sessionStorage.getItem(k)){sessionStorage.setItem(k,'1');hit('t-'+h);}};tab();addEventListener('hashchange',tab);}catch(e){}})();

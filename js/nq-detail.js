@@ -3,7 +3,7 @@
    Once per visit it counts: device (phone/tablet/computer), rough region (from the
    visitor's time zone, no IP lookup), whether they came back on a later day, and how
    long the tab stayed open and visible (1 / 3 / 10 / 30 min marks).
-   Kaia's own browser is skipped (stats.html marks it). Shown on agmirage.github.io/stats.html. */
+   the owner's own browser is skipped (stats.html marks it). Shown on agmirage.github.io/stats.html. */
 (function () {
   try {
     var me = document.currentScript, NS = me && me.getAttribute('data-ns');

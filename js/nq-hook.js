@@ -9,7 +9,7 @@
      html += NQHook.pill(songId, 'Her song');
    Counts (abacus, same namespace as the site): hook (preview started), hook-<id>, hook-end (heard
    the whole preview), hook-full (pressed Full song), hook-secret (unlocked a new secret), hook-replay.
-   Kaia's own browser is skipped (owner keys set by stats.html). */
+   the owner's own browser is skipped (owner keys set by stats.html). */
 (function () {
   if (window.NQHook) return;
   var OWN = ['hubOwner', 'encOwner', 'czOwner', 'esOwner', 'igOwner', 'sgOwner', 'ewOwner', 'elOwner', 'wtOwner','m17Owner','izOwner'];
