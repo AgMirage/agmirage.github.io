@@ -321,8 +321,14 @@ body.playing .page{padding-bottom:80px}
 .np .lyrics p.tg{font:italic 400 13px "Nunito Sans",sans-serif;letter-spacing:.08em;text-transform:uppercase;color:rgba(201,191,255,.55);margin:26px 0 8px;cursor:default}
 .np .lyrics p.cur{color:#fff;transform:scale(1.03)}
 .np .lyrics p.done{color:rgba(238,240,247,.55)}
-.np.kara .lyrics p.cur w{color:rgba(238,240,247,.35);transition:color .15s}
-.np.kara .lyrics p.cur w.on{color:#fff;text-shadow:0 0 18px rgba(247,226,166,.6)}
+.np.kara .lyrics p.cur w,.np.kara .lyrics p.done w{background:linear-gradient(90deg,#fff 0,#fff calc(var(--p,0)*(100% + 18px) - 18px),rgba(238,240,247,.34) calc(var(--p,0)*(100% + 18px)));-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent}
+.np.kara .lyrics p.done w{--p:1!important}
+.np.kara .lyrics p.cur{text-shadow:0 0 22px rgba(247,226,166,.18)}
+.np .lyrics p.gap{display:flex;gap:.34em;align-items:center;max-height:0;margin:0;opacity:0;overflow:hidden;padding:0 2px;transform:none;transition:max-height .35s,opacity .35s,margin .35s;cursor:default}
+.np .lyrics p.gap.cur{max-height:1.9em;margin:2px 0 16px;opacity:1;animation:gapb 1.7s ease-in-out infinite}
+.np .lyrics p.gap i{display:block;width:.5em;height:.5em;border-radius:50%;background:#fff;opacity:calc(.28 + var(--v,0)*.72);transform:scale(calc(.82 + var(--v,0)*.3))}
+.np .lyrics p.gap.out{opacity:0;transform:scale(.7);transition:opacity .4s,transform .4s}
+@keyframes gapb{0%,100%{transform:scale(1)}50%{transform:scale(1.14)}}
 .np .nolyr{color:var(--mute);font-style:italic}
 .np .side{overflow-y:auto;padding-bottom:20px;scrollbar-width:thin}
 .np .side h3{font-size:16px;margin:6px 0 10px}
@@ -919,7 +925,7 @@ function load(s,play){curS=s;au.src=s.audio;au.currentTime=0;lastLine=-1;lis=0;l
  $('pbImg').src='img/th/'+s.art+'.jpg';$('pbT').textContent=s.title;$('pbS').textContent=s.singer;
  $('npImg').src='img/'+s.art+'.jpg';$('npBg').style.setProperty('--bg',`url('img/th/${s.art}.jpg')`);$('npT').textContent=s.title;$('npWho').textContent=s.singer;$('npG').textContent=s.genre;$('npTg').innerHTML=(s.tags||[]).map(t=>`<small${t==='First take'?' class="ft"':''}>${esc(t)}</small>`).join('');$('npF').textContent=s.feel?'The scene: '+s.feel:'';
  $('npSec').classList.remove('on');$('npSecT').textContent=s.secret||'';$('npSec').hidden=!s.secret;
- const L=$('npL');L.innerHTML=s.lines.length?s.lines.map((x,i)=>x.tag?`<p class="tg">${esc(x.tag)}</p>`:`<p data-i="${i}">${x.l.split(' ').map(w=>`<w>${esc(w)}</w>`).join(' ')}</p>`).join(''):'<p class="nolyr">No lyrics for this one.</p>';
+ const L=$('npL');L.innerHTML=s.lines.length?s.lines.map((x,i)=>x.tag?`<p class="tg">${esc(x.tag)}</p>`:x.l==='...'?`<p class="gap" data-i="${i}"><i></i><i></i><i></i></p>`:`<p data-i="${i}">${x.l.split(' ').map(w=>`<w>${esc(w)}</w>`).join(' ')}</p>`).join(''):'<p class="nolyr">No lyrics for this one.</p>';
  lineEls=[...L.querySelectorAll('p[data-i]')].map(el=>({el,ln:s.lines[+el.dataset.i],ws:[...el.querySelectorAll('w')]}));L.scrollTop=0;
  document.querySelectorAll('.song').forEach(b=>b.classList.toggle('on',b.dataset.key===s.key));
  drawUp();
@@ -967,7 +973,11 @@ function sync(){const t=au.currentTime,d=au.duration||curS&&curS.dur||0;
  if(!lineEls.length)return;let li=-1;for(let i=0;i<lineEls.length;i++){const ln=lineEls[i].ln;if(ln.t!=null&&t>=ln.t-.12)li=i}
  if(li!==lastLine){lineEls.forEach((x,i)=>{x.el.classList.toggle('cur',i===li);x.el.classList.toggle('done',i<li)});lastLine=li;
   if(li>=0&&$('np').classList.contains('on')){const L=$('npL'),el=lineEls[li].el;L.scrollTo({top:el.offsetTop-L.clientHeight*.36,behavior:'smooth'})}}
- if(li>=0){const x=lineEls[li];if(x.ln.w)x.ws.forEach((w,j)=>w.classList.toggle('on',t>=x.ln.w[j]-.05))}}
+fillFx(li,t)}
+function fillFx(li,t){if(li<0)return;const x=lineEls[li],ln=x.ln;
+ if(ln.l==='...'){const e=ln.e||ln.t+4,p=Math.max(0,Math.min(1,(t-ln.t)/(e-ln.t)));x.el.querySelectorAll('i').forEach((d,k)=>d.style.setProperty('--v',Math.max(0,Math.min(1,p*3-k)).toFixed(3)));x.el.classList.toggle('out',e-t<.35);return}
+ if(!ln.w||!$('np').classList.contains('kara'))return;
+ x.ws.forEach((w,j)=>{const a=ln.w[j],b=(ln.we&&ln.we[j]!=null)?ln.we[j]:(ln.w[j+1]!=null?ln.w[j+1]:a+.4),p=Math.max(0,Math.min(1,(t-a)/Math.max(.05,b-a)));w.style.setProperty('--p',p.toFixed(3))})}
 au.addEventListener('timeupdate',sync);
 (function tick(){if(!au.paused)sync();requestAnimationFrame(tick)})();
 $('songs').addEventListener('click',e=>{const b=e.target.closest('.song');if(b)playKey(b.dataset.key)});
