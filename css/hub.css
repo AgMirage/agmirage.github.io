@@ -113,7 +113,7 @@ main{max-width:1180px;margin:0 auto;padding:0 clamp(18px,4vw,48px)}
 .now .who{color:var(--quill);margin:0 0 14px;font-weight:600}
 .now .feel{color:#ddd5fa;font-style:italic;font-family:var(--serif);font-size:18px;margin:0 0 16px}
 .secret{margin:0 0 18px;border-radius:12px;background:rgba(242,201,125,.08);border:1px dashed rgba(242,201,125,.45);padding:12px 14px}
-.secret button{all:unset;cursor:pointer;color:var(--quill);font-weight:600}
+.secret button{all:unset;cursor:pointer;display:block;box-sizing:border-box;width:100%;min-height:44px;padding:10px 2px;color:var(--quill);font-weight:600;font-size:16px;touch-action:manipulation}
 .secret button:focus-visible{outline:2px solid var(--quill)}
 .secret p{margin:8px 0 0;filter:blur(6px);transition:filter .4s;user-select:none}
 .secret.open p{filter:none;user-select:auto}
