@@ -146,7 +146,7 @@ $('#go').onclick=tryCode;$('#code').addEventListener('keydown',e=>{if(e.key==='E
 const au=$('#au'),L=$('#ly');let cur=null,els=[],last=-1;const esc=s=>s.replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]));
 const G=[['suno','New and improved'],['main','More songs']];
 const fmt=s=>s?Math.floor(s/60)+':'+String(Math.round(s%60)).padStart(2,'0'):'';
-$('#sl').innerHTML=G.map(([g,t])=>{const l=SONGS.filter(s=>s.group===g);return l.length?`<h3>${t}</h3>`+l.map(s=>`<button data-id="${s.id}"><img src="${B}img/th/${s.art}.jpg" alt="" loading="lazy"><div><b>${esc(s.title)}${s.redone?'<span class="rd">Remastered</span>':''}</b><span>${esc(s.singer||'')}</span></div><em>${fmt(s.dur)}</em></button>`).join(''):''}).join('');
+$('#sl').innerHTML=G.map(([g,t])=>{const l=SONGS.filter(s=>s.group===g);return l.length?`<h3>${t}</h3>`+l.map(s=>`<button data-id="${s.id}"><img src="${B}img/th/${s.art}.jpg" alt="" loading="lazy"><div><b>${esc(s.title)}${s.redone?'<span class="rd">Re-recorded</span>':''}</b><span>${esc(s.singer||'')}</span></div><em>${fmt(s.dur)}</em></button>`).join(''):''}).join('');
 function load(s){izh('plays');izh('p-'+s.id);cur=s;last=-1;au.src=B+'audio/'+s.id+'.mp3';au.play().catch(()=>{});$('#npT').textContent=s.title;$('#npS').textContent=s.singer||'';const im=$('#npI');im.hidden=false;im.src=B+'img/th/'+s.art+'.jpg';
 document.querySelectorAll('.sl button').forEach(b=>b.classList.toggle('on',b.dataset.id===s.id));
 L.innerHTML=s.lines.map((x,i)=>x.tag?`<p class="tg">${esc(x.tag)}</p>`:`<p data-i="${i}">${x.l.split(' ').map(w=>`<w>${esc(w)}</w>`).join(' ')}</p>`).join('');
