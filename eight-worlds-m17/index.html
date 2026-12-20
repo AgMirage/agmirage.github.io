@@ -257,7 +257,9 @@ dialog::backdrop{background:rgba(4,6,14,.84);backdrop-filter:blur(4px)}
 
 /* endings */
 .ends{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:14px;margin-top:6px}
-.end{position:relative;border-radius:14px;overflow:hidden;aspect-ratio:2/3.2;padding:16px;display:flex;flex-direction:column;justify-content:flex-end;background:var(--bg) center/cover,#222;isolation:isolate}
+.end{position:relative;border-radius:14px;overflow:hidden;aspect-ratio:2/3.2;padding:16px;display:flex;flex-direction:column;justify-content:flex-end;background:#222;isolation:isolate;cursor:pointer}
+.end .art{position:absolute;inset:0;z-index:-2;background:var(--bg) center/cover;filter:blur(14px) brightness(.85);transform:scale(1.12);transition:filter .35s,transform .35s}
+.end.rv .art{filter:none;transform:none}
 .end::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(0deg,rgba(10,13,31,.95) 30%,rgba(10,13,31,.35) 70%,rgba(10,13,31,.2))}
 .end .lk{font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--mute);display:flex;justify-content:space-between}
 .end .lk i{font-style:normal;font-weight:700;color:var(--gold2)}
@@ -605,7 +607,7 @@ var tab=function(){var h=(location.hash.slice(1)||'home').split(/[\/?]/)[0];var 
 <section class="band">
   <div class="wrap">
     <h2>Endings</h2>
-    <p class="lede" style="margin-top:14px">Ten endings for each way in, thirty in all. Each one has a hint on how to get there, and a rarity, from N up to SSR. Reach them in the story on IsekaiZero.</p>
+    <p class="lede" style="margin-top:14px">Ten endings for each way in, thirty in all. Each one has a hint on how to get there, and a rarity, from N up to SSR. Reach them in the story on IsekaiZero. The pictures stay blurred until you tap them, so nothing is spoiled.</p>
     <div class="tabs" id="etabs"></div>
     <div class="ends" id="ends"></div>
   </div>
@@ -863,8 +865,10 @@ const E={l:['The Legend',[['Every Face at Once','SSR','Reveal all eight faces at
 const ek=n=>n.toLowerCase().replace(/'/g,'').replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
 let curE='l';
 const drawE=()=>{$('etabs').innerHTML=Object.entries(E).map(([k,[t]])=>`<button type="button" data-e="${k}" aria-pressed="${k===curE}">${t} <span>10</span></button>`).join('');
- $('ends').innerHTML=E[curE][1].map(([n,r,h,w],i)=>`<div class="end" style="--bg:${HAVE.has(curE+'-'+ek(n))?`url('img/end/${curE}-${ek(n)}.jpg')`:(ENDBG[r]||ENDBG.N)}"><span class="lk">Ending ${String(i+1).padStart(2,'0')}<i class="${r}">${r}</i></span><h3>${esc(n)}</h3><q>${esc(h)}</q><p class="hw"><b>How to get there</b>${esc(w)}</p></div>`).join('')};
+ $('ends').innerHTML=E[curE][1].map(([n,r,h,w],i)=>`<div class="end" tabindex="0" role="button" aria-label="Tap to reveal the picture" style="--bg:${HAVE.has(curE+'-'+ek(n))?`url('img/end/${curE}-${ek(n)}.jpg')`:(ENDBG[r]||ENDBG.N)}"><i class="art"></i><span class="lk">Ending ${String(i+1).padStart(2,'0')}<i class="${r}">${r}</i></span><h3>${esc(n)}</h3><q>${esc(h)}</q><p class="hw"><b>How to get there</b>${esc(w)}</p></div>`).join('')};
 $('etabs').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;curE=b.dataset.e;drawE()});
+$('ends').addEventListener('click',e=>{const c=e.target.closest('.end');if(c)c.classList.toggle('rv')});
+$('ends').addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){const c=e.target.closest('.end');if(c){e.preventDefault();c.classList.toggle('rv')}}});
 drawE();
 
 const GROUPS=[['suno','New and improved','The newest versions of the story\'s songs.'],['main','More songs','The first songs made for this story.'],['first','First takes','The original recordings, from before the re-records.'],['spare','Other takes','Different takes of the story\'s songs.']];
