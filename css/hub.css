@@ -476,3 +476,5 @@ body.np-open .bar{display:none}
 .mfrom{display:block;margin-top:12px;font-size:14px;color:var(--mist)}
 .mfrom select{display:block;width:100%;margin-top:6px;font:15px var(--sans);color:var(--moon);background:#2a1f5c;border:1px solid var(--line);border-radius:10px;padding:9px 10px}
 
+.np-lyr p small.bg,.lyr p small.bg{display:block;margin-top:3px;font-size:.55em;font-style:italic;font-weight:400;letter-spacing:.03em;opacity:.5;color:inherit}
+.np-lyr p.on small.bg,.lyr p.on small.bg{opacity:.85}

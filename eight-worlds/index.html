@@ -323,6 +323,7 @@ body.playing .page{padding-bottom:80px}
 .np .lyrics p.done{color:rgba(238,240,247,.55)}
 .np.kara .lyrics p.cur w,.np.kara .lyrics p.done w{background:linear-gradient(90deg,#fff 0,#fff calc(var(--p,0)*(100% + 18px) - 18px),rgba(238,240,247,.34) calc(var(--p,0)*(100% + 18px)));-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent}
 .np.kara .lyrics p.done w{--p:1!important}.np.kara .lyrics p.done{opacity:.55}
+.np .lyrics p small.bg{display:block;margin-top:3px;font-size:.52em;font-style:italic;font-weight:400;letter-spacing:.03em;opacity:.55;color:inherit;-webkit-text-fill-color:currentColor}.np .lyrics p.cur small.bg{opacity:.85}
 .np.kara .lyrics p.cur{text-shadow:0 0 22px rgba(247,226,166,.18)}
 .np .lyrics p.gap{display:flex;gap:.34em;align-items:center;max-height:0;margin:0;opacity:0;overflow:hidden;padding:0 2px;transform:none;transition:max-height .35s,opacity .35s,margin .35s;cursor:default}
 .np .lyrics p.gap.cur{max-height:1.9em;margin:2px 0 16px;opacity:1;animation:gapb 1.7s ease-in-out infinite}
@@ -925,7 +926,7 @@ function load(s,play){curS=s;au.src=s.audio;au.currentTime=0;lastLine=-1;lis=0;l
  $('pbImg').src='img/th/'+s.art+'.jpg';$('pbT').textContent=s.title;$('pbS').textContent=s.singer;
  $('npImg').src='img/'+s.art+'.jpg';$('npBg').style.setProperty('--bg',`url('img/th/${s.art}.jpg')`);$('npT').textContent=s.title;$('npWho').textContent=s.singer;$('npG').textContent=s.genre;$('npTg').innerHTML=(s.tags||[]).map(t=>`<small${t==='First take'?' class="ft"':''}>${esc(t)}</small>`).join('');$('npF').textContent=s.feel?'The scene: '+s.feel:'';
  $('npSec').classList.remove('on');$('npSecT').textContent=s.secret||'';$('npSec').hidden=!s.secret;
- const L=$('npL');L.innerHTML=s.lines.length?s.lines.map((x,i)=>x.tag?`<p class="tg">${esc(x.tag)}</p>`:x.l==='...'?`<p class="gap" data-i="${i}"><i></i><i></i><i></i></p>`:`<p data-i="${i}">${x.l.split(' ').map(w=>`<w>${esc(w)}</w>`).join(' ')}</p>`).join(''):'<p class="nolyr">No lyrics for this one.</p>';
+ const L=$('npL');L.innerHTML=s.lines.length?s.lines.map((x,i)=>x.tag?`<p class="tg">${esc(x.tag)}</p>`:x.l==='...'?`<p class="gap" data-i="${i}"><i></i><i></i><i></i></p>`:`<p data-i="${i}">${x.l.split(' ').map(w=>`<w>${esc(w)}</w>`).join(' ')}${x.bg?`<small class="bg">${esc(x.bg)}</small>`:''}</p>`).join(''):'<p class="nolyr">No lyrics for this one.</p>';
  lineEls=[...L.querySelectorAll('p[data-i]')].map(el=>({el,ln:s.lines[+el.dataset.i],ws:[...el.querySelectorAll('w')]}));L.scrollTop=0;
  document.querySelectorAll('.song').forEach(b=>b.classList.toggle('on',b.dataset.key===s.key));
  drawUp();

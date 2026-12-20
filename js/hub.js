@@ -674,7 +674,7 @@ function renderSide() {
       <div class="lyr-head"><img src="${esc(s.thumb)}" alt="" onerror="this.onerror=null;this.src='${esc(s.full)}'"><div><b>${esc(s.title)}</b><span>${esc(s.singer)}</span></div></div>
       ${s.feel ? `<p class="lyr-feel">${esc(s.feel.charAt(0).toUpperCase() + s.feel.slice(1))}</p>` : ''}
       ${s.secret ? `<div class="secret"><button aria-expanded="false">Tap to reveal the secret</button><p>${esc(s.secret.charAt(0).toUpperCase() + s.secret.slice(1))}</p></div>` : ''}
-      <div class="lyr${s.synced ? ' synced' : ''}" id="lyr">${lines.length ? lines.map((x, i) => x.tag ? `<span class="tag">${esc(x.tag)}</span>` : (String(x.l) === '...' ? `<p class="gap" data-t="${x.t ?? ''}" data-e="${x.e ?? ''}"><i></i><i></i><i></i></p>` : `<p data-t="${x.t ?? ''}" data-e="${x.e ?? ''}">${esc(x.l)}</p>`)).join('').replace(/(<span class="tag">[^<]*<\/span>)+(?=<span class="tag">)/g, m => m.slice(m.lastIndexOf('<span'))) : '<p class="empty">No lyrics for this one.</p>'}</div>`;
+      <div class="lyr${s.synced ? ' synced' : ''}" id="lyr">${lines.length ? lines.map((x, i) => x.tag ? `<span class="tag">${esc(x.tag)}</span>` : (String(x.l) === '...' ? `<p class="gap" data-t="${x.t ?? ''}" data-e="${x.e ?? ''}"><i></i><i></i><i></i></p>` : `<p data-t="${x.t ?? ''}" data-e="${x.e ?? ''}">${esc(x.l)}${x.bg ? `<small class="bg">${esc(x.bg)}</small>` : ''}</p>`)).join('').replace(/(<span class="tag">[^<]*<\/span>)+(?=<span class="tag">)/g, m => m.slice(m.lastIndexOf('<span'))) : '<p class="empty">No lyrics for this one.</p>'}</div>`;
     const sb = body.querySelector('.secret button');
     if (sb) sb.onclick = () => { const o = sb.parentElement.classList.toggle('open'); sb.setAttribute('aria-expanded', o); sb.textContent = o ? 'The secret' : 'Tap to reveal the secret'; };
     body.querySelectorAll('#lyr p[data-t]').forEach(p => { if (p.dataset.t !== '') p.onclick = () => { audio.currentTime = +p.dataset.t; audio.play(); }; });
@@ -741,7 +741,7 @@ function renderNP() {
     const wt = npWords && Array.isArray(x.w) && x.w.length === words.length ? x.w : null;
     const we = wt && Array.isArray(x.we) && x.we.length === words.length ? x.we : null;
     const inner = wt ? words.map((w, i) => `<span data-w="${wt[i]}" data-we="${we ? we[i] : wt[i] + .3}">${esc(w)}</span>`).join(' ') : esc(x.l);
-    return `<p data-t="${x.t ?? ''}">${inner}</p>`;
+    return `<p data-t="${x.t ?? ''}">${inner}${x.bg ? `<small class="bg">${esc(x.bg)}</small>` : ''}</p>`;
   }).join('') : '<p class="np-none">No lyrics for this one. Just listen.</p>') + (s.synced ? '' : (lines.length ? '<p class="np-note">This song\'s lyrics aren\'t timed yet, so they don\'t follow along.</p>' : ''));
   $('#npLyr').querySelectorAll('p[data-t]').forEach(p => { if (p.dataset.t !== '') p.onclick = () => { audio.currentTime = +p.dataset.t; audio.play(); npHold = 0; }; });
   $('#npRight').scrollTop = 0; npLast = null; paintNPOpts(); paintToggles(); npPP();
