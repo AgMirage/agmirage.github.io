@@ -379,12 +379,12 @@ body:not(.has-song) .bar-art img{visibility:hidden}
 .np-lyr span{transition:color .12s,text-shadow .2s}
 .np-lyr.synced p.on span[data-w]{--p:0%;background:linear-gradient(90deg,#fff calc(var(--p) - 6%),rgba(255,255,255,.42) calc(var(--p) + 6%));-webkit-background-clip:text;background-clip:text;color:transparent;transition:none}
 .np-lyr p.gap{display:flex;gap:.34em;align-items:center;max-height:0;margin:0;opacity:0;overflow:hidden;padding:0 2px;transition:max-height .35s,opacity .35s,margin .35s;cursor:default}
-.np-lyr.synced p.gap.on{max-height:1.9em;margin:2px 0 18px;opacity:1;transform:none;animation:gapb 1.7s ease-in-out infinite}
-.np-lyr p.gap i,.lyr p.gap i{display:block;width:.5em;height:.5em;border-radius:50%;background:#fff;box-shadow:0 0 calc(var(--v,0)*12px) rgba(255,255,255,.75);opacity:calc(.28 + var(--v,0)*.72);transform:scale(calc(.82 + var(--v,0)*.3))}
+.np-lyr.synced p.gap.on{max-height:2.6em;margin:2px 0 18px;padding:10px 12px;overflow:visible;opacity:1;transform:none;animation:gapb 1.7s ease-in-out infinite}
+.np-lyr p.gap i,.lyr p.gap i{display:block;width:.3em;height:.3em;min-width:6px;min-height:6px;border-radius:50%;background:#fff;box-shadow:0 0 calc(var(--v,0)*7px) rgba(255,255,255,.7);opacity:calc(.28 + var(--v,0)*.72);transform:scale(calc(.85 + var(--v,0)*.2))}
 .np-lyr p.gap.out{opacity:0!important;transition:opacity .4s}
-@keyframes gapb{0%,100%{transform:translateY(0) scale(1)}50%{transform:translateY(-4px) scale(1.12)}}
+.np-lyr p.gap,.lyr p.gap{transform-origin:left center}@keyframes gapb{0%,100%{transform:scale(1)}50%{transform:scale(1.06)}}
 .lyr p.gap{display:flex;gap:.34em;align-items:center;max-height:0;margin:0;padding:0 2px;opacity:0;overflow:hidden;transition:max-height .35s,opacity .35s}
-.lyr.synced p.gap.on{max-height:1.9em;padding:8px 2px;opacity:1;transform:none;animation:gapb 1.7s ease-in-out infinite}
+.lyr.synced p.gap.on{max-height:2.6em;padding:10px 12px;overflow:visible;opacity:1;transform:none;animation:gapb 1.7s ease-in-out infinite}
 .lyr p.gap.out{opacity:0!important}
 .np-lyr.synced p:hover{color:rgba(255,255,255,.7)}
 .np-none,.np-note{font-size:16px!important;font-weight:500!important;color:rgba(255,255,255,.55)!important}
