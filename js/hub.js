@@ -731,6 +731,7 @@ function renderNP() {
   $('#npLyr').className = 'np-lyr' + (s.synced ? ' synced' : '');
   $('#npLyr').innerHTML = (lines.length ? lines.map(x => {
     if (x.tag) { last = x.tag; return ''; }
+    if (String(x.l) === '...') return `<p class="gap" data-t="${x.t ?? ''}" data-e="${x.e ?? ''}"><i></i><i></i><i></i></p>`;
     const words = String(x.l).split(/\s+/);
     const wt = npWords && Array.isArray(x.w) && x.w.length === words.length ? x.w : null;
     const we = wt && Array.isArray(x.we) && x.we.length === words.length ? x.we : null;
@@ -750,6 +751,7 @@ function npTick(t, d) {
   const ps = [...box.querySelectorAll('p[data-t]')].filter(p => p.dataset.t !== '');
   let on = null;
   for (let i = 0; i < ps.length; i++) { const st = +ps[i].dataset.t, nx = ps[i + 1] ? +ps[i + 1].dataset.t : 1e9; if (t >= st - .15 && t < nx) on = ps[i]; }
+  if (on && on.classList.contains('gap')) { const a0 = +on.dataset.t, e0 = +on.dataset.e || a0 + 4, g = Math.max(0, Math.min(1, (t - a0) / (e0 - a0))); on.querySelectorAll('i').forEach((d, k) => d.style.setProperty('--v', Math.max(0, Math.min(1, g * 3 - k)).toFixed(3))); on.classList.toggle('out', e0 - t < .35); }
   // karaoke fill, same as the Encore site: each word sweeps left to right over the time it is sung
   if (on) on.querySelectorAll('span[data-w]').forEach(w => { const a = +w.dataset.w, b = Math.max(+w.dataset.we, a + .05); const p = t <= a ? 0 : t >= b ? 1 : (t - a) / (b - a); w.style.setProperty('--p', (p * 100).toFixed(1) + '%'); w.classList.toggle('sung', p > 0); });
   if (on === npLast) return;
