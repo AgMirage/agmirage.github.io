@@ -763,6 +763,7 @@ async function loadAll(){
   var first=[];
   S.forEach(function(s){if(!s.ns)return;first.push(want(s.ns,'visitors','all'),want(s.ns,'visits','all'));if(s.songs)first.push(want(s.ns,'plays','all'));});
   ['visitors','visits','plays'].forEach(function(k){first.push(want(HUB.ns,k,'all'));});
+  ['sp-open-u','sp-return','sp-ok-u','sp-open'].forEach(function(k){first.push(want(HUB.ns,k,'all'));S.forEach(function(s){if(s.ns&&(s.extra||[]).some(function(g){return /Secret page/.test(g[0]);}))first.push(want(s.ns,k,'all'));});}); /* overview secret-page table */
   var det=LAZY?[]:detailKeys().map(function(g){return Promise.all(g[2].map(function(k){return want(g[1],k,g[0]);}));});
   if(LAZY){detailKeys().forEach(function(g){DET[g[0]]=[g[1],g[2]];});liveTab((location.hash||'#all').slice(1),my);}
   var songsP=loadSongs(my); /* draws saved song tables right away; their live checks queue after the numbers above */
