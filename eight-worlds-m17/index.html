@@ -285,6 +285,7 @@ dialog::backdrop{background:rgba(4,6,14,.84);backdrop-filter:blur(4px)}
 .song b{display:block;font:600 16px/1.25 Cinzel,serif}
 .song span{font-size:13px;color:var(--mute);display:block}
 .song em{font-style:normal;font-size:12px;color:var(--mute)}
+.rd{display:inline-block;margin-left:8px;padding:1px 8px;border-radius:999px;border:1px solid #f7e2a688;color:#f7e2a6;font:700 11px/1.5 "Nunito Sans",sans-serif;letter-spacing:.08em;text-transform:uppercase;vertical-align:2px}
 .song b .star{font-style:normal;color:var(--gold)}
 .pbar{position:fixed;left:0;right:0;bottom:0;z-index:30;display:none;grid-template-columns:auto minmax(0,1fr) auto;gap:12px;align-items:center;padding:10px max(3vw,12px);background:rgba(13,16,34,.96);backdrop-filter:blur(12px);border-top:1px solid var(--line)}
 .pbar.on{display:grid}
@@ -832,11 +833,11 @@ const fmt=t=>!isFinite(t)?'0:00':Math.floor(t/60)+':'+String(Math.floor(t%60)).p
 const GROUPS=[['suno','New and improved','The newest versions of the story\'s songs.'],['main','More songs','The first songs made for this story.'],['spare','Other takes','Different takes of the story\'s songs.']];
 async function loadSongs(){
  const site=await fetch('data/site.json',{cache:'no-cache'}).then(r=>r.json()).catch(()=>({songs:[]}));
- SONGS=(site.songs||[]).map(s=>({key:s.id,id:s.id,title:s.title,singer:s.singer,who:s.who,group:s.group,art:s.art,audio:'audio/'+s.id+'.mp3',lines:s.lines||[],genre:s.genre||'',feel:s.feel||'',secret:s.secret||'',dur:s.dur||0}));
+ SONGS=(site.songs||[]).map(s=>({key:s.id,id:s.id,title:s.title,singer:s.singer,who:s.who,group:s.group,art:s.art,audio:'audio/'+s.id+'.mp3',lines:s.lines||[],genre:s.genre||'',feel:s.feel||'',secret:s.secret||'',dur:s.dur||0,redone:!!s.redone}));
  $('songCount').textContent=SONGS.filter(s=>s.group!=='spare').length;
  $('mcount').textContent=SONGS.length+' songs';drawEgg();
  NQ.add(SONGS.filter(x=>x.group==='main'||x.group==='suno').map(x=>({id:x.key,title:x.title,who:x.singer,src:x.audio,lines:x.lines,secret:x.secret,art:'img/th/'+x.art+'.jpg',voice:['marcus','brennan'].includes(x.who)?'m':'f'})));if(VIEW.length)draw();
- $('songs').innerHTML=GROUPS.map(([g,t,d])=>{const L=SONGS.filter(s=>s.group===g);if(!L.length)return'';return`<div class="sgroup"><h3>${t}</h3><p class="mute" style="font-size:14.5px;margin:0">${d}</p><div class="slist">${L.map(s=>`<button class="song" type="button" data-key="${s.key}"><img src="img/th/${s.art}.jpg" alt="" loading="lazy"><div style="min-width:0"><b>${s.id==='every-legend-is-me'?'<i class="star" aria-label="Main theme">★</i> ':''}${esc(s.title)}</b><span>${esc(s.singer)}</span></div><em>${s.dur?fmt(s.dur):''}</em></button>`).join('')}</div></div>`}).join('');
+ $('songs').innerHTML=GROUPS.map(([g,t,d])=>{const L=SONGS.filter(s=>s.group===g);if(!L.length)return'';return`<div class="sgroup"><h3>${t}</h3><p class="mute" style="font-size:14.5px;margin:0">${d}</p><div class="slist">${L.map(s=>`<button class="song" type="button" data-key="${s.key}"><img src="img/th/${s.art}.jpg" alt="" loading="lazy"><div style="min-width:0"><b>${s.id==='every-legend-is-me'?'<i class="star" aria-label="Main theme">★</i> ':''}${esc(s.title)}${s.redone?'<span class="rd">Remastered</span>':''}</b><span>${esc(s.singer)}</span></div><em>${s.dur?fmt(s.dur):''}</em></button>`).join('')}</div></div>`}).join('');
  if(pendingKey){const k=pendingKey;pendingKey=null;playKey(k)}
 }
 let pendingKey=null;

@@ -58,6 +58,7 @@ h1{font-size:clamp(36px,6vw,64px)}h2{font-size:30px}
 @media(max-width:820px){.player{grid-template-columns:1fr}.np{position:static;max-height:none}}
 footer{text-align:center;color:var(--mute);font-size:13px;padding:30px}
 @media(max-width:720px){.story{grid-template-columns:1fr}.reveal{grid-template-columns:1fr}.reveal img{width:100px}}
+.rd{display:inline-block;margin-left:8px;padding:1px 8px;border-radius:999px;border:1px solid #f7e2a688;color:#f7e2a6;font:700 11px/1.5 "Nunito Sans",sans-serif;letter-spacing:.08em;text-transform:uppercase;vertical-align:2px}
 </style></head><body>
 <canvas id="sky"></canvas>
 <header><div class="logo">✦ Stories on IsekaiZero</div>
@@ -145,7 +146,7 @@ $('#go').onclick=tryCode;$('#code').addEventListener('keydown',e=>{if(e.key==='E
 const au=$('#au'),L=$('#ly');let cur=null,els=[],last=-1;const esc=s=>s.replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]));
 const G=[['suno','New and improved'],['main','More songs']];
 const fmt=s=>s?Math.floor(s/60)+':'+String(Math.round(s%60)).padStart(2,'0'):'';
-$('#sl').innerHTML=G.map(([g,t])=>{const l=SONGS.filter(s=>s.group===g);return l.length?`<h3>${t}</h3>`+l.map(s=>`<button data-id="${s.id}"><img src="${B}img/th/${s.art}.jpg" alt="" loading="lazy"><div><b>${esc(s.title)}</b><span>${esc(s.singer||'')}</span></div><em>${fmt(s.dur)}</em></button>`).join(''):''}).join('');
+$('#sl').innerHTML=G.map(([g,t])=>{const l=SONGS.filter(s=>s.group===g);return l.length?`<h3>${t}</h3>`+l.map(s=>`<button data-id="${s.id}"><img src="${B}img/th/${s.art}.jpg" alt="" loading="lazy"><div><b>${esc(s.title)}${s.redone?'<span class="rd">Remastered</span>':''}</b><span>${esc(s.singer||'')}</span></div><em>${fmt(s.dur)}</em></button>`).join(''):''}).join('');
 function load(s){izh('plays');izh('p-'+s.id);cur=s;last=-1;au.src=B+'audio/'+s.id+'.mp3';au.play().catch(()=>{});$('#npT').textContent=s.title;$('#npS').textContent=s.singer||'';const im=$('#npI');im.hidden=false;im.src=B+'img/th/'+s.art+'.jpg';
 document.querySelectorAll('.sl button').forEach(b=>b.classList.toggle('on',b.dataset.id===s.id));
 L.innerHTML=s.lines.map((x,i)=>x.tag?`<p class="tg">${esc(x.tag)}</p>`:`<p data-i="${i}">${x.l.split(' ').map(w=>`<w>${esc(w)}</w>`).join(' ')}</p>`).join('');
