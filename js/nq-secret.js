@@ -11,7 +11,9 @@ function $(s,r){return (r||document).querySelector(s)}
 function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
 function norm(s){return String(s||'').toLowerCase().replace(/[^a-z0-9]/g,'')}
 function ls(k,v){try{if(v===undefined)return localStorage.getItem(k);localStorage.setItem(k,v)}catch(e){}}
-function hit(k){try{C.hit&&C.hit(k)}catch(e){}}
+function hit(k){try{C.hit&&C.hit(k)}catch(e){}
+ /* once-per-browser (unique people) twins: sp-open-u, sp-try-u, sp-ok-u, and sp-return = came back to the secret page on a later day */
+ try{if(/^sp-(open|try|ok)$/.test(k)){var f='nqsU-'+C.site+'-'+k,t=ls(f);if(!t){ls(f,String(Date.now()));C.hit&&C.hit(k+'-u')}else if(k==='sp-open'&&!ls('nqsU-'+C.site+'-ret')&&new Date(+t).toDateString()!==new Date().toDateString()){ls('nqsU-'+C.site+'-ret','1');C.hit&&C.hit('sp-return')}}}catch(e){}}
 function css(){if($('#nqs-css'))return;var a=C.accent||'#f2cf7a',s=document.createElement('style');s.id='nqs-css';s.textContent=
 '.nqs-ov{position:fixed;inset:0;z-index:9999;background:rgba(6,6,14,.94);overflow:auto;-webkit-overflow-scrolling:touch;font-family:inherit;color:#f3efe6}'+
 '.nqs-in{max-width:1000px;margin:0 auto;padding:28px 18px 60px}'+
