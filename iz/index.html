@@ -105,7 +105,7 @@ footer{text-align:center;color:var(--mute);font-size:13px;padding:30px}
 <h1>Soundtrack</h1>
 <p class="lead">Original songs for the story, with lyrics that follow along.</p>
 <div class="player"><div class="sl" id="sl"></div>
-<div class="np" id="np"><div class="top"><img id="npI" alt="" hidden><div><b id="npT">Pick a song</b><div class="found" id="npS"></div></div><button class="kb" id="kb" type="button" aria-pressed="false">Karaoke fill</button></div><audio id="au" preload="none"></audio><div class="ctl"><button id="pp" type="button" aria-label="Play or pause">▶</button><span id="cT">0:00</span><input id="sk" type="range" min="0" max="1000" value="0" aria-label="Seek"><span id="dT">0:00</span><button id="pv" type="button" aria-label="Previous">⏮</button><button id="nx" type="button" aria-label="Next">⏭</button></div><div class="ly" id="ly"></div></div></div>
+<div class="np" id="np"><div class="top"><img id="npI" alt="" hidden><div><b id="npT">Pick a song</b><div class="found" id="npS"></div></div><button class="kb" id="kb" type="button" aria-pressed="false">Karaoke fill</button><button class="kb" id="ks" style="margin-left:8px" type="button" aria-pressed="true">Auto-scroll</button></div><audio id="au" preload="none"></audio><div class="ctl"><button id="pp" type="button" aria-label="Play or pause">▶</button><span id="cT">0:00</span><input id="sk" type="range" min="0" max="1000" value="0" aria-label="Seek"><span id="dT">0:00</span><button id="pv" type="button" aria-label="Previous">⏮</button><button id="nx" type="button" aria-label="Next">⏭</button></div><div class="ly" id="ly"></div></div></div>
 </section>
 </main>
 <footer>Fan-made companion hub. Everything here is rated M17.</footer>
@@ -163,7 +163,7 @@ els=[...L.querySelectorAll('p[data-i]')].map(el=>({el,ln:s.lines[+el.dataset.i],
 $('#sl').onclick=e=>{const b=e.target.closest('button');if(b)load(SONGS.find(s=>s.id===b.dataset.id))};
 L.onclick=e=>{const p=e.target.closest('p[data-i]');if(!p||!cur)return;const ln=cur.lines[+p.dataset.i];if(ln&&ln.t!=null){au.currentTime=Math.max(0,ln.t-.15);au.play()}};
 function sync(){if(!cur||!els.length)return;const t=au.currentTime;let li=-1;for(let i=0;i<els.length;i++){const n=els[i].ln;if(n.t!=null&&t>=n.t-.12)li=i}
- if(li!==last){els.forEach((x,i)=>{x.el.classList.toggle('cur',i===li);x.el.classList.toggle('done',i<li)});last=li;if(li>=0&&$('#music').classList.contains('on'))L.scrollTo({top:els[li].el.offsetTop-L.clientHeight*.35,behavior:'smooth'})}
+ if(li!==last){els.forEach((x,i)=>{x.el.classList.toggle('cur',i===li);x.el.classList.toggle('done',i<li)});last=li;if(autoScr&&li>=0&&$('#music').classList.contains('on'))L.scrollTo({top:els[li].el.offsetTop-L.clientHeight*.35,behavior:'smooth'})}
  if(li>=0){const x=els[li],ln=x.ln;
   if(ln.l==='...'){const e=ln.e||ln.t+4,p=Math.max(0,Math.min(1,(t-ln.t)/(e-ln.t)));x.el.querySelectorAll('i').forEach((d,k)=>d.style.setProperty('--v',Math.max(0,Math.min(1,p*3-k)).toFixed(3)));x.el.classList.toggle('out',e-t<.35)}
   else if(ln.w&&$('#np').classList.contains('kara'))x.ws.forEach((w,j)=>{const a=ln.w[j],b=(ln.we&&ln.we[j]!=null)?ln.we[j]:(ln.w[j+1]!=null?ln.w[j+1]:a+.4),p=Math.max(0,Math.min(1,(t-a)/Math.max(.05,b-a)));w.style.setProperty('--p',p.toFixed(3))})}}
@@ -176,6 +176,7 @@ $('#nx').onclick=()=>step(1);$('#pv').onclick=()=>step(-1);
 au.addEventListener('timeupdate',()=>{const d=au.duration||0;if(document.activeElement!==$('#sk'))$('#sk').value=d?au.currentTime/d*1000:0;$('#cT').textContent=fmt(au.currentTime);$('#dT').textContent=fmt(d)});
 $('#sk').addEventListener('input',e=>{if(au.duration)au.currentTime=e.target.value/1000*au.duration});
 addEventListener('keydown',e=>{if(e.code!=='Space')return;const t=e.target;if(t&&(/^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName)&&t.type!=='range'||t.isContentEditable))return;if(!cur)return;e.preventDefault();au.paused?au.play():au.pause()});
+let autoScr=localStorage.getItem('izScroll')!=='0';const ks=$('#ks'),paintKs=()=>ks.setAttribute('aria-pressed',autoScr);paintKs();ks.onclick=()=>{autoScr=!autoScr;localStorage.setItem('izScroll',autoScr?'1':'0');paintKs()};
 const NP=$('#np');if(localStorage.getItem('izKara')==='1'){NP.classList.add('kara');$('#kb').setAttribute('aria-pressed','true')}
 $('#kb').onclick=()=>{const on=NP.classList.toggle('kara');$('#kb').setAttribute('aria-pressed',on);localStorage.setItem('izKara',on?'1':'')};
 document.querySelector('nav').addEventListener('click',()=>setTimeout(()=>{last=-1;sync()},60));

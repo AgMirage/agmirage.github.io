@@ -635,7 +635,7 @@ footer.site .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:
 </div>
 <div class="np" id="np" role="dialog" aria-label="Now playing">
   <div class="bgimg" id="npBg"></div>
-  <header><span class="mute" style="font-size:14px">I Saved Eight Worlds and Now I Am an F Rank</span><div style="display:flex;gap:8px"><button type="button" class="chipb" id="npKara" aria-pressed="false">Karaoke fill</button><button type="button" id="npX">Close ✕</button></div></header>
+  <header><span class="mute" style="font-size:14px">I Saved Eight Worlds and Now I Am an F Rank</span><div style="display:flex;gap:8px"><button type="button" class="chipb" id="npKara" aria-pressed="false">Karaoke fill</button><button type="button" class="chipb" id="npScr" aria-pressed="true">Auto-scroll</button><button type="button" id="npX">Close ✕</button></div></header>
   <div class="body">
     <div class="left"><img id="npImg" alt=""><div><span class="who" id="npWho"></span><h2 id="npT"></h2><div class="gen" id="npG"></div><div class="chips" id="npTg"></div></div><p class="feel" id="npF"></p><div class="secret" id="npSec" role="button" tabindex="0"><b>The secret in the bridge · tap</b><span id="npSecT"></span></div></div>
     <div class="lyrics" id="npL"></div>
@@ -964,6 +964,7 @@ addEventListener('keydown',e=>{if(e.code!=='Space'&&e.key!==' ')return;const t=e
 
 $('npSec').onclick=()=>$('npSec').classList.add('on');
 $('npKara').onclick=()=>{const on=$('np').classList.toggle('kara');$('npKara').setAttribute('aria-pressed',on);localStorage.setItem('ewKara2',on?'1':'')};
+let autoScr=localStorage.getItem('ewScroll')!=='0';const paintScr=()=>$('npScr').setAttribute('aria-pressed',autoScr);paintScr();$('npScr').onclick=()=>{autoScr=!autoScr;localStorage.setItem('ewScroll',autoScr?'1':'0');paintScr()};
 if(localStorage.getItem('ewKara2')){$('np').classList.add('kara');$('npKara').setAttribute('aria-pressed','true')}
 $('npL').addEventListener('click',e=>{const p=e.target.closest('p[data-i]');if(!p||!curS)return;const ln=curS.lines[+p.dataset.i];if(ln&&ln.t!=null){au.currentTime=Math.max(0,ln.t-.15);if(au.paused)au.play()}});
 ['pbSeek','npSeek'].forEach(id=>$(id).addEventListener('input',e=>{if(au.duration)au.currentTime=e.target.value/1000*au.duration}));
@@ -972,7 +973,7 @@ function sync(){const t=au.currentTime,d=au.duration||curS&&curS.dur||0;
  $('pbC').textContent=$('npC').textContent=fmt(t);$('pbD').textContent=$('npD').textContent=fmt(d);
  if(!lineEls.length)return;let li=-1;for(let i=0;i<lineEls.length;i++){const ln=lineEls[i].ln;if(ln.t!=null&&t>=ln.t-.12)li=i}
  if(li!==lastLine){lineEls.forEach((x,i)=>{x.el.classList.toggle('cur',i===li);x.el.classList.toggle('done',i<li)});lastLine=li;
-  if(li>=0&&$('np').classList.contains('on')){const L=$('npL'),el=lineEls[li].el;L.scrollTo({top:el.offsetTop-L.clientHeight*.36,behavior:'smooth'})}}
+  if(autoScr&&li>=0&&$('np').classList.contains('on')){const L=$('npL'),el=lineEls[li].el;L.scrollTo({top:el.offsetTop-L.clientHeight*.36,behavior:'smooth'})}}
 fillFx(li,t)}
 function fillFx(li,t){if(li<0)return;const x=lineEls[li],ln=x.ln;
  if(ln.l==='...'){const e=ln.e||ln.t+4,p=Math.max(0,Math.min(1,(t-ln.t)/(e-ln.t)));x.el.querySelectorAll('i').forEach((d,k)=>d.style.setProperty('--v',Math.max(0,Math.min(1,p*3-k)).toFixed(3)));x.el.classList.toggle('out',e-t<.35);return}

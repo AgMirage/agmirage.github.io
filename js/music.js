@@ -551,7 +551,7 @@ function syncLyrics(t) {
   for (let i = 0; i < ps.length; i++) { const st = +ps[i].dataset.t, nx = ps[i + 1] ? +ps[i + 1].dataset.t : 1e9; if (t >= st - .15 && t < nx) on = ps[i]; }
   if (on === lastLine) return;
   ps.forEach(p => p.classList.toggle('on', p === on)); lastLine = on;
-  if (on && document.body.classList.contains('side-open')) {
+  if (on && npFollow && document.body.classList.contains('side-open')) {
     const body = $('#sideBody'); const top = on.offsetTop - body.clientHeight * .38;
     body.scrollTo({ top, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
   }

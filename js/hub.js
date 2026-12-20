@@ -687,7 +687,7 @@ function syncLyrics(t) {
   if (on && on.classList.contains('gap')) { const a0 = +on.dataset.t, e0 = +on.dataset.e || a0 + 4, g = Math.max(0, Math.min(1, (t - a0) / (e0 - a0))); on.querySelectorAll('i').forEach((d, k) => d.style.setProperty('--v', Math.max(0, Math.min(1, g * 3 - k)).toFixed(3))); on.classList.toggle('out', e0 - t < .35); }
   if (on === lastLine) return;
   ps.forEach(p => p.classList.toggle('on', p === on)); lastLine = on;
-  if (on && document.body.classList.contains('side-open')) {
+  if (on && npFollow && document.body.classList.contains('side-open')) {
     const body = $('#sideBody'); const top = on.offsetTop - body.clientHeight * .38;
     body.scrollTo({ top, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
   }
