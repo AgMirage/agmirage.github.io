@@ -197,7 +197,7 @@ async function loadLibrary() {
           if (!lines && s.lyrics) lines = s.lyrics.split('\n').map(l => l.trim()).filter(Boolean).map(l => /^\[/.test(l) ? { tag: l.slice(1, l.indexOf(']')).split(' - ')[0] } : { l });
           out.push({
             key, id: s.id, title: s.title, singer: s.singer || '', genre: s.genre || '', styles: styleOf(s.genre),
-            coll: src.key, story: src.story, color: src.color, spare: !!src.spare || s.group === 'spare', order: STARTER.includes(key) ? -1000 + STARTER.indexOf(key) : si * 1000 + i, seq: si * 1000 + i,
+            coll: src.key, story: src.story, color: src.color, spare: !!src.spare || (s.group === 'spare' || s.group === 'first'), order: STARTER.includes(key) ? -1000 + STARTER.indexOf(key) : si * 1000 + i, seq: si * 1000 + i,
             audio: src.base + 'audio/' + s.id + '.mp3',
             thumb: src.thumb ? src.thumb : src.key === 'sf' ? (s.set === 'Star Fusion rework' ? 'img/sf-th-1.jpg' : 'img/sf-th-2.jpg') : `${src.base}img/th/${s.art}.jpg`,
             full: src.full ? src.full : src.key === 'sf' ? 'img/star-fusion.jpg' : `${src.base}img/${s.art}.jpg`,

@@ -286,6 +286,7 @@ dialog::backdrop{background:rgba(4,6,14,.84);backdrop-filter:blur(4px)}
 .song span{font-size:13px;color:var(--mute);display:block}
 .song em{font-style:normal;font-size:12px;color:var(--mute)}
 .rd{display:inline-block;margin-left:8px;padding:1px 8px;border-radius:999px;border:1px solid #f7e2a688;color:#f7e2a6;font:700 11px/1.5 "Nunito Sans",sans-serif;letter-spacing:.08em;text-transform:uppercase;vertical-align:2px}
+.chips{display:flex;flex-wrap:wrap;gap:4px;margin-top:5px}.chips small{display:inline-block;padding:1px 8px;border-radius:999px;border:1px solid rgba(238,240,247,.2);background:rgba(238,240,247,.06);color:var(--mute);font:600 11px/1.55 "Nunito Sans",sans-serif;letter-spacing:.03em}.chips small.ft{border-color:#f7e2a688;color:#f7e2a6}
 .song b .star{font-style:normal;color:var(--gold)}
 .pbar{position:fixed;left:0;right:0;bottom:0;z-index:30;display:none;grid-template-columns:auto minmax(0,1fr) auto;gap:12px;align-items:center;padding:10px max(3vw,12px);background:rgba(13,16,34,.96);backdrop-filter:blur(12px);border-top:1px solid var(--line)}
 .pbar.on{display:grid}
@@ -630,7 +631,7 @@ footer.site .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:
   <div class="bgimg" id="npBg"></div>
   <header><span class="mute" style="font-size:14px">I Saved Eight Worlds and Now I Am an F Rank</span><div style="display:flex;gap:8px"><button type="button" class="chipb" id="npKara" aria-pressed="false">Karaoke fill</button><button type="button" id="npX">Close ✕</button></div></header>
   <div class="body">
-    <div class="left"><img id="npImg" alt=""><div><span class="who" id="npWho"></span><h2 id="npT"></h2><div class="gen" id="npG"></div></div><p class="feel" id="npF"></p><div class="secret" id="npSec" role="button" tabindex="0"><b>The secret in the bridge · tap</b><span id="npSecT"></span></div></div>
+    <div class="left"><img id="npImg" alt=""><div><span class="who" id="npWho"></span><h2 id="npT"></h2><div class="gen" id="npG"></div><div class="chips" id="npTg"></div></div><p class="feel" id="npF"></p><div class="secret" id="npSec" role="button" tabindex="0"><b>The secret in the bridge · tap</b><span id="npSecT"></span></div></div>
     <div class="lyrics" id="npL"></div>
     <aside class="side"><h3>Up next</h3><div class="up" id="npUp"></div></aside>
   </div>
@@ -900,14 +901,14 @@ qIntro();
 /* ---------- soundtrack ---------- */
 const au=$('au');let SONGS=[],QU=[],qp=-1,curS=null,lineEls=[],lastLine=-1,finished={};
 const fmt=t=>!isFinite(t)?'0:00':Math.floor(t/60)+':'+String(Math.floor(t%60)).padStart(2,'0');
-const GROUPS=[['main','The soundtrack','The songs made for this story. More are on the way.'],['spare','Other takes','Different takes of the story\'s songs.']];
+const GROUPS=[['main','The soundtrack','The songs made for this story. More are on the way.'],['first','First takes','The original recordings, from before the re-records.'],['spare','Other takes','Different takes of the story\'s songs.']];
 async function loadSongs(){
  const site=await fetch('data/site.json',{cache:'no-cache'}).then(r=>r.json()).catch(()=>({songs:[]}));
- SONGS=(site.songs||[]).map(s=>({key:s.id,id:s.id,title:s.title,singer:s.singer,who:s.who,group:s.group,art:s.art,audio:'audio/'+s.id+'.mp3',lines:s.lines||[],genre:s.genre||'',feel:s.feel||'',secret:s.secret||'',dur:s.dur||0,redone:!!s.redone}));
- $('songCount').textContent=SONGS.filter(s=>s.group!=='spare').length;
+ SONGS=(site.songs||[]).map(s=>({key:s.id,id:s.id,title:s.title,singer:s.singer,who:s.who,group:s.group,art:s.art,audio:'audio/'+s.id+'.mp3',lines:s.lines||[],genre:s.genre||'',feel:s.feel||'',secret:s.secret||'',dur:s.dur||0,redone:!!s.redone,tags:s.tags||[]}));
+ $('songCount').textContent=SONGS.filter(s=>!['spare','first'].includes(s.group)).length;
  $('mcount').textContent=SONGS.length+' songs';drawEgg();
  NQ.add(SONGS.filter(x=>x.group==='main').map(x=>({id:x.key,title:x.title,who:x.singer,src:x.audio,lines:x.lines,secret:x.secret,art:'img/th/'+x.art+'.jpg',voice:['marcus','brennan'].includes(x.who)?'m':'f'})));if(VIEW.length)draw();
- $('songs').innerHTML=GROUPS.map(([g,t,d])=>{const L=SONGS.filter(s=>s.group===g);if(!L.length)return'';return`<div class="sgroup"><h3>${t}</h3><p class="mute" style="font-size:14.5px;margin:0">${d}</p><div class="slist">${L.map(s=>`<button class="song" type="button" data-key="${s.key}"><img src="img/th/${s.art}.jpg" alt="" loading="lazy"><div style="min-width:0"><b>${s.id==='every-legend-is-me'?'<i class="star" aria-label="Main theme">★</i> ':''}${esc(s.title)}${s.redone?'<span class="rd">Re-recorded</span>':''}</b><span>${esc(s.singer)}</span></div><em>${s.dur?fmt(s.dur):''}</em></button>`).join('')}</div></div>`}).join('');
+ $('songs').innerHTML=GROUPS.map(([g,t,d])=>{const L=SONGS.filter(s=>s.group===g);if(!L.length)return'';return`<div class="sgroup"><h3>${t}</h3><p class="mute" style="font-size:14.5px;margin:0">${d}</p><div class="slist">${L.map(s=>`<button class="song" type="button" data-key="${s.key}"><img src="img/th/${s.art}.jpg" alt="" loading="lazy"><div style="min-width:0"><b>${s.id==='every-legend-is-me'?'<i class="star" aria-label="Main theme">★</i> ':''}${esc(s.title)}${s.redone?'<span class="rd">Re-recorded</span>':''}</b><span>${esc(s.singer)}</span>${s.tags&&s.tags.length?`<div class="chips">${s.tags.map((t,i)=>`<small${t==='First take'?' class="ft"':''}>${esc(t)}</small>`).join('')}</div>`:''}</div><em>${s.dur?fmt(s.dur):''}</em></button>`).join('')}</div></div>`}).join('');
  if(pendingKey){const k=pendingKey;pendingKey=null;playKey(k)}
 }
 let pendingKey=null;
@@ -916,7 +917,7 @@ function playKey(k,list){if(!SONGS.length){pendingKey=k;location.hash='#music';r
 function load(s,play){curS=s;au.src=s.audio;au.currentTime=0;lastLine=-1;lis=0;lisT=0;
  document.body.classList.add('playing');$('pbar').classList.add('on');
  $('pbImg').src='img/th/'+s.art+'.jpg';$('pbT').textContent=s.title;$('pbS').textContent=s.singer;
- $('npImg').src='img/'+s.art+'.jpg';$('npBg').style.setProperty('--bg',`url('img/th/${s.art}.jpg')`);$('npT').textContent=s.title;$('npWho').textContent=s.singer;$('npG').textContent=s.genre;$('npF').textContent=s.feel?'The scene: '+s.feel:'';
+ $('npImg').src='img/'+s.art+'.jpg';$('npBg').style.setProperty('--bg',`url('img/th/${s.art}.jpg')`);$('npT').textContent=s.title;$('npWho').textContent=s.singer;$('npG').textContent=s.genre;$('npTg').innerHTML=(s.tags||[]).map(t=>`<small${t==='First take'?' class="ft"':''}>${esc(t)}</small>`).join('');$('npF').textContent=s.feel?'The scene: '+s.feel:'';
  $('npSec').classList.remove('on');$('npSecT').textContent=s.secret||'';$('npSec').hidden=!s.secret;
  const L=$('npL');L.innerHTML=s.lines.length?s.lines.map((x,i)=>x.tag?`<p class="tg">${esc(x.tag)}</p>`:`<p data-i="${i}">${x.l.split(' ').map(w=>`<w>${esc(w)}</w>`).join(' ')}</p>`).join(''):'<p class="nolyr">No lyrics for this one.</p>';
  lineEls=[...L.querySelectorAll('p[data-i]')].map(el=>({el,ln:s.lines[+el.dataset.i],ws:[...el.querySelectorAll('w')]}));L.scrollTop=0;
@@ -932,7 +933,7 @@ window.NQM&&NQM.watch(au,()=>curS&&curS.key);
 const EGG='*Thalia, sing it one more time*',EGG2='*Thalia, I know the next line*';
 let heard={},lis=0,lisT=0;try{heard=JSON.parse(localStorage.getItem('ewHeard')||'{}')||{}}catch(e){}
 const eggTest=/[?&]eggtest\b/.test(location.search)&&!!localStorage.getItem('ewOwner');
-function drawEgg(){const el=$('egg');if(!el)return;const L=SONGS.filter(x=>x.group!=='spare');if(!L.length)return;
+function drawEgg(){const el=$('egg');if(!el)return;const L=SONGS.filter(x=>!['spare','first'].includes(x.group));if(!L.length)return;
  const NEED=Math.min(5,L.length),TH='the-world-that-forgot',sea=!!heard['_sea']||!!heard[TH],n=Math.min(NEED,L.filter(x=>heard[x.key]).length),all=eggTest||(n>=NEED&&sea);el.hidden=false;el.classList.toggle('got',all);
  if(!all){el.innerHTML=`<span class="k">A SECRET IN THE SOUNDTRACK</span><div class="bar"><i style="width:${(n+(sea?1:0))/(NEED+1)*100}%"></i></div><p>Songs heard all the way through: <b>${n} / ${NEED}</b>, and one song for the sea${sea?' ✓':''}. Do both and a secret code turns up right here.</p>`;return}
  const nAll=L.filter(x=>heard[x.key]).length,full=eggTest||nAll>=L.length;
@@ -941,7 +942,7 @@ function drawEgg(){const el=$('egg');if(!el)return;const L=SONGS.filter(x=>x.gro
  if(full){$('eggCopy2').onclick=()=>{hit('egg-copy');try{navigator.clipboard.writeText(EGG2).then(()=>{$('eggCopy2').textContent='Copied'})}catch(e){}};if(!eggTest&&!localStorage.getItem('ewEggSongsAll')){try{localStorage.setItem('ewEggSongsAll','1')}catch(e){}hit('egg-songs-all');window.NQS&&NQS.reveal('songsall')}}
  if(!eggTest&&!localStorage.getItem('ewEggSongs')){try{localStorage.setItem('ewEggSongs','1')}catch(e){}hit('egg-songs');window.NQS&&NQS.reveal('songs')}}
 au.addEventListener('timeupdate',()=>{const t=au.currentTime,dt=t-lisT;lisT=t;if(dt>0&&dt<1.5)lis+=dt;
- if(curS&&curS.group!=='spare'&&!heard[curS.key]&&au.duration&&lis>=au.duration*.85){heard[curS.key]=1;try{localStorage.setItem('ewHeard',JSON.stringify(heard))}catch(e){}drawEgg()}});
+ if(curS&&!['spare','first'].includes(curS.group)&&!heard[curS.key]&&au.duration&&lis>=au.duration*.85){heard[curS.key]=1;try{localStorage.setItem('ewHeard',JSON.stringify(heard))}catch(e){}drawEgg()}});
 au.addEventListener('play',()=>{if(curS&&curS.key==='the-world-that-forgot'&&!heard['_sea']){heard['_sea']=1;try{localStorage.setItem('ewHeard',JSON.stringify(heard))}catch(e){}drawEgg()}});
 au.addEventListener('ended',()=>step(1));
 au.addEventListener('play',()=>{$('pbPP').textContent=$('npPP').textContent='❚❚'});
@@ -970,7 +971,7 @@ function sync(){const t=au.currentTime,d=au.duration||curS&&curS.dur||0;
 au.addEventListener('timeupdate',sync);
 (function tick(){if(!au.paused)sync();requestAnimationFrame(tick)})();
 $('songs').addEventListener('click',e=>{const b=e.target.closest('.song');if(b)playKey(b.dataset.key)});
-$('playAll').onclick=()=>{const L=SONGS.filter(s=>s.group!=='spare');if(L.length)playKey(L[0].key,L.concat(SONGS.filter(s=>s.group==='spare')))};
+$('playAll').onclick=()=>{const L=SONGS.filter(s=>!['spare','first'].includes(s.group));if(L.length)playKey(L[0].key,L.concat(SONGS.filter(s=>['first','spare'].includes(s.group))))};
 $('shuf').onclick=()=>{const L=qShuf(SONGS.slice());if(L.length)playKey(L[0].key,L)};
 document.addEventListener('click',e=>{const a=e.target.closest('[data-song]');if(a&&!a.closest('dialog')){e.preventDefault();playKey(a.dataset.song)}});
 loadSongs();
