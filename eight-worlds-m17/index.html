@@ -867,7 +867,7 @@ drawE();
 
 const GROUPS=[['suno','New and improved','The newest versions of the story\'s songs.'],['main','More songs','The first songs made for this story.'],['first','First takes','The original recordings, from before the re-records.'],['spare','Other takes','Different takes of the story\'s songs.']];
 async function loadSongs(){
- const site=await fetch('data/site.json',{cache:'no-cache'}).then(r=>r.json()).catch(()=>({songs:[]}));
+ const site=await fetch('data/site.json?v=1797757714',{cache:'no-cache'}).then(r=>r.json()).catch(()=>({songs:[]}));
  SONGS=(site.songs||[]).map(s=>({key:s.id,id:s.id,title:s.title,singer:s.singer,who:s.who,group:s.group,art:s.art,audio:'audio/'+s.id+'.mp3',lines:s.lines||[],genre:s.genre||'',feel:s.feel||'',secret:s.secret||'',dur:s.dur||0,redone:!!s.redone,tags:s.tags||[]}));
  $('songCount').textContent=SONGS.filter(s=>!['spare','first'].includes(s.group)).length;
  $('mcount').textContent=SONGS.length+' songs';drawEgg();

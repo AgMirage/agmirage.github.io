@@ -88,7 +88,7 @@ async function loadLibrary() {
     try {
       const durs = src.dur ? await fetch(src.dur).then(r => r.json()).catch(() => ({})) : {};
       for (const f of src.files) {
-        const d = await fetch(src.base + f, { cache: 'no-cache' }).then(r => { if (!r.ok) throw 0; return r.json(); });
+        const d = await fetch(src.base + f + '?v=1797757714', { cache: 'no-cache' }).then(r => { if (!r.ok) throw 0; return r.json(); });
         (d.songs || []).forEach((s, i) => {
           if (s.after || s.hub) return; /* s.hub = a song that already lives on this hub */
           if (src.base === '/encore-academy/' && !!s.v2 !== (src.only === 'v2')) return; /* V2 songs get their own collection */
