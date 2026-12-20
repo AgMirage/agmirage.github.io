@@ -101,7 +101,7 @@ async function loadLibrary() {
             audio: src.base + 'audio/' + s.id + '.mp3',
             thumb: src.thumb ? src.thumb : src.key === 'sf' ? (s.set === 'Star Fusion rework' ? 'img/sf-th-1.jpg' : 'img/sf-th-2.jpg') : `${src.base}img/th/${s.art}.jpg`,
             full: src.full ? src.full : src.key === 'sf' ? 'img/star-fusion.jpg' : `${src.base}img/${s.art}.jpg`,
-            lines: lines || [], synced: !!s.synced, secret: s.secret, feel: s.feel,
+            lines: lines || [], synced: !!s.synced || (lines || []).some(l => l && l.t != null), secret: s.secret, feel: s.feel,
             dur: s.dur || durs[s.id] || DUR[key] || 0
           });
         });

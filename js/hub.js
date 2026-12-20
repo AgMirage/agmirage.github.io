@@ -201,7 +201,7 @@ async function loadLibrary() {
             audio: src.base + 'audio/' + s.id + '.mp3',
             thumb: src.thumb ? src.thumb : src.key === 'sf' ? (s.set === 'Star Fusion rework' ? 'img/sf-th-1.jpg' : 'img/sf-th-2.jpg') : `${src.base}img/th/${s.art}.jpg`,
             full: src.full ? src.full : src.key === 'sf' ? 'img/star-fusion.jpg' : `${src.base}img/${s.art}.jpg`,
-            lines: lines || [], synced: !!s.synced, secret: s.secret, feel: s.feel,
+            lines: lines || [], synced: !!s.synced || (lines || []).some(l => l && l.t != null), secret: s.secret, feel: s.feel,
             dur: s.dur || durs[s.id] || DUR[key] || 0
           });
         });
@@ -670,7 +670,7 @@ function renderSide() {
       <div class="lyr-head"><img src="${esc(s.thumb)}" alt="" onerror="this.onerror=null;this.src='${esc(s.full)}'"><div><b>${esc(s.title)}</b><span>${esc(s.singer)}</span></div></div>
       ${s.feel ? `<p class="lyr-feel">${esc(s.feel.charAt(0).toUpperCase() + s.feel.slice(1))}</p>` : ''}
       ${s.secret ? `<div class="secret"><button aria-expanded="false">Tap to reveal the secret</button><p>${esc(s.secret.charAt(0).toUpperCase() + s.secret.slice(1))}</p></div>` : ''}
-      <div class="lyr${s.synced ? ' synced' : ''}" id="lyr">${lines.length ? lines.map((x, i) => x.tag ? `<span class="tag">${esc(x.tag)}</span>` : `<p data-t="${x.t ?? ''}" data-e="${x.e ?? ''}">${esc(x.l)}</p>`).join('').replace(/(<span class="tag">[^<]*<\/span>)+(?=<span class="tag">)/g, m => m.slice(m.lastIndexOf('<span'))) : '<p class="empty">No lyrics for this one.</p>'}</div>`;
+      <div class="lyr${s.synced ? ' synced' : ''}" id="lyr">${lines.length ? lines.map((x, i) => x.tag ? `<span class="tag">${esc(x.tag)}</span>` : (String(x.l) === '...' ? `<p class="gap" data-t="${x.t ?? ''}" data-e="${x.e ?? ''}"><i></i><i></i><i></i></p>` : `<p data-t="${x.t ?? ''}" data-e="${x.e ?? ''}">${esc(x.l)}</p>`)).join('').replace(/(<span class="tag">[^<]*<\/span>)+(?=<span class="tag">)/g, m => m.slice(m.lastIndexOf('<span'))) : '<p class="empty">No lyrics for this one.</p>'}</div>`;
     const sb = body.querySelector('.secret button');
     if (sb) sb.onclick = () => { const o = sb.parentElement.classList.toggle('open'); sb.setAttribute('aria-expanded', o); sb.textContent = o ? 'The secret' : 'Tap to reveal the secret'; };
     body.querySelectorAll('#lyr p[data-t]').forEach(p => { if (p.dataset.t !== '') p.onclick = () => { audio.currentTime = +p.dataset.t; audio.play(); }; });
@@ -684,6 +684,7 @@ function syncLyrics(t) {
   const ps = [...box.querySelectorAll('p[data-t]')].filter(p => p.dataset.t !== '');
   let on = null;
   for (let i = 0; i < ps.length; i++) { const st = +ps[i].dataset.t, nx = ps[i + 1] ? +ps[i + 1].dataset.t : 1e9; if (t >= st - .15 && t < nx) on = ps[i]; }
+  if (on && on.classList.contains('gap')) { const a0 = +on.dataset.t, e0 = +on.dataset.e || a0 + 4, g = Math.max(0, Math.min(1, (t - a0) / (e0 - a0))); on.querySelectorAll('i').forEach((d, k) => d.style.setProperty('--v', Math.max(0, Math.min(1, g * 3 - k)).toFixed(3))); on.classList.toggle('out', e0 - t < .35); }
   if (on === lastLine) return;
   ps.forEach(p => p.classList.toggle('on', p === on)); lastLine = on;
   if (on && document.body.classList.contains('side-open')) {
