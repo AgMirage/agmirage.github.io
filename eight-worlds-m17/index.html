@@ -422,12 +422,13 @@ var tab=function(){var h=(location.hash.slice(1)||'home').split(/[\/?]/)[0];var 
 }catch(e){}})();
 </script>
 <script src="/js/nq-hook.js?v=3"></script>
+<script src="/js/nq-more.js?v=2" data-ns="agmirage-eightworlds-m17" data-owner="m17Owner"></script>
 </head>
 <body>
 <canvas id="sky" aria-hidden="true"></canvas>
 <nav aria-label="Site">
   <a class="brand" href="#home"><i>F</i><span>I Saved Eight Worlds</span></a>
-  <div class="nl" data-more="Play:#play,#quiz">
+  <div class="nl" data-more="Play:#play,#quiz|Read:wiki.html">
     <a class="l" href="#home">Home</a>
     <a class="l" href="#worlds">The worlds</a>
     <a class="l" href="#legends">The legends</a>
@@ -435,8 +436,11 @@ var tab=function(){var h=(location.hash.slice(1)||'home').split(/[\/?]/)[0];var 
     <a class="l" href="#story">The story</a>
     <a class="l" href="#music">Soundtrack</a>
     <a class="l" href="#play">How to play</a>
+    <a class="l" href="#endings">Endings</a>
     <a class="l" href="#quiz">Quiz: Your legend</a>
+    <a class="l" href="wiki.html">Wiki</a>
   </div>
+  <a class="hub" href="/iz/">Companion hub ↗</a>
 </nav>
 <script src="/js/nq-nav.js?v=3"></script>
 
@@ -559,6 +563,7 @@ var tab=function(){var h=(location.hash.slice(1)||'home').split(/[\/?]/)[0];var 
     <h2>The soundtrack</h2>
     <p class="lede" style="margin-top:14px">Every song belongs to someone in the story, and every one hides a secret in its bridge. Lyrics scroll along as they're sung.</p>
     <div class="mtop"><div class="chips"><button class="btn gold" type="button" id="playAll">▶ Play all</button><button class="btn" type="button" id="shuf">Shuffle</button></div><span class="mute" style="font-size:14px" id="mcount"></span></div>
+    <div class="egg" id="egg" hidden></div>
     <div id="songs"></div>
   </div>
 </section>
@@ -595,7 +600,18 @@ var tab=function(){var h=(location.hash.slice(1)||'home').split(/[\/?]/)[0];var 
 </section>
 </div>
 
-<footer class="band site" style="padding-block:22px"><div class="wrap"><span>I Saved Eight Worlds and Now I Am an F Rank · an M17 story on IsekaiZero by NightQuill</span></div></footer>
+<div class="page" data-page="endings" hidden>
+<section class="band">
+  <div class="wrap">
+    <h2>Endings</h2>
+    <p class="lede" style="margin-top:14px">Ten endings for each way in, thirty in all. Each one has a hint on how to get there, and a rarity, from N up to SSR. Reach them in the story on IsekaiZero.</p>
+    <div class="tabs" id="etabs"></div>
+    <div class="ends" id="ends"></div>
+  </div>
+</section>
+</div>
+
+<footer class="band site" style="padding-block:22px"><div class="wrap"><span>I Saved Eight Worlds and Now I Am an F Rank · an M17 story on IsekaiZero by NightQuill</span><a href="/iz/">Companion hub: codes and soundtrack</a></div></footer>
 
 <div class="pbar" id="pbar">
   <div class="ar" id="pbArt" role="button" tabindex="0" aria-label="Open the lyrics"><img id="pbImg" alt=""><div style="min-width:0"><b id="pbT"></b><small id="pbS"></small></div></div>
@@ -684,7 +700,7 @@ const fl=c=>c[11]||{};
 /* chorus previews on cast cards (shared player /js/nq-hook.js) */
 const NQ=window.NQHook||{add(){},pill(){return''},label(){return''},setup(){}};
 const songOf=c=>{const s=(typeof SONGS!=='undefined'?SONGS:[]).find(x=>x.who===c[0]&&x.group==='main'&&NQ.has&&NQ.has(x.key));return s?s.key:''};
-NQ.setup({ns:'agmirage-eightworlds-m17',accent:'#e8c574',full:id=>{if(dlg.open)dlg.close();location.hash='#music';setTimeout(()=>playKey(id),60)}});
+NQ.setup({ns:'agmirage-eightworlds-m17',accent:'#e8c574',egg:'Songs hide a secret too: hear 5 soundtrack songs all the way through, plus the song for the sea, and a code for the hub turns up on the Soundtrack tab.',full:id=>{if(dlg.open)dlg.close();location.hash='#music';setTimeout(()=>playKey(id),60)}});
 const PIC=c=>'img/'+c[0]+'-portrait.jpg',TH=c=>'img/th/'+c[0]+'-portrait.jpg';
 const tabs=$('tabs'),wtabs=$('wtabs'),grid=$('grid'),dlg=$('dlg');
 let cur='all',curW='',VIEW=[],idx=0;
@@ -837,6 +853,18 @@ qIntro();
 /* ---------- soundtrack ---------- */
 const au=$('au');let SONGS=[],QU=[],qp=-1,curS=null,lineEls=[],lastLine=-1,finished={};
 const fmt=t=>!isFinite(t)?'0:00':Math.floor(t/60)+':'+String(Math.floor(t%60)).padStart(2,'0');
+/* ---------- endings (text only: the pictures live in the story) ---------- */
+const ENDBG={SSR:'radial-gradient(120% 90% at 30% 10%,#7a5a1c,#1a1530 70%)',SR:'radial-gradient(120% 90% at 30% 10%,#4b3a8c,#14122b 70%)',R:'radial-gradient(120% 90% at 30% 10%,#1f5a7a,#10162b 70%)',N:'radial-gradient(120% 90% at 30% 10%,#3a3a48,#10101c 70%)'};
+const E={l:['The Legend',[['Every Face at Once','SSR','Reveal all eight faces at once','Show all eight legends in front of the whole Academy and use every power together to stop the Unmaking.'],['The Ninth Statue','SSR','Find the face even you forgot','Uncover whose face belongs on the ninth statue, and settle what\'s behind the Unmaking your own way.'],['Still Just an F-Rank','SR','Save everything. Tell no one.','Stop the Unmaking while showing no more than one face, and keep Suspicion under 60.'],['The Saint Speaks','SR','Break the Silent Saint\'s silence','Get very close to Irina, then show her the Saint and speak to her.'],['Sword Unsheathed','R','Duel Zahra as the Nameless Sword','Get close to Zahra, then duel her as the Sword in front of everyone.'],['Zero Logs Back In','R','Get found by your old partner','Get close to Tess, show her Zero, and take down the Hunters\' network together.'],['The Duke\'s Ring','R','Let her take off the chain','Get very close to Victoria, show her the Duke, and stay this time.'],['Locked in the Gates','R','Get caught by the Council','Let Suspicion hit 100 and let the Council catch you.'],['Wear Your Own Name','R','Expose every impostor','Unmask Brennan, Hugo and Rosalie in public, and step into a legend openly.'],['Forgotten','N','Let the Unmaking win','Let every world you saved be erased.']]],
+ s:['Searching for My Savior',[['Found You','SSR','Find your savior. Ask them to stay.','Gather almost every clue, get very close to the F-rank, hear the truth, and ask them to stay.'],['Beside the Legend','SSR','Stand with all eight faces at the end','Know who the F-rank is and fight beside them when every face shows.'],['Your World Remembers','SR','Save your home world from the grey','Stop the Unmaking yourself when it reaches your world.'],['Keep Their Secret','SR','Know the truth. Never tell.','Figure out the F-rank and protect the secret through a real threat.'],['The Impostor Falls','R','Expose the liar who stole your legend','Publicly unmask the impostor wearing your savior\'s name.'],['Top of the Board','R','Become number one','Reach S rank and the top of the weekly board.'],['Hunter\'s Bargain','R','Trade the truth to the Hunters','Sell the F-rank\'s secret for something you want.'],['Become a Legend','R','Save a world yourself','Save a world or a city from the Unmaking on your own, in public.'],['Wrong Person','R','Love the person, not the legend','Fall for someone who isn\'t your savior, and choose them over the search.'],['Never Found','N','Lose your world before you find them','Let your home world fade before you find your savior.']]],
+ c:['Play as the Cast',[['I Was There','SSR','Stand beside them when every face shows','Be the one the F-rank trusts most when all eight faces show.'],['The Ninth Statue','SSR','Help them remember the face they lost','Uncover the ninth statue together with the F-rank.'],['I Knew It Was You','SR','Be right all along','Gather almost every clue, and have the F-rank tell you alone.'],['Your Secret, Kept','SR','Survive with your own secret safe','When your own secret is about to come out, let the F-rank help you bury it.'],['Your Own Legend','R','Finish your character\'s own story','Finish your character\'s arc: rewrite the textbook, win the fight, find Zero, take off the ring.'],['Turned Them In','R','Hand the F-rank to the Council','Report the F-rank\'s truth to the Council, the Church or the Hunters.'],['Rivals to the End','R','Fight them with everything','Challenge the F-rank to a public duel where neither of you holds back.'],['The Impostor\'s Fall','R','Watch a fake legend get exposed','Expose an impostor, or get exposed if you play one.'],['Your World Saved','R','Keep your character\'s home from the grey','Stop the Unmaking at your character\'s home world, with the F-rank\'s help.'],['Forgotten','N','Forget them when the worlds go grey','Let every world be erased.']]]};
+const ek=n=>n.toLowerCase().replace(/'/g,'').replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
+let curE='l';
+const drawE=()=>{$('etabs').innerHTML=Object.entries(E).map(([k,[t]])=>`<button type="button" data-e="${k}" aria-pressed="${k===curE}">${t} <span>10</span></button>`).join('');
+ $('ends').innerHTML=E[curE][1].map(([n,r,h,w],i)=>`<div class="end" style="--bg:${ENDBG[r]||ENDBG.N}"><span class="lk">Ending ${String(i+1).padStart(2,'0')}<i class="${r}">${r}</i></span><h3>${esc(n)}</h3><q>${esc(h)}</q><p class="hw"><b>How to get there</b>${esc(w)}</p></div>`).join('')};
+$('etabs').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;curE=b.dataset.e;drawE()});
+drawE();
+
 const GROUPS=[['suno','New and improved','The newest versions of the story\'s songs.'],['main','More songs','The first songs made for this story.'],['first','First takes','The original recordings, from before the re-records.'],['spare','Other takes','Different takes of the story\'s songs.']];
 async function loadSongs(){
  const site=await fetch('data/site.json',{cache:'no-cache'}).then(r=>r.json()).catch(()=>({songs:[]}));
@@ -865,21 +893,21 @@ $('npUp').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)
 const step=d=>{if(!QU.length)return;qp=(qp+d+QU.length)%QU.length;load(byKey(QU[qp]),true)};
 au.addEventListener('timeupdate',()=>{if(curS&&!finished[curS.key]&&au.duration&&au.currentTime/au.duration>.8){finished[curS.key]=1;hit('f-'+curS.key)}});
 window.NQM&&NQM.watch(au,()=>curS&&curS.key);
-/* easter egg: hear 5 soundtrack songs (not the other takes) all the way through + start Thalia's The World That Forgot -> unused here. Only real listening counts, skipping ahead doesn't. */
+/* easter egg: hear 5 soundtrack songs (not the other takes) all the way through + start Thalia's The World That Forgot -> hub code. Only real listening counts, skipping ahead doesn't. */
 const EGG='*Thalia, sing it one more time*',EGG2='*Thalia, I know the next line*';
-let heard={},lis=0,lisT=0;try{heard=JSON.parse(localStorage.getItem('ewHeard')||'{}')||{}}catch(e){}
-const eggTest=/[?&]eggtest\b/.test(location.search)&&!!localStorage.getItem('ewOwner');
-function drawEgg(){return;const el=$('egg');if(!el)return;const L=SONGS.filter(x=>!['spare','first'].includes(x.group));if(!L.length)return;
+let heard={},lis=0,lisT=0;try{heard=JSON.parse(localStorage.getItem('m17Heard')||'{}')||{}}catch(e){}
+const eggTest=/[?&]eggtest\b/.test(location.search)&&!!localStorage.getItem('m17Owner');
+function drawEgg(){const el=$('egg');if(!el)return;const L=SONGS.filter(x=>!['spare','first'].includes(x.group));if(!L.length)return;
  const NEED=Math.min(5,L.length),TH='the-world-that-forgot',sea=!!heard['_sea']||!!heard[TH],n=Math.min(NEED,L.filter(x=>heard[x.key]).length),all=eggTest||(n>=NEED&&sea);el.hidden=false;el.classList.toggle('got',all);
- if(!all){el.innerHTML=`<span class="k">A SECRET IN THE SOUNDTRACK</span><div class="bar"><i style="width:${(n+(sea?1:0))/(NEED+1)*100}%"></i></div><p>Songs heard all the way through: <b>${n} / ${NEED}</b>, and one song for the sea${sea?' ✓':''}. Do both and a secret code turns up right here.</p>`;return}
+ if(!all){el.innerHTML=`<span class="k">A SECRET IN THE SOUNDTRACK</span><div class="bar"><i style="width:${(n+(sea?1:0))/(NEED+1)*100}%"></i></div><p>Songs heard all the way through: <b>${n} / ${NEED}</b>, and one song for the sea${sea?' ✓':''}. Do both and a secret code turns up right here, for the hub.</p>`;return}
  const nAll=L.filter(x=>heard[x.key]).length,full=eggTest||nAll>=L.length;
- el.innerHTML=`<span class="k">YOU HEARD THE SOUNDTRACK</span><span class="code">${esc(EGG)}</span><p>A secret code. In the story, pick the /Code command and type this after it exactly, stars included, and someone sings for you, the song she once sang the Drowned Star to sleep with. It plays best on the Superb model.</p><div class="chips" style="margin-top:12px"><button class="btn" type="button" id="eggCopy">Copy the code</button></div>`+(full?`<span class="k" style="display:block;margin-top:22px">YOU HEARD EVERY SONG</span><span class="code">${esc(EGG2)}</span><p>One more code. Use it the same way, and this time you're the one who knows how her song goes.</p><div class="chips" style="margin-top:12px"><button class="btn" type="button" id="eggCopy2">Copy the code</button></div>`:`<div class="bar" style="margin-top:18px"><i style="width:${nAll/L.length*100}%"></i></div><p>Songs heard all the way through: <b>${nAll} / ${L.length}</b>. Hear every one for one more code.</p>`);
+ el.innerHTML=`<span class="k">YOU HEARD THE SOUNDTRACK</span><span class="code">${esc(EGG)}</span><p>A secret code. Type it into the Secret codes tab on the <a href="/iz/#codes" style="color:inherit">companion hub</a> and someone sings for you, the song she once sang the Drowned Star to sleep with.</p><div class="chips" style="margin-top:12px"><button class="btn" type="button" id="eggCopy">Copy the code</button></div>`+(full?`<span class="k" style="display:block;margin-top:22px">YOU HEARD EVERY SONG</span><span class="code">${esc(EGG2)}</span><p>One more code. Use it the same way on the hub, and this time you're the one who knows how her song goes.</p><div class="chips" style="margin-top:12px"><button class="btn" type="button" id="eggCopy2">Copy the code</button></div>`:`<div class="bar" style="margin-top:18px"><i style="width:${nAll/L.length*100}%"></i></div><p>Songs heard all the way through: <b>${nAll} / ${L.length}</b>. Hear every one for one more code.</p>`);
  $('eggCopy').onclick=()=>{hit('egg-copy');try{navigator.clipboard.writeText(EGG).then(()=>{$('eggCopy').textContent='Copied'})}catch(e){}};
- if(full){$('eggCopy2').onclick=()=>{hit('egg-copy');try{navigator.clipboard.writeText(EGG2).then(()=>{$('eggCopy2').textContent='Copied'})}catch(e){}};if(!eggTest&&!localStorage.getItem('ewEggSongsAll')){try{localStorage.setItem('ewEggSongsAll','1')}catch(e){}hit('egg-songs-all');window.NQS&&NQS.reveal('songsall')}}
- if(!eggTest&&!localStorage.getItem('ewEggSongs')){try{localStorage.setItem('ewEggSongs','1')}catch(e){}hit('egg-songs');window.NQS&&NQS.reveal('songs')}}
+ if(full){$('eggCopy2').onclick=()=>{hit('egg-copy');try{navigator.clipboard.writeText(EGG2).then(()=>{$('eggCopy2').textContent='Copied'})}catch(e){}};if(!eggTest&&!localStorage.getItem('m17EggSongsAll')){try{localStorage.setItem('m17EggSongsAll','1')}catch(e){}hit('egg-songs-all');window.NQS&&NQS.reveal('songsall')}}
+ if(!eggTest&&!localStorage.getItem('m17EggSongs')){try{localStorage.setItem('m17EggSongs','1')}catch(e){}hit('egg-songs');window.NQS&&NQS.reveal('songs')}}
 au.addEventListener('timeupdate',()=>{const t=au.currentTime,dt=t-lisT;lisT=t;if(dt>0&&dt<1.5)lis+=dt;
- if(curS&&!['spare','first'].includes(curS.group)&&!heard[curS.key]&&au.duration&&lis>=au.duration*.85){heard[curS.key]=1;try{localStorage.setItem('ewHeard',JSON.stringify(heard))}catch(e){}drawEgg()}});
-au.addEventListener('play',()=>{if(curS&&curS.key==='the-world-that-forgot'&&!heard['_sea']){heard['_sea']=1;try{localStorage.setItem('ewHeard',JSON.stringify(heard))}catch(e){}drawEgg()}});
+ if(curS&&!['spare','first'].includes(curS.group)&&!heard[curS.key]&&au.duration&&lis>=au.duration*.85){heard[curS.key]=1;try{localStorage.setItem('m17Heard',JSON.stringify(heard))}catch(e){}drawEgg()}});
+au.addEventListener('play',()=>{if(curS&&curS.key==='the-world-that-forgot'&&!heard['_sea']){heard['_sea']=1;try{localStorage.setItem('m17Heard',JSON.stringify(heard))}catch(e){}drawEgg()}});
 au.addEventListener('ended',()=>step(1));
 au.addEventListener('play',()=>{$('pbPP').textContent=$('npPP').textContent='❚❚'});
 au.addEventListener('pause',()=>{$('pbPP').textContent=$('npPP').textContent='▶'});
@@ -927,5 +955,10 @@ addEventListener('hashchange',route);route();if(!VIEW.length)draw();
 document.addEventListener('click',e=>{const a=e.target.closest('[data-hit]');if(a)hit(a.dataset.hit)});
 }
 </script>
+<script src="/js/nq-detail.js?v=1" data-ns="agmirage-eightworlds-m17" defer></script>
+<script src="/js/nq-secret.js?v=3"></script>
+<script src="/eight-worlds-m17/secret.js?v=1"></script>
+<script src="/js/nq-poll.js?v=2"></script>
+<script src="/eight-worlds-m17/poll.js?v=1"></script>
 </body>
 </html>

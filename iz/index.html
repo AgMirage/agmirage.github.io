@@ -1,192 +1,224 @@
-<!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Stories on IsekaiZero · Hub</title>
-<meta name="description" content="Companion hub for stories on IsekaiZero: cast, soundtrack and secret codes. M17.">
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NightQuill on IsekaiZero · Companion hub</title>
+<meta name="description" content="Companion hub for NightQuill's IsekaiZero stories: the soundtrack with synced lyrics, secret codes, the story site and a fan wiki. Rated M17.">
+<meta property="og:title" content="NightQuill on IsekaiZero · Companion hub">
+<meta property="og:description" content="The soundtrack, secret codes and a fan wiki for I Saved Eight Worlds and Now I Am an F Rank.">
+<meta property="og:image" content="https://agmirage.github.io/eight-worlds-m17/img/title.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..800;1,9..144,300..700&family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/css/hub.css?v=25">
+<style>@media(max-width:560px){.top nav .nv-t{display:none}.top nav a{padding:8px 10px}}</style>
 <style>
-:root{--bg:#07060f;--ink:#eef0f7;--mute:#9aa0b8;--gold:#f7e2a6;--vio:#a99bff;--card:rgba(20,18,40,.72)}
-*{box-sizing:border-box}html{scroll-behavior:smooth}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Nunito Sans",system-ui,sans-serif;min-height:100vh;overflow-x:hidden}
-canvas#sky{position:fixed;inset:0;z-index:-1}
-header{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:18px 5vw;position:sticky;top:0;background:linear-gradient(#07060fee,#07060f00);backdrop-filter:blur(6px);z-index:5}
-.logo{font:700 20px "Cormorant Garamond",Georgia,serif;letter-spacing:.04em;color:var(--gold)}
-nav{display:flex;gap:6px;flex-wrap:wrap}
-nav button{background:none;border:1px solid transparent;color:var(--mute);padding:8px 14px;border-radius:999px;font:inherit;cursor:pointer}
-nav button.on,nav button:hover{color:var(--ink);border-color:#a99bff55;background:#a99bff18}
-main{max-width:1060px;margin:0 auto;padding:10px 5vw 80px}
-section{display:none;animation:in .5s}section.on{display:block}
-@keyframes in{from{opacity:0;transform:translateY(8px)}}
-h1,h2{font-family:"Cormorant Garamond",Georgia,serif;font-weight:700;margin:.4em 0 .2em}
-h1{font-size:clamp(36px,6vw,64px)}h2{font-size:30px}
-.lead{color:var(--mute);max-width:640px}
-.badge{display:inline-block;border:1px solid #f7e2a666;color:var(--gold);border-radius:999px;padding:2px 12px;font-size:13px;letter-spacing:.08em}
-.story{display:grid;grid-template-columns:minmax(0,320px) 1fr;gap:28px;background:var(--card);border:1px solid #ffffff14;border-radius:22px;padding:22px;margin:26px 0;box-shadow:0 0 60px #6f5cff22}
-.story img{width:100%;border-radius:16px;display:block;aspect-ratio:2/3;object-fit:cover;box-shadow:0 0 40px #f7e2a633}
-.btns{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
-.btn{display:inline-block;padding:11px 20px;border-radius:999px;border:1px solid #ffffff2a;color:var(--ink);text-decoration:none;font-weight:700;background:#ffffff0d;cursor:pointer;font:inherit;font-weight:700}
-.btn.p{background:var(--gold);color:#201a05;border-color:var(--gold)}
-.btn:hover{filter:brightness(1.15)}
-.soon{opacity:.6;border-style:dashed}.author{grid-template-columns:1fr}.author h2{margin-top:.3em}
+.more-me{display:inline-block;margin-left:4px;color:var(--quill,#f2c97d);font-weight:600;text-decoration:none;white-space:nowrap}.more-me:hover{text-decoration:underline}
+.about.view.on{display:block;padding:10px 0 70px}
+.ab-lede{font-size:clamp(17px,1.5vw,20px);color:#ddd5fa;max-width:46em;margin:6px 0 26px}
+.ab-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+.ab-card{background:rgba(33,24,82,.55);border:1px solid rgba(155,123,255,.28);border-radius:18px;padding:20px 22px;backdrop-filter:blur(6px)}
+.ab-card h3{font-family:var(--serif);font-weight:500;font-size:24px;margin:0 0 10px;color:var(--quill,#f2c97d)}
+.ab-card p{margin:0 0 10px;color:#ddd5fa;line-height:1.55}.ab-card p:last-child{margin-bottom:0}
+.ab-card a{color:var(--quill,#f2c97d)}
+.ab-list{margin:0;padding-left:20px;color:#ddd5fa;line-height:1.7}
+.ab-wide{grid-column:1/-1}
+@media(max-width:760px){.ab-grid{grid-template-columns:1fr}.ab-card{padding:18px}}
+@media(max-width:560px){.top nav a{padding:8px 7px!important;font-size:14px}.top nav{gap:0}}@media(max-width:400px){.top .mark{font-size:19px}.top nav a{padding:8px 6px!important;font-size:13.5px}}
+</style>
+<style>
+.codes.view.on{display:block;padding:10px 0 70px}
 .codebox{display:flex;gap:10px;margin:20px 0;flex-wrap:wrap}
-.codebox input{flex:1;min-width:220px;padding:14px 18px;border-radius:999px;border:1px solid #a99bff55;background:#0d0b1c;color:var(--ink);font:inherit;font-size:18px;letter-spacing:.06em}
-.msg{min-height:24px;color:var(--mute)}
-.reveal{background:var(--card);border:1px solid #f7e2a644;border-radius:18px;padding:20px;margin:14px 0;display:grid;grid-template-columns:140px 1fr;gap:18px;box-shadow:0 0 40px #f7e2a61a;animation:in .5s}
-.reveal img{width:140px;border-radius:12px;aspect-ratio:2/3;object-fit:cover}
-.reveal h3{margin:.1em 0;font:700 24px "Cormorant Garamond",Georgia,serif;color:var(--gold)}
-.reveal small{color:var(--vio);letter-spacing:.1em}
-.found{color:var(--mute);font-size:14px}
-.songs a{display:block;padding:14px 18px;margin:8px 0;border-radius:14px;background:var(--card);border:1px solid #ffffff14;color:var(--ink);text-decoration:none}
-.songs a:hover{border-color:#a99bff66}
-.player{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:22px;margin-top:20px}
-.sl h3{margin:18px 0 6px;font:700 22px "Cormorant Garamond",Georgia,serif;color:var(--gold)}
-.sl button{display:flex;gap:12px;align-items:center;width:100%;text-align:left;padding:8px;margin:6px 0;border-radius:14px;background:var(--card);border:1px solid #ffffff14;color:var(--ink);font:inherit;cursor:pointer}
-.sl button:hover,.sl button.on{border-color:#a99bff88;background:#a99bff1c}
-.sl img{width:52px;height:52px;border-radius:10px;object-fit:cover}
-.sl b{display:block}.sl span{color:var(--mute);font-size:13px}.sl em{margin-left:auto;color:var(--mute);font-style:normal;font-size:13px}
-.np{position:sticky;top:76px;align-self:start;background:var(--card);border:1px solid #ffffff14;border-radius:20px;padding:16px;max-height:calc(100vh - 100px);display:flex;flex-direction:column}
-.np .top{display:flex;gap:12px;align-items:center}.np .top img{width:64px;height:64px;border-radius:12px;object-fit:cover}
-.ctl{display:flex;align-items:center;gap:10px;margin:14px 0;color:var(--mute);font-size:13px}
-.ctl button{width:42px;height:42px;border-radius:50%;border:1px solid #f7e2a666;background:#f7e2a622;color:var(--gold);font-size:16px;cursor:pointer;flex:none}
-.ctl button:hover{background:#f7e2a644}
-.ctl #pv,.ctl #nx{width:34px;height:34px;font-size:13px;border-color:#ffffff2a;background:#ffffff10;color:var(--ink)}
-.ctl input{flex:1;accent-color:#f7e2a6;min-width:0}
-.ly{overflow-y:auto;scrollbar-width:thin;min-height:200px;flex:1;padding:20px 4px 40vh}
-.ly p{font:600 22px/1.3 "Cormorant Garamond",Georgia,serif;margin:0 0 12px;color:#eef0f755;cursor:pointer;transition:color .2s}
-.ly p.tg{font:italic 400 12px "Nunito Sans",sans-serif;letter-spacing:.1em;text-transform:uppercase;color:#a99bff99;cursor:default;margin-top:20px}
-.ly p.cur{color:#fff;text-shadow:0 0 22px rgba(247,226,166,.4)}.ly p.done{color:#eef0f78a}
-.np.kara .ly p.cur w,.np.kara .ly p.done w{background:linear-gradient(90deg,#fff 0,#fff calc(var(--p,0)*(100% + 18px) - 18px),rgba(238,240,247,.34) calc(var(--p,0)*(100% + 18px)));-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent}
-.np.kara .ly p.done w{--p:1!important}.np.kara .ly p.done{opacity:.55}
-.np.kara .ly p.cur{text-shadow:0 0 22px rgba(247,226,166,.18)}
-.ly p.gap{display:flex;gap:.34em;align-items:center;max-height:0;margin:0;opacity:0;overflow:hidden;padding:0 2px;transform:none;transition:max-height .35s,opacity .35s,margin .35s;cursor:default}
-.ly p.gap.cur{max-height:1.9em;margin:2px 0 16px;opacity:1;animation:gapb 1.7s ease-in-out infinite}
-.ly p.gap i{display:block;width:.5em;height:.5em;border-radius:50%;background:#fff;box-shadow:0 0 calc(var(--v,0)*12px) rgba(255,255,255,.75);opacity:calc(.28 + var(--v,0)*.72);transform:scale(calc(.82 + var(--v,0)*.3))}
-.ly p.gap.out{opacity:0;transform:scale(.7);transition:opacity .4s,transform .4s}
-@keyframes gapb{0%,100%{transform:translateY(0) scale(1)}50%{transform:translateY(-4px) scale(1.12)}}
+.codebox input{flex:1;min-width:220px;padding:14px 18px;border-radius:999px;border:1px solid rgba(155,123,255,.4);background:rgba(13,11,28,.8);color:var(--moon,#eee9ff);font:inherit;font-size:18px;letter-spacing:.06em}
+.msg{min-height:24px;color:var(--mist,#b3a9d9)}
+.reveal{background:rgba(33,24,82,.55);border:1px solid rgba(242,201,125,.35);border-radius:18px;padding:18px;margin:14px 0;display:grid;grid-template-columns:130px 1fr;gap:18px;box-shadow:0 0 40px rgba(242,201,125,.1);animation:rv .5s}
+@keyframes rv{from{opacity:0;transform:translateY(8px)}}
+.reveal img{width:130px;border-radius:12px;aspect-ratio:2/3;object-fit:cover}
+.reveal h3{margin:.1em 0;font-family:var(--serif);font-weight:500;font-size:24px;color:var(--quill,#f2c97d)}
+.reveal small{color:#b9a3ff;letter-spacing:.1em}
+.found{color:var(--mist,#b3a9d9);font-size:14px}
+@media(max-width:620px){.reveal{grid-template-columns:1fr}.reveal img{width:100px}}
+.fan .sarr,.fan .sdots{display:none}
+.top nav a.ext::after{content:" ↗";opacity:.6;font-size:.85em}
+</style>
+</head>
+<body>
+<canvas id="sky" aria-hidden="true"></canvas>
 
-.kb{margin-left:auto;padding:6px 12px;border-radius:999px;border:1px solid #ffffff2a;background:#ffffff0d;color:var(--mute);font:inherit;font-size:13px;cursor:pointer}.kb[aria-pressed=true]{border-color:#f7e2a699;color:var(--gold);background:#f7e2a622}
-@media(max-width:820px){.player{grid-template-columns:1fr}.np{position:static;max-height:none}}
-footer{text-align:center;color:var(--mute);font-size:13px;padding:30px}
-@media(max-width:720px){.story{grid-template-columns:1fr}.reveal{grid-template-columns:1fr}.reveal img{width:100px}}
-.chips{display:flex;flex-wrap:wrap;gap:4px;margin-top:5px}.chips small{display:inline-block;padding:1px 8px;border-radius:999px;border:1px solid rgba(238,240,247,.2);background:rgba(238,240,247,.06);color:var(--mute);font:600 11px/1.55 "Nunito Sans",sans-serif;letter-spacing:.03em}.chips small.ft{border-color:#f7e2a688;color:#f7e2a6}
-.rd{display:inline-block;margin-left:8px;padding:1px 8px;border-radius:999px;border:1px solid #f7e2a688;color:#f7e2a6;font:700 11px/1.5 "Nunito Sans",sans-serif;letter-spacing:.08em;text-transform:uppercase;vertical-align:2px}
-</style></head><body>
-<canvas id="sky"></canvas>
-<header><div class="logo">✦ Stories on IsekaiZero</div>
-<nav id="nav"><button data-t="stories" class="on">Stories</button><button data-t="codes">Secret codes</button><button data-t="music">Soundtrack</button></nav></header>
+<header class="top">
+  <a class="mark" href="#home">NightQuill</a>
+  <nav>
+    <a href="#home" data-tab="home">Home</a>
+    <a href="#stories" data-tab="stories">Story</a>
+    <a href="#music" data-tab="music">Music</a>
+    <a href="#codes" data-tab="codes">Codes</a>
+    <a href="#about" data-tab="about">About</a>
+    <a href="/eight-worlds-m17/wiki.html" class="ext">Wiki</a>
+  </nav>
+</header>
+
 <main>
-<section id="stories" class="on">
-<span class="badge">M17</span>
-<h1>Companion hub</h1>
-<p class="lead">Cast, soundtrack and secrets for the stories I write on IsekaiZero. Play in the story, then come here for the extras.</p>
-<div class="story">
- <img src="../eight-worlds-m17/img/cover.jpg" alt="I Saved Eight Worlds and Now I Am an F Rank cover">
- <div><span class="badge">ACADEMY · HIDDEN POWER</span>
- <h2>I Saved Eight Worlds and Now I Am an F Rank</h2>
- <p>You saved eight worlds under eight faces. Now you're an F-rank at the Academy of Worlds, where everyone studies your legends wrong. 36 characters, eight worlds, a tournament inside your own old battles.</p>
- <p>Visual novel ready: every character has posed sprites in the story, and the soundtrack now has 21 songs.</p>
- <div class="btns"><a class="btn p" href="https://www.isekaizero.ai/storylines/6b24d725ebaf404ee3acba8d" target="_blank" rel="noopener">Play on IsekaiZero</a>
- <a class="btn" href="../eight-worlds-m17/">Story site: cast &amp; worlds</a>
- <button class="btn" type="button" onclick="show('music')">Soundtrack</button>
- <button class="btn" type="button" onclick="show('codes')">Secret codes</button></div></div>
-</div>
-<div class="story author"><div style="grid-column:1/-1"><span class="badge">ABOUT THE AUTHOR</span>
-<h2>NightQuill</h2>
-<p>I write interactive stories, and I came to IsekaiZero from OOC, where I publish under the same name. I make the stories, the art direction and the soundtracks, and I'm building this hub so every story has a home. New songs and secret codes go up as the stories grow.</p>
-<p class="found">Find me on IsekaiZero as <b>nightquill</b>.</p></div></div>
-<div class="story soon"><div style="grid-column:1/-1"><h2>More stories are on the way</h2><p class="lead">New ones will land here as they go live.</p></div></div>
-</section>
-<section id="codes">
-<h1>Secret codes</h1>
-<p class="lead">Type a code to unlock something from the story: a page of the textbook, a legend's file, a hidden note. Hint: the Academy teaches eight legends, and some of them have names worth trying.</p>
-<div class="codebox"><input id="code" placeholder="Enter a code" autocomplete="off" spellcheck="false"><button class="btn p" id="go" type="button">Unlock</button></div>
-<div class="msg" id="msg"></div><div id="out"></div>
-<p class="found" id="count"></p>
-</section>
-<section id="music">
-<h1>Soundtrack</h1>
-<p class="lead">Original songs for the story, with lyrics that follow along.</p>
-<div class="player"><div class="sl" id="sl"></div>
-<div class="np" id="np"><div class="top"><img id="npI" alt="" hidden><div><b id="npT">Pick a song</b><div class="found" id="npS"></div></div><button class="kb" id="kb" type="button" aria-pressed="false">Karaoke fill</button><button class="kb" id="ks" style="margin-left:8px" type="button" aria-pressed="true">Auto-scroll</button></div><audio id="au" preload="none"></audio><div class="ctl"><button id="pp" type="button" aria-label="Play or pause">▶</button><span id="cT">0:00</span><input id="sk" type="range" min="0" max="1000" value="0" aria-label="Seek"><span id="dT">0:00</span><button id="pv" type="button" aria-label="Previous">⏮</button><button id="nx" type="button" aria-label="Next">⏭</button></div><div class="ly" id="ly"></div></div></div>
-</section>
-</main>
-<footer>Fan-made companion hub. Everything here is rated M17.</footer>
-<script>
-/* Visitor counter (abacus.jasoncameron.dev, no account). Kaia's own browser is skipped (she's marked once she opens stats.html). */
-(function(){try{if(['ewOwner','sgOwner','esOwner','hubOwner','encOwner','czOwner','igOwner','wtOwner','m17Owner','izOwner'].some(function(k){return localStorage.getItem(k)})){return;}var B='https://abacus.jasoncameron.dev/hit/agmirage-izhub/';var hit=function(k){fetch(B+k,{keepalive:true}).catch(function(){});};window.izHit=hit;
-if(!sessionStorage.getItem('izV')){sessionStorage.setItem('izV','1');hit('visits');try{var r=document.referrer||'',h=r?new URL(r).hostname:'';var hub=/agmirage\.github\.io$/.test(h);if(!(hub&&new URL(r).pathname.indexOf('/iz/')===0))hit('from-'+(!h?'direct':hub?'hub':/ooc\.ai$/.test(h)?'ooc':/isekaizero/.test(h)?'isekaizero':/discord/.test(h)?'discord':/google|bing|duckduckgo/.test(h)?'search':'other'));}catch(e){}}
-if(!localStorage.getItem('izS')){localStorage.setItem('izS','1');hit('visitors');}
-var tab=function(){var h=(location.hash.slice(1)||'stories').split(/[\/?]/)[0];var k='izT-'+h;if(h&&!sessionStorage.getItem(k)){sessionStorage.setItem(k,'1');hit('t-'+h);}};tab();addEventListener('hashchange',tab);
-}catch(e){}})();
-</script>
-<script>
-const $=s=>document.querySelector(s);
-function izh(k){try{window.izHit&&window.izHit(k)}catch(e){}}
-function show(t){try{const k='izT-'+t;if(!sessionStorage.getItem(k)){sessionStorage.setItem(k,'1');izh('t-'+t)}}catch(e){}
-document.querySelectorAll('section').forEach(s=>s.classList.toggle('on',s.id===t));document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('on',b.dataset.t===t));history.replaceState(null,'','#'+t);scrollTo(0,0)}
-$('#nav').onclick=e=>{const b=e.target.closest('button');if(b)show(b.dataset.t)};
-if(location.hash.slice(1)&&$('#'+location.hash.slice(1)))show(location.hash.slice(1));
-const I='../eight-worlds-m17/img/';
-const CODES={
-'FORTY':{k:'Textbook, page forty',t:'The Silent Saint',img:'legend-saint.jpg',b:'"The Silent Saint froze a plague for a hundred years and died a martyr in the cathedral. Page forty." That is what Professor Voss teaches. The textbook leaves out how you really left: through the back door, with a little girl on your back.'},
-'BACKROW':{k:'Hidden track',t:'Page Forty',img:'scene-lecture.jpg',b:'The song of the F-rank in the back row, taking notes on their own life. Open the soundtrack and find it under New and improved.',link:['../eight-worlds-m17/#music','Open the soundtrack']},
-'SILENTSAINT':{k:'Legend file · Frost',t:'The Silent Saint',img:'legend-saint.jpg',b:'Frost, the ice kingdom of frozen cathedrals. The textbook says martyr. The statue has a veil and no smile. The girl you carried out of that city is now teaching the class.'},
-'WITCH':{k:'Legend file · The Red Moon',t:'The Witch of the Red Moon',img:'legend-witch.jpg',b:'A demon abyss under a red moon, and a throne that someone ruled for a year without a single border war. The ledger of that year is still studied by the people who lost it.'},
-'MASKEDDUKE':{k:'Legend file · The Sky Isles',t:'The Masked Duke',img:'legend-duke.jpg',b:'The floating-island empire put a reward on the Duke\'s true name. It has never been collected.'},
-'NAMELESSSWORD':{k:'Legend file · The Sun Empire',t:'The Nameless Sword',img:'legend-sword.jpg',b:'He beat the Sun Tyrant hand to hand and left without a name. A carving on the palace gate still shows a giant with no face. Plenty of students claim to be him.'},
-'ZERO':{k:'Legend file · Neon City',t:'Zero, the Ghost in the Code',img:'legend-zero.jpg',b:'Eleven years of rumours and one very thick folder. The hacker keeping it has never seen a face.'},
-'LASTPILOT':{k:'Legend file · The Fleet',t:'The Last Pilot',img:'legend-pilot.jpg',b:'Starships run on star magic, and every cadet wants the Last Pilot\'s call sign.'},
-'SPIRITBRIDE':{k:'Legend file · The Deepwood',t:'The Spirit Bride',img:'legend-bride.jpg',b:'A living forest of spirits and a wedding nobody in the Academy remembers correctly.'},
-'DROWNEDSTAR':{k:'Legend file · The Tide',t:'The Drowned Star',img:'legend-star.jpg',b:'The newest legend, only five years old. The sea world still sings her to sleep, and some of the people who were there are still alive.'},
-'FRANK':{k:'Your file',t:'F-rank, first year',img:'scene-savior.jpg',b:'Enrolled at the Academy of Worlds. Seat: back row. Rank: F. Notes: "does not seem to try." Every legend in the textbook is you.'}
-};
-const norm=s=>s.toUpperCase().replace(/[^A-Z]/g,'');
-let got=[];try{got=JSON.parse(localStorage.getItem('izCodes')||'[]')}catch(e){}
-function card(k,c){const d=document.createElement('div');d.className='reveal';d.innerHTML=`<img src="${I+c.img}" alt=""><div><small>${c.k.toUpperCase()}</small><h3>${c.t}</h3><p>${c.b}</p>${c.link?`<a class="btn" href="${c.link[0]}">${c.link[1]}</a>`:''}</div>`;$('#out').prepend(d)}
-function count(){$('#count').textContent=`Codes found: ${got.length} of ${Object.keys(CODES).length}`}
-got.forEach(k=>CODES[k]&&card(k,CODES[k]));count();
-function tryCode(){const k=norm($('#code').value);if(!k)return;const c=CODES[k];
- if(!c){$('#msg').textContent='Nothing happens. Try another.';return}
- if(got.includes(k)){$('#msg').textContent='Already unlocked.';return}
- izh('code-ok');izh('c-'+k.toLowerCase());got.push(k);try{localStorage.setItem('izCodes',JSON.stringify(got))}catch(e){}
- $('#msg').textContent='Unlocked.';card(k,c);count();$('#code').value=''}
-document.addEventListener('click',e=>{const a=e.target.closest('a.btn');if(!a)return;izh(/isekaizero/.test(a.href)?'play':/eight-worlds-m17/.test(a.href)?'to-site':'link')});
-$('#go').onclick=tryCode;$('#code').addEventListener('keydown',e=>{if(e.key==='Enter')tryCode()});
-// player
-(async function(){const B='../eight-worlds-m17/';let SONGS=[];try{SONGS=(await (await fetch(B+'data/site.json')).json()).songs}catch(e){$('#sl').textContent='Soundtrack unavailable right now.';return}
-const au=$('#au'),L=$('#ly');let cur=null,els=[],last=-1;const esc=s=>s.replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]));
-const G=[['suno','New and improved'],['main','More songs'],['first','First takes']];
-const fmt=s=>s?Math.floor(s/60)+':'+String(Math.round(s%60)).padStart(2,'0'):'';
-$('#sl').innerHTML=G.map(([g,t])=>{const l=SONGS.filter(s=>s.group===g);return l.length?`<h3>${t}</h3>`+l.map(s=>`<button data-id="${s.id}"><img src="${B}img/th/${s.art}.jpg" alt="" loading="lazy"><div><b>${esc(s.title)}${s.redone?'<span class="rd">Re-recorded</span>':''}</b><span>${esc(s.singer||'')}</span>${(s.tags||[]).length?`<div class="chips">${s.tags.map(t=>`<small${t==='First take'?' class="ft"':''}>${esc(t)}</small>`).join('')}</div>`:''}</div><em>${fmt(s.dur)}</em></button>`).join(''):''}).join('');
-function load(s){izh('plays');izh('p-'+s.id);cur=s;last=-1;au.src=B+'audio/'+s.id+'.mp3';au.play().catch(()=>{});$('#npT').textContent=s.title;$('#npS').textContent=s.singer||'';const im=$('#npI');im.hidden=false;im.src=B+'img/th/'+s.art+'.jpg';
-document.querySelectorAll('.sl button').forEach(b=>b.classList.toggle('on',b.dataset.id===s.id));
-L.innerHTML=s.lines.map((x,i)=>x.tag?`<p class="tg">${esc(x.tag)}</p>`:x.l==='...'?`<p class="gap" data-i="${i}"><i></i><i></i><i></i></p>`:`<p data-i="${i}">${x.l.split(' ').map(w=>`<w>${esc(w)}</w>`).join(' ')}</p>`).join('');
-els=[...L.querySelectorAll('p[data-i]')].map(el=>({el,ln:s.lines[+el.dataset.i],ws:[...el.querySelectorAll('w')]}));L.scrollTop=0}
-$('#sl').onclick=e=>{const b=e.target.closest('button');if(b)load(SONGS.find(s=>s.id===b.dataset.id))};
-L.onclick=e=>{const p=e.target.closest('p[data-i]');if(!p||!cur)return;const ln=cur.lines[+p.dataset.i];if(ln&&ln.t!=null){au.currentTime=Math.max(0,ln.t-.15);au.play()}};
-function sync(){if(!cur||!els.length)return;const t=au.currentTime;let li=-1;for(let i=0;i<els.length;i++){const n=els[i].ln;if(n.t!=null&&t>=n.t-.12)li=i}
- if(li!==last){els.forEach((x,i)=>{x.el.classList.toggle('cur',i===li);x.el.classList.toggle('done',i<li)});last=li;if(autoScr&&li>=0&&$('#music').classList.contains('on'))L.scrollTo({top:els[li].el.offsetTop-L.clientHeight*.35,behavior:'smooth'})}
- if(li>=0){const x=els[li],ln=x.ln;
-  if(ln.l==='...'){const e=ln.e||ln.t+4,p=Math.max(0,Math.min(1,(t-ln.t)/(e-ln.t)));x.el.querySelectorAll('i').forEach((d,k)=>d.style.setProperty('--v',Math.max(0,Math.min(1,p*3-k)).toFixed(3)));x.el.classList.toggle('out',e-t<.35)}
-  else if(ln.w&&$('#np').classList.contains('kara'))x.ws.forEach((w,j)=>{const a=ln.w[j],b=(ln.we&&ln.we[j]!=null)?ln.we[j]:(ln.w[j+1]!=null?ln.w[j+1]:a+.4),p=Math.max(0,Math.min(1,(t-a)/Math.max(.05,b-a)));w.style.setProperty('--p',p.toFixed(3))})}}
-au.addEventListener('timeupdate',sync);(function tick(){if(!au.paused)sync();requestAnimationFrame(tick)})();
-au.addEventListener('ended',()=>{const n=SONGS.filter(s=>s.group==='suno'||s.group==='main');const k=n.findIndex(s=>s.id===cur.id);if(k>=0&&n[k+1])load(n[k+1])});
-au.addEventListener('play',()=>$('#pp').textContent='❚❚');au.addEventListener('pause',()=>$('#pp').textContent='▶');
-$('#pp').onclick=()=>{if(!cur){const f=SONGS.find(s=>s.group==='suno')||SONGS[0];load(f);return}au.paused?au.play():au.pause()};
-const step=d=>{const n=SONGS.filter(s=>s.group==='suno'||s.group==='main');if(!cur){load(n[0]);return}const k=n.findIndex(s=>s.id===cur.id);load(n[(k+d+n.length)%n.length])};
-$('#nx').onclick=()=>step(1);$('#pv').onclick=()=>step(-1);
-au.addEventListener('timeupdate',()=>{const d=au.duration||0;if(document.activeElement!==$('#sk'))$('#sk').value=d?au.currentTime/d*1000:0;$('#cT').textContent=fmt(au.currentTime);$('#dT').textContent=fmt(d)});
-$('#sk').addEventListener('input',e=>{if(au.duration)au.currentTime=e.target.value/1000*au.duration});
-addEventListener('keydown',e=>{if(e.code!=='Space')return;const t=e.target;if(t&&(/^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName)&&t.type!=='range'||t.isContentEditable))return;if(!cur)return;e.preventDefault();au.paused?au.play():au.pause()});
-let autoScr=localStorage.getItem('izScroll')!=='0';const ks=$('#ks'),paintKs=()=>ks.setAttribute('aria-pressed',autoScr);paintKs();ks.onclick=()=>{autoScr=!autoScr;localStorage.setItem('izScroll',autoScr?'1':'0');paintKs()};
-const NP=$('#np');if(localStorage.getItem('izKara')==='1'){NP.classList.add('kara');$('#kb').setAttribute('aria-pressed','true')}
-$('#kb').onclick=()=>{const on=NP.classList.toggle('kara');$('#kb').setAttribute('aria-pressed',on);localStorage.setItem('izKara',on?'1':'')};
-document.querySelector('nav').addEventListener('click',()=>setTimeout(()=>{last=-1;sync()},60));
-})();
+  <section id="home" class="hero view">
+    <div class="hero-text">
+      <h1>NightQuill</h1>
+      <p class="lede">Companion hub for my stories on IsekaiZero. Plot comes first: a main character hiding how strong they really are, a world with one big rule to break, and a cast worth getting attached to. Play the story there, then come here for the soundtrack, the secret codes, the textbook and the wiki.</p>
+      <div class="hero-cta">
+        <a class="btn solid" href="#music">Open the music player</a>
+        <a class="btn ghost" href="#codes">Secret codes</a>
+        <a class="btn ghost" href="/eight-worlds-m17/wiki.html">Fan wiki</a>
+      </div>
+      <p class="where">Play free on <a href="https://www.isekaizero.ai/storylines/6b24d725ebaf404ee3acba8d" target="_blank" rel="noopener">IsekaiZero</a>, where I'm nightquill. Rated M17.</p>
+    </div>
+    <div class="fan" id="fan"></div>
+  </section>
 
-// sky
-(function(){const c=$('#sky'),x=c.getContext('2d');let W,H,S=[];const r=()=>{W=c.width=innerWidth;H=c.height=innerHeight;S=Array.from({length:Math.min(140,W/9|0)},()=>({x:Math.random()*W,y:Math.random()*H,r:Math.random()*1.5+.3,v:Math.random()*.12+.02,p:Math.random()*6}))};r();addEventListener('resize',r);
-const red=matchMedia('(prefers-reduced-motion:reduce)').matches;
-function d(t){x.clearRect(0,0,W,H);const g=x.createRadialGradient(W*.7,H*.1,0,W*.7,H*.1,W*.8);g.addColorStop(0,'#2a1d5c88');g.addColorStop(1,'#07060f00');x.fillStyle=g;x.fillRect(0,0,W,H);
-const g2=x.createRadialGradient(W*.1,H*.9,0,W*.1,H*.9,W*.6);g2.addColorStop(0,'#5c1d4466');g2.addColorStop(1,'#07060f00');x.fillStyle=g2;x.fillRect(0,0,W,H);
-for(const s of S){s.y-=s.v;if(s.y<0)s.y=H;x.globalAlpha=.4+.6*Math.abs(Math.sin(t/1500+s.p));x.fillStyle='#f7e2a6';x.beginPath();x.arc(s.x,s.y,s.r,0,7);x.fill()}x.globalAlpha=1;if(!red)requestAnimationFrame(d)}
-requestAnimationFrame(d)})();
-</script></body></html>
+  <section id="about" class="about view" tabindex="-1">
+    <h2 class="sec">About me</h2>
+    <p class="ab-lede">I'm NightQuill. I write interactive stories, and I came to IsekaiZero from OOC, where I publish under the same name. I build each story around one question: would <em>I</em> want to play this? If yes, it gets a giant cast, a soundtrack and a website.</p>
+    <div class="ab-grid">
+      <article class="ab-card"><h3>What I write</h3>
+        <p><b>Plot first.</b> Every story is built around something happening to the world, not just who you date.</p>
+        <p><b>The hidden-power main character.</b> You're far stronger than anyone thinks, and you decide when they find out.</p>
+        <p><b>Big world rules.</b> Eight worlds saved under eight names, and something erasing them one by one.</p>
+      </article>
+      <article class="ab-card"><h3>What the story comes with</h3>
+        <ul class="ab-list">
+          <li>36 characters, all with posed sprites, so it plays like a visual novel</li>
+          <li>30 endings to hunt</li>
+          <li>3 different ways to start</li>
+          <li>Its own companion site: worlds, legends, cast files, endings, a textbook and a quiz</li>
+          <li>A fan wiki with spoilers blurred</li>
+        </ul>
+      </article>
+      <article class="ab-card"><h3>The music</h3>
+        <p>The cast sing their own songs, and most of them hide a secret in the bridge. They're all in <a href="#music">the music player</a>, with lyrics that follow along. Re-recorded songs are tagged, and the first takes are kept in their own section.</p>
+      </article>
+      <article class="ab-card"><h3>Secrets and extras</h3>
+        <p>I hide things on the story site: the textbook final exam, the soundtrack and a quick poll all hand out codes. Type them into <a href="#codes">Secret codes</a> to unlock cards, and a code on there opens the story's secret page.</p>
+        <p>If you find one, it's real.</p>
+      </article>
+      <article class="ab-card ab-wide"><h3>Say hi</h3>
+        <p>Find me on IsekaiZero as <b>nightquill</b>. Tell me if something breaks or makes you scream. Both count.</p>
+        <div class="hero-cta" style="margin:14px 0 0"><a class="btn solid" href="#stories">See the story</a><a class="btn ghost" href="#music">Open the music player</a></div>
+      </article>
+    </div>
+  </section>
+
+  <section id="stories" class="stories view" tabindex="-1">
+    <h2 class="sec">The story</h2>
+    <div id="series"></div>
+  </section>
+
+  <section id="codes" class="codes view" tabindex="-1">
+    <h2 class="sec">Secret codes</h2>
+    <p class="ab-lede">Type a code to unlock something from the story: a page of the textbook, a legend's file, a hidden note. Hint: the Academy teaches eight legends, and some of them have names worth trying. More codes hide on the story site.</p>
+    <div class="codebox"><input id="code" placeholder="Enter a code" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Secret code"><button class="btn solid" id="go" type="button">Unlock</button></div>
+    <div class="msg" id="msg" role="status"></div><div id="out"></div>
+    <p class="found" id="count"></p>
+  </section>
+
+  <section id="music" class="music view" tabindex="-1">
+    <aside class="lib" id="lib" aria-label="Library"></aside>
+    <div class="mmain">
+      <div class="mhead" id="mhead"></div>
+      <div class="tools">
+        <input type="search" id="q" placeholder="Search songs, singers, lyrics" aria-label="Search songs">
+        <label>Sort <select id="sort">
+          <option value="default">Story order</option>
+          <option value="title">Title A to Z</option>
+          <option value="singer">Singer</option>
+          <option value="story">Story</option>
+          <option value="long">Longest first</option>
+          <option value="short">Shortest first</option>
+          <option value="new">Newest first</option>
+          <option value="added" hidden>Recently added</option>
+        </select></label>
+        <label>Style <select id="style"><option value="">All styles</option></select></label>
+        <label>Singer <select id="singer"><option value="">All singers</option></select></label>
+        <label class="chk"><input type="checkbox" id="takes" checked> Extra takes</label>
+      </div>
+      <div class="rows" id="rows" role="list"></div>
+    </div>
+    <aside class="side" id="side" aria-label="Up next and lyrics">
+      <div class="side-tabs" role="tablist">
+        <button role="tab" data-p="queue" class="on">Up Next</button>
+        <button role="tab" data-p="lyrics">Lyrics</button>
+        <button class="side-x" id="sideX" aria-label="Close panel">✕</button>
+      </div>
+      <div class="side-body" id="sideBody"></div>
+    </aside>
+  </section>
+</main>
+
+<footer class="foot">
+  <p>Songs, art and stories by NightQuill. Fan-made companion hub, everything here is rated M17.</p>
+  <p><a href="/eight-worlds-m17/">Story site</a> · <a href="/eight-worlds-m17/wiki.html">Fan wiki</a> · <a href="/eight-worlds-m17/#secret">🔒 Secret page</a></p>
+</footer>
+
+<div class="bar" id="bar">
+  <button class="bar-art" id="barArtBtn" aria-label="Open full screen player"><img id="barArt" alt=""></button>
+  <div class="bar-meta"><div class="bm-txt"><b id="barTitle">Nothing playing</b><span id="barSub">Pick a song in Music</span></div><button class="love-btn" id="barLove" aria-label="Love this song" aria-pressed="false" title="Love"></button></div>
+  <div class="bar-ctl">
+    <button id="shuf" class="tog" aria-label="Shuffle" aria-pressed="false" title="Shuffle">⤮</button>
+    <button id="prev" aria-label="Previous song">⏮</button>
+    <button id="pp" aria-label="Play">▶</button>
+    <button id="next" aria-label="Next song">⏭</button>
+    <button id="rep" class="tog" aria-label="Repeat off" title="Repeat">↻</button>
+  </div>
+  <div class="bar-seek"><span class="time" id="tcur">0:00</span><input type="range" id="seek" min="0" max="1000" value="0" aria-label="Seek"><span class="time" id="tdur">0:00</span></div>
+  <div class="bar-right">
+    <button id="lyrBtn" class="tog" aria-label="Lyrics" title="Lyrics">❝</button>
+    <button id="fsBtn" class="tog" aria-label="Full screen player" title="Full screen">⤢</button>
+    <button id="qBtn" class="tog" aria-label="Up Next" title="Up Next">☰</button>
+    <input type="range" id="vol" min="0" max="100" value="100" aria-label="Volume">
+  </div>
+</div>
+<div class="np" id="np" hidden role="dialog" aria-label="Now playing">
+  <div class="np-bg" id="npBg"></div>
+  <button class="np-x" id="npX" aria-label="Close full screen">⌄</button>
+  <div class="np-left">
+    <img class="np-art" id="npArt" alt="">
+    <div class="np-meta"><b id="npTitle"></b><span id="npSub"></span><button class="love-btn np-love" id="npLove" aria-label="Love this song" aria-pressed="false" title="Love"></button></div>
+    <div class="np-seek"><span class="time" id="npCur">0:00</span><input type="range" id="npSeek" min="0" max="1000" value="0" aria-label="Seek"><span class="time" id="npDur">0:00</span></div>
+    <div class="np-ctl">
+      <button data-c="shuf" class="tog" aria-label="Shuffle">⤮</button>
+      <button data-c="prev" aria-label="Previous song">⏮</button>
+      <button data-c="pp" class="np-pp" aria-label="Play">▶</button>
+      <button data-c="next" aria-label="Next song">⏭</button>
+      <button data-c="rep" class="tog" aria-label="Repeat">↻</button>
+    </div>
+    <div class="np-opts">
+      <button id="npFollow" class="chip on" aria-pressed="true">Follow lyrics</button>
+      <button id="npWords" class="chip" aria-pressed="false" title="Fills each word in as it's sung, like the Encore site. The timing is automatic, so it can be a little off.">Karaoke fill</button>
+      <button id="npLyrToggle" class="chip on" aria-pressed="true">Show lyrics</button>
+      <button id="npQueue" class="chip" aria-pressed="false">Up Next</button>
+    </div>
+  </div>
+  <div class="np-right" id="npRight"><div class="np-lyr" id="npLyr"></div></div>
+  <aside class="np-q" id="npQ" aria-label="Up Next"><div class="np-qh"><b>Up Next</b><button class="np-qx" id="npQX" aria-label="Close Up Next">✕</button></div><div class="np-qbody side-body" id="npQBody"></div></aside>
+</div>
+<div class="menu" id="menu" hidden role="menu"></div>
+<div class="modal" id="modal" hidden><form class="mbox" id="mform"><h3 id="mtitle">New playlist</h3><input id="minput" maxlength="60" required aria-label="Playlist name"><label class="mfrom" id="mfromL" hidden>Start it with <select id="mfrom"></select></label><div class="mbtns"><button type="button" class="btn ghost" id="mcancel">Cancel</button><button class="btn solid" id="mok">Create</button></div></form></div>
+<audio id="audio" preload="metadata"></audio>
+
+<script>
+window.HUB_CFG={owner:'izOwner',ab:'agmirage-izhub',pre:'iz',sp:'iz-',stories:'/iz/data/stories.json',playLabel:'Play on IsekaiZero',noWorld:true,views:['home','stories','music','codes','about'],
+ starter:['new-every-legend-is-me-new-take','new-page-forty','new-draw-your-sword','new-find-you-zero','new-you-were-supposed-to-come-back','new-sweet-is-a-setting','new-hum-it-back','old-id-know-you-anywhere','old-the-world-that-forgot','old-teach-me-again'],
+ sources:[
+  {key:'new',story:'I Saved Eight Worlds and Now I Am an F Rank',base:'/eight-worlds-m17/',files:['data/site.json'],groups:['suno'],color:'#f7e2a6'},
+  {key:'old',story:'I Saved Eight Worlds and Now I Am an F Rank',base:'/eight-worlds-m17/',files:['data/site.json'],groups:['main'],color:'#f7e2a6'},
+  {key:'oldx',story:'I Saved Eight Worlds and Now I Am an F Rank',base:'/eight-worlds-m17/',files:['data/site.json'],groups:['spare'],spare:true,color:'#f7e2a6'},
+  {key:'first',story:'I Saved Eight Worlds and Now I Am an F Rank',base:'/eight-worlds-m17/',files:['data/site.json'],groups:['first'],spare:true,color:'#f7e2a6'}],
+ colls:[{id:'start',name:'Start here'},{id:'all',name:'All songs'},{id:'new',name:'New and improved'},{id:'old',name:'More songs'},{id:'oldx',name:'Other takes'},{id:'first',name:'First takes'},{id:'liked',name:'Loved songs'}]};
+</script>
+<script src="/js/hub.js?v=59"></script>
+<script src="/js/hub-songquiz.js?v=3"></script>
+<script src="/js/nq-more.js?v=2" data-ns="agmirage-izhub" data-owner="izOwner"></script>
+<script>window.NQM&&NQM.watch(document.getElementById('audio'),()=>Q.list[Q.pos]);</script>
+<script src="/js/nq-poll.js?v=2"></script>
+<script src="/iz/poll.js?v=1"></script>
+<script src="/iz/codes.js?v=1"></script>
+<script src="/js/nq-detail.js?v=1" data-ns="agmirage-izhub" defer></script>
+</body>
+</html>

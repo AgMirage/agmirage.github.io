@@ -1,8 +1,11 @@
 /* NightQuill author hub */
+/* HUB_CFG (set before this script) lets another hub page reuse this engine: the IsekaiZero hub at /iz/ sets its own songs, stories, counter and storage keys. */
+const CFG = window.HUB_CFG || {};
 const $ = s => document.querySelector(s);
 const esc = x => String(x == null ? '' : x).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
-const OWNER = (() => { try { return localStorage.getItem('hubOwner') === '1'; } catch (e) { return false; } })();
-const AB = 'https://abacus.jasoncameron.dev/hit/agmirage-hub/';
+const OWNER = (() => { try { return localStorage.getItem(CFG.owner || 'hubOwner') === '1'; } catch (e) { return false; } })();
+const AB = 'https://abacus.jasoncameron.dev/hit/' + (CFG.ab || 'agmirage-hub') + '/';
+const KP = CFG.pre || 'hub';
 const LIVE = location.hostname === 'agmirage.github.io';
 const hit = k => { if (LIVE && !OWNER) fetch(AB + k, { keepalive: true, mode: 'no-cors' }).catch(() => {}); };
 
@@ -39,7 +42,7 @@ function coverImg(s) {
   return `<img src="${esc(s.cover)}"${fb} alt="${esc(s.title)} cover" loading="lazy" onload="this.classList.add('ok')" onerror="if(this.dataset.fb){this.src=this.dataset.fb;this.dataset.fb=''}">`;
 }
 async function stories() {
-  const data = await (await fetch('data/stories.json', { cache: 'no-cache' })).json();
+  const data = await (await fetch(CFG.stories || 'data/stories.json', { cache: 'no-cache' })).json();
   const all = [];
   $('#series').innerHTML = data.series.map(se => `
     <div class="series" style="--c:${se.color};--g:${se.glow}">
@@ -54,7 +57,7 @@ async function stories() {
           <ul class="facts">${s.facts.filter(f => f !== '18+').map(f => `<li>${esc(f)}</li>`).join('')}</ul>
           ${s.soon ? `<p class="soon-note">In the works now. It will show up here the day it goes live.</p>${s.site ? `<div class="acts" style="margin-top:12px"><a class="btn ghost" href="${esc(s.site)}" target="_blank" rel="noopener" data-hit="site-${s.id}">${esc(s.siteLabel)}</a></div>` : ''}` : `
           <div class="acts">
-            <a class="btn solid" href="${esc(s.play)}" target="_blank" rel="noopener" data-hit="play-${s.id}">Play on OOC</a>
+            <a class="btn solid" href="${esc(s.play)}" target="_blank" rel="noopener" data-hit="play-${s.id}">${esc(CFG.playLabel || 'Play on OOC')}</a>
             ${s.site ? `<a class="btn ghost" href="${esc(s.site)}" target="_blank" rel="noopener" data-hit="site-${s.id}">${esc(s.siteLabel || 'Visit the site')}</a>` : ''}
           </div>`}
         </div>
@@ -89,12 +92,12 @@ async function stories() {
   if (OWNER || !LIVE) return;
   /* once per tab session, same rule as the story sites (a refresh or coming back to the hub in the same tab isn't a new visit) */
   let fresh = true;
-  try { if (sessionStorage.getItem('hubV')) fresh = false; else sessionStorage.setItem('hubV', '1'); } catch (e) {}
+  try { if (sessionStorage.getItem(KP + 'V')) fresh = false; else sessionStorage.setItem(KP + 'V', '1'); } catch (e) {}
   if (fresh) hit('visits');
   /* where the visit came from (only what the browser tells us) */
   try { const r = document.referrer || ''; const h = r ? new URL(r).hostname : '';
-    if (fresh && !h.endsWith('agmirage.github.io')) hit('from-' + (!h ? 'direct' : /ooc\.ai$/.test(h) ? 'ooc' : /discord/.test(h) ? 'discord' : /google|bing|duckduckgo/.test(h) ? 'search' : 'other')); } catch (e) {}
-  try { if (!localStorage.getItem('hubSeen')) { localStorage.setItem('hubSeen', '1'); hit('visitors'); } } catch (e) {}
+    if (fresh && !h.endsWith('agmirage.github.io')) hit('from-' + (!h ? 'direct' : /isekaizero/.test(h) ? 'isekaizero' : /ooc\.ai$/.test(h) ? 'ooc' : /discord/.test(h) ? 'discord' : /google|bing|duckduckgo/.test(h) ? 'search' : 'other')); } catch (e) {}
+  try { if (!localStorage.getItem(KP + 'Seen')) { localStorage.setItem(KP + 'Seen', '1'); hit('visitors'); } } catch (e) {}
 })();
 
 stories();
@@ -115,7 +118,7 @@ const STYLES = [
   ['Hip-hop & rap', /hip-hop|rap|k-pop/],
   ['Folk & country', /folk|country/],
 ];
-const SOURCES = [
+const SOURCES = CFG.sources || [
   { key: 'enc', story: 'Encore Academy', base: '/encore-academy/', files: ['data/site.json'], dur: 'data/dur-encore.json', color: '#e9a6ff' },
   { key: 'encx', story: 'Encore Academy', base: '/encore-academy/', files: ['data/spares.json'], dur: 'data/dur-encore.json', spare: true, color: '#e9a6ff' },
   { key: 'v2', story: 'Encore V2: The Doomed Extra (unreleased)', base: '/encore-academy/', files: ['data/site.json'], only: 'v2', color: '#7fd8ff' },
@@ -128,8 +131,8 @@ const SOURCES = [
   { key: 'wt', story: 'I Watched Them Die', base: '/watched-them-die/', files: ['data/site.json'], color: '#f2cf7a' },
 ];
 /* Best songs first: the same "Begin here" picks as the Encore sites, so a new listener doesn't start on a weak track. */
-const STARTER = ['ew-every-legend-is-me', 'sgo-why-her', 'es-count-again', 'wt-not-this-time', 'sf-still-yours', 'enc-come-and-take-it', 'enc-noon', 'enc-not-mine', 'enc-send', 'encx-spare-let-your-ego-breathe', 'enc-fight-me', 'v2-v2-day-fourteen', 'v2-v2-not-her', 'v2-v2-spoilers', 'v2-v2-hold-the-door', 'enc-day-off', 'enc-let-you-win', 'enc-born-for-the-crown', 'enc-rematch'];
-const COLLS = [
+const STARTER = CFG.starter || ['ew-every-legend-is-me', 'sgo-why-her', 'es-count-again', 'wt-not-this-time', 'sf-still-yours', 'enc-come-and-take-it', 'enc-noon', 'enc-not-mine', 'enc-send', 'encx-spare-let-your-ego-breathe', 'enc-fight-me', 'v2-v2-day-fourteen', 'v2-v2-not-her', 'v2-v2-spoilers', 'v2-v2-hold-the-door', 'enc-day-off', 'enc-let-you-win', 'enc-born-for-the-crown', 'enc-rematch'];
+const COLLS = CFG.colls || [
   { id: 'start', name: 'Start here' },
   { id: 'all', name: 'All songs' },
   { id: 'enc', name: 'Encore Academy' },
@@ -145,8 +148,8 @@ const COLLS = [
   { id: 'liked', name: 'Loved songs' },
 ];
 const store = {
-  get(k, d) { try { const v = localStorage.getItem(k); return v ? JSON.parse(v) : d; } catch (e) { return d; } },
-  set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} }
+  get(k, d) { k = (CFG.sp || '') + k; try { const v = localStorage.getItem(k); return v ? JSON.parse(v) : d; } catch (e) { return d; } },
+  set(k, v) { k = (CFG.sp || '') + k; try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} }
 };
 let LIB = [], BY = {};
 let PL = store.get('nqPlaylists', []);
@@ -190,7 +193,8 @@ async function loadLibrary() {
       for (const f of src.files) {
         const d = await fetch(src.base + f, { cache: 'no-cache' }).then(r => { if (!r.ok) throw 0; return r.json(); });
         (d.songs || []).forEach((s, i) => {
-          if (s.after || s.hub) return; /* s.hub = a song that already lives on this hub */
+          if (s.after || s.hub) return;
+          if (src.groups && !src.groups.includes(s.group)) return; /* one site.json can feed several collections */ /* s.hub = a song that already lives on this hub */
           if (src.base === '/encore-academy/' && !!s.v2 !== (src.only === 'v2')) return; /* V2 songs get their own collection */
           const key = src.base === '' ? s.id : `${src.key}-${s.id}`;
           let lines = s.lines;
@@ -807,7 +811,7 @@ function sortable(box, sel, onDrop) {
 }
 
 /* ---------- tabs ---------- */
-const VIEWS = ['home', 'stories', 'music', 'about'];
+const VIEWS = CFG.views || ['home', 'stories', 'music', 'about'];
 function route() {
   let id = location.hash.slice(1) || 'home', target = null;
   if (id === 'eighth-sin-songs') { V.coll = 'es'; id = 'music'; history.replaceState(null, '', '#music'); renderAll(); }
@@ -816,7 +820,7 @@ function route() {
   if (!VIEWS.includes(id)) id = 'home';
   VIEWS.forEach(v => document.getElementById(v).classList.toggle('on', v === id));
   document.body.dataset.view = id;
-  try { const k = 'hubT-' + id; if (!sessionStorage.getItem(k)) { sessionStorage.setItem(k, '1'); hit('t-' + id); } } catch (e) {} /* tab opens, once per visit */
+  try { const k = KP + 'T-' + id; if (!sessionStorage.getItem(k)) { sessionStorage.setItem(k, '1'); hit('t-' + id); } } catch (e) {} /* tab opens, once per visit */
   document.querySelectorAll('.top nav a').forEach(a => a.classList.toggle('on', a.dataset.tab === id));
   const t = target && document.getElementById(target);
   if (t) t.scrollIntoView({ block: 'start' }); else scrollTo(0, 0);

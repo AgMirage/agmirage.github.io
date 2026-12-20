@@ -15,7 +15,7 @@
    Owners (hubOwner/encOwner/czOwner/esOwner/... or data-owner) are never counted. */
 (function(){
 var me=document.currentScript,ns=me&&me.dataset.ns;if(!ns)return;
-var OWN=['hubOwner','encOwner','czOwner','esOwner','sgoOwner','ewOwner','wtOwner','igOwner'].concat(me.dataset.owner?[me.dataset.owner]:[]);
+var OWN=['hubOwner','encOwner','czOwner','esOwner','sgoOwner','ewOwner','wtOwner','igOwner','m17Owner','izOwner'].concat(me.dataset.owner?[me.dataset.owner]:[]);
 function ls(k,v){try{if(v===undefined)return localStorage.getItem(k);localStorage.setItem(k,v)}catch(e){return null}}
 function ss(k,v){try{if(v===undefined)return sessionStorage.getItem(k);sessionStorage.setItem(k,v)}catch(e){return null}}
 var owner=OWN.some(function(k){return ls(k)});

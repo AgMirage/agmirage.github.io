@@ -29,7 +29,7 @@
   const SOUND = [['rock', 'Guitars and drums', 'Rock'], ['electro', 'Synths and beats', 'Electronic'], ['classical', 'Piano, strings or a choir', 'Classical & orchestral'], ['pop', 'Catchy pop', 'Pop'], ['soul', 'Jazz, soul or R&B', 'Jazz, blues & soul'], ['any', 'No favorite', '']];
   const WHO = [['char', "A character's own song"], ['theme', 'A big theme song'], ['any', "Doesn't matter"]];
   const LEN = [['short', 'Short and punchy'], ['full', 'A full, long song'], ['any', "Doesn't matter"]];
-  const QUICK = [['mood', 'What are you in the mood for?', MOOD], ['world', 'Pick a world', WORLD], ['feel', 'Which feeling hits hardest?', FEEL]];
+  const QUICK = [['mood', 'What are you in the mood for?', MOOD], ['world', 'Pick a world', WORLD], ['feel', 'Which feeling hits hardest?', FEEL]].filter(q => !(window.HUB_CFG && window.HUB_CFG.noWorld && q[0] === 'world')); /* the IsekaiZero hub has one story, so no world question */
   const LONG = QUICK.concat([['pace', 'Pick a pace', PACE], ['sound', 'Pick a sound', SOUND], ['who', 'Who should be singing?', WHO], ['len', 'How long have you got?', LEN]]);
   let Q = QUICK, MODE = 'quick';
   let A = {}, step = 0, box = null;

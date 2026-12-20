@@ -195,10 +195,16 @@ dl.gl dd{margin:2px 0 0;font:500 19px/1.45 "Cormorant Garamond",serif;color:#2c2
 </div>
 
 <script>
+/* Visitor counter (abacus.jasoncameron.dev, no account), same counter as the main Eight Worlds page. Kaia's own browser is skipped. */
+(function(){try{if(['ewOwner','sgOwner','esOwner','hubOwner','encOwner','czOwner','igOwner','m17Owner','izOwner'].some(function(k){return localStorage.getItem(k)})){try{localStorage.setItem('m17Owner','1')}catch(e){}return;}var B='https://abacus.jasoncameron.dev/hit/agmirage-eightworlds-m17/';var hit=function(k){fetch(B+k,{keepalive:true}).catch(function(){});};window.m17Hit=hit;
+if(!sessionStorage.getItem('m17V')){sessionStorage.setItem('m17V','1');hit('visits');try{var __r=document.referrer||'',__h=__r?new URL(__r).hostname:'';var __hub=/agmirage\.github\.io$/.test(__h);if(!(__hub&&/^\/eight-worlds-m17\//.test(new URL(__r).pathname)))hit('from-'+(!__h?'direct':__hub?'hub':/ooc\.ai$/.test(__h)?'ooc':/discord/.test(__h)?'discord':/google|bing|duckduckgo/.test(__h)?'search':'other'));}catch(e){}}
+if(!localStorage.getItem('m17S')){localStorage.setItem('m17S','1');hit('visitors');}if(!sessionStorage.getItem('m17T-textbook')){sessionStorage.setItem('m17T-textbook','1');hit('t-textbook');}}catch(e){}})();
+</script>
+<script>
 {
 const $=id=>document.getElementById(id);
-const hit=k=>{try{window.ewHit&&window.ewHit(k)}catch(e){}};
-const once=k=>{try{if(sessionStorage.getItem('ewTB-'+k))return;sessionStorage.setItem('ewTB-'+k,'1')}catch(e){}hit(k)};
+const hit=k=>{try{window.m17Hit&&window.m17Hit(k)}catch(e){}};
+const once=k=>{try{if(sessionStorage.getItem('m17TB-'+k))return;sessionStorage.setItem('m17TB-'+k,'1')}catch(e){}hit(k)};
 const esc=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const W={frost:['Frost','#a9dcff'],redmoon:['The Red Moon','#ff4a57'],skyisles:['The Sky Isles','#f3e2a8'],sunempire:['The Sun Empire','#ff9a3c'],neoncity:['Neon City','#c56bff'],fleet:['The Fleet','#7f9cff'],deepwood:['The Deepwood','#4fd17e'],tide:['The Tide','#2fd0c8']};
 
@@ -480,7 +486,7 @@ function qHTML(q,j,k,num,oIn){const opts=oIn||shuf([q[1],...q[2]]);return `<div 
 /* ---------- final exam ---------- */
 /* exam bonus codes are not used on this site */
 const EGGS=[[5,'*The Saint walked away*',"and see who's waiting in the Hall of Legends at midnight."],[8,'*Irina, look again*','and Professor Voss starts to wonder who you really are.'],[10,'*Nine statues, not eight*','and stand where the ninth statue should be.']];
-const eggHTML=sc=>{return "";const got=EGGS.filter(x=>sc>=x[0]),next=EGGS.find(x=>sc<x[0]);return `<div class="egg"><span class="k">IN RED INK, IN THE MARGIN</span>${got.map((x,i)=>`<span class="code">${x[1]}</span><p>${x[0]===5?'In the story, pick the /Code command and type this after it exactly, stars included, '+x[2]:(x[0]===10?'Perfect score. ':'Scored 8 or more. ')+'Use it the same way, '+x[2]}</p><button type="button" class="eggCopy" data-c="${esc(x[1])}">Copy the code</button>`).join('<hr style="border:0;border-top:1px dashed #d9c7a0;margin:14px 0">')}<p style="margin-top:12px">${next?'Score '+next[0]+(next[0]===10?' out of 10':' or more')+' and she writes something else.':''} It plays best on the Superb model.</p><a class="startb alt" href="./#play" style="margin-top:8px">Play the story</a></div>`};
+const eggHTML=sc=>{const got=EGGS.filter(x=>sc>=x[0]),next=EGGS.find(x=>sc<x[0]);return `<div class="egg"><span class="k">IN RED INK, IN THE MARGIN</span>${got.map((x,i)=>`<span class="code">${x[1]}</span><p>${x[0]===5?'On the <a href="/iz/#codes">companion hub</a>, open Secret codes and type this exactly, '+x[2]:(x[0]===10?'Perfect score. ':'Scored 8 or more. ')+'Use it the same way on the hub, '+x[2]}</p><button type="button" class="eggCopy" data-c="${esc(x[1])}">Copy the code</button>`).join('<hr style="border:0;border-top:1px dashed #d9c7a0;margin:14px 0">')}<p style="margin-top:12px">${next?'Score '+next[0]+(next[0]===10?' out of 10':' or more')+' and she writes something else.':''}</p><a class="startb alt" href="/iz/#codes" style="margin-top:8px">Open the hub</a></div>`};
 const GR=[[10,'S','Perfect. Professor Voss almost smiled. Almost.'],[9,'A','Top of the class. The board will notice.'],[7,'B','Solid. The delegations will argue about you.'],[5,'C','You passed. Barely, and loudly.'],[3,'D','Re-read the chapters. Page forty is a good place to start.'],[1,'E','The back row is calling.'],[0,'F','F-rank. Which, at this Academy, might mean you know better than the book.']];
 /* exam state is kept in localStorage (ewExamS) so a refresh or a trip to a chapter keeps the same questions, order and answers; only "Take it again" deals a new set */
 let EXS=null,REPLAY=false;
@@ -504,7 +510,7 @@ function startExam(fresh){
  if(!fresh){try{S=JSON.parse(localStorage.getItem('ewExamS')||'null')}catch(e){}if(S&&Array.isArray(S.q)&&S.q.length===10){pool=S.q.map(t=>all.find(x=>x[0][0]===t));if(pool.some(x=>!x)){pool=null;S=null}}else S=null}
  if(!pool){pool=shuf(all).slice(0,10);S=null}
  $('exam').innerHTML=pool.map(([q,k],j)=>qHTML(q,j,k,j+1,S&&S.o&&S.o[j])).join('')+`<div id="grade"></div>`;
- let best=0;try{best=+localStorage.getItem('ewEggExam')||0}catch(e){}if(best===1)best=5; if(best>=5){const w=document.createElement('div');w.innerHTML=`<p class="egghint" style="margin-top:10px">Your best score so far: ${best} / 10. The codes you've earned stay here.</p>`+eggHTML(best);$('exam').prepend(w);w.querySelectorAll('.eggCopy').forEach(cb=>cb.onclick=()=>{hit('egg-copy');try{navigator.clipboard.writeText(cb.dataset.c).then(()=>{cb.textContent='Copied'})}catch(e){}})}
+ let best=0;try{best=+localStorage.getItem('m17EggExam')||0}catch(e){}if(best===1)best=5; if(best>=5){const w=document.createElement('div');w.innerHTML=`<p class="egghint" style="margin-top:10px">Your best score so far: ${best} / 10. The codes you've earned stay here.</p>`+eggHTML(best);$('exam').prepend(w);w.querySelectorAll('.eggCopy').forEach(cb=>cb.onclick=()=>{hit('egg-copy');try{navigator.clipboard.writeText(cb.dataset.c).then(()=>{cb.textContent='Copied'})}catch(e){}})}
  $('exam').dataset.n=0;$('exam').dataset.ok=0;
  const qs=[...$('exam').querySelectorAll(':scope > .q')];
  EXS={s:S&&S.s!=null?S.s:Math.floor(Math.random()*10),q:pool.map(x=>x[0][0]),o:qs.map(q=>[...q.querySelectorAll('.opts button')].map(b=>b.textContent)),p:S&&S.p||Array(10).fill(null),k:S&&S.k||Array(10).fill(null)};
@@ -554,7 +560,7 @@ $('sheet').addEventListener('click',e=>{
   ex.dataset.n=+ex.dataset.n+1;if(ok)ex.dataset.ok=+ex.dataset.ok+1;
   if(+ex.dataset.n===10){const s=+ex.dataset.ok,g=GR.find(x=>s>=x[0]);once('tb-xd');if(s===10)once('tb-x10');
    $('grade').innerHTML=`<div class="grade"><span class="ch-k">YOUR SCORE · ${s} / 10</span><br><br><span class="big">${g[1]}</span><p>${esc(g[2])}</p><a class="startb" href="#exam" id="again">Take it again</a><a class="startb alt" href="./#legends">Back to the site</a></div>`+(s>=5?eggHTML(s):'');
-   if(s>=5){once('egg-exam');if(s>=8)once('egg-exam8');if(s>=10)once('egg-exam10');if(window.NQS)NQS.reveal(s>=10?'exam10':s>=8?'exam8':'exam5');try{localStorage.setItem('ewEggExam',String(Math.max(s,+localStorage.getItem('ewEggExam')||0)))}catch(e){}$('grade').querySelectorAll('.eggCopy').forEach(cb=>cb.onclick=()=>{hit('egg-copy');try{navigator.clipboard.writeText(cb.dataset.c).then(()=>{cb.textContent='Copied'})}catch(e){}})}
+   if(s>=5){once('egg-exam');if(s>=8)once('egg-exam8');if(s>=10)once('egg-exam10');if(window.NQS)NQS.reveal(s>=10?'exam10':s>=8?'exam8':'exam5');try{localStorage.setItem('m17EggExam',String(Math.max(s,+localStorage.getItem('m17EggExam')||0)))}catch(e){}$('grade').querySelectorAll('.eggCopy').forEach(cb=>cb.onclick=()=>{hit('egg-copy');try{navigator.clipboard.writeText(cb.dataset.c).then(()=>{cb.textContent='Copied'})}catch(e){}})}
    $('again').onclick=e=>{e.preventDefault();startExam(true);scrollTo({top:0,behavior:'smooth'})};
    $('grade').scrollIntoView({behavior:'smooth',block:'center'})}
  }
@@ -564,5 +570,8 @@ $('tocBtn').onclick=()=>{const o=$('contents').classList.toggle('open');$('tocBt
 route();
 }
 </script>
+<script src="/js/nq-detail.js?v=1" data-ns="agmirage-eightworlds-m17" defer></script>
+<script src="/js/nq-secret.js?v=3"></script>
+<script src="/eight-worlds-m17/secret.js?v=1"></script>
 </body>
 </html>
