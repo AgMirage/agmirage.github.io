@@ -21,7 +21,7 @@ const CODES={
 'THALIASINGITONEMORETIME':{k:'Soundtrack · five songs and the sea',t:'Thalia sings',img:'thalia-portrait.jpg',b:'Thalia hums the lullaby she once sang the Drowned Star to sleep with, softly enough that she can pretend she isn\'t. Find her song, The World That Forgot, on the soundtrack.',link:['/iz/#music','Open the soundtrack']},
 'THALIAIKNOWTHENEXTLINE':{k:'Soundtrack · every song',t:'You know the next line',img:'legend-star.jpg',b:'You finish her lullaby before she does. She stops humming and looks at you for a long time. Nobody outside the Tide knows that line.'},
 'JUNEADDAPAGE':{k:'Thank-you code',t:'June, the archivist',img:'june-portrait.jpg',b:'June keeps one blank page at the back of the Academy\'s record, and it\'s yours. Whatever you write there stays. She says thank you for answering the poll.'},
-'ENDINGS':{k:'The secret page',t:'Passcode: F Rank Forever',img:'cover.jpg',b:'The story site hides a secret page with an animation for every easter egg you earn. Its passcode is <b>F Rank Forever</b>.',link:['/eight-worlds-m17/#secret','Open the secret page']}
+'ENDINGS':{k:'The secret page',t:'Passcode: F Rank Forever',img:'cover.jpg?v=2',b:'The story site hides a secret page with an animation for every easter egg you earn. Its passcode is <b>F Rank Forever</b>.',link:['/eight-worlds-m17/#secret','Open the secret page']}
 };
 const norm=s=>s.toUpperCase().replace(/[^A-Z]/g,'');
 let got=[];try{got=JSON.parse(localStorage.getItem('izCodes')||'[]')}catch(e){}
