@@ -74,3 +74,10 @@ H['fields'] = {'o': ['players', 'chats', 'messages', 'likes', 'comments'], 'a': 
 H['rows'].append(row)
 json.dump(H, open(OUT, 'w'), separators=(',', ':'))
 print('rows:', len(H['rows']), 'stories:', len(stories), json.dumps(row)[:600])
+
+# IsekaiZero song numbers go to their own file; a problem there must never cost the numbers above
+try:
+    import os, iz_songs
+    iz_songs.run(html, os.path.join(os.path.dirname(os.path.abspath(OUT)), 'iz-songs.json'))
+except Exception as e:
+    print('iz songs failed:', repr(e))
