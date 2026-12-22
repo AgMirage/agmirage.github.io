@@ -43,6 +43,11 @@ td .st{font-weight:600;white-space:normal}
 .lk a:hover{color:var(--moon)}
 .d{display:block;font-size:12px;color:var(--up);font-weight:600}
 .d2{display:block;font-size:12px;color:var(--gold);font-weight:600}.chip .d2{display:inline;margin-left:4px}
+/* anything that changed since the last refresh lights up gold (delta() adds .d2) */
+.tile:has(.d2),.chip:has(.d2){border-color:var(--gold);background:rgba(242,201,125,.13);box-shadow:0 0 14px rgba(242,201,125,.22)}
+.tile:has(.d2) .v,.kpis .tile:has(.d2) .v{color:var(--gold);background:none;-webkit-text-fill-color:currentColor}
+.tile .v .d{color:var(--up)}
+td:has(.d2){color:var(--gold);font-weight:700;background:rgba(242,201,125,.10)}
 .n0{color:var(--mist)}
 .grp{margin-top:18px}
 .grp h2{font-size:13px;font-weight:600;color:var(--mist);margin:0 0 8px;text-transform:uppercase;letter-spacing:.05em}
@@ -281,7 +286,11 @@ function saveBase(){ /* a refresh within 30 min keeps the same "since" point */
   try{localStorage.setItem('dashPrev',JSON.stringify({t:Date.now(),v:cur}));}catch(e){} /* "since refresh" = since the last full load */
 }
 function snapNow(){var cur={};Object.keys(C).forEach(function(k){cur[k]=C[k];});Object.keys(V).forEach(function(k){cur[k]=V[k];});if(PROF)cur['ooc/followers']=PROF.followerCount;CH.forEach(function(c){var d=CO[c.id];if(d&&d.visibility==='public')['totalMessageCount','likeCount','commentCount'].forEach(function(f){cur['ch/'+c.id+'/'+f]=d[f];});});
-  if(IZD)Object.keys(IZD.albums).forEach(function(a){var n=IZD.albums[a].now;Object.keys(n).forEach(function(k){cur['iz/'+k]=n[k][0];});});
+  if(IZD)Object.keys(IZD.albums).forEach(function(a){var n=IZD.albums[a].now,A=IZD.albums[a];Object.keys(n).forEach(function(k){cur['iz/'+k]=n[k][0];cur['iz/'+k+'/p']=n[k][1];cur['iz/'+k+'/l']=n[k][2];cur['iz/'+k+'/f']=izFin(A,k);});
+    cur['izal/'+a+'/0']=izSum(n,0);cur['izal/'+a+'/1']=A.album[1];cur['izal/'+a+'/2']=A.album[2];cur['izal/'+a+'/f']=izFin(A,'all');});
+  if(IZD&&IZD.charts)Object.keys(IZD.charts).forEach(function(c){var R=IZD.charts[c].rows,p=R[R.length-1].p;cur['izch/'+c]=1;Object.keys(p).forEach(function(k){cur['izch/'+c+'/'+k]=p[k];});});
+  Object.keys(KP).forEach(function(k){cur[k]=KP[k];});
+  if(STD)Object.keys(STD.stories).forEach(function(k){var R=STD.stories[k].rows;R[R.length-1].n.forEach(function(v,i){cur['izst/'+k+'/'+i]=v;});});
   Object.keys(OO).forEach(function(id){var d=OO[id];['chatUserCount','chatCount','totalMessageCount','likeCount','commentCount'].forEach(function(f){cur['ooc/'+id+'/'+f]=d[f];});});
   return cur;}
 function ago(t){var m=Math.round((Date.now()-t)/60000);if(m<60)return m+' min ago';var h=Math.round(m/60);if(h<48)return h+' h ago';return Math.round(h/24)+' days ago';}
@@ -550,6 +559,8 @@ function izCompare(){
   return h+'<p class="note">* Listens = one per person, per song, per day. IsekaiZero counts finishes the same way, so finishes out of listens is the fair number to compare. Plays also count every replay. The sets have different numbers of songs, so look at "per song" and the finish rate, not the totals. With only a few listens, one person can swing the rate a lot. Songs near the top of an album also get heard more.</p>';}
 /* IsekaiZero's own charts: positions of our songs only, saved by iz_songs.py as charts.viral / charts.fresh rows {t, p:{song id: position}} */
 var IZCH=[['viral','Viral 50','6a538c9392a61b2f540234c8'],['fresh','Fresh 50','6a538c9392a61b2f540234ca']];
+/* a chart spot that moved since the last refresh (also new on the chart, or dropped off it) */
+function izMoved(c,id,now){var was=PREV['izch/'+c+'/'+id];if(!PREV['izch/'+c]||(was||0)===(now||0))return '';return '<span class="d2">'+(was?'was #'+was:'new on the chart')+'</span>';}
 function izCharts(A){
   var ch=(IZD&&IZD.charts)||{},rows=[],have=IZCH.filter(function(c){return ch[c[0]];});
   if(!have.length)return '<p class="note">No chart positions saved yet. They show up after the next save.</p>';
@@ -557,7 +568,7 @@ function izCharts(A){
     A.order.forEach(function(id){var seen=R.filter(function(r){return r.p[id];});if(!seen.length)return;
       var best=Math.min.apply(null,seen.map(function(r){return r.p[id];})),path=[];
       R.forEach(function(r){var v=r.p[id]?'#'+r.p[id]:'off';if((path.length||r.p[id])&&path[path.length-1]!==v)path.push(v);});
-      rows.push({o:L.p[id]||999,h:'<tr><td><div class="st">'+esc(A.songs[id].t)+'</div></td><td>'+c[1]+'</td><td>'+(L.p[id]?'<b>#'+L.p[id]+'</b>':'<span class="n0">not on it</span>')+'</td><td>#'+best+'</td><td>'+path.slice(-6).join(', ')+'</td><td>'+tLabel(seen[0].t*1000)+'</td></tr>'});});});
+      rows.push({o:L.p[id]||999,h:'<tr><td><div class="st">'+esc(A.songs[id].t)+'</div></td><td>'+c[1]+'</td><td>'+(L.p[id]?'<b>#'+L.p[id]+'</b>':'<span class="n0">not on it</span>')+izMoved(c[0],id,L.p[id])+'</td><td>#'+best+'</td><td>'+path.slice(-6).join(', ')+'</td><td>'+tLabel(seen[0].t*1000)+'</td></tr>'});});});
   rows.sort(function(a,b){return a.o-b.o;});
   var links=have.map(function(c){return '<a href="https://www.isekaizero.ai/music/playlist/'+c[2]+'" target="_blank" rel="noopener">'+c[1]+'</a>';}).join(' and '),since=Math.min.apply(null,have.map(function(c){return ch[c[0]].rows[0].t;}))*1000,ck=Math.min.apply(null,have.map(function(c){return ch[c[0]].checked;}))*1000;
   return (rows.length?'<div class="tw"><table class="izt"><thead><tr><th>Song</th><th>Chart</th><th>Now</th><th>Best</th><th>Positions, oldest first</th><th>First seen</th></tr></thead><tbody>'+rows.map(function(r){return r.h;}).join('')+'</tbody></table></div>':'<p class="note">None of these songs have been on the '+have.map(function(c){return c[1];}).join(' or ')+' since '+tLabel(since,true)+'.</p>')+
@@ -575,9 +586,9 @@ function drawIz(){var el=document.getElementById('iz-body');if(!el)return;
   var base=null;A.rows.forEach(function(r){if(r.t<=dayAgo)base=r;}); /* newest saved numbers that are at least 24 h old */
   var gain=function(id){if(!base)return '<span class="n0">-</span>';var g=A.now[id][0]-((base.s[id]||[0])[0]);return g>0?'<b style="color:var(--up)">+'+g+'</b>':'0';};
   el.innerHTML='<div class="shead"><h3>'+esc(AL.t)+'</h3><div class="links" style="margin:0"><a href="https://www.isekaizero.ai/music/playlist/'+AL.id+'" target="_blank" rel="noopener">Open the album</a></div></div><p class="note" style="margin-top:0">Saved '+ago(A.checked*1000)+(stale?'. <b style="color:var(--gold)">That\'s older than it should be, so the saver may be stuck.</b>':', new numbers every 30 min or so.')+'</p>'+
-   '<div class="tiles">'+tile(izSum(A.now,0),'song plays','all songs, all time')+tile(A.album[1],'different people','played from the album')+tile(izSum(A.today,2),'finished today','one per person per song')+tile(izFin(A,'all'),'finishes saved','since '+tLabel(start))+tile(A.album[2],'added the album')+'</div>'+
+   '<div class="tiles">'+tile(izSum(A.now,0)+delta('izal/'+IZA+'/0',izSum(A.now,0)),'song plays','all songs, all time')+tile(A.album[1]+delta('izal/'+IZA+'/1',A.album[1]),'different people','played from the album')+tile(izSum(A.today,2),'finished today','one per person per song')+tile(izFin(A,'all')+delta('izal/'+IZA+'/f',izFin(A,'all')),'finishes saved','since '+tLabel(start))+tile(A.album[2]+delta('izal/'+IZA+'/2',A.album[2]),'added the album')+'</div>'+
    '<div class="grp"><h2>On IsekaiZero\'s charts</h2>'+izCharts(A)+'</div><div class="grp"><h2>Every song</h2><div class="tw"><table class="izt"><thead><tr><th>Song</th><th>Plays</th><th>Last 24 h</th><th>Different people</th><th>People today</th><th>Finished today</th><th>Finishes saved</th><th>Likes</th></tr></thead><tbody>'+
-   ids.map(function(id){var n=A.now[id],d=A.today[id]||[0,0,0];return '<tr><td><div class="st">'+esc(A.songs[id].t)+'</div></td><td>'+n[0]+delta('iz/'+id,n[0])+'</td><td>'+gain(id)+'</td><td>'+n[1]+'</td><td>'+d[1]+'</td><td>'+d[2]+'</td><td>'+izFin(A,id)+'</td><td>'+n[2]+'</td></tr>';}).join('')+'</tbody></table></div>'+
+   ids.map(function(id){var n=A.now[id],d=A.today[id]||[0,0,0];return '<tr><td><div class="st">'+esc(A.songs[id].t)+'</div></td><td>'+n[0]+delta('iz/'+id,n[0])+'</td><td>'+gain(id)+'</td><td>'+n[1]+delta('iz/'+id+'/p',n[1])+'</td><td>'+d[1]+'</td><td>'+d[2]+'</td><td>'+izFin(A,id)+delta('iz/'+id+'/f',izFin(A,id))+'</td><td>'+n[2]+delta('iz/'+id+'/l',n[2])+'</td></tr>';}).join('')+'</tbody></table></div>'+
    '<p class="note">A play counts after 30 seconds of listening, a finish at 85% of the song. IsekaiZero only tells us how many people finished <b>today</b>, so this page saves each day\'s number and adds them up ("Finishes saved"). Anything before '+tLabel(start)+' couldn\'t be saved. Someone who finishes a song on two days counts twice there. It never says who the listeners are. IsekaiZero leaves your own plays out, so these are other people.'+(base?'':' "Last 24 h" fills in after the first day.')+'</p></div>'+
    '<div class="grp"><h2>Over time</h2><div class="gctl"><label class="sub" for="iz-pick">Song </label><select id="iz-pick"><option value="all">All songs</option>'+ids.map(function(id){return '<option value="'+id+'"'+(id===IZS?' selected':'')+'>'+esc(A.songs[id].t)+'</option>';}).join('')+'</select>'+chips('range',RANGES.map(function(r){return r[0]==='all'?['all','Since tracking started']:r;}),GR.range)+'</div><div class="gsmall">'+
    '<div class="gsm"><div class="gsh">Plays</div><div class="gbox" id="iz-g0"></div></div><div class="gsm"><div class="gsh">'+(IZS==='all'?'Different people (played from the album)':'Different people')+'</div><div class="gbox" id="iz-g1"></div></div><div class="gsm"><div class="gsh">Finishes per day</div><div class="gbox" id="iz-g2"></div></div><div class="gsm"><div class="gsh">People who added the album</div><div class="gbox" id="iz-g3"></div></div></div></div>';
@@ -656,7 +667,7 @@ var SBY={};S.forEach(function(s){SBY[s.id]=s;}); GROUPS.forEach(function(g){var 
    (s.ns?'<td>'+slot(s.ns+'/visitors')+'</td><td>'+slot(s.ns+'/visits')+'</td><td>'+(s.songs?slot(s.ns+'/plays'):'<span class="n0">-</span>')+'</td>':'<td colspan="3" class="sub" style="text-align:right">site has no counter</td>')+'</tr>';
 }); });
 ov+='<tr class="tot"><td><div class="st">My hub (all-stories site)</div><div class="lk"><a href="/" target="_blank" rel="noopener">Website</a></div></td><td colspan="5"></td><td>'+slot(HUB.ns+'/visitors')+'</td><td>'+slot(HUB.ns+'/visits')+'</td><td>'+slot(HUB.ns+'/plays')+'</td></tr>';
-ov+='</tbody></table></div><p class="note">Green "+N new" = growth since <span id="since">your last look</span>. Gold "+N since refresh" = growth since the last time this page finished loading or you hit Refresh (<span id="since2">…</span>). OOC players = different people who started a chat; chats = chats started; messages = all messages sent in them. Site people = first-time visitors; visits = sessions. Your own browser is never counted on any site.</p></div>';
+ov+='</tbody></table></div><p class="note">Green "+N new" = growth since <span id="since">your last look</span>. Anything glowing gold changed, with "+N since refresh" = growth since the last time this page finished loading or you hit Refresh (<span id="since2">…</span>). OOC players = different people who started a chat; chats = chats started; messages = all messages sent in them. Site people = first-time visitors; visits = sessions. Your own browser is never counted on any site.</p></div>';
 
 ov+='<div class="grp"><h2>Secret pages: different people</h2><div class="tw"><table><thead><tr><th>Secret page</th><th>Different people who opened it</th><th>Came back another day</th><th>Different people who unlocked it</th><th>Opens (all)</th></tr></thead><tbody>'+S.filter(function(s){return s.ns&&(s.extra||[]).some(function(g){return /Secret page/.test(g[0]);});}).map(function(s){return '<tr><td>'+esc(s.t)+'</td><td>'+slot(s.ns+'/sp-open-u')+'</td><td>'+slot(s.ns+'/sp-return')+'</td><td>'+slot(s.ns+'/sp-ok-u')+'</td><td>'+slot(s.ns+'/sp-open')+'</td></tr>';}).join('')+'<tr class="tot"><td>Passcode box on my hub</td><td>'+slot(HUB.ns+'/sp-open-u')+'</td><td>'+slot(HUB.ns+'/sp-return')+'</td><td>'+slot(HUB.ns+'/sp-ok-u')+'</td><td>'+slot(HUB.ns+'/sp-open')+'</td></tr></tbody></table></div><p class="note">Different people = once per browser, counted from today (Dec 20); the older "all" numbers count every open. Your own browser is never counted.</p></div>';
 ov+='<div class="grp"><h2>Your OOC profile</h2><div class="tiles"><div class="tile"><div class="v" data-fol>…</div><div class="l">followers</div></div></div><div class="gbox" id="g-fol" style="margin-top:10px"></div></div>';
@@ -779,11 +790,13 @@ function drawGoal(){var el=document.getElementById('goal');if(!el)return;
   if(GRREADY&&box)chart(box,[{n:'Followers % of 500',c:'#f2c97d',p:fp.map(function(q){return [q[0],Math.round(q[1]/GOAL.fol*1000)/10,q[2]];})},{n:'Players % of 1,000',c:'#9887ef',p:pp.map(function(q){return [q[0],Math.round(q[1]/GOAL.ply*1000)/10,q[2]];})}],{h:130,empty:'The graph fills in as snapshots come in.'});
   else if(box)box.style.display='none';}
 /* totals across stories */
+/* overview totals as last shown, kept only when nothing is missing so a half-loaded total never looks like growth */
+var KP={};
 function drawKpis(){drawGoal();var el=document.getElementById('kpis');if(!el)return;var sum=function(f){var t=0,ok=false;S.forEach(function(s){var d=OO[s.ooc];if(d){t+=d[f]||0;ok=true;}});return ok?t:'…';};
   var note=function(m){return !m.length?'':m.every(function(k){return NA[k];})?m.length+' site'+(m.length>1?'s':'')+' couldn\'t be read':'still checking '+m.length+' more site'+(m.length>1?'s':'');};
   var sv=0,miss=[];S.forEach(function(s){if(!s.ns)return;var k=s.ns+'/visits',v=cval(k);if(v==null)miss.push(k);sv+=v||0;});
   var sp=0,sf=0,spm=[];S.filter(function(s){return s.ns&&s.songs;}).map(function(s){return s.ns;}).concat([HUB.ns]).forEach(function(n){var v=cval(n+'/plays');if(v==null)spm.push(n+'/plays');sp+=v||0;sf+=cmpSum(n,'f-');});
-  el.innerHTML=[[sum('chatUserCount'),'OOC players'],[sum('chatCount'),'OOC chats'],[sum('totalMessageCount'),'OOC messages'],[sum('likeCount'),'OOC likes'],[PROF?PROF.followerCount:'…','followers'],[sv,'story site visits',note(miss)],[sp,'songs played (hub + all story sites)',note(spm)],[sf,'songs heard to the end']].map(function(x){return '<div class="tile"><div class="v">'+x[0]+'</div><div class="l">'+x[1]+'</div>'+(x[2]?'<div class="x">'+x[2]+'</div>':'')+'</div>';}).join('');}
+  el.innerHTML=[[sum('chatUserCount'),'OOC players'],[sum('chatCount'),'OOC chats'],[sum('totalMessageCount'),'OOC messages'],[sum('likeCount'),'OOC likes'],[PROF?PROF.followerCount:'…','followers'],[sv,'story site visits',note(miss)],[sp,'songs played (hub + all story sites)',note(spm)],[sf,'songs heard to the end',note(spm)&&' ']].map(function(x,i){var full=typeof x[0]==='number'&&!x[2]&&(i>3||S.every(function(s){return !s.ooc||OO[s.ooc];}));if(full)KP['kpi/'+i]=x[0];else delete KP['kpi/'+i];return '<div class="tile"><div class="v">'+x[0]+(full?delta('kpi/'+i,x[0]):'')+'</div><div class="l">'+x[1]+'</div>'+(x[2]?'<div class="x">'+x[2]+'</div>':'')+'</div>';}).join('');}
 
 /* ---------- tabs ---------- */
 function route(){var t=(location.hash||'#all').slice(1);if(!document.getElementById('s-'+t))t='all';
