@@ -5,7 +5,7 @@ IZ keeps all-time plays and listeners, but finishes only as "today" numbers that
 day's highest value per song is kept in "days". When IZ's day turns over isn't documented, so it is detected: right
 after a turnover no song can have more plays today than it gained since the last check. Each turnover time is saved
 in "resets"; a drop that is not a turnover is counted in "odd" (it would mean the numbers are a rolling window)."""
-import json, os, re, time, urllib.request
+import json, os, re, time, urllib.error, urllib.request
 
 HOSTS = ['https://api.isekaizero.ai', 'https://api-global.isekaizero.ai']
 TOTAL = ['playCount', 'uniquePlayCount', 'likeCount']
@@ -22,6 +22,10 @@ def fetch_page(album, page):
                 d = json.loads(r.read().decode()).get('data') or {}
             if d.get('playlist') and isinstance(d.get('tracks'), list):
                 return d
+        except urllib.error.HTTPError as e:
+            if 400 <= e.code < 500 and e.code != 429:  # private or gone: nothing to read until it's public again
+                return None
+            print('iz songs: try %d failed: HTTP %d' % (i + 1, e.code))
         except Exception as e:
             print('iz songs: try %d failed: %s' % (i + 1, type(e).__name__))
         time.sleep(2 + i * 3)
