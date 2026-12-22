@@ -1,14 +1,20 @@
 /* I Argued With the Universe and It Followed Me Home: all the words and settings for the site.
-   To add art later: put the file in img/ and set its path in ART below. Empty = the drawn version shows.
+   To add art or clips later: put the file in img/ or video/ and set its path in MEDIA below.
    To add songs later: add entries to SONGS (see the example). The Soundtrack tab stays hidden while SONGS is empty. */
 window.UNIVERSE = (function () {
 
-  var ART = {
-    // places (wide pictures, about 16:9)
-    rome: '', florence: '', london: '', nassau: '',
-    // cast portraits (tall, 2:3), keyed by cast id below
-    universe: '', fausta: '', brutus: '', caesar: '', leonardo: '', zoroastro: '', machiavelli: '',
-    ada: '', babbage: '', hetty: '', anne: '', vane: '', hornigold: ''
+  /* Pictures and clips. Each slot takes a video (mp4, loops silently) and/or an img (also used as the video's poster).
+     Leave both empty and the slot shows a glowing frame with no picture. Files go in video/ and img/. */
+  var M = function (video, img) { return { video: video || '', img: img || '' }; };
+  var MEDIA = {
+    cover: M('', 'img/universe-braid.jpg'),   // home page, tall 2:3 (her portrait stands in until there is a cover)
+    bg: M(),               // slow looping background behind every page, wide 16:9
+    desk: M(),             // the desk and the contract in the middle of nothing, wide 16:9
+    wake: M(),             // plays once when the visitor signs: nothing turns into sky, wide 16:9
+    'door-rome': M(), 'door-florence': M(), 'door-london': M(), 'door-nassau': M(),   // tall 2:3, one per door
+    rome: M(), florence: M(), london: M(), nassau: M(),                               // wide 16:9, top of each place page
+    universe: M('', 'img/universe-braid.jpg'), fausta: M(), brutus: M(), caesar: M(), leonardo: M(), zoroastro: M(), machiavelli: M(),
+    ada: M(), babbage: M(), hetty: M(), anne: M(), vane: M(), hornigold: M()          // portraits, tall 2:3
   };
 
   var SONGS = [
@@ -199,7 +205,7 @@ window.UNIVERSE = (function () {
     { id: 'universe', name: 'The Universe', place: 'all', icon: 'stars', age: 'Billions of years old. About twenty, in people terms.', kind: 'She is exactly what it says.',
       sum: 'All of it, in a brand-new body. She killed you, lost an argument to you, and came along.',
       more: 'She has been everything forever and had never once been in it. You kept insisting a made-up world would not feel real, so she came to see what real feels like from inside. In her body she is only a person: no miracles, gets hungry, tired, cold and sunburned. She is honest about everything, with no idea why anyone would keep a secret. She knows all of history up to the one change, and nothing after it, and she loves that.',
-      looks: 'Dark hair that never lies flat. Freckles across her nose and shoulders, placed like a star map. Very dark eyes with tiny points of light in them that you only notice up close.',
+      looks: 'A long side braid, dark purple fading to dark blue, with orange and yellow streaks and strands of starlight caught in it. Freckles like a star map. A midnight-indigo gown scattered with stars. Her face shows everything; she has not had it long enough to control it.',
       quotes: ['I\'m not following you. I\'m accompanying you.', 'Salt? I made that! I\'ve had it lying around since nearly the beginning and nobody told me it did this.', 'You don\'t want to know? You want to find out. Nobody in me has ever said that before.'] },
 
     { id: 'fausta', name: 'Fausta', place: 'rome', icon: 'ladle', age: 'About 45', kind: 'Made up for this story',
@@ -330,6 +336,73 @@ window.UNIVERSE = (function () {
   ];
   var FIRSTS = ['knees', 'stairs', 'cold water', 'sun on skin', 'salt', 'bread', 'sleep', 'a stubbed toe', 'laughing until it hurts'];
 
-  return { ART: ART, SONGS: SONGS, PLAY_URL: PLAY_URL, CONTRACT: CONTRACT, ARGUE: ARGUE, ENDGAME: ENDGAME, WAKE: WAKE,
+
+  /* ---------- home ---------- */
+  var HOME = {
+    kicker: 'An alternate-history comedy by NightQuill',
+    tag: 'The universe killed you for being too brilliant. You out-argued it. Now it has followed you into a rewritten past.',
+    chips: [['M17', ''], ['4', 'pasts to wake up in'], ['13', 'people to meet'], ['1', 'universe, travelling with you'], ['0', 'hidden catches']],
+    quote: 'Who was I to say no? "No," I said.',
+    blurb: [
+      'You were the smartest person on Earth. So the universe had you killed. You wake up at a desk, in the middle of nothing, with a contract in front of you. It says you improved Earth too much, too fast. It also says: be free! Pick any world you like!',
+      'You say no. You argue with the universe until both of you are too tired to go on, and you win a compromise. You can go back to Earth. Just not yours. A past Earth where one big thing went differently.',
+      'Then you wake up in the past, and there is somebody asleep next to you. It\'s the universe. She made herself a body. She has never had knees before, she has never eaten anything, and she has decided to come along.'
+    ],
+    small: 'Comedy first, wonder second, and a very slow romance third, if you want one. You keep saying you are only doing this to get home.',
+    tiles: [
+      ['Billions', 'of years old. About twenty, in people terms.'],
+      ['1', 'big thing went differently in each past. Everything after it is new.'],
+      ['100,000', 'Legend Points opens the way home. Staying is allowed.'],
+      ['3 times', 'is how often you read the contract. She watched.']
+    ],
+    get: [
+      ['You are the genius', 'Everything you know is real, and it works. Bring zero to Rome. Fix the first computer program ever written. Teach pirates why limes matter.'],
+      ['A universe for a travel buddy', 'Chatty, honest about absolutely everything, and discovering bread. You choose her or him, and what to call them.'],
+      ['Legend Points', 'Rumors grow on their own. By dinner the story is always bigger than what you actually did.'],
+      ['No history needed', 'She explains anything you ask, and always tells you which part is different from the real thing.'],
+      ['A very slow romance, if you want one', 'How hard can it be to date the universe?']
+    ]
+  };
+
+  /* The list in clause 2. It is long. You may enjoy it for about four seconds. */
+  var FIELDS = ['Medicine', 'Medicine again', 'Mathematics', 'Physics', 'Chemistry', 'Engineering', 'Agriculture', 'Clean water', 'Energy', 'Materials', 'Computing', 'Astronomy', 'Languages', 'Music theory', 'Economics', 'Law', 'Architecture', 'Weather', 'Logistics', 'Education', 'Cartography', 'Cooking, slightly', 'Bus timetables', 'That one thing with the bridges', 'and 41 more'];
+
+  /* ---------- how to play ---------- */
+  var HOWTO = {
+    steps: [
+      ['Pick a door', 'Rome, Florence, London or Nassau. Each one is its own start. You wake up there with her next to you and something already happening.'],
+      ['Say who you are', 'Your name, how you look, your age (an adult, past thirty) and the subject you were best at. The genius is yours to make.'],
+      ['Choose the Universe', 'Her or him, and what you call them. "Universe" is a lot to shout across a street.'],
+      ['Decide about the accident', 'How did you die? It was ridiculous. Tell it, or keep it to yourself.'],
+      ['Then say what you do', 'Or just type "surprise me".']
+    ],
+    tips: [
+      ['Use what you know', 'Any true fact you bring works, as long as the place has the tools to build it. If it lacks something, that gap is the fun part.'],
+      ['Let people talk', 'Points come from rumors, not deeds. Do things in front of people. Do them near whoever gossips the most.'],
+      ['Ask her anything', 'She explains every person and custom in a line or two, and says which part is real and which part is the change.'],
+      ['Say "don\'t tell me"', 'When you would rather find something out yourself. She will stop and make a face.'],
+      ['There is no catch', 'No hidden villain, no trap in the contract, nobody hunting you. Trouble comes from the era and from what people want.'],
+      ['Going home is your call', 'At 100,000 the way opens. If you go, your memories of this world are sealed. If you would rather stay, you stay.']
+    ]
+  };
+
+  /* ---------- quiz: which past is yours ---------- */
+  var QUIZ = {
+    title: 'Which past should you wake up in?',
+    qs: [
+      ['Somebody climbs in through your window. You:', [['Ask who is chasing him and how many', 'rome'], ['Ask how he got up the wall, it looks interesting', 'florence'], ['Tell him the window was the inefficient way in', 'london'], ['Offer him a drink and get the whole story', 'nassau']]],
+      ['The thing you would fix first:', [['The way everybody counts', 'rome'], ['Whatever that man is trying to fly', 'florence'], ['One wrong step in somebody\'s program', 'london'], ['What the whole crew is eating', 'nassau']]],
+      ['Your idea of a good argument:', [['With a ruler who is three moves ahead', 'rome'], ['With a painter who asks more questions than you can answer', 'florence'], ['With an inventor who holds thirty-year grudges', 'london'], ['With a thousand people, settled by a show of hands', 'nassau']]],
+      ['She wants to try a food for the first time. You pick:', [['Hot chickpeas and flat bread from a street counter', 'rome'], ['Anything, in a city that takes lunch very seriously', 'florence'], ['A pie from a shop the gentlemen never go to', 'london'], ['A lime, straight off the tree', 'nassau']]]
+    ],
+    results: {
+      rome: 'You like power, puzzles and people who talk too much. Caesar is going to hear about you by the end of the week.',
+      florence: 'You like ideas more than sleep. Leonardo is going to follow you around with a notebook.',
+      london: 'You like a machine that almost works. Ada Lovelace is going to be very grateful and extremely cross.',
+      nassau: 'You like a room where everybody gets a vote and nobody is polite about it. Anne Bonny already approves.'
+    }
+  };
+
+  return { MEDIA: MEDIA, HOME: HOME, HOWTO: HOWTO, QUIZ: QUIZ, FIELDS: FIELDS, SONGS: SONGS, PLAY_URL: PLAY_URL, CONTRACT: CONTRACT, ARGUE: ARGUE, ENDGAME: ENDGAME, WAKE: WAKE,
     PLACES: PLACES, CAST: CAST, SCALE: SCALE, GOAL: GOAL, RUMORS: RUMORS, NEIGHBORS: NEIGHBORS, ASK: ASK, FIRSTS: FIRSTS };
 })();

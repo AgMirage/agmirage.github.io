@@ -54,7 +54,7 @@
 
   /* star field behind everything once you have woken up */
   (function stars() {
-    var c = $('.bg-stars'), x = c.getContext('2d'), W, H, list = [], dpr = Math.min(window.devicePixelRatio || 1, 2), raf;
+    var shoot = null, lastShoot = 0, nextShoot = 2500; var c = $('.bg-stars'), x = c.getContext('2d'), W, H, list = [], dpr = Math.min(window.devicePixelRatio || 1, 2), raf;
     function size() {
       W = c.width = innerWidth * dpr; H = c.height = innerHeight * dpr;
       var n = Math.round(Math.min(190, innerWidth * innerHeight / 7000)); list = [];
@@ -69,6 +69,10 @@
         if (s.r > 2 * dpr) { var r = s.r * (0.7 + .5 * a); x.beginPath(); x.moveTo(s.x, s.y - r * 2.4); x.quadraticCurveTo(s.x, s.y, s.x + r * 2.4, s.y); x.quadraticCurveTo(s.x, s.y, s.x, s.y + r * 2.4); x.quadraticCurveTo(s.x, s.y, s.x - r * 2.4, s.y); x.quadraticCurveTo(s.x, s.y, s.x, s.y - r * 2.4); x.fill(); }
         else { x.beginPath(); x.arc(s.x, s.y, s.r, 0, 6.29); x.fill(); }
       }
+      if (shoot) { shoot.t += 1; var k = shoot.t / 46, sx = shoot.x + shoot.dx * k, sy = shoot.y + shoot.dy * k, g = x.createLinearGradient(sx, sy, sx - shoot.dx * .22, sy - shoot.dy * .22);
+        g.addColorStop(0, 'rgba(255,255,255,' + (1 - k) + ')'); g.addColorStop(1, 'rgba(255,220,160,0)'); x.globalAlpha = 1; x.strokeStyle = g; x.lineWidth = 2.2 * dpr; x.lineCap = 'round';
+        x.beginPath(); x.moveTo(sx, sy); x.lineTo(sx - shoot.dx * .22, sy - shoot.dy * .22); x.stroke(); if (k >= 1) shoot = null; }
+      else if (t - lastShoot > nextShoot) { lastShoot = t; nextShoot = 3500 + Math.random() * 6000; shoot = { t: 0, x: Math.random() * W * .8, y: Math.random() * H * .35, dx: W * (.25 + Math.random() * .2), dy: H * (.18 + Math.random() * .15) }; }
       x.globalAlpha = 1;
     }
     function loop(t) { if (!document.hidden && !document.body.classList.contains('is-nothing')) draw(t); raf = requestAnimationFrame(loop); }
@@ -97,59 +101,24 @@
   var SPARK = '<path d="M0-9C.8-2.500 2.500-.8 9 0 2.500.8.8 2.500 0 9-.8 2.500-2.500.8-9 0-2.500-.8-.8-2.500 0-9z"/>';
   function sparkAt(x, y, s, cls) { return '<g class="tw ' + (cls || '') + '" transform="translate(' + x + ' ' + y + ') scale(' + s + ')" fill="#fff6cf">' + SPARK + '</g>'; }
 
-  /* door frames and leaves, drawn in a 200 x 300 box; the opening is x 44..156, y 70..284 */
-  var FRAME = {
-    rome: '<path d="M4 60 100 8l96 52z" fill="#f3eadb"/><path d="M4 60 100 8l96 52z" fill="none" stroke="#c9b99f" stroke-width="3"/><circle cx="100" cy="40" r="9" fill="#d9a441"/><rect x="8" y="60" width="184" height="12" fill="#e3d6c0"/>' +
-      '<g fill="#f3eadb"><rect x="14" y="78" width="26" height="200"/><rect x="160" y="78" width="26" height="200"/><rect x="10" y="70" width="34" height="10" rx="2"/><rect x="156" y="70" width="34" height="10" rx="2"/><rect x="10" y="276" width="34" height="10"/><rect x="156" y="276" width="34" height="10"/></g>' +
-      '<g stroke="#c9b99f" stroke-width="2"><path d="M21 84v188M27 84v188M33 84v188M167 84v188M173 84v188M179 84v188"/></g><rect x="0" y="284" width="200" height="16" fill="#d8c8ae"/><rect x="0" y="284" width="200" height="4" fill="#f3eadb"/>',
-    florence: '<path fill-rule="evenodd" d="M8 300V96a92 92 0 0 1 184 0v204zM44 284V70h112v214z" fill="#e2c08e"/><path d="M44 70a56 50 0 0 1 112 0z" fill="#8c3b23"/><circle cx="100" cy="46" r="13" fill="#f2dcae"/><path d="M100 36c1 5 4 8 9 9-5 1-8 4-9 9-1-5-4-8-9-9 5-1 8-4 9-9z" fill="#b5532f"/>' +
-      '<g stroke="#b79562" stroke-width="2" fill="none"><path d="M8 130h36M8 170h36M8 210h36M8 250h36M156 130h36M156 170h36M156 210h36M156 250h36M26 96v34M26 170v40M26 250v34M174 96v34M174 170v40M174 250v34"/><path d="M44 70 22 52M62 34 46 14M100 20V5M138 34l16-20M156 70l22-18"/></g>',
-    london: '<path fill-rule="evenodd" d="M20 64h160v226H20zM44 70v214h112V70z" fill="#274943"/><path d="M34 64a66 58 0 0 1 132 0z" fill="#274943"/><path d="M44 62a56 48 0 0 1 112 0z" fill="#cdeee4"/><g stroke="#274943" stroke-width="3"><path d="M100 62V14M100 62 60 28M100 62l40-34M100 62 46 50M100 62l54-12"/></g><path d="M72 62a28 24 0 0 1 56 0z" fill="#274943"/>' +
-      '<g fill="#c9a24b"><rect x="14" y="60" width="172" height="6" rx="2"/><circle cx="28" cy="90" r="3"/><circle cx="172" cy="90" r="3"/><circle cx="28" cy="270" r="3"/><circle cx="172" cy="270" r="3"/></g><rect x="6" y="286" width="188" height="14" fill="#1b332f"/>',
-    nassau: '<path d="M0 286c40-8 160-8 200 0v14H0z" fill="#f1dfb4"/><g stroke="#8a5a34" stroke-width="7" stroke-linecap="round"><path d="M36 290 44 40M164 290 156 40"/></g><path d="M38 22c6 0 10 8 9 22H37c-2-14-3-22 1-22zM162 22c-6 0-10 8-9 22h10c2-14 3-22-1-22z" fill="#a8703f"/>' +
-      '<path d="M40 56c38 20 82 20 120 0l-2 16H42z" fill="#fff4dc"/><path d="M40 56c38 20 82 20 120 0" fill="none" stroke="#d8c39a" stroke-width="2"/><g stroke="#b9925e" stroke-width="2.500" fill="none"><path d="M40 52c-6 4-6 10 0 12M160 52c6 4 6 10 0 12"/></g>' +
-      '<path d="M176 96v14" stroke="#5c4a3a" stroke-width="2"/><rect x="169" y="110" width="14" height="18" rx="3" fill="#ffd66b"/><rect x="169" y="110" width="14" height="18" rx="3" fill="none" stroke="#5c4a3a" stroke-width="2"/>'
-  };
-  var LEAF = { // 112 x 214
-    rome: '<rect width="112" height="214" fill="#8c5a2c"/><path d="M56 0v214" stroke="#5e3a18" stroke-width="3"/><g fill="none" stroke="#b98447" stroke-width="3"><rect x="8" y="10" width="40" height="88"/><rect x="64" y="10" width="40" height="88"/><rect x="8" y="112" width="40" height="92"/><rect x="64" y="112" width="40" height="92"/></g><g fill="#e2b56a"><circle cx="28" cy="54" r="5"/><circle cx="84" cy="54" r="5"/><circle cx="28" cy="158" r="5"/><circle cx="84" cy="158" r="5"/><circle cx="48" cy="108" r="3.500"/><circle cx="64" cy="108" r="3.500"/></g>',
-    florence: '<rect width="112" height="214" fill="#5b3420"/><g stroke="#3f2213" stroke-width="2"><path d="M22 0v214M45 0v214M67 0v214M90 0v214"/></g><g fill="#c9a777"><circle cx="11" cy="14" r="2.500"/><circle cx="34" cy="14" r="2.500"/><circle cx="56" cy="14" r="2.500"/><circle cx="78" cy="14" r="2.500"/><circle cx="101" cy="14" r="2.500"/><circle cx="11" cy="200" r="2.500"/><circle cx="34" cy="200" r="2.500"/><circle cx="56" cy="200" r="2.500"/><circle cx="78" cy="200" r="2.500"/><circle cx="101" cy="200" r="2.500"/></g><rect x="0" y="60" width="112" height="7" fill="#2c2a2c"/><rect x="0" y="150" width="112" height="7" fill="#2c2a2c"/><circle cx="88" cy="110" r="11" fill="none" stroke="#c9a777" stroke-width="4"/><circle cx="88" cy="98" r="3.500" fill="#c9a777"/>',
-    london: '<rect width="112" height="214" fill="#bfe9df"/><path d="M0 0h112v214H0z" fill="url(#glassShine)"/><g stroke="#274943" stroke-width="4"><path d="M0 2h112M0 212h112M2 0v214M110 0v214M56 0v214M0 55h112M0 108h112M0 161h112"/></g><g stroke="#274943" stroke-width="2"><path d="M29 0v214M83 0v214"/></g><rect x="60" y="100" width="6" height="22" rx="3" fill="#c9a24b"/>',
-    nassau: '<path d="M0 0h112v200c-20 14-40-6-58 6-18 10-36-4-54 4z" fill="#fff4dc"/><g stroke="#d8c39a" stroke-width="2" fill="none"><path d="M30 0c-2 70 2 140-2 205M78 0c3 70-2 140 2 200"/></g><path d="m46 86 26 4-4 30-26-4z" fill="#e9d5a8"/><g stroke="#b9925e" stroke-width="2" stroke-dasharray="4 4" fill="none"><path d="m46 86 26 4-4 30-26-4z"/></g><g stroke="#b9925e" stroke-width="2.500" fill="none"><circle cx="10" cy="12" r="4"/><circle cx="10" cy="60" r="4"/><circle cx="10" cy="108" r="4"/><circle cx="10" cy="156" r="4"/></g>'
-  };
-  function door(p) {
-    return '<a class="door door-' + p.id + '" href="#' + p.id + '" data-place="' + p.id + '">' +
-      '<span class="door-box"><span class="door-glimpse">' + icon(PLACE_ICON[p.id], 'door-ico') + '<svg class="door-sparks" viewBox="0 0 112 214" aria-hidden="true">' + sparkAt(24, 40, 1.300) + sparkAt(90, 70, .8, 'd2') + sparkAt(30, 160, .9, 'd3') + sparkAt(86, 176, 1.100, 'd2') + '</svg></span>' +
-      '<span class="door-leaf"><svg viewBox="0 0 112 214" preserveAspectRatio="none" aria-hidden="true"><defs><linearGradient id="glassShine" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".7"/><stop offset=".5" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#7fd6c2" stop-opacity=".5"/></linearGradient></defs>' + LEAF[p.id] + '</svg></span>' +
-      '<svg class="door-frame" viewBox="0 0 200 300" aria-hidden="true">' + FRAME[p.id] + '</svg></span>' +
-      '<span class="door-text"><span class="door-name">' + esc(p.name) + '</span><span class="door-year">' + esc(p.year) + '</span><span class="door-change">' + esc(p.change) + '</span></span></a>';
+  /* pictures and clips: a slot shows its video, else its image, else a glowing frame with no picture */
+  function media(id, alt, cls) {
+    var m = U.MEDIA[id] || {};
+    if (m.video) return '<video class="media ' + cls + '" src="' + esc(m.video) + '"' + (m.img ? ' poster="' + esc(m.img) + '"' : '') + ' autoplay muted loop playsinline preload="metadata" aria-label="' + esc(alt) + '"></video>';
+    if (m.img) return '<img class="media ' + cls + '" src="' + esc(m.img) + '" alt="' + esc(alt) + '" loading="lazy">';
+    return '';
   }
-
-  /* wide place pictures, drawn; a real picture replaces them when ART has a path */
-  var SCENE = {
-    rome: '<defs><linearGradient id="gRome" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3a1548"/><stop offset=".55" stop-color="#c04a55"/><stop offset="1" stop-color="#ffc47a"/></linearGradient></defs><rect width="800" height="340" fill="url(#gRome)"/><circle cx="560" cy="250" r="70" fill="#ffe2a3" opacity=".9"/>' +
-      '<g fill="#7a2d4d" opacity=".75"><path d="M0 250h90v-50h60v30h80v-70h70v90h500v90H0z"/><path d="M430 200l70-40 70 40v10H430z"/><g><rect x="440" y="210" width="10" height="60"/><rect x="465" y="210" width="10" height="60"/><rect x="490" y="210" width="10" height="60"/><rect x="515" y="210" width="10" height="60"/><rect x="540" y="210" width="10" height="60"/></g><path d="M620 250v-60h50v-20h40v80z"/></g>' +
-      '<g fill="#2a0f33"><path d="M0 340V120h250v220z"/><path d="M680 340V180h120v160z"/></g><g fill="#ffcf7d"><rect x="40" y="150" width="26" height="36"/><rect x="180" y="150" width="26" height="36" opacity=".5"/><rect x="40" y="240" width="26" height="36" opacity=".6"/><rect x="720" y="210" width="22" height="30" opacity=".7"/></g>' +
-      '<g><rect x="104" y="176" width="52" height="74" fill="#ffd992"/><path d="M104 176 78 186v74l26-10zM156 176l26 10v74l-26-10z" fill="#5e2b46"/><path d="M122 250c-2-20 4-34 14-38l8 4c-8 8-10 20-8 34z" fill="#f6efe2"/></g>' + sparkAt(330, 60, 1.600) + sparkAt(640, 90, 1.100, 'd2') + sparkAt(250, 100, .8, 'd3') + sparkAt(730, 50, 1.300, 'd3'),
-    florence: '<defs><linearGradient id="gFlo" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2b61b8"/><stop offset=".6" stop-color="#8fc1ef"/><stop offset="1" stop-color="#ffdcb0"/></linearGradient></defs><rect width="800" height="340" fill="url(#gFlo)"/><g fill="#fff" opacity=".7"><ellipse cx="140" cy="80" rx="70" ry="16"/><ellipse cx="650" cy="120" rx="90" ry="18"/></g>' +
-      '<path d="M0 250c120-50 240-40 380-10 150 30 300-30 420-10v110H0z" fill="#6f9a66"/>' +
-      '<g><path d="M430 250c0-70 40-120 90-120s90 50 90 120z" fill="#c8532d"/><g stroke="#f3e3c8" stroke-width="4" fill="none"><path d="M520 130v120M475 146c-8 30-10 70-10 104M565 146c8 30 10 70 10 104"/></g><rect x="508" y="96" width="24" height="36" fill="#f3e3c8"/><path d="M506 96l14-22 14 22z" fill="#c8532d"/><circle cx="520" cy="70" r="5" fill="#ffd66b"/><rect x="420" y="250" width="200" height="40" fill="#f3e3c8"/><rect x="640" y="150" width="34" height="140" fill="#f3e3c8"/><path d="M636 150l21-26 21 26z" fill="#c8532d"/></g>' +
-      '<g fill="#b9472a"><path d="M0 290l60-30 60 30 50-26 60 26 70-34 70 34 60-20 60 20h310v50H0z"/></g><g fill="#8f3520"><path d="M0 310l80-24 90 24 100-30 110 30 120-22 120 22 180-10v40H0z"/></g>' +
-      '<g class="glider"><path d="M150 96c40-30 90-36 130-20 36-22 84-20 124 4-40-8-80 0-112 20-10-2-20-2-30 0-30-14-72-16-112-4z" fill="#f8efe0"/><path d="M150 96c40-30 90-36 130-20 36-22 84-20 124 4" fill="none" stroke="#7a5a3c" stroke-width="3"/><path d="M276 100l-6 30M286 100l8 30" stroke="#7a5a3c" stroke-width="2"/><ellipse cx="282" cy="136" rx="14" ry="6" fill="#4a2f25"/><circle cx="298" cy="133" r="5" fill="#f1c9a5"/></g>' + sparkAt(90, 150, 1.400) + sparkAt(420, 60, 1.200, 'd2') + sparkAt(720, 70, 1.500, 'd3'),
-    london: '<defs><linearGradient id="gLon" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1d5a57"/><stop offset=".6" stop-color="#9fd9c6"/><stop offset="1" stop-color="#f4f1c9"/></linearGradient></defs><rect width="800" height="340" fill="url(#gLon)"/><circle cx="130" cy="80" r="44" fill="#fffbe0" opacity=".8"/>' +
-      '<g><path d="M330 250v-80a70 70 0 0 1 140 0v80z" fill="#e3fbf4"/><rect x="80" y="190" width="640" height="70" fill="#d4f5ec"/><rect x="150" y="160" width="500" height="34" fill="#e3fbf4"/><g stroke="#2c6a62" stroke-width="2" fill="none"><path d="M80 190h640M80 225h640M150 160h500M330 170a70 70 0 0 1 140 0M350 172a50 50 0 0 1 100 0M400 100v160"/><path d="M110 190v70M140 190v70M170 160v100M200 160v100M230 160v100M260 160v100M290 160v100M320 160v100M480 160v100M510 160v100M540 160v100M570 160v100M600 160v100M630 160v100M660 190v70M690 190v70M365 110v150M435 110v150"/></g>' +
-      '<g stroke="#2c6a62" stroke-width="2"><path d="M150 160v-24M650 160v-24M400 100V72M250 160v-18M550 160v-18"/></g><g fill="#e2574c"><path d="M150 136h20l-6 6 6 6h-20z"/><path d="M650 136h20l-6 6 6 6h-20z"/><path d="M400 72h24l-7 7 7 7h-24z"/></g></g>' +
-      '<path d="M0 260h800v80H0z" fill="#5f9e63"/><path d="M0 300c200-20 500-20 800 0v40H0z" fill="#4c8752"/><g fill="#2f5d3c"><circle cx="50" cy="232" r="38"/><circle cx="760" cy="236" r="42"/><rect x="46" y="250" width="8" height="40"/><rect x="756" y="254" width="8" height="40"/></g>' +
-      '<g class="cards"><g transform="rotate(-18 250 280)"><rect x="226" y="268" width="48" height="26" rx="2" fill="#fff8e2"/><g fill="#2c6a62"><circle cx="236" cy="276" r="2"/><circle cx="248" cy="286" r="2"/><circle cx="262" cy="276" r="2"/></g></g><g transform="rotate(24 430 230)"><rect x="410" y="290" width="44" height="24" rx="2" fill="#fff8e2"/><g fill="#2c6a62"><circle cx="420" cy="298" r="2"/><circle cx="432" cy="306" r="2"/><circle cx="444" cy="298" r="2"/></g></g><g transform="rotate(-40 600 280)"><rect x="580" y="270" width="40" height="22" rx="2" fill="#fff8e2"/><g fill="#2c6a62"><circle cx="590" cy="277" r="2"/><circle cx="602" cy="285" r="2"/></g></g><g transform="rotate(12 140 300)"><rect x="120" y="300" width="40" height="22" rx="2" fill="#fff8e2"/><g fill="#2c6a62"><circle cx="130" cy="307" r="2"/><circle cx="148" cy="315" r="2"/></g></g></g>' + sparkAt(400, 150, 1.500) + sparkAt(230, 176, 1, 'd2') + sparkAt(600, 205, 1.200, 'd3') + sparkAt(690, 80, 1.300, 'd2'),
-    nassau: '<defs><linearGradient id="gNas" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0a6c98"/><stop offset=".5" stop-color="#57cfd8"/><stop offset=".72" stop-color="#bff3e4"/></linearGradient></defs><rect width="800" height="340" fill="url(#gNas)"/><circle cx="660" cy="70" r="40" fill="#fff6c9"/>' +
-      '<rect y="190" width="800" height="90" fill="#12a7b8"/><g stroke="#bff8f0" stroke-width="3" opacity=".7" stroke-linecap="round"><path d="M60 212h70M300 226h90M560 214h60M180 248h110M640 250h80M430 204h40"/></g>' +
-      '<g><path d="M250 196h130l-16 22H268z" fill="#2b1c1a"/><path d="M300 196c-10-30 4-44 10-66 8 16 24 24 18 44 10-8 12-18 12-26 14 20 12 36 2 48z" fill="#ff8a3c"/><path d="M312 196c-4-16 2-22 6-34 6 10 12 16 8 34z" fill="#ffe27a"/><g fill="#5b5670" opacity=".5"><circle cx="330" cy="104" r="20"/><circle cx="356" cy="72" r="26"/><circle cx="398" cy="44" r="32"/></g></g>' +
-      '<path d="M0 270c160-30 420-20 800 10v60H0z" fill="#fff0c7"/><path d="M0 300c220-20 520-10 800 14v26H0z" fill="#f4dca4"/>' +
-      '<g><path d="M96 310 150 196M300 310 236 200" stroke="#8a5a34" stroke-width="7" stroke-linecap="round"/><path d="M146 206c36 18 62 16 94 0l52 96c-70-16-130-14-188 4z" fill="#fff8e6"/><path d="M146 206c36 18 62 16 94 0" fill="none" stroke="#d8c39a" stroke-width="2"/></g>' +
-      '<g><path d="M690 320c-4-50 0-90 16-124" stroke="#7a5230" stroke-width="9" fill="none" stroke-linecap="round"/><g fill="#1f8a5b"><path d="M706 196c-30-20-60-14-76 6 26-8 50-6 76-6z"/><path d="M706 196c30-22 62-14 80 8-28-10-52-8-80-8z"/><path d="M706 196c-12-34-40-46-64-40 26 8 44 20 64 40z"/><path d="M706 196c14-34 44-44 68-36-28 6-48 18-68 36z"/></g></g>' + sparkAt(470, 232, 1.300) + sparkAt(120, 226, 1, 'd2') + sparkAt(590, 240, .9, 'd3') + sparkAt(520, 80, 1.400, 'd2')
-  };
-  function art(id, alt, cls) { return U.ART[id] ? '<img class="' + cls + '" src="' + esc(U.ART[id]) + '" alt="' + esc(alt) + '" loading="lazy">' : ''; }
-  function placeArt(p) { return art(p.id, p.name + ', ' + p.date, 'place-img') || '<svg class="place-svg" viewBox="0 0 800 340" preserveAspectRatio="xMidYMid slice" role="img" aria-label="A drawing of ' + esc(p.name) + '">' + SCENE[p.id] + '</svg>'; }
-  function portrait(c) { return art(c.id, c.name, 'face-img') || '<span class="face face-' + (c.place) + '">' + icon(c.icon, 'face-ico') + '<svg class="face-sparks" viewBox="0 0 100 100" aria-hidden="true">' + sparkAt(20, 22, .9) + sparkAt(80, 30, .6, 'd2') + sparkAt(76, 78, .8, 'd3') + '</svg></span>'; }
+  var GLOW = '<span class="glow" aria-hidden="true"><i></i><i></i><i></i></span>';
+  function door(p) {
+    return '<a class="door door-' + p.id + '" href="#' + p.id + '" data-place="' + p.id + '"><span class="portal">' + (media('door-' + p.id, 'The door to ' + p.name, 'portal-media') || GLOW) +
+      '<span class="portal-year">' + esc(p.year) + '</span><span class="portal-shine" aria-hidden="true"></span></span>' +
+      '<span class="door-text"><span class="door-name">' + esc(p.name) + '</span><span class="door-tag">' + esc(p.tag) + '</span><span class="door-change">' + esc(p.change) + '</span></span></a>';
+  }
+  function placeArt(p) { return media(p.id, p.name + ', ' + p.date, 'place-img') || GLOW; }
+  function portrait(c) {
+    var ini = c.name.replace(/^The /, '').split(' ').map(function (w) { return w.charAt(0); }).slice(0, 2).join('');
+    return media(c.id, c.name, 'face-img') || '<span class="face face-' + c.place + '" aria-hidden="true">' + GLOW + '<b>' + esc(ini) + '</b></span>';
+  }
 
   function lines(arr) {
     return arr.map(function (l) {
@@ -164,7 +133,7 @@
   function paperHTML() {
     var C = U.CONTRACT, rewritten = S.stage >= 1, n = 0, h = '';
     h += '<article class="paper" aria-label="The contract"><h2 class="paper-title">' + esc(C.title) + '</h2><p class="paper-parties">' + esc(C.parties) + '</p><ol class="clauses">';
-    C.clauses.forEach(function (c) { n++; h += '<li id="' + c.id + '" class="' + (c.swap && rewritten ? 'struck' : '') + '"><span>' + esc(c.text) + '</span></li>'; });
+    C.clauses.forEach(function (c) { n++; h += '<li id="' + c.id + '" class="' + (c.swap && rewritten ? 'struck' : '') + '"><span>' + esc(c.text) + (c.id === 'c2' ? ' <button type="button" class="inkbtn" id="listBtn">Read the list</button><span class="fields" id="fields" hidden></span>' : '') + (c.id === 'c5' ? ' <button type="button" class="tiny" id="smallBtn">small print</button><span class="tinyout" id="smallOut" hidden>It says the same thing.</span>' : '') + '</span></li>'; });
     if (S.said.indexOf('manage') > -1) { n++; h += '<li class="hand" id="c-noted"><span>' + esc(C.noted) + '</span></li>'; }
     if (rewritten) {
       C.newTerms.forEach(function (t) { n++; h += '<li class="hand term"><span>' + esc(t) + '</span></li>'; });
@@ -193,7 +162,7 @@
     var h = '<section class="desk"><header class="desk-head"><h1 class="title shimmer">I Argued With the Universe and It Followed Me Home</h1>';
     h += S.signed ? '<p class="lede">You out-argued the universe. This is the contract you both signed.</p>'
       : '<p class="lede">You wake up to paperwork. A desk, a chair you are already sitting in, and a contract. Around them, nothing at all. So you read it. All of it. You always do.</p>';
-    h += '</header><div class="desk-grid"><div id="paperSlot">' + paperHTML() + '</div><div class="argue" id="argue">';
+    h += '</header>' + (media('desk', 'A desk and a contract in the middle of nothing', 'desk-media') ? '<div class="desk-art">' + media('desk', 'A desk and a contract in the middle of nothing', 'desk-media') + '</div>' : '') + '<div class="desk-grid"><div id="paperSlot">' + paperHTML() + '</div><div class="argue" id="argue">';
     if (S.signed) {
       h += '<div class="woke">' + lines(U.WAKE.lines) + '<a class="btn btn-star" href="#doors">Pick where you wake up</a><button class="linkish" id="again" type="button">Read the contract again from the start</button></div>';
     } else {
@@ -204,7 +173,7 @@
     }
     h += '</div></div></section>';
     main.innerHTML = h;
-    if (S.signed) { $('#sigName').textContent = S.name || 'You'; $('#again').addEventListener('click', function () { S.said = []; S.stage = 0; S.tiredShown = false; S.signed = false; S.name = ''; save(); route(); }); return; }
+    if (S.signed) { bindPaper(); $('#sigName').textContent = S.name || 'You'; $('#again').addEventListener('click', function () { S.said = []; S.stage = 0; S.tiredShown = false; S.signed = false; S.name = ''; save(); route(); }); return; }
     // replay what was already said, without the pauses
     var talk = $('#talk');
     S.said.forEach(function (id) { var a = byId(U.ARGUE, id); if (a) { addLine(talk, 'me', a.say); a.reply.forEach(function (r) { addLine(talk, 'uni', r); }); if (a.note) addLine(talk, 'note', a.note); } });
@@ -229,14 +198,24 @@
     $('#paperSlot').innerHTML = paperHTML(); bindSign();
     if (flashSel) $$(flashSel).forEach(function (el, i) { el.classList.add('fresh'); el.style.animationDelay = (i * 260) + 'ms'; });
   }
+  function bindPaper() {
+    var lb = $('#listBtn'); if (lb) lb.addEventListener('click', function () {
+      var box = $('#fields'); if (!box.hidden) return; box.hidden = false; lb.disabled = true;
+      var left = 4; box.innerHTML = '<b class="fields-clock">4</b>' + U.FIELDS.map(function (f, i) { return '<i style="animation-delay:' + (i * 40) + 'ms">' + esc(f) + '</i>'; }).join('');
+      award('list', 4, 'You enjoyed the list for exactly four seconds. Somebody timed it.');
+      var t = setInterval(function () { left--; var c = $('.fields-clock'); if (c) c.textContent = left; if (left <= 0) { clearInterval(t); var b = $('#fields'); if (b) { b.hidden = true; b.innerHTML = ''; } var l = $('#listBtn'); if (l) { l.disabled = false; l.textContent = 'Enjoy it again'; } } }, 1000);
+    });
+    var sb = $('#smallBtn'); if (sb) sb.addEventListener('click', function () { $('#smallOut').hidden = false; award('small', 3, 'You checked the small print. Of course you did.'); });
+  }
   function bindSign() {
+    bindPaper();
     var f = $('#signForm'); if (!f) return;
     f.addEventListener('submit', function (e) {
       e.preventDefault();
       S.name = ($('#signName').value || '').trim().slice(0, 40); S.signed = true; save();
       award('signed', 12, 'You out-argued the universe. Two of her neighbors already know.');
       document.body.classList.remove('is-nothing');
-      contract(); burst(innerWidth / 2, innerHeight / 2, 26);
+      contract(); burst(innerWidth / 2, innerHeight / 2, 26); playWake();
       var w = $('.woke'); if (w && innerWidth < 900) w.scrollIntoView({ behavior: calm ? 'auto' : 'smooth', block: 'start' });
     });
   }
@@ -272,7 +251,7 @@
   /* ---------- page: four doors ---------- */
   function doors() {
     main.innerHTML = '<section class="doors"><header class="page-head"><h1 class="shimmer">Pick where you wake up</h1><p class="lede">Four past Earths. In each one, a single big thing went differently, and everything after it is new. You don\'t need to know any history. She explains it, and she always says which part is real.</p></header>' +
-      '<div class="door-row">' + U.PLACES.map(door).join('') + '</div>' +
+      '<div class="door-row">' + U.PLACES.map(door).join('') + '</div>' + timeline() +
       '<p class="doors-note">Nothing you do behind any of these doors can change the real Earth. That was the whole point of the compromise.</p></section>';
   }
 
@@ -280,7 +259,7 @@
   function place(p) {
     var cast = U.CAST.filter(function (c) { return c.place === p.id; });
     var h = '<article class="place"><a class="back" href="#doors">All four doors</a>' +
-      '<header class="place-head"><div class="place-art">' + placeArt(p) + '</div><div class="place-title"><p class="place-date">' + esc(p.date) + '</p><h1>' + esc(p.name) + '</h1><p class="place-change">' + esc(p.change) + '</p></div></header>' +
+      '<header class="place-head' + (media(p.id, '', '') ? '' : ' no-art') + '"><div class="place-art">' + placeArt(p) + '</div><div class="place-title"><p class="place-date">' + esc(p.date) + '</p><h1>' + esc(p.name) + '</h1><p class="place-change">' + esc(p.change) + '</p></div></header>' +
       '<section class="split"><div class="split-real"><h2>What really happened</h2><p>' + esc(p.who) + '</p><p>' + esc(p.real) + '</p></div>' +
       '<div class="split-here"><h2>What went differently here</h2><p>' + esc(p.here) + '</p><p>' + esc(p.open) + '</p></div></section>' +
       '<section class="scene"><h2>You wake up</h2>' + lines(p.scene) + '<p class="scene-end">What do you do?</p></section>' +
@@ -288,7 +267,7 @@
       p.ideas.map(function (i) { return '<div><dt>' + esc(i[0]) + '</dt><dd>' + esc(i[1]) + '</dd></div>'; }).join('') + '</dl></section>' +
       '<section class="there"><h2>Who is there</h2><div class="there-row">' + cast.map(function (c) { return '<a class="mini" href="#cast/' + c.id + '">' + portrait(c) + '<span class="mini-name">' + esc(c.name) + '</span><span class="mini-sum">' + esc(c.sum) + '</span></a>'; }).join('') + '</div><p class="life">' + esc(p.life) + '</p></section>' +
       (U.PLAY_URL ? '<p class="play"><a class="btn btn-star" href="' + esc(U.PLAY_URL) + '" rel="noopener">Play this story</a></p>' : '') +
-      '<nav class="others" aria-label="The other doors"><h2>The other doors</h2><div class="others-row">' + U.PLACES.filter(function (o) { return o.id !== p.id; }).map(function (o) { return '<a class="other other-' + o.id + '" href="#' + o.id + '">' + icon(PLACE_ICON[o.id]) + '<span><b>' + esc(o.name) + ', ' + esc(o.year) + '</b>' + esc(o.tag) + '</span></a>'; }).join('') + '</div></nav></article>';
+      '<nav class="others" aria-label="The other doors"><h2>The other doors</h2><div class="others-row">' + U.PLACES.filter(function (o) { return o.id !== p.id; }).map(function (o) { return '<a class="other other-' + o.id + '" href="#' + o.id + '">' + '<span><b>' + esc(o.name) + ', ' + esc(o.year) + '</b>' + esc(o.tag) + '</span></a>'; }).join('') + '</div></nav></article>';
     main.innerHTML = h;
     award('door-' + p.id, 8, 'You were seen in ' + p.name + '. People are asking who you are.');
     if (U.PLACES.every(function (o) { return S.got['door-' + o.id]; })) award('doors-all', 40, 'Nobody has woken up in four different pasts before. A whole city is talking.');
@@ -379,7 +358,7 @@
   var audio = null, cur = -1;
   function tm(s) { s = Math.max(0, Math.floor(s || 0)); return Math.floor(s / 60) + ':' + ('0' + s % 60).slice(-2); }
   function songs() {
-    if (!U.SONGS.length) { location.hash = '#contract'; return; }
+    if (!U.SONGS.length) { location.hash = '#home'; return; }
     main.innerHTML = '<section class="songs"><header class="page-head"><h1 class="shimmer">Soundtrack</h1><p class="lede">Songs from the story. The words light up line by line as they are sung.</p></header>' +
       '<div class="songs-grid"><ol class="tracks">' + U.SONGS.map(function (s, i) { return '<li><button type="button" class="track" data-i="' + i + '"><b>' + esc(s.title) + '</b><span>' + esc(s.who || '') + '</span></button></li>'; }).join('') + '</ol>' +
       '<div class="player"><h2 id="pTitle">Pick a song</h2><div class="p-ctl"><button type="button" class="p-play" id="pPlay" aria-label="Play">' + playIco(false) + '</button><span class="p-time" id="pCur">0:00</span><input type="range" id="pSeek" min="0" max="1000" value="0" aria-label="Position in the song"><span class="p-time" id="pDur">0:00</span></div><div class="lyrics" id="lyrics"></div></div></div></section>';
@@ -418,12 +397,72 @@
     });
   }
 
+  /* ---------- page: home ---------- */
+  function timeline() {
+    var order = ['rome', 'florence', 'nassau', 'london'];
+    return '<section class="timeline" aria-label="The four pasts in order of date"><h2>Where the four pasts sit in time</h2><ol>' + order.map(function (id) { var p = byId(U.PLACES, id);
+      return '<li class="tl-' + id + '"><a href="#' + id + '"><span class="tl-star" aria-hidden="true"></span><b>' + esc(p.year) + '</b><span class="tl-name">' + esc(p.name) + '</span><span class="tl-tag">' + esc(p.tag) + '</span></a></li>'; }).join('') + '<li class="tl-now"><span class="tl-star" aria-hidden="true"></span><b>Now</b><span class="tl-name">Your Earth</span><span class="tl-tag">Untouched, whatever you do</span></li></ol></section>';
+  }
+  function home() {
+    var H = U.HOME;
+    main.innerHTML = '<section class="hero"><div class="hero-text"><p class="kicker">' + esc(H.kicker) + '</p><h1 class="title shimmer">I Argued With the Universe and It Followed Me Home</h1><p class="hero-tag">' + esc(H.tag) + '</p>' +
+      '<ul class="facts">' + H.chips.map(function (c) { return '<li><b>' + esc(c[0]) + '</b>' + (c[1] ? ' ' + esc(c[1]) : '') + '</li>'; }).join('') + '</ul>' +
+      '<div class="hero-btns"><a class="btn btn-star" href="#contract">Argue with the universe</a><a class="btn btn-violet" href="#doors">Pick a door</a><a class="btn btn-ghost" href="#cast/universe">Meet her</a>' + (U.PLAY_URL ? '<a class="btn btn-ghost" href="' + esc(U.PLAY_URL) + '" rel="noopener">Play the story</a>' : '') + '</div></div>' +
+      '<div class="hero-frame">' + (media('cover', 'The Universe, a young woman with a long starlit braid, smiling at a light cupped in her hands', 'cover-media') || GLOW) + '<span class="frame-shine" aria-hidden="true"></span></div></section>' +
+      '<section class="intro"><div class="intro-text"><blockquote class="pull">' + esc(H.quote) + '</blockquote>' + H.blurb.map(function (b) { return '<p>' + esc(b) + '</p>'; }).join('') + '<p class="intro-small">' + esc(H.small) + '</p></div>' +
+      '<div class="sys-demo" aria-hidden="true"><span class="sys-demo-label">Legend Points</span><span class="sys-demo-num">0</span><span class="sys-demo-note">A small clean panel hangs in the air where only you can see it.</span></div></section>' +
+      '<ul class="tiles">' + H.tiles.map(function (t) { return '<li><b>' + esc(t[0]) + '</b><span>' + esc(t[1]) + '</span></li>'; }).join('') + '</ul>' +
+      '<section class="mini-doors"><h2>Pick where you wake up</h2><div class="door-row">' + U.PLACES.map(door).join('') + '</div></section>' +
+      '<section class="get"><h2>What you get</h2><dl>' + H.get.map(function (g) { return '<div><dt>' + esc(g[0]) + '</dt><dd>' + esc(g[1]) + '</dd></div>'; }).join('') + '</dl></section>' + timeline();
+  }
+
+  /* ---------- page: how to play ---------- */
+  function howto() {
+    var H = U.HOWTO;
+    main.innerHTML = '<section class="howto"><header class="page-head"><h1 class="shimmer">How to play</h1><p class="lede">You play the genius. She comes with you. Everything else is yours to decide, starting with which past you wake up in.</p></header>' +
+      '<ol class="steps">' + H.steps.map(function (s) { return '<li><h2>' + esc(s[0]) + '</h2><p>' + esc(s[1]) + '</p></li>'; }).join('') + '</ol>' +
+      '<section class="tips"><h2>Things worth knowing</h2><dl>' + H.tips.map(function (t) { return '<div><dt>' + esc(t[0]) + '</dt><dd>' + esc(t[1]) + '</dd></div>'; }).join('') + '</dl></section>' +
+      '<div class="hero-btns"><a class="btn btn-star" href="#doors">Pick a door</a><a class="btn btn-violet" href="#quiz">Not sure? Take the quiz</a></div></section>';
+  }
+
+  /* ---------- page: quiz ---------- */
+  var quiz = { at: 0, score: {} };
+  function quizPage() { quiz = { at: 0, score: {} }; drawQuiz(); }
+  function drawQuiz() {
+    var Q = U.QUIZ, h = '<section class="quiz"><header class="page-head"><h1 class="shimmer">' + esc(Q.title) + '</h1><p class="lede">Four questions. No history in any of them.</p></header><div class="quiz-box">';
+    if (quiz.at < Q.qs.length) {
+      var q = Q.qs[quiz.at];
+      h += '<p class="quiz-count">Question ' + (quiz.at + 1) + ' of ' + Q.qs.length + '</p><h2>' + esc(q[0]) + '</h2><div class="quiz-opts">' + q[1].map(function (o, i) { return '<button type="button" class="chip" data-p="' + o[1] + '">' + esc(o[0]) + '</button>'; }).join('') + '</div>';
+    } else {
+      var best = U.PLACES[0].id, n = -1; U.PLACES.forEach(function (p) { if ((quiz.score[p.id] || 0) > n) { n = quiz.score[p.id] || 0; best = p.id; } });
+      var p = byId(U.PLACES, best);
+      h += '<p class="quiz-count">Your door</p><div class="quiz-result">' + door(p) + '<div><h2>' + esc(p.name) + ', ' + esc(p.year) + '</h2><p>' + esc(Q.results[best]) + '</p><div class="hero-btns"><a class="btn btn-star" href="#' + best + '">Open this door</a><button type="button" class="btn btn-ghost" id="quizAgain">Ask me again</button></div></div></div>';
+    }
+    main.innerHTML = h + '</div></section>';
+    $$('.quiz-opts .chip').forEach(function (b) { b.addEventListener('click', function () { quiz.score[b.dataset.p] = (quiz.score[b.dataset.p] || 0) + 1; quiz.at++; drawQuiz(); var f = $('.quiz-opts .chip') || $('.quiz-result .btn'); if (f) f.focus(); }); });
+    var a = $('#quizAgain'); if (a) { a.addEventListener('click', quizPage); award('quiz', 6, 'You asked which past suits you. The past has opinions about you too.'); }
+  }
+
+  /* the clip that plays once when you sign, if there is one */
+  function playWake() {
+    var m = U.MEDIA.wake; if (!m || !m.video || calm) return;
+    var v = document.createElement('video'); v.className = 'wake-clip'; v.src = m.video; v.muted = true; v.playsInline = true; v.autoplay = true;
+    var done = function () { v.classList.add('out'); setTimeout(function () { v.remove(); }, 900); };
+    v.addEventListener('ended', done); v.addEventListener('error', done); v.addEventListener('click', done); setTimeout(done, 9000);
+    document.body.appendChild(v);
+  }
+  function setBg(theme) {
+    var slot = $('.bg-video'), m = U.MEDIA['bg-' + theme] || U.MEDIA.bg || {}, want = m.video || m.img || '';
+    if (slot.dataset.src === want) return; slot.dataset.src = want;
+    slot.innerHTML = m.video ? '<video src="' + esc(m.video) + '"' + (m.img ? ' poster="' + esc(m.img) + '"' : '') + ' autoplay muted loop playsinline></video>' : m.img ? '<img src="' + esc(m.img) + '" alt="">' : '';
+  }
+
   /* ---------- getting around ---------- */
   function route() {
-    var h = (location.hash || '#contract').slice(1).split('/'), r = h[0], p = byId(U.PLACES, r);
-    var known = { contract: contract, doors: doors, cast: cast, legend: legend, gossip: gossip, songs: songs };
-    if (!p && !known[r]) r = 'contract';
-    document.body.dataset.theme = p ? p.id : 'home';
+    var h = (location.hash || '#home').slice(1).split('/'), r = h[0], p = byId(U.PLACES, r);
+    var known = { home: home, contract: contract, doors: doors, cast: cast, legend: legend, gossip: gossip, howto: howto, quiz: quizPage, songs: songs };
+    if (!p && !known[r]) r = 'home';
+    document.body.dataset.theme = p ? p.id : 'home'; setBg(p ? p.id : 'home');
     document.body.dataset.page = p ? 'place' : r;
     document.body.classList.toggle('is-nothing', r === 'contract' && !S.signed);
     $$('.tabs a').forEach(function (a) { var on = a.dataset.tab === (p ? 'doors' : r); a.classList.toggle('on', on); if (on) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current'); });
