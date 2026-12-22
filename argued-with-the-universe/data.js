@@ -8,9 +8,9 @@ window.UNIVERSE = (function () {
   var M = function (video, img) { return { video: video || '', img: img || '' }; };
   var MEDIA = {
     cover: M('', 'img/universe-braid.jpg'),   // home page, tall 2:3 (her portrait stands in until there is a cover)
-    bg: M(),               // slow looping background behind every page, wide 16:9
+    bg: M('video/bg.mp4', 'img/bg.jpg'),               // slow looping background behind every page, wide 16:9
     desk: M(),             // the desk and the contract in the middle of nothing, wide 16:9
-    wake: M(),             // plays once when the visitor signs: nothing turns into sky, wide 16:9
+    wake: M('video/wake.mp4', 'img/wake.jpg'),             // plays once when the visitor signs: nothing turns into sky, wide 16:9
     'door-rome': M(), 'door-florence': M(), 'door-london': M(), 'door-nassau': M(),   // tall 2:3, one per door
     rome: M(), florence: M(), london: M(), nassau: M(),                               // wide 16:9, top of each place page
     universe: M('', 'img/universe-braid.jpg'), fausta: M(), brutus: M(), caesar: M(), leonardo: M(), zoroastro: M(), machiavelli: M(),

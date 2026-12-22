@@ -448,7 +448,7 @@
     var m = U.MEDIA.wake; if (!m || !m.video || calm) return;
     var v = document.createElement('video'); v.className = 'wake-clip'; v.src = m.video; v.muted = true; v.playsInline = true; v.autoplay = true;
     var done = function () { v.classList.add('out'); setTimeout(function () { v.remove(); }, 900); };
-    v.addEventListener('ended', done); v.addEventListener('error', done); v.addEventListener('click', done); setTimeout(done, 9000);
+    v.addEventListener('ended', done); v.addEventListener('error', done); v.addEventListener('click', done); setTimeout(done, 11000);
     document.body.appendChild(v);
   }
   function setBg(theme) {
