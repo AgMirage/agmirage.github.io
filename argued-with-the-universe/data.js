@@ -11,7 +11,8 @@ window.UNIVERSE = (function () {
     bg: M('video/bg.mp4', 'img/bg.jpg'),               // slow looping background behind every page, wide 16:9
     desk: M(),             // the desk and the contract in the middle of nothing, wide 16:9
     wake: M('video/wake.mp4', 'img/wake.jpg'),             // plays once when the visitor signs: nothing turns into sky, wide 16:9
-    'door-rome': M(), 'door-florence': M(), 'door-london': M(), 'door-nassau': M(),   // tall 2:3, one per door
+    'door-rome': M('video/door-rome.mp4', 'img/door-rome.jpg'), 'door-florence': M('video/door-florence.mp4', 'img/door-florence.jpg'),
+    'door-london': M('video/door-london.mp4', 'img/door-london.jpg'), 'door-nassau': M('video/door-nassau.mp4', 'img/door-nassau.jpg'),   // tall 2:3, one per door
     rome: M(), florence: M(), london: M(), nassau: M(),                               // wide 16:9, top of each place page
     universe: M('', 'img/universe-braid.jpg'), fausta: M(), brutus: M(), caesar: M(), leonardo: M(), zoroastro: M(), machiavelli: M(),
     ada: M(), babbage: M(), hetty: M(), anne: M(), vane: M(), hornigold: M()          // portraits, tall 2:3
@@ -20,6 +21,45 @@ window.UNIVERSE = (function () {
   var SONGS = [
     // { id:'song-id', title:'Song title', who:'Who sings it', src:'audio/file.mp3',
     //   lines:[ {t:12.4, l:'First line'}, {t:16.0, l:'Second line'}, {t:22.5, l:'...'} ] }
+    { id: 'dont-tell-me', title: "Don't Tell Me", who: 'Rome. The genius, to the Universe', src: 'audio/dont-tell-me.mp3', lines: [
+      { t: 0, l: "..." },
+      { t: 16.98, l: "Caesar should have died here yesterday" },
+      { t: 21.32, l: "He got a warning, and he's alive today" },
+      { t: 26.2, l: "Now nobody in Rome knows what comes next" },
+      { t: 30.0, l: "Not even me, and I knew all the rest" },
+      { t: 35.44, l: "Don't tell me, I want to find out" },
+      { t: 37.44, l: "Keep the answer in, don't say it out loud" },
+      { t: 39.58, l: "Make a face if I'm wrong, that's allowed" },
+      { t: 41.62, l: "Don't tell me, I want to find out" },
+      { t: 49.74, l: "You're the whole universe, eating bread in the sun" },
+      { t: 53.68, l: "You keep no secrets, not a single one" },
+      { t: 58.56, l: "I asked what came before you. You said \"Easy,\" and began" },
+      { t: 62.7, l: "I said stop. I've got a different plan." },
+      { t: 67.1, l: "Nine years I chased that one question down" },
+      { t: 71.62, l: "I won't take it for free on a street in this town" },
+      { t: 76.5, l: "Knowing isn't finding out, they're not the same" },
+      { t: 80.5, l: "One is just an answer, one's the whole game" },
+      { t: 84.68, l: "Don't tell me, I want to find out" },
+      { t: 87.42, l: "You're biting your lip, you're dying to shout" },
+      { t: 89.54, l: "Go on, make the face, I'll work it out" },
+      { t: 91.84, l: "Don't tell me, I want to find out" },
+      { t: 98.0, l: "..." },
+      { t: 104.14, l: "I say I'm only here to earn my way back home" },
+      { t: 108.66, l: "You say \"I know,\" and take my arm, and on we go" },
+      { t: 112.92, l: "I only knew this city as a field of broken stone" },
+      { t: 117.24, l: "Now every temple has its roof, and I'm not here alone" },
+      { t: 121.5, l: "For once I'm standing somewhere and I don't know the end" },
+      { t: 125.92, l: "Best thing I've felt since I died, and I won't pretend" },
+      { t: 130.26, l: "You say I'm doing a face. I am not." },
+      { t: 134.46, l: "Fine. Maybe I am. Don't tell me what." },
+      { t: 141.0, l: "..." },
+      { t: 157.2, l: "Don't tell me, I want to find out" },
+      { t: 159.24, l: "Rome, and you, and what this is about" },
+      { t: 161.12, l: "Make a face if I'm wrong, that's allowed" },
+      { t: 163.34, l: "Don't tell me, I want to find out" },
+      { t: 171.02, l: "I want to find out" },
+      { t: 174.0, l: "..." }
+    ] }
   ];
 
   var PLAY_URL = ''; // where to play the story, once there is somewhere to send people
