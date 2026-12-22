@@ -81,3 +81,8 @@ try:
     iz_songs.run(html, os.path.join(os.path.dirname(os.path.abspath(OUT)), 'iz-songs.json'))
 except Exception as e:
     print('iz songs failed:', repr(e))
+try:
+    import os, iz_story
+    iz_story.run(html, os.path.join(os.path.dirname(os.path.abspath(OUT)), 'iz-story.json'))
+except Exception as e:
+    print('iz story failed:', repr(e))
