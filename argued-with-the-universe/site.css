@@ -175,7 +175,7 @@ body.is-nothing .chip-big { color: #fff; }
 .place-head { position: relative; border-radius: calc(var(--r) + 6px); overflow: hidden; min-height: clamp(340px, 46vw, 500px); display: grid; align-items: end; border: 1px solid rgba(255, 255, 255, .3); box-shadow: 0 0 60px color-mix(in srgb, var(--glow-a) 35%, transparent); }
 .place-art { position: absolute; inset: 0; }
 .place-svg, .place-img { width: 100%; height: 100%; display: block; object-fit: cover; }
-.place-title { position: relative; padding: clamp(4rem, 12vw, 9rem) clamp(1.1rem, 3.5vw, 2.6rem) clamp(1.1rem, 3vw, 2.2rem); background: linear-gradient(180deg, transparent 0%, color-mix(in srgb, var(--deep) 55%, transparent) 45%, color-mix(in srgb, var(--deep) 92%, transparent) 100%); }
+.place-title { position: relative; padding: clamp(4rem, 12vw, 9rem) clamp(1.1rem, 3.5vw, 2.6rem) clamp(1.1rem, 3vw, 2.2rem); background: linear-gradient(180deg, transparent 0%, transparent 28%, color-mix(in srgb, var(--deep) 45%, transparent) 60%, color-mix(in srgb, var(--deep) 88%, transparent) 100%); text-shadow: 0 2px 14px color-mix(in srgb, var(--deep) 80%, transparent); }
 .place-date { font: 700 1.05rem var(--display); color: var(--star); }
 .place-title h1 { font-size: clamp(3rem, 10vw, 7rem); line-height: .9; margin: .1rem 0 .6rem; text-shadow: 0 4px 30px rgba(0, 0, 0, .4); }
 .place-change { font-size: clamp(1.15rem, 2.2vw, 1.5rem); line-height: 1.35; max-width: 34ch; text-wrap: balance; }
