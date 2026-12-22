@@ -873,6 +873,7 @@ async function loadSongs(my){
   var H=[],SRC=[['enc',enc,false,'Encore'],['encx',sp,false,'Encore take'],['v2',enc,true,'Encore V2'],['v2x',sp,true,'Encore V2 take']];
   SRC.forEach(function(src){src[1].forEach(function(x){if(x.after)return;if(!!x.v2!==src[2])return;H.push({k:src[0]+'-'+x.id,t:x.title,tag:src[3]});});});
   var ig=(await jget('/idol-gate-academy/data/site.json')).songs||[];ig.forEach(function(x){if(!x.after)H.push({k:'ig-'+x.id,t:x.title,tag:'Idol Gate'});});
+  ((await jget('/data/singles.json')).songs||[]).forEach(function(x){if(!x.after)H.push({k:x.id,t:x.title,tag:'Single'});});
   ((await jget('/data/songs.json')).songs||[]).forEach(function(x){if(!x.after)H.push({k:x.id,t:x.title,tag:'Star Fusion'});});
   ((await jget('/data/eighth-sin.json')).songs||[]).forEach(function(x){if(!x.after)H.push({k:x.id,t:x.title,tag:'Eighth Sin'});});
   var igAll=ig.filter(function(x){return !x.after;}).map(function(s){return {k:s.id,t:s.title,who:s.singer};}).concat(((await jget('/idol-gate-academy/data/spares.json')).songs||[]).map(function(s){return {k:s.id,t:s.title,who:s.singer,tag:'spare'};}));
