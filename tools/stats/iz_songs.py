@@ -4,13 +4,16 @@ Reads public album pages only (no sign-in). Albums come from IZALB in stats.html
 IZ keeps all-time plays and listeners, but finishes only as "today" numbers that start over every IZ day, so each
 day's highest value per song is kept in "days". When IZ's day turns over isn't documented, so it is detected: right
 after a turnover no song can have more plays today than it gained since the last check. Each turnover time is saved
-in "resets"; a drop that is not a turnover is counted in "odd" (it would mean the numbers are a rolling window)."""
+in "resets"; a drop that is not a turnover is counted in "odd" (it would mean the numbers are a rolling window).
+
+IZ's own charts are read too, but only the positions of songs from our albums are saved ("charts"), nobody else's."""
 import json, os, re, time, urllib.error, urllib.request
 
 HOSTS = ['https://api.isekaizero.ai', 'https://api-global.isekaizero.ai']
 TOTAL = ['playCount', 'uniquePlayCount', 'likeCount']
 TODAY = ['playCountDaily', 'uniqueListenersDaily', 'completedListenersDaily']
 MAX_PAGES = 10
+CHARTS = {'viral': '6a538c9392a61b2f540234c8', 'fresh': '6a538c9392a61b2f540234ca'}  # Viral 50, Fresh 50
 
 
 def fetch_page(album, page):
@@ -98,6 +101,17 @@ def update(A, data, now):
     A['now'], A['today'], A['album'], A['checked'] = tot, day, album, now
 
 
+def update_chart(C, data, ours, now):
+    """Adds one reading of a chart to its record C: {song id: position} for our songs only."""
+    pos = {t['_id']: i + 1 for i, t in enumerate(data['tracks']) if t['_id'] in ours}
+    rows = C.setdefault('rows', [])
+    if len(rows) >= 2 and rows[-1]['p'] == pos == rows[-2]['p']:
+        rows[-1]['t'] = now
+    else:
+        rows.append({'t': now, 'p': pos})
+    C['checked'], C['size'] = now, len(data['tracks'])
+
+
 def run(html, out, now=None, fetch=fetch_album):
     try:
         with open(out) as f:
@@ -113,6 +127,17 @@ def run(html, out, now=None, fetch=fetch_album):
         update(H['albums'].setdefault(album, {}), data, int(now or time.time()))
         A = H['albums'][album]
         print('iz songs:', len(A['order']), 'songs,', sum(v[0] for v in A['now'].values()), 'plays, days', len(A['days']), 'odd', A.get('odd', 0))
+    ours = {s for A in H['albums'].values() for s in A.get('songs', {})}
+    for name, cid in CHARTS.items():
+        try:
+            data = fetch(cid)
+            if not data or not data['tracks']:
+                print('iz chart', name, 'not read, keeping the saved positions')
+                continue
+            update_chart(H.setdefault('charts', {}).setdefault(name, {}), data, ours, int(now or time.time()))
+            print('iz chart', name, len(data['tracks']), 'songs, ours:', sorted(H['charts'][name]['rows'][-1]['p'].values()))
+        except Exception as e:  # a chart problem must not cost the album numbers
+            print('iz chart', name, 'failed:', repr(e))
     tmp = out + '.tmp'
     with open(tmp, 'w') as f:
         json.dump(H, f, separators=(',', ':'), ensure_ascii=False)
