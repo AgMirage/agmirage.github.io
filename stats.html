@@ -508,7 +508,7 @@ function drawStory(s){var box=document.getElementById('gs-'+s.id);if(!box)return
 function drawHub(){var box=document.getElementById('gs-hub');if(!box)return;var rx=rangeX(),list=[['a0','People'],['a1','Visits'],['a2','Song plays']];
   box.innerHTML=list.map(function(m){return '<div class="gsm"><div class="gsh">'+m[1]+'<span class="gsd" id="gd-hub-'+m[0]+'"></span></div><div class="gbox" id="gc-hub-'+m[0]+'"></div></div>';}).join('');
   list.forEach(function(m){var p=pts('hub',['a',m[0][1]]);chart(document.getElementById('gc-hub-'+m[0]),[{n:m[1],c:COL[0],p:p}],{h:150,x0:rx[0],x1:rx[1]});var g=grow(p,864e5);document.getElementById('gd-hub-'+m[0]).textContent=g!=null?'+'+g+' in 24h':'';});}
-function drawCur(){var t=(location.hash||'#all').slice(1);if(t==='chars'){drawChars();}else if(t==='iz-songs'){drawIz();}else if(t==='all'||!document.getElementById('s-'+t)){drawGraphs();var gf=document.getElementById('g-fol');if(gf){var rx=rangeX();chart(gf,[{n:'Followers',c:COL[6],p:fpts()}],{h:150,x0:rx[0],x1:rx[1]});}drawGrowth();drawHours();}else if(t==='hub')drawHub();else{var s=S.find(function(x){return x.id===t;});if(s)drawStory(s);}
+function drawCur(){var t=(location.hash||'#all').slice(1);if(t==='chars'){drawChars();}else if(t==='iz-songs'){drawIz();}else if(t==='iz-story'){drawSt();}else if(t==='all'||!document.getElementById('s-'+t)){drawGraphs();var gf=document.getElementById('g-fol');if(gf){var rx=rangeX();chart(gf,[{n:'Followers',c:COL[6],p:fpts()}],{h:150,x0:rx[0],x1:rx[1]});}drawGrowth();drawHours();}else if(t==='hub')drawHub();else{var s=S.find(function(x){return x.id===t;});if(s)drawStory(s);}
   var n=(HIST&&HIST.rows||[]).length,first=n?HIST.rows[0].t*1000:null;
   document.querySelectorAll('.gnote').forEach(function(el){el.textContent=n?'Saved every 30 min since '+tLabel(first,true)+' ('+n+' snapshots) plus right now. Dashed line = no snapshots in between (e.g. launch day to when tracking started).':'Snapshots start every 30 min from now on; for now the graph shows launch and right now.';});
   document.querySelectorAll('[data-range]').forEach(function(b){b.classList.toggle('on',b.dataset.range===GR.range);});}
@@ -573,15 +573,56 @@ function drawIz(){var el=document.getElementById('iz-body');if(!el)return;
   izBars(document.getElementById('iz-g2'),A.days.filter(function(d){return rx[0]==null||d.to*1000>=rx[0];}).slice(-14).map(function(d){return {n:izDay(d,A),v:all?izSum(d.s,2):((d.s[IZS]||[])[2]||0)};}));}
 document.addEventListener('click',function(e){var b=e.target.closest('[data-iza]');if(b){IZA=b.dataset.iza;IZS='all';drawIz();}});
 document.addEventListener('change',function(e){if(e.target.id==='iz-pick'){IZS=e.target.value;drawIz();var n=document.getElementById('iz-pick');if(n)n.focus();}});
+/* ---------- Story on IsekaiZero ----------
+   Saved every 30 min by tools/stats/iz_story.py (stats-data/iz-story.json). Row: n = totals in STF order, c = IZ's own [chats, messages] as [today, week, month], p = [popularity, trending].
+   Impressions and feed views carry IZ's own names because IZ doesn't explain them. */
+var STD=null,STERR=false,STF=['Impressions','Feed views','Players','Chats','Messages','Likes','Saves','Comments'];
+async function loadSt(){try{var r=await fetch('https://raw.githubusercontent.com/AgMirage/agmirage.github.io/stats-data/iz-story.json?t='+Math.floor(Date.now()/60000));if(!r.ok)throw new Error(r.status);STD=await r.json();STERR=false;}catch(e){STERR=true;}}
+function stDiv(a,b,m){return b?String(Math.round(a/b*(m||1)*10)/10):'-';}
+/* the last reading at or before the end of each day (viewer's time zone), then what each day added */
+function stDays(rows,al){
+  var key=function(t){var d=new Date(t*1000);return new Date(d.getFullYear(),d.getMonth(),d.getDate()).getTime();},out=[],prev=null;
+  var plays=function(t){var v=null;if(al)al.rows.forEach(function(r){if(r.t<=t)v=izSum(r.s,0);});return v;};
+  rows.forEach(function(r,i){var k=key(r.t),L=out[out.length-1];
+    if(!L||L.k!==k){L={k:k,from:prev||r,first:!prev};out.push(L);}
+    L.to=r;prev=r;});
+  return out.map(function(d,i){var end=i===out.length-1?1e12:out[i+1].k/1000-1,a=plays(d.first?d.from.t:d.k/1000-1),b=plays(end);
+    return {k:d.k,first:d.first,v:d.to.n.map(function(x,j){return x-d.from.n[j];}).concat([a==null||b==null?null:b-a])};});}
+function drawSt(){var el=document.getElementById('st-body');if(!el)return;
+  var ST=IZST[0],A=STD&&STD.stories[ST.id];
+  if(!A){el.innerHTML='<p class="note">'+(STERR||STD?'No story numbers saved yet, or they couldn\'t be loaded just now. They are saved about every 30 min; press Refresh to try again.':'Loading...')+'</p>';return;}
+  var R=A.rows,L=R[R.length-1],n=L.n,start=R[0].t*1000,stale=Date.now()-A.checked*1000>3*3600e3,al=IZD&&IZD.albums[ST.album],AT=(IZALB.find(function(a){return a.id===ST.album;})||{}).t;
+  var tile=function(v,l,x){return '<div class="tile"><div class="v">'+v+'</div><div class="l">'+l+'</div>'+(x?'<div class="x">'+x+'</div>':'')+'</div>';};
+  var days=stDays(R,al).reverse().slice(0,30),g=function(v){return v==null?'<span class="n0">-</span>':v>0?'<b style="color:var(--up)">+'+v+'</b>':v<0?String(v):'<span class="n0">0</span>';};
+  var box=function(id,t){return '<div class="gsm"><div class="gsh">'+t+'</div><div class="gbox" id="st-'+id+'"></div></div>';};
+  el.innerHTML='<div class="shead"><h3>'+esc(ST.t)+'</h3><div class="links" style="margin:0"><a href="https://www.isekaizero.ai/storylines/'+ST.id+'" target="_blank" rel="noopener">Open the story</a></div></div><p class="note" style="margin-top:0">Saved '+ago(A.checked*1000)+(stale?'. <b style="color:var(--gold)">That\'s older than it should be, so the saver may be stuck.</b>':', new numbers every 30 min or so.')+'</p>'+
+   '<div class="tiles">'+STF.map(function(f,i){return tile(n[i].toLocaleString()+delta('izst/'+ST.id+'/'+i,n[i]),f,'all time');}).join('')+'</div>'+
+   '<div class="grp"><h2>Seen, then started</h2><div class="tiles">'+tile(stDiv(n[1],n[0],100),'feed views per 100 impressions')+tile(stDiv(n[2],n[0],1000),'players per 1,000 impressions')+tile(stDiv(n[2],n[1],100),'players per 100 feed views')+'</div></div>'+
+   '<div class="grp"><h2>How hooked they are</h2><div class="tiles">'+tile(stDiv(n[4],n[3]),'messages per chat')+tile(stDiv(n[3],n[2]),'chats per player')+tile(stDiv(n[5],n[2]),'likes per player')+tile(stDiv(n[6],n[2]),'saves per player')+'</div>'+
+   '<p class="note">Impressions and feed views are IsekaiZero\'s own names, and it doesn\'t explain what each one counts, so compare these with themselves over time. With only a few players, one person can swing the per-player numbers a lot. People can like or save without playing. IsekaiZero also has a separate count for this month ('+L.c[0][2]+' chats, '+L.c[1][2]+' messages) that doesn\'t always match its totals.</p></div>'+
+   '<div class="grp"><h2>Day by day</h2><div class="tw"><table class="izt"><thead><tr><th>Day</th>'+STF.map(function(f){return '<th>'+f+'</th>';}).join('')+'<th>Album plays</th></tr></thead><tbody>'+
+   days.map(function(d){return '<tr><td><div class="st">'+tLabel(d.k)+'</div>'+(d.first?'<div class="sub">since '+esc(new Date(start).toLocaleTimeString([], {hour:'numeric',minute:'2-digit'}))+'</div>':'')+'</td>'+d.v.map(function(v){return '<td>'+g(v)+'</td>';}).join('')+'</tr>';}).join('')+'</tbody></table></div>'+
+   '<p class="note">What each day added, in your time zone. Saving started '+tLabel(start,true)+', so nothing before that can be split by day. Album plays = all songs on '+esc(AT||'the soundtrack')+' together.</p></div>'+
+   '<div class="grp"><h2>Over time</h2><div class="gctl">'+chips('range',RANGES.map(function(r){return r[0]==='all'?['all','Since tracking started']:r;}),GR.range)+'</div><div class="gsmall">'+
+   box(3,'Chats')+box('al','Album plays (same dates, to compare with chats)')+box(2,'Players')+box(4,'Messages')+box(0,'Impressions')+box(1,'Feed views')+box('r1','Players per 1,000 impressions')+box('r2','Messages per chat')+box(5,'Likes')+box(6,'Saves')+box('p0','IsekaiZero popularity score')+box('p1','IsekaiZero trending score')+'</div>'+
+   '<p class="note">If chats and album plays rise together, that\'s a hint that one brings people to the other, not proof.</p></div>';
+  var rx=rangeX(),x0=rx[0]==null?start:rx[0],x1=rx[1]==null?Date.now():rx[1];
+  var ln=function(id,name,c,p){chart(document.getElementById('st-'+id),[{n:name,c:c,p:p}],{h:150,x0:x0,x1:x1,empty:'No numbers yet.'});};
+  var pts=function(get){return izPts(A,get);};
+  [0,1,2,3,4,5,6].forEach(function(i){ln(i,STF[i],COL[0],pts(function(r){return r.n[i];}));});
+  ln('r1','Players per 1,000',COL[2],pts(function(r){return r.n[0]?Math.round(r.n[2]/r.n[0]*1e4)/10:null;}));
+  ln('r2','Messages per chat',COL[2],pts(function(r){return r.n[3]?Math.round(r.n[4]/r.n[3]*10)/10:null;}));
+  ln('p0','Popularity',COL[3],pts(function(r){return r.p[0];}));ln('p1','Trending',COL[3],pts(function(r){return r.p[1];}));
+  ln('al','Album plays',COL[6],al?izPts(al,function(r){return izSum(r.s,0);}).filter(function(q){return q[0]>=start-36e5;}):[]);}
 var GRREADY=false;
 var RANGES=[['24h','Last 24 hours'],['7d','Last 7 days'],['all','Since launch']];
 function graphBlock(id){return '<div class="grp"><h2>Over time</h2><div class="gctl">'+chips('range',RANGES,GR.range)+'</div><div class="gsmall" id="gs-'+id+'"><div class="gempty" style="height:120px">Loading graphs...</div></div><p class="note gnote"></p></div>';}
 
 /* ---------- build the page ---------- */
 var nav=document.getElementById('nav'),main=document.getElementById('main');
-var TABS=[['all','All sites']].concat([['hub','My hub'],['chars','Character titles'],['iz-songs','Songs on IsekaiZero']]).concat(S.map(function(s){return [s.id,s.t];}));
+var TABS=[['all','All sites']].concat([['hub','My hub'],['chars','Character titles'],['iz-story','Story on IsekaiZero'],['iz-songs','Songs on IsekaiZero']]).concat(S.map(function(s){return [s.id,s.t];}));
 /* Stories grouped by series in the side list and the All stories table (the owner, Dec 16). A story missing here lands in "Other stories". */
-var GROUPS=[['Overview',['all','hub','chars']],['Class Zero',['misfits','unsealed']],['Music academies',['encore','encore-v2','idol-gate']],['The Stars',['stars-going-out','thousand-years']],['Standalones',['eighth-sin','eight-worlds','watched-them-die']],['IsekaiZero',['iz-songs','eight-worlds-m17','iz-hub']]];
+var GROUPS=[['Overview',['all','hub','chars']],['Class Zero',['misfits','unsealed']],['Music academies',['encore','encore-v2','idol-gate']],['The Stars',['stars-going-out','thousand-years']],['Standalones',['eighth-sin','eight-worlds','watched-them-die']],['IsekaiZero',['iz-story','iz-songs','eight-worlds-m17','iz-hub']]];
 (function(){var seen={};GROUPS.forEach(function(g){g[1].forEach(function(id){seen[id]=1;});});var rest=TABS.filter(function(t){return !seen[t[0]];}).map(function(t){return t[0];});if(rest.length)GROUPS.push(['Other stories',rest]);})();
 var TNAME={};TABS.forEach(function(t){TNAME[t[0]]=t[1];});
 function shortName(id,g){var n=TNAME[id]||id;return g==='Class Zero'?n.replace(/^Class Zero:\s*/,''):n;}
@@ -640,6 +681,7 @@ setTimeout(drawCmp,300);
 html+='<section id="s-chars"><div class="tw"><table><thead><tr><th>Character</th><th>Messages</th><th>Likes</th><th>Comments</th></tr></thead><tbody id="ch-body"><tr><td colspan="4" class="sub">Loading...</td></tr></tbody></table></div>'+
  '<p class="note">OOC shares messages, likes and comments for character titles (no player or chat counts). New public characters on your profile show up here by themselves.</p>'+
  '<div class="grp"><h2>Over time</h2><div class="gctl">'+chips('range',RANGES,GR.range)+'</div><div class="gsmall" id="gs-chars"></div><p class="note gnote"></p></div></section>';
+html+='<section id="s-iz-story"><div class="shead"><span class="dot" style="background:'+COL[0]+'"></span><h3>Story on IsekaiZero</h3></div><div id="st-body"></div></section>';
 html+='<section id="s-iz-songs"><div class="shead"><span class="dot" style="background:'+COL[6]+'"></span><h3>Songs on IsekaiZero</h3></div><div class="gctl" id="iz-tabs">'+IZALB.map(function(a){return [a.id,a.s];}).concat([['cmp','Set A vs Set B']]).map(function(x){return '<button class="gc" data-iza="'+x[0]+'">'+esc(x[1])+'</button>';}).join('')+'</div><div id="iz-body"></div></section>';
 html+='<section id="s-hub"><div class="links"><a href="/" target="_blank" rel="noopener">Open my hub</a></div>'+
  '<div class="tiles">'+[['visitors','people (first visits)'],['visits','visits'],['plays','song plays']].map(function(k){return '<div class="tile"><div class="v">'+slot(HUB.ns+'/'+k[0])+'</div><div class="l">'+k[1]+'</div></div>';}).join('')+'</div>'+
@@ -676,7 +718,7 @@ main.innerHTML='<div id="goal" class="goal"></div>'+html;
 var PANES={all:[['Summary',/Totals|All stories/],['Compare',/^Compare stories/],['New & busy times',/New since|What time/],['Graphs',/over time|First days/i],['Site → OOC',/Site → OOC/],['Profile',/OOC profile/]],
   hub:[['Summary',/^$/],['Graphs',/Over time/],['Visitors',/Visitors in detail|Where visits|Tab opens|Visitor language|Visit path/],['Codes & secrets',/Secret page|Listening codes/],['Poll',/poll/i],['Clicks',/Clicks on each/],['Songs',/Songs played|Loved songs|Listening habits/]],
   story:[['Summary',/On OOC|How engaged|From my hub|^Website/],['Graphs',/Over time/],['Visitors',/Visitors in detail|Where visits|Tab opens|Visitor language|Visit path/],['Eggs & quizzes',/Easter egg|Secret page|quiz|Textbook|exam|guide/i],['Poll',/poll/i],['Clicks & extras',null],['Songs',/Songs played|Song previews|Listening habits/]]};
-function setupPanes(){document.querySelectorAll('section').forEach(function(sec){var id=sec.id.slice(2);if(id==='chars'||id==='iz-songs')return;var P=PANES[id]||PANES.story;
+function setupPanes(){document.querySelectorAll('section').forEach(function(sec){var id=sec.id.slice(2);if(id==='chars'||id==='iz-songs'||id==='iz-story')return;var P=PANES[id]||PANES.story;
   var grps=[].slice.call(sec.querySelectorAll(':scope > .grp')),used={};
   grps.forEach(function(g){var h=(g.querySelector('h2')||{}).textContent||'',k=-1;
     /* Songs first (so 'Song previews' isn't caught by other panes), then the rest in order; no match = the catch-all pane */
@@ -831,7 +873,7 @@ async function loadAll(){
   LAZY=!DUMP&&!FORCE&&CT&&Date.now()-CT<12*3600000;NOLIVE=!DUMP&&!FORCE&&CT&&Date.now()-CT<45*60000;FULL=!NOLIVE&&!LAZY;FORCE=false;LIVEG={};JOBS={};DET={};
   prefill();pcts();if(CT)document.getElementById('upd').textContent=NOLIVE?'Numbers saved '+ago(CT)+' · checking the rest...':'Showing numbers saved '+ago(CT)+' · updating live...';
   route();
-  loadIz().then(function(){if(my===GEN)drawIz();});
+  Promise.all([loadIz(),loadSt()]).then(function(){if(my===GEN){drawIz();drawSt();}});
   HP=loadHist();var hp=HP,o=loadOOC();loadProfile().then(drawKpis);loadChars();o.then(function(){drawConv();drawKpis();});Promise.all([o,hp]).then(function(){GRREADY=true;drawCur();drawGoal();});
   var first=[];
   S.forEach(function(s){if(!s.ns)return;first.push(want(s.ns,'visitors','all'),want(s.ns,'visits','all'));if(s.songs)first.push(want(s.ns,'plays','all'));});
