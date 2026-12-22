@@ -289,27 +289,28 @@ function pump(){clearTimeout(QT);QT=0;if(!Q.length)return;
   if(DUMP&&window.DUMP_KT){var KT=window.DUMP_KT;Q.sort(function(a,b){return (KT[a.ns+'/'+a.k]||0)-(KT[b.ns+'/'+b.k]||0);});} /* saver: oldest saved numbers first, so each run refreshes the stalest ones */
   while(Q.length&&WN<WMAX&&INF<14){WN++;INF++;send(Q.shift());}}
 function send(it){
-  fetch(AB+it.ns+'/'+it.k,{cache:'no-store'}).then(function(r){
+  fetch(AB+it.ns+'/'+it.k,{cache:'no-store',signal:AbortSignal.timeout(15000)}).then(function(r){
     if(r.status===429){INF--;Q.unshift(it);WN=WMAX;LAST=Math.max(LAST,Date.now());pump();return;}
-    LAST=Date.now();if(r.status>=500)throw new Error('server');
-    return (r.ok?r.json():{value:0}).then(function(j){done(it,(j&&j.value)||0);});
+    LAST=Date.now();if(r.status===404){done(it,0);return;} /* no such counter yet = nobody has clicked it = 0 */
+    if(!r.ok)throw new Error('server');
+    return r.json().then(function(j){done(it,(j&&j.value)||0);});
   }).catch(function(){LAST=Date.now();
     if((it.tries=(it.tries||0)+1)<3){INF--;Q.push(it);pump();return;}
     var key=it.ns+'/'+it.k;done(it,C[key]!=null?C[key]:0,true);});
-  function done(it,v,saved){INF--;if(!saved)V[it.ns+'/'+it.k]=v;it.res(v);pump();}
+  function done(it,v,saved){var key=it.ns+'/'+it.k;INF--;if(!saved){V[key]=v;delete NA[key];}else if(C[key]==null)NA[key]=1;it.res(v);pump();}
 }
 var NOLIVE=false,FULL=false; /* NOLIVE: the saved copy is under 45 min old, so counters come straight from it (no slow counter-service calls) */
 function get(ns,k,grp){var key=ns+'/'+k;if(V[key]!=null)return Promise.resolve(V[key]);
   if(NOLIVE&&C[key]!=null){V[key]=C[key];return Promise.resolve(C[key]);}
   if(PEND[key])return PEND[key];
   return PEND[key]=new Promise(function(res){Q.push({ns:ns,k:k,g:grp||'',res:function(v){delete PEND[key];res(v);}});pump();});}
-var PEND={};
+var PEND={},NA={}; /* NA: counters that couldn't be read and have no saved number */
 function front(grp){var a=[],b=[];Q.forEach(function(it){(it.g===grp?a:b).push(it);});Q=a.concat(b);}
 
 /* number cell helpers: fills every element with data-k when the value lands */
 function slot(key,cls){return '<span data-k="'+esc(key)+'" class="'+(cls||'')+'">…</span>';}
 function fill(key,v,withDelta){document.querySelectorAll('[data-k="'+key.replace(/"/g,'')+'"]').forEach(function(el){el.innerHTML=v==null?'<span class="n0">-</span>':(v+(withDelta?delta(key,v):''));});}
-function want(ns,k,grp){var key=ns+'/'+k;return get(ns,k,grp).then(function(v){fill(key,v,true);pcts();saveCache();return v;});}
+function want(ns,k,grp){var key=ns+'/'+k;return get(ns,k,grp).then(function(v){fill(key,NA[key]?null:v,true);pcts();saveCache();return v;});}
 /* Detail counters from /js/nq-detail.js (every site, from Dec 14 evening) */
 var DEV=[['d-phone','Phone'],['d-tablet','Tablet'],['d-computer','Computer']];
 var REG=[['r-na','US + Canada'],['r-latam','Latin America'],['r-europe','Europe'],['r-asia','Asia'],['r-oceania','Australia + Pacific'],['r-africa','Africa'],['r-other','Unknown']];
@@ -696,9 +697,10 @@ function drawGoal(){var el=document.getElementById('goal');if(!el)return;
   else if(box)box.style.display='none';}
 /* totals across stories */
 function drawKpis(){drawGoal();var el=document.getElementById('kpis');if(!el)return;var sum=function(f){var t=0,ok=false;S.forEach(function(s){var d=OO[s.ooc];if(d){t+=d[f]||0;ok=true;}});return ok?t:'…';};
-  var sv=0,miss=false;S.forEach(function(s){if(!s.ns)return;var v=cval(s.ns+'/visits');if(v==null)miss=true;sv+=v||0;});
-  var sp=0,sf=0,spm=false;S.filter(function(s){return s.ns&&s.songs;}).map(function(s){return s.ns;}).concat([HUB.ns]).forEach(function(n){var v=cval(n+'/plays');if(v==null)spm=true;sp+=v||0;sf+=cmpSum(n,'f-');});if(spm)sp='…';
-  el.innerHTML=[[sum('chatUserCount'),'OOC players'],[sum('chatCount'),'OOC chats'],[sum('totalMessageCount'),'OOC messages'],[sum('likeCount'),'OOC likes'],[PROF?PROF.followerCount:'…','followers'],[miss?'…':sv,'story site visits'],[sp,'songs played (hub + all story sites)'],[sf,'songs heard to the end']].map(function(x){return '<div class="tile"><div class="v">'+x[0]+'</div><div class="l">'+x[1]+'</div></div>';}).join('');}
+  var note=function(m){return !m.length?'':m.every(function(k){return NA[k];})?m.length+' site'+(m.length>1?'s':'')+' couldn\'t be read':'still checking '+m.length+' more site'+(m.length>1?'s':'');};
+  var sv=0,miss=[];S.forEach(function(s){if(!s.ns)return;var k=s.ns+'/visits',v=cval(k);if(v==null)miss.push(k);sv+=v||0;});
+  var sp=0,sf=0,spm=[];S.filter(function(s){return s.ns&&s.songs;}).map(function(s){return s.ns;}).concat([HUB.ns]).forEach(function(n){var v=cval(n+'/plays');if(v==null)spm.push(n+'/plays');sp+=v||0;sf+=cmpSum(n,'f-');});
+  el.innerHTML=[[sum('chatUserCount'),'OOC players'],[sum('chatCount'),'OOC chats'],[sum('totalMessageCount'),'OOC messages'],[sum('likeCount'),'OOC likes'],[PROF?PROF.followerCount:'…','followers'],[sv,'story site visits',note(miss)],[sp,'songs played (hub + all story sites)',note(spm)],[sf,'songs heard to the end']].map(function(x){return '<div class="tile"><div class="v">'+x[0]+'</div><div class="l">'+x[1]+'</div>'+(x[2]?'<div class="x">'+x[2]+'</div>':'')+'</div>';}).join('');}
 
 /* ---------- tabs ---------- */
 function route(){var t=(location.hash||'#all').slice(1);if(!document.getElementById('s-'+t))t='all';
@@ -794,7 +796,7 @@ async function loadSongs(my){
 var GEN=0;
 async function loadAll(){
   var my=++GEN;loadPrev();var s2=document.getElementById('since2');if(s2)s2.textContent=PREVT?ago(PREVT):'nothing yet (this is the first load)';
-  Q=[];PEND={};V={};OO={};
+  Q=[];PEND={};NA={};V={};OO={};
   document.querySelectorAll('[data-k]').forEach(function(el){el.textContent='…';});
   document.getElementById('upd').textContent='Loading...';
   document.getElementById('since').textContent=BASET?ago(BASET)+' ('+new Date(BASET).toLocaleString([], {month:'short',day:'numeric',hour:'numeric',minute:'2-digit'})+')':'your last look (this is your first, so no "new" marks yet)';
