@@ -519,7 +519,7 @@ var rT;addEventListener('resize',function(){clearTimeout(rT);rT=setTimeout(funct
 /* ---------- Songs on IsekaiZero ----------
    Saved every 30 min by tools/stats/iz_songs.py (stats-data/iz-songs.json); IsekaiZero can't be read live from this page.
    now/rows: [plays, different people, likes] per song; today + days: [plays, people, people who finished] per song; album: [plays, people, saves]. */
-var IZD=null,IZERR=false,IZA=IZALB[0].id,IZS='all';
+var IZD=null,IZERR=false,IZA=IZALB[IZALB.length-1].id,IZS='all';
 async function loadIz(){try{var r=await fetch('https://raw.githubusercontent.com/AgMirage/agmirage.github.io/stats-data/iz-songs.json?t='+Math.floor(Date.now()/60000));if(!r.ok)throw new Error(r.status);IZD=await r.json();IZERR=false;}catch(e){IZERR=true;}}
 function izSum(o,i){return Object.keys(o||{}).reduce(function(a,k){return a+((o[k]||[])[i]||0);},0);}
 function izFin(A,id){return A.days.reduce(function(a,d){return a+(id==='all'?izSum(d.s,2):((d.s[id]||[])[2]||0));},0);}
@@ -530,7 +530,25 @@ function izBars(el,list){
   var mx=Math.max.apply(null,list.map(function(x){return x.v;}));
   el.innerHTML='<div class="izb">'+list.map(function(x){return '<div class="izd" tabindex="0" title="'+esc(x.n+': '+x.v+' finished')+'"><b>'+x.v+'</b><i style="height:'+Math.max(2,x.v/mx*92)+'px"></i><span>'+esc(x.n)+'</span></div>';}).join('')+'</div>';}
 function izDay(d,A){return d===A.days[A.days.length-1]?'Today':new Date(d.to*1000).toLocaleDateString([], {month:'short',day:'numeric'});}
-function drawIz(){var el=document.getElementById('iz-body');if(!el)return;var A=IZD&&IZD.albums[IZA];
+/* Set A vs Set B: finishes are compared with people per day (both once per person per day), not with plays, which count every replay */
+function izInA(a,id){return a.a?a.a.indexOf(id)>=0:a.b.indexOf(id)<0;}
+function izStat(A,ids){var o={n:ids.length,plays:0,ppl:0,fin:0,likes:0};ids.forEach(function(id){var n=A.now[id]||[0,0,0];o.plays+=n[0];o.likes+=n[2];A.days.forEach(function(d){var v=d.s[id];if(v){o.ppl+=v[1];o.fin+=v[2];}});});return o;}
+function izPer(v,n){return n?String(Math.round(v/n*10)/10):'-';}
+function izRow(name,sub,o,per){return '<tr><td><div class="st">'+esc(name)+'</div><div class="sub">'+esc(sub)+'</div></td><td>'+o.plays+'</td>'+(per?'<td>'+izPer(o.plays,o.n)+'</td>':'')+'<td>'+o.ppl+'</td>'+(per?'<td>'+izPer(o.ppl,o.n)+'</td>':'')+'<td>'+o.fin+'</td><td>'+(o.ppl?'<b>'+Math.round(o.fin/o.ppl*100)+'%</b> <span class="sub">'+o.fin+' of '+o.ppl+'</span>':'<span class="n0">-</span>')+'</td><td>'+o.likes+'</td></tr>';}
+function izHead(per){return '<div class="tw"><table class="izt"><thead><tr><th></th><th>Plays</th>'+(per?'<th>Plays per song</th>':'')+'<th>Listens*</th>'+(per?'<th>Listens per song</th>':'')+'<th>Finishes</th><th>Finish rate</th><th>Likes</th></tr></thead><tbody>';}
+function izWait(a){return '<p class="note">No numbers saved for '+esc(a.t)+' yet. They show up after the next save, about every 30 min, once the album is public.</p>';}
+function izCompare(){
+  var h='';IZALB.slice().reverse().forEach(function(a){var A=IZD.albums[a.id];h+='<div class="grp"><h2>'+esc(a.t)+'</h2>';
+    if(!A){h+=izWait(a)+'</div>';return;}
+    var ia=A.order.filter(function(id){return izInA(a,id);}),ib=A.order.filter(function(id){return !izInA(a,id);});
+    h+=izHead(true)+izRow('Set A',ia.length+' songs',izStat(A,ia),true)+izRow('Set B',ib.length+' songs',izStat(A,ib),true)+'</tbody></table></div><p class="note">Saved since '+tLabel(A.rows[0].t*1000,true)+'. Plays are all time.</p></div>';
+    if(a.pair&&a.pair.every(function(id){return A.now[id];}))h+='<div class="grp"><h2>Same song, two takes</h2>'+izHead(false)+a.pair.map(function(id){return izRow(A.songs[id].t,izInA(a,id)?'Set A':'Set B',izStat(A,[id]),false);}).join('')+'</tbody></table></div></div>';});
+  return h+'<p class="note">* Listens = one per person, per song, per day. IsekaiZero counts finishes the same way, so finishes out of listens is the fair number to compare. Plays also count every replay. The sets have different numbers of songs, so look at "per song" and the finish rate, not the totals. With only a few listens, one person can swing the rate a lot. Songs near the top of an album also get heard more.</p>';}
+function drawIz(){var el=document.getElementById('iz-body');if(!el)return;
+  document.querySelectorAll('[data-iza]').forEach(function(b){b.classList.toggle('on',b.dataset.iza===IZA);});
+  if(IZD&&IZA==='cmp'){el.innerHTML=izCompare();return;}
+  var AL=IZALB.find(function(a){return a.id===IZA;}),A=IZD&&IZD.albums[IZA];
+  if(IZD&&AL&&!A){el.innerHTML=izWait(AL);return;}
   if(!A){el.innerHTML='<p class="note">'+(IZERR||IZD?'The saved song numbers couldn\'t be loaded just now. Press Refresh to try again.':'Loading...')+'</p>';return;}
   if(IZS!=='all'&&!A.now[IZS])IZS='all';
   var stale=Date.now()-A.checked*1000>3*3600e3,start=A.rows[0].t*1000,dayAgo=Date.now()/1000-86400;
@@ -538,7 +556,7 @@ function drawIz(){var el=document.getElementById('iz-body');if(!el)return;var A=
   var ids=A.order.slice().sort(function(a,b){return A.now[b][0]-A.now[a][0]||A.now[b][1]-A.now[a][1];});
   var base=null;A.rows.forEach(function(r){if(r.t<=dayAgo)base=r;}); /* newest saved numbers that are at least 24 h old */
   var gain=function(id){if(!base)return '<span class="n0">-</span>';var g=A.now[id][0]-((base.s[id]||[0])[0]);return g>0?'<b style="color:var(--up)">+'+g+'</b>':'0';};
-  el.innerHTML='<p class="note" style="margin-top:0">Saved '+ago(A.checked*1000)+(stale?'. <b style="color:var(--gold)">That\'s older than it should be, so the saver may be stuck.</b>':', new numbers every 30 min or so.')+'</p>'+
+  el.innerHTML='<div class="shead"><h3>'+esc(AL.t)+'</h3><div class="links" style="margin:0"><a href="https://www.isekaizero.ai/music/playlist/'+AL.id+'" target="_blank" rel="noopener">Open the album</a></div></div><p class="note" style="margin-top:0">Saved '+ago(A.checked*1000)+(stale?'. <b style="color:var(--gold)">That\'s older than it should be, so the saver may be stuck.</b>':', new numbers every 30 min or so.')+'</p>'+
    '<div class="tiles">'+tile(izSum(A.now,0),'song plays','all songs, all time')+tile(A.album[1],'different people','played from the album')+tile(izSum(A.today,2),'finished today','one per person per song')+tile(izFin(A,'all'),'finishes saved','since '+tLabel(start))+tile(A.album[2],'saved the album')+'</div>'+
    '<div class="grp"><h2>Every song</h2><div class="tw"><table class="izt"><thead><tr><th>Song</th><th>Plays</th><th>Last 24 h</th><th>Different people</th><th>People today</th><th>Finished today</th><th>Finishes saved</th><th>Likes</th></tr></thead><tbody>'+
    ids.map(function(id){var n=A.now[id],d=A.today[id]||[0,0,0];return '<tr><td><div class="st">'+esc(A.songs[id].t)+'</div></td><td>'+n[0]+delta('iz/'+id,n[0])+'</td><td>'+gain(id)+'</td><td>'+n[1]+'</td><td>'+d[1]+'</td><td>'+d[2]+'</td><td>'+izFin(A,id)+'</td><td>'+n[2]+'</td></tr>';}).join('')+'</tbody></table></div>'+
@@ -549,6 +567,7 @@ function drawIz(){var el=document.getElementById('iz-body');if(!el)return;var A=
   [0,1].forEach(function(i){var p=izPts(A,function(r){return all?(i?r.a[1]:izSum(r.s,0)):(r.s[IZS]||[])[i];});
     chart(document.getElementById('iz-g'+i),[{n:i?'People':'Plays',c:c,p:p}],{h:150,x0:rx[0],x1:rx[1],empty:'No numbers yet.'});});
   izBars(document.getElementById('iz-g2'),A.days.filter(function(d){return rx[0]==null||d.to*1000>=rx[0];}).slice(-14).map(function(d){return {n:izDay(d,A),v:all?izSum(d.s,2):((d.s[IZS]||[])[2]||0)};}));}
+document.addEventListener('click',function(e){var b=e.target.closest('[data-iza]');if(b){IZA=b.dataset.iza;IZS='all';drawIz();}});
 document.addEventListener('change',function(e){if(e.target.id==='iz-pick'){IZS=e.target.value;drawIz();var n=document.getElementById('iz-pick');if(n)n.focus();}});
 var GRREADY=false;
 var RANGES=[['24h','Last 24 hours'],['7d','Last 7 days'],['all','Since launch']];
@@ -617,7 +636,7 @@ setTimeout(drawCmp,300);
 html+='<section id="s-chars"><div class="tw"><table><thead><tr><th>Character</th><th>Messages</th><th>Likes</th><th>Comments</th></tr></thead><tbody id="ch-body"><tr><td colspan="4" class="sub">Loading...</td></tr></tbody></table></div>'+
  '<p class="note">OOC shares messages, likes and comments for character titles (no player or chat counts). New public characters on your profile show up here by themselves.</p>'+
  '<div class="grp"><h2>Over time</h2><div class="gctl">'+chips('range',RANGES,GR.range)+'</div><div class="gsmall" id="gs-chars"></div><p class="note gnote"></p></div></section>';
-html+='<section id="s-iz-songs"><div class="shead"><span class="dot" style="background:'+COL[6]+'"></span><h3>'+esc(IZALB[0].t)+'</h3></div><div class="links"><a href="https://www.isekaizero.ai/music/playlist/'+IZALB[0].id+'" target="_blank" rel="noopener">Open the album</a></div><div id="iz-body"></div></section>';
+html+='<section id="s-iz-songs"><div class="shead"><span class="dot" style="background:'+COL[6]+'"></span><h3>Songs on IsekaiZero</h3></div><div class="gctl" id="iz-tabs">'+IZALB.map(function(a){return [a.id,a.s];}).concat([['cmp','Set A vs Set B']]).map(function(x){return '<button class="gc" data-iza="'+x[0]+'">'+esc(x[1])+'</button>';}).join('')+'</div><div id="iz-body"></div></section>';
 html+='<section id="s-hub"><div class="links"><a href="/" target="_blank" rel="noopener">Open my hub</a></div>'+
  '<div class="tiles">'+[['visitors','people (first visits)'],['visits','visits'],['plays','song plays']].map(function(k){return '<div class="tile"><div class="v">'+slot(HUB.ns+'/'+k[0])+'</div><div class="l">'+k[1]+'</div></div>';}).join('')+'</div>'+
  graphBlock('hub')+detailBlock(HUB.ns)+'<div class="grp"><h2>Where visits came from (since Dec 13)</h2><div class="chips pg">'+FROM.slice(1).map(function(f){return '<span class="chip">'+f[1]+'<b>'+slot(HUB.ns+'/from-'+f[0])+'</b></span>';}).join('')+'</div></div>'+
