@@ -1,0 +1,16 @@
+name: IZ album read test
+on:
+  push:
+    branches: [claude/project-thread-sqnm2q]
+permissions: { contents: read }
+jobs:
+  t:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - run: |
+          for h in api api-global; do
+            curl -sS -m 20 -A stats-snapshot -o $h.json -w "$h %{http_code} %{content_type}\n" "https://$h.isekaizero.ai/api/music/playlists/6b25ee3b7fe0a240056ba9c9?page=1" || true
+            jq -c '[.data.total, .data.playlist.engagement], (.data.tracks[] | [._id, .songTitle, .engagement])' $h.json || head -c 300 $h.json
+          done
+          date -u
