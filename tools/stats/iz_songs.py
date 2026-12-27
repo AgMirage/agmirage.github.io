@@ -6,6 +6,11 @@ day's highest value per song is kept in "days". When IZ's day turns over isn't d
 after a turnover no song can have more plays today than it gained since the last check. Each turnover time is saved
 in "resets"; a drop that is not a turnover is counted in "odd" (it would mean the numbers are a rolling window).
 
+Also saved, per day: "r" = returning listeners today (returnListenersDaily, highest of the day; a day without the
+"r" key is from before this was saved, "rsince" = first save) and "q" = IZ's unexplained song scores
+[return, completion, listener, rank] (kept, not shown). Per song: "last" = last played, "len" = seconds.
+IZ's uniquePlayCount appears to count a person again on each new day, so the page calls it listens, not people.
+
 IZ's own charts are read too, but only the positions of songs from our albums are saved ("charts"), nobody else's."""
 import json, os, re, time, urllib.error, urllib.request
 
@@ -69,6 +74,19 @@ def update(A, data, now):
         tot[sid] = nums(t.get('engagement'), TOTAL)
         day[sid] = nums(t.get('engagement'), TODAY)
     A['order'] = list(tot)
+    back, score = {}, {}
+    for t in data['tracks']:
+        sid, e = t['_id'], t.get('engagement')
+        length = (t.get('media') or {}).get('duration')
+        if length:
+            meta[sid]['len'] = round(length)
+        if not e:
+            continue
+        if e.get('lastActivityAt'):
+            A.setdefault('last', {})[sid] = e['lastActivityAt']
+        if e.get('returnListenersDaily') is not None:
+            back[sid] = int(e['returnListenersDaily'])
+        score[sid] = [round(float(e.get(f) or 0), 3) for f in ('returnScore', 'completionScore', 'listenerScore', 'rankScore')]
     album = [int(pe.get(f) or 0) for f in ('playCount', 'uniquePlayCount', 'collectCount')]
 
     last, lastday = A.get('now') or {}, A.get('today') or {}
@@ -90,6 +108,16 @@ def update(A, data, now):
     for s, v in day.items():
         if any(v):
             D['s'][s] = [max(a, b) for a, b in zip(v, D['s'].get(s, [0, 0, 0]))]
+    if back:
+        A.setdefault('rsince', now)
+        R = D.setdefault('r', {})
+        for s, v in back.items():
+            if v:
+                R[s] = max(v, R.get(s, 0))
+    Q = D.setdefault('q', {})
+    for s, v in score.items():
+        if any(v):
+            Q[s] = v
 
     # history: a point only when something changed, plus the last check before the change so graphs step at the right time
     rows, row = A.setdefault('rows', []), {'t': now, 's': tot, 'a': album}
