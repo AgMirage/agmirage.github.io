@@ -49,6 +49,11 @@ td .st{font-weight:600;white-space:normal}
 .tile .v .d{color:var(--up)}
 td:has(.d2){color:var(--gold);font-weight:700;background:rgba(242,201,125,.10)}
 .n0{color:var(--mist)}
+/* on a phone each IZ day is its own block, so no number hides off to the side */
+@media(max-width:600px){.izt.izdays,.izdays tbody{display:block}.izdays thead{display:none}.izt.izdays tr{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;padding:12px;border-bottom:1px solid var(--line)}
+.izt.izdays td,.izt.izdays td:first-child{display:block;min-width:0;border:0;padding:0;text-align:left;white-space:normal}.izt.izdays td:first-child{grid-column:1/-1}
+.izdays td:nth-child(n+2)::before{display:block;font-size:11px;color:var(--mist);font-weight:400}
+.izdays td:nth-child(2)::before{content:'Plays'}.izdays td:nth-child(3)::before{content:'People'}.izdays.all td:nth-child(3)::before{content:'Listens'}.izdays td:nth-child(4)::before{content:'Finished'}.izdays td:nth-child(5)::before{content:'Didn\'t finish'}.izdays td:nth-child(6)::before{content:'Came back'}.izdays td:nth-child(7)::before{content:'New (estimate)'}.izdays td:nth-child(8)::before{content:'Plays per person'}.izdays.all td:nth-child(8)::before{content:'Plays per listen'}}
 .izloop{font-size:12px;color:var(--gold);white-space:normal}
 .izfix{font-size:12px;color:var(--mist);font-weight:400;white-space:nowrap}
 .izt td .n0{font-size:12px}
@@ -585,7 +590,7 @@ function izDayTable(A,id){
     if(c.fixed)mark+='<div class="izfix">'+IZFIX+(all?' for '+c.fixed+' song'+(c.fixed>1?'s':''):'')+'</div>';
     return '<tr><td><div class="st">'+esc(izDay(d,A))+'</div>'+mark+'</td><td>'+num('p')+'</td><td>'+(one?IZNO:num('n')+miss)+'</td><td>'+(one&&!c.f?IZNO:num('f'))+'</td><td>'+(one?na:num('l'))+'</td><td>'+(back||(one?na:izOne(A,d,all?'':id,bursts).rbad?IZNO:num('c')))+'</td><td>'+(back?na:one||(!all&&c.missed)?na:num('w'))+'</td><td>'+per+'</td></tr>';});
   var who=all?'Listens':'People';
-  return '<div class="tw"><table class="izt izdays"><thead><tr><th>IZ day</th><th>Plays</th><th>'+who+'</th><th>Finished</th><th>Didn\'t finish</th><th>Came back</th><th>New (estimate)</th><th>Plays per '+(all?'listen':'person')+'</th></tr></thead><tbody>'+rows.join('')+'</tbody></table></div>';}
+  return '<div class="tw"><table class="izt izdays'+(all?' all':'')+'"><thead><tr><th>IZ day</th><th>Plays</th><th>'+who+'</th><th>Finished</th><th>Didn\'t finish</th><th>Came back</th><th>New (estimate)</th><th>Plays per '+(all?'listen':'person')+'</th></tr></thead><tbody>'+rows.join('')+'</tbody></table></div>';}
 function izDays(A,ids){
   var last=A.resets&&A.resets.length?new Date(A.resets[A.resets.length-1][1]*1000).toLocaleTimeString([], {hour:'numeric',minute:'2-digit'}):'';
   return '<div class="grp" id="iz-days"><h2>Day by day: who stayed, who came back</h2><div class="gctl">'+izPick('iz-pick-day','Song',ids,A)+'</div>'+izDayTable(A,IZS)+
