@@ -132,7 +132,7 @@ const SOURCES = CFG.sources || [
   { key: 'single', story: 'Single', base: '', files: ['data/singles.json'], color: '#ff8fb8' },
 ];
 /* Best songs first: the same "Begin here" picks as the Encore sites, so a new listener doesn't start on a weak track. */
-const STARTER = CFG.starter || ['dont-come-any-closer', 'skin-and-static', 'ew-every-legend-is-me', 'sgo-why-her', 'es-count-again', 'wt-not-this-time', 'sf-still-yours', 'enc-come-and-take-it', 'enc-noon', 'enc-not-mine', 'enc-send', 'encx-spare-let-your-ego-breathe', 'enc-fight-me', 'v2-v2-day-fourteen', 'v2-v2-not-her', 'v2-v2-spoilers', 'v2-v2-hold-the-door', 'enc-day-off', 'enc-let-you-win', 'enc-born-for-the-crown', 'enc-rematch'];
+const STARTER = CFG.starter || ['closer-no-ones-listening', 'a-little-louder', 'dont-come-any-closer', 'skin-and-static', 'ew-every-legend-is-me', 'sgo-why-her', 'es-count-again', 'wt-not-this-time', 'sf-still-yours', 'enc-come-and-take-it', 'enc-noon', 'enc-not-mine', 'enc-send', 'encx-spare-let-your-ego-breathe', 'enc-fight-me', 'v2-v2-day-fourteen', 'v2-v2-not-her', 'v2-v2-spoilers', 'v2-v2-hold-the-door', 'enc-day-off', 'enc-let-you-win', 'enc-born-for-the-crown', 'enc-rematch'];
 const COLLS = CFG.colls || [
   { id: 'start', name: 'Start here' },
   { id: 'all', name: 'All songs' },
