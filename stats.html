@@ -245,9 +245,10 @@ var IZALB=[
  {id:'6b25ee3b7fe0a240056ba9c9',t:'I Saved Eight Worlds: The Soundtrack',s:'F Rank soundtrack',b:['6b285534f4041a8a82879da6','6b285450e17a0edbd634f776','6b25ecb3ec2cb250281ae3c3','6b2854a05cce7ebdf16237b1']},
  {id:'6b2a3ee2600bb5f161b12d04',t:'Come and Take My Secrets',s:'Come and Take My Secrets',a:['6b2a530ed2a8080f67cd6b98','6b2a527ad160573c8a1bdf69','6b2a52bde1a0eaff0a0254f4'],pair:['6b2a527ad160573c8a1bdf69','6b2a3cd9a92c92c6dd93b5d3']}
 ]; /* a = songs in Set A (the rest are Set B), or b = songs in Set B (the rest are Set A); pair = two takes of one song */
-/* Stories on IsekaiZero whose numbers are saved by tools/stats/iz_story.py (it reads this list); album = the soundtrack shown next to it (an id from IZALB) */
+/* Stories on IsekaiZero whose numbers are saved by tools/stats/iz_story.py (it reads this list); s = the button name on the tab, album = the soundtrack shown next to it (an id from IZALB; leave out if the story has none) */
 var IZST=[
- {id:'6b24d725ebaf404ee3acba8d',t:'I Saved Eight Worlds and Now I Am an F Rank',album:'6b25ee3b7fe0a240056ba9c9'}
+ {id:'6b24d725ebaf404ee3acba8d',t:'I Saved Eight Worlds and Now I Am an F Rank',s:'F Rank',album:'6b25ee3b7fe0a240056ba9c9'},
+ {id:'6b2b1f13d277f9e7f9bf5be6',t:'I Never Applied to Save a World With No Planes',s:'Mechanic (No Planes)'}
 ];
 var CH=[{id:'vesna',t:'Vesna Kroll',src:'6b20e1c5bd454e9a8499b3f7'},{id:'leonore',t:'Leonore Asch',src:'6b20ea3c291468acf0f309af'},{id:'kalista',t:'Kalista',src:'6b20f651d4bc605e9b9488b5'}];
 var PROFILE='vw2UvVGQJk-APENmcjH-BjeMDAbW-Pp',USERID='6b139dafd28494bd9adbfc4e',PROF=null,CO={};
@@ -659,7 +660,9 @@ document.addEventListener('change',function(e){if(e.target.classList.contains('i
 /* ---------- Story on IsekaiZero ----------
    Saved every 30 min by tools/stats/iz_story.py (stats-data/iz-story.json). Row: n = totals in STF order, c = IZ's own [chats, messages] as [today, week, month], p = [popularity, trending].
    Impressions and feed views carry IZ's own names because IZ doesn't explain them. */
-var STD=null,STERR=false,STF=['Impressions','Feed views','Players','Chats','Messages','Likes','Saves','Comments'];
+var STD=null,STERR=false,STS=IZST[IZST.length-1].id,STF=['Impressions','Feed views','Players','Chats','Messages','Likes','Saves','Comments'];
+try{var sts=sessionStorage.getItem('st-story');if(IZST.some(function(x){return x.id===sts;}))STS=sts;}catch(e){}
+document.addEventListener('click',function(e){var b=e.target.closest('[data-sts]');if(!b)return;STS=b.dataset.sts;try{sessionStorage.setItem('st-story',STS);}catch(x){}drawSt();});
 async function loadSt(){try{var r=await fetch('https://raw.githubusercontent.com/AgMirage/agmirage.github.io/stats-data/iz-story.json?t='+Math.floor(Date.now()/60000));if(!r.ok)throw new Error(r.status);STD=await r.json();STERR=false;}catch(e){STERR=true;}}
 function stDiv(a,b,m){return b?String(Math.round(a/b*(m||1)*10)/10):'-';}
 /* the last reading at or before the end of each day (viewer's time zone), then what each day added */
@@ -670,33 +673,34 @@ function stDays(rows,al){
     if(!L||L.k!==k){L={k:k,from:prev||r,first:!prev};out.push(L);}
     L.to=r;prev=r;});
   return out.map(function(d,i){var end=i===out.length-1?1e12:out[i+1].k/1000-1,a=plays(d.first?d.from.t:d.k/1000-1),b=plays(end);
-    return {k:d.k,first:d.first,v:d.to.n.map(function(x,j){return x-d.from.n[j];}).concat([a==null||b==null?null:b-a])};});}
+    return {k:d.k,first:d.first,v:d.to.n.map(function(x,j){var f=d.from.n[j],at=rows.indexOf(d.from);while(f==null&&at<rows.indexOf(d.to))f=rows[++at].n[j];return x==null||f==null?null:x-f;}).concat([a==null||b==null?null:b-a])};});}
 function drawSt(){var el=document.getElementById('st-body');if(!el)return;
-  var ST=IZST[0],A=STD&&STD.stories[ST.id];
-  if(!A){el.innerHTML='<p class="note">'+(STERR||STD?'No story numbers saved yet, or they couldn\'t be loaded just now. They are saved about every 30 min; press Refresh to try again.':'Loading...')+'</p>';return;}
+  var ST=IZST.find(function(x){return x.id===STS;})||IZST[0],A=STD&&STD.stories[ST.id];
+  var pick='<div class="gctl">'+chips('sts',IZST.map(function(x){return [x.id,esc(x.s||x.t)];}),ST.id)+'</div>';
+  if(!A){el.innerHTML=pick+'<p class="note">'+(STERR||STD?'No story numbers saved yet, or they couldn\'t be loaded just now. They are saved about every 30 min; press Refresh to try again.':'Loading...')+'</p>';return;}
   var R=A.rows,L=R[R.length-1],n=L.n,start=R[0].t*1000,stale=Date.now()-A.checked*1000>3*3600e3,al=IZD&&IZD.albums[ST.album],AT=(IZALB.find(function(a){return a.id===ST.album;})||{}).t;
   var tile=function(v,l,x){return '<div class="tile"><div class="v">'+v+'</div><div class="l">'+l+'</div>'+(x?'<div class="x">'+x+'</div>':'')+'</div>';};
   var days=stDays(R,al).reverse().slice(0,30),g=function(v){return v==null?'<span class="n0">-</span>':v>0?'<b style="color:var(--up)">+'+v+'</b>':v<0?String(v):'<span class="n0">0</span>';};
   var box=function(id,t){return '<div class="gsm"><div class="gsh">'+t+'</div><div class="gbox" id="st-'+id+'"></div></div>';};
-  el.innerHTML='<div class="shead"><h3>'+esc(ST.t)+'</h3><div class="links" style="margin:0"><a href="https://www.isekaizero.ai/storylines/'+ST.id+'" target="_blank" rel="noopener">Open the story</a></div></div><p class="note" style="margin-top:0">Saved '+ago(A.checked*1000)+(stale?'. <b style="color:var(--gold)">That\'s older than it should be, so the saver may be stuck.</b>':', new numbers every 30 min or so.')+'</p>'+
-   '<div class="tiles">'+STF.map(function(f,i){return tile(n[i].toLocaleString()+delta('izst/'+ST.id+'/'+i,n[i]),f,'all time');}).join('')+'</div>'+
+  el.innerHTML=pick+'<div class="shead"><h3>'+esc(ST.t)+'</h3><div class="links" style="margin:0"><a href="https://www.isekaizero.ai/storylines/'+ST.id+'" target="_blank" rel="noopener">Open the story</a></div></div><p class="note" style="margin-top:0">Saved '+ago(A.checked*1000)+(stale?'. <b style="color:var(--gold)">That\'s older than it should be, so the saver may be stuck.</b>':', new numbers every 30 min or so.')+'</p>'+
+   '<div class="tiles">'+STF.map(function(f,i){return tile(n[i]==null?'-':n[i].toLocaleString()+delta('izst/'+ST.id+'/'+i,n[i]),f,'all time');}).join('')+'</div>'+
    '<div class="grp"><h2>Seen, then started</h2><div class="tiles">'+tile(stDiv(n[1],n[0],100),'feed views per 100 impressions')+tile(stDiv(n[2],n[0],1000),'players per 1,000 impressions')+tile(stDiv(n[2],n[1],100),'players per 100 feed views')+'</div></div>'+
    '<div class="grp"><h2>How hooked they are</h2><div class="tiles">'+tile(stDiv(n[4],n[3]),'messages per chat')+tile(stDiv(n[3],n[2]),'chats per player')+tile(stDiv(n[5],n[2]),'likes per player')+tile(stDiv(n[6],n[2]),'saves per player')+'</div>'+
    '<p class="note">Impressions and feed views are IsekaiZero\'s own names, and it doesn\'t explain what each one counts, so compare these with themselves over time. With only a few players, one person can swing the per-player numbers a lot. People can like or save without playing. IsekaiZero also has a separate count for this month ('+L.c[0][2]+' chats, '+L.c[1][2]+' messages) that doesn\'t always match its totals.</p></div>'+
-   '<div class="grp"><h2>Day by day</h2><div class="tw"><table class="izt"><thead><tr><th>Day</th>'+STF.map(function(f){return '<th>'+f+'</th>';}).join('')+'<th>Album plays</th></tr></thead><tbody>'+
-   days.map(function(d){return '<tr><td><div class="st">'+tLabel(d.k)+'</div>'+(d.first?'<div class="sub">since '+esc(new Date(start).toLocaleTimeString([], {hour:'numeric',minute:'2-digit'}))+'</div>':'')+'</td>'+d.v.map(function(v){return '<td>'+g(v)+'</td>';}).join('')+'</tr>';}).join('')+'</tbody></table></div>'+
-   '<p class="note">What each day added, in your time zone. Saving started '+tLabel(start,true)+', so nothing before that can be split by day. Album plays = all songs on '+esc(AT||'the soundtrack')+' together.</p></div>'+
+   '<div class="grp"><h2>Day by day</h2><div class="tw"><table class="izt"><thead><tr><th>Day</th>'+STF.map(function(f){return '<th>'+f+'</th>';}).join('')+(ST.album?'<th>Album plays</th>':'')+'</tr></thead><tbody>'+
+   days.map(function(d){return '<tr><td><div class="st">'+tLabel(d.k)+'</div>'+(d.first?'<div class="sub">since '+esc(new Date(start).toLocaleTimeString([], {hour:'numeric',minute:'2-digit'}))+'</div>':'')+'</td>'+(ST.album?d.v:d.v.slice(0,-1)).map(function(v){return '<td>'+g(v)+'</td>';}).join('')+'</tr>';}).join('')+'</tbody></table></div>'+
+   '<p class="note">What each day added, in your time zone. Saving started '+tLabel(start,true)+', so nothing before that can be split by day.'+(ST.album?' Album plays = all songs on '+esc(AT||'the soundtrack')+' together.':'')+'</p></div>'+
    '<div class="grp"><h2>Over time</h2><div class="gctl">'+chips('range',RANGES.map(function(r){return r[0]==='all'?['all','Since tracking started']:r;}),GR.range)+'</div><div class="gsmall">'+
-   box(3,'Chats')+box('al','Album plays (same dates, to compare with chats)')+box(2,'Players')+box(4,'Messages')+box(0,'Impressions')+box(1,'Feed views')+box('r1','Players per 1,000 impressions')+box('r2','Messages per chat')+box(5,'Likes')+box(6,'Saves')+box('p0','IsekaiZero popularity score')+box('p1','IsekaiZero trending score')+'</div>'+
-   '<p class="note">If chats and album plays rise together, that\'s a hint that one brings people to the other, not proof.</p></div>';
+   box(3,'Chats')+(ST.album?box('al','Album plays (same dates, to compare with chats)'):'')+box(2,'Players')+box(4,'Messages')+box(0,'Impressions')+box(1,'Feed views')+box('r1','Players per 1,000 impressions')+box('r2','Messages per chat')+box(5,'Likes')+box(6,'Saves')+box('p0','IsekaiZero popularity score')+box('p1','IsekaiZero trending score')+'</div>'+
+   (ST.album?'<p class="note">If chats and album plays rise together, that\'s a hint that one brings people to the other, not proof.</p>':'')+'</div>';
   var rx=rangeX(),x0=rx[0]==null?start:rx[0],x1=rx[1]==null?Date.now():rx[1];
   var ln=function(id,name,c,p){chart(document.getElementById('st-'+id),[{n:name,c:c,p:p}],{h:150,x0:x0,x1:x1,empty:'No numbers yet.'});};
   var pts=function(get){return izPts(A,get);};
   [0,1,2,3,4,5,6].forEach(function(i){ln(i,STF[i],COL[0],pts(function(r){return r.n[i];}));});
   ln('r1','Players per 1,000',COL[2],pts(function(r){return r.n[0]?Math.round(r.n[2]/r.n[0]*1e4)/10:null;}));
   ln('r2','Messages per chat',COL[2],pts(function(r){return r.n[3]?Math.round(r.n[4]/r.n[3]*10)/10:null;}));
-  ln('p0','Popularity',COL[3],pts(function(r){return r.p[0];}));ln('p1','Trending',COL[3],pts(function(r){return r.p[1];}));
-  ln('al','Album plays',COL[6],al?izPts(al,function(r){return izSum(r.s,0);}).filter(function(q){return q[0]>=start-36e5;}):[]);}
+  ln('p0','Popularity',COL[3],pts(function(r){return r.p?r.p[0]:null;}));ln('p1','Trending',COL[3],pts(function(r){return r.p?r.p[1]:null;}));
+  if(ST.album)ln('al','Album plays',COL[6],al?izPts(al,function(r){return izSum(r.s,0);}).filter(function(q){return q[0]>=start-36e5;}):[]);}
 var GRREADY=false;
 var RANGES=[['24h','Last 24 hours'],['7d','Last 7 days'],['all','Since launch']];
 function graphBlock(id){return '<div class="grp"><h2>Over time</h2><div class="gctl">'+chips('range',RANGES,GR.range)+'</div><div class="gsmall" id="gs-'+id+'"><div class="gempty" style="height:120px">Loading graphs...</div></div><p class="note gnote"></p></div>';}

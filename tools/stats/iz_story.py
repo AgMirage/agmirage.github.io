@@ -11,6 +11,11 @@ TOTAL = ['impressionCount', 'feedViewCount', 'uniqueUserCount', 'chatCount', 'me
 CAL = ['calendarChatCount', 'calendarMessageCount']
 FULL_DAYS = 30        # every row is kept this long, then one per THIN seconds
 THIN = 3 * 3600
+# Real readings taken before the saver knew about a story, added to its history once. None = not noted at the time.
+SEED = {'6b2b1f13d277f9e7f9bf5be6': [  # mechanic story, published 2026-12-28 11:40Z
+    {'t': 1798477680, 'n': [1905, 63, 0, None, None, 3, 7, 1], 'c': [[None] * 3, [None] * 3], 'p': None},
+    {'t': 1798491738, 'n': [2768, 86, 0, 0, 0, 5, 8, 1], 'c': [[0, 0, 0], [4, 4, 639]], 'p': [62, 0]},
+]}
 
 
 def fetch_story(sid):
@@ -66,8 +71,12 @@ def run(html, out, now=None, fetch=fetch_story):
         if not d:
             print('iz story: not read, keeping the saved numbers')
             continue
-        update(H['stories'].setdefault(sid, {}), d, int(now or time.time()))
-        A = H['stories'][sid]
+        A = H['stories'].setdefault(sid, {})
+        have = {r['t'] for r in A.get('rows', [])}
+        missing = [r for r in SEED.get(sid, []) if r['t'] not in have]
+        if missing:
+            A['rows'] = sorted(A.get('rows', []) + missing, key=lambda r: r['t'])
+        update(A, d, int(now or time.time()))
         print('iz story:', dict(zip(TOTAL, A['rows'][-1]['n'])), 'rows', len(A['rows']))
     tmp = out + '.tmp'
     with open(tmp, 'w') as f:
