@@ -154,6 +154,8 @@ const store = {
   set(k, v) { k = (CFG.sp || '') + k; try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} }
 };
 let LIB = [], BY = {};
+/* taken off the player but still on their own site: the Rise Up take sings its own prompt */
+const HIDDEN = new Set(['encx-spare-rise-up']);
 let PL = store.get('nqPlaylists', []);
 let LOVED = new Set(store.get('nqLoved', []));
 /* when each song was loved (for Loved > Recently added); loves from before this have no time and stay below, in their old order */
@@ -199,6 +201,7 @@ async function loadLibrary() {
           if (src.groups && !src.groups.includes(s.group)) return; /* one site.json can feed several collections */ /* s.hub = a song that already lives on this hub */
           if (src.base === '/encore-academy/' && !!s.v2 !== (src.only === 'v2')) return; /* V2 songs get their own collection */
           const key = src.base === '' ? s.id : `${src.key}-${s.id}`;
+          if (HIDDEN.has(key)) return;
           let lines = s.lines;
           if (!lines && s.lyrics) lines = s.lyrics.split('\n').map(l => l.trim()).filter(Boolean).map(l => /^\[/.test(l) ? { tag: l.slice(1, l.indexOf(']')).split(' - ')[0] } : { l });
           out.push({
@@ -246,7 +249,7 @@ async function probeDurations() {
 
 /* ---------- library sidebar ---------- */
 function renderLib() {
-  const count = id => id === 'start' ? STARTER.filter(k => BY[k]).length : id === 'all' ? LIB.length : id === 'liked' ? LOVED.size : LIB.filter(s => s.coll === id).length;
+  const count = id => id === 'start' ? STARTER.filter(k => BY[k]).length : id === 'all' ? LIB.length : id === 'liked' ? [...LOVED].filter(k => BY[k]).length : LIB.filter(s => s.coll === id).length;
   $('#lib').innerHTML = `
     <h3>Library</h3>
     ${COLLS.filter(c => c.id === 'all' || c.id === 'liked' || count(c.id)).map(c => `<button class="lb${V.coll === c.id ? ' on' : ''}" data-c="${c.id}">${esc(c.name)}<span>${count(c.id)}</span></button>`).join('')}
