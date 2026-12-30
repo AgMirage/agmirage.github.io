@@ -243,7 +243,8 @@ function plGroups(ns,G){return G.map(function(g){return '<div class="grp"><h2>'+
 /* Albums on IsekaiZero whose song numbers are saved by tools/stats/iz_songs.py (it reads this list). Add a new album here and it is tracked from then on. */
 var IZALB=[
  {id:'6b25ee3b7fe0a240056ba9c9',t:'I Saved Eight Worlds: The Soundtrack',s:'F Rank soundtrack',b:['6b285534f4041a8a82879da6','6b285450e17a0edbd634f776','6b25ecb3ec2cb250281ae3c3','6b2854a05cce7ebdf16237b1']},
- {id:'6b2a3ee2600bb5f161b12d04',t:'Come and Take My Secrets',s:'Come and Take My Secrets',a:['6b2a530ed2a8080f67cd6b98','6b2a527ad160573c8a1bdf69','6b2a52bde1a0eaff0a0254f4'],pair:['6b2a527ad160573c8a1bdf69','6b2a3cd9a92c92c6dd93b5d3']}
+ {id:'6b2a3ee2600bb5f161b12d04',t:'Come and Take My Secrets',s:'Come and Take My Secrets',a:['6b2a530ed2a8080f67cd6b98','6b2a527ad160573c8a1bdf69','6b2a52bde1a0eaff0a0254f4'],pair:['6b2a527ad160573c8a1bdf69','6b2a3cd9a92c92c6dd93b5d3']},
+ {id:'6b34d14dfd2853ef20a7499e',t:'Deny Everything',s:'Deny Everything'}
 ]; /* a = songs in Set A (the rest are Set B), or b = songs in Set B (the rest are Set A); pair = two takes of one song */
 /* Stories on IsekaiZero whose numbers are saved by tools/stats/iz_story.py (it reads this list); s = the button name on the tab, album = the soundtrack shown next to it (an id from IZALB; leave out if the story has none) */
 var IZST=[
@@ -533,7 +534,7 @@ var rT;addEventListener('resize',function(){clearTimeout(rT);rT=setTimeout(funct
    Saved every 30 min by tools/stats/iz_songs.py (stats-data/iz-songs.json); IsekaiZero can't be read live from this page.
    now/rows: [plays, listens, likes] per song; today + days: [plays, people, people who finished] per song; days[].r: returning listeners per song;
    album: [plays, listens, saves]. IZ's all-time "listeners" (uniquePlayCount) counts a person again on a new day, so it is shown as listens. */
-var IZD=null,IZL=null,IZERR=false,IZA=IZALB[IZALB.length-1].id,IZS='all';
+var IZD=null,IZL=null,IZERR=false,IZA=IZALB[IZALB.length-1].id,IZS='all',IZPICKED=false; /* until a button is pressed: the newest album that has numbers */
 async function loadIz(){try{var r=await fetch('https://raw.githubusercontent.com/AgMirage/agmirage.github.io/stats-data/iz-songs.json?t='+Math.floor(Date.now()/60000));if(!r.ok)throw new Error(r.status);IZD=await r.json();IZERR=false;}catch(e){IZERR=true;}
   try{var l=await fetch('https://raw.githubusercontent.com/AgMirage/agmirage.github.io/stats-data/iz-lists.json?t='+Math.floor(Date.now()/60000));if(l.ok)IZL=await l.json();}catch(e){}}
 /* Other people's public playlists holding our songs, saved every 6 h by tools/stats/iz_lists.py. Private ones can't be seen. */
@@ -606,7 +607,7 @@ function izRow(name,sub,o,per){return '<tr><td><div class="st">'+esc(name)+'</di
 function izHead(per){return '<div class="tw"><table class="izt"><thead><tr><th></th><th>Plays</th>'+(per?'<th>Plays per song</th>':'')+'<th>Listens*</th>'+(per?'<th>Listens per song</th>':'')+'<th>Finishes</th><th>Finish rate</th><th>Likes</th></tr></thead><tbody>';}
 function izWait(a){return '<p class="note">No numbers saved for '+esc(a.t)+' yet. They show up after the next save, about every 30 min, once the album is public.</p>';}
 function izCompare(){
-  var h='';IZALB.slice().reverse().forEach(function(a){var A=IZD.albums[a.id];h+='<div class="grp"><h2>'+esc(a.t)+'</h2>';
+  var h='';IZALB.filter(function(a){return a.a||a.b;}).reverse().forEach(function(a){var A=IZD.albums[a.id];h+='<div class="grp"><h2>'+esc(a.t)+'</h2>';
     if(!A){h+=izWait(a)+'</div>';return;}
     var ia=A.order.filter(function(id){return izInA(a,id);}),ib=A.order.filter(function(id){return !izInA(a,id);});
     h+=izHead(true)+izRow('Set A',ia.length+' songs',izStat(A,ia),true)+izRow('Set B',ib.length+' songs',izStat(A,ib),true)+'</tbody></table></div><p class="note">Saved since '+tLabel(A.rows[0].t*1000,true)+'. Plays are all time.</p></div>';
@@ -629,6 +630,7 @@ function izCharts(A){
   return (rows.length?'<div class="tw"><table class="izt"><thead><tr><th>Song</th><th>Chart</th><th>Now</th><th>Best</th><th>Positions, oldest first</th><th>First seen</th></tr></thead><tbody>'+rows.map(function(r){return r.h;}).join('')+'</tbody></table></div>':'<p class="note">None of these songs have been on the '+have.map(function(c){return c[1];}).join(' or ')+' since '+tLabel(since,true)+'.</p>')+
    '<p class="note">'+links+', checked '+ago(ck)+' and saved since '+tLabel(since,true)+'. IsekaiZero updates them daily. Viral 50 ranks songs by how many of their listeners found them just recently; Fresh 50 is the last two weeks\' new songs, ranked by listeners.</p>';}
 function drawIz(){var el=document.getElementById('iz-body');if(!el)return;
+  if(IZD&&!IZPICKED){var have=IZALB.filter(function(a){return IZD.albums[a.id];});if(have.length)IZA=have[have.length-1].id;}
   document.querySelectorAll('[data-iza]').forEach(function(b){b.classList.toggle('on',b.dataset.iza===IZA);});
   if(IZD&&IZA==='cmp'){el.innerHTML=izCompare();return;}
   var AL=IZALB.find(function(a){return a.id===IZA;}),A=IZD&&IZD.albums[IZA];
@@ -655,7 +657,7 @@ function drawIz(){var el=document.getElementById('iz-body');if(!el)return;
     chart(document.getElementById('iz-g'+i),[{n:i?'Listens':'Plays',c:c,p:p}],{h:150,x0:rx[0],x1:rx[1],empty:'No numbers yet.'});});
   chart(document.getElementById('iz-g3'),[{n:'Album adds',c:c,p:izPts(A,function(r){return r.a[2];})}],{h:150,x0:rx[0],x1:rx[1],empty:'No numbers yet.'});
   izBars(document.getElementById('iz-g2'),A.days.filter(function(d){return rx[0]==null||d.to*1000>=rx[0];}).slice(-14).map(function(d){return {n:izDay(d,A),v:all?izSum(d.s,2):((d.s[IZS]||[])[2]||0)};}));}
-document.addEventListener('click',function(e){var b=e.target.closest('[data-iza]'),s=e.target.closest('[data-izs]');if(b){IZA=b.dataset.iza;IZS='all';drawIz();}else if(s){IZS=s.dataset.izs;drawIz();document.getElementById('iz-days').scrollIntoView({block:'start',behavior:'smooth'});}});
+document.addEventListener('click',function(e){var b=e.target.closest('[data-iza]'),s=e.target.closest('[data-izs]');if(b){IZPICKED=true;IZA=b.dataset.iza;IZS='all';drawIz();}else if(s){IZS=s.dataset.izs;drawIz();document.getElementById('iz-days').scrollIntoView({block:'start',behavior:'smooth'});}});
 document.addEventListener('change',function(e){if(e.target.classList.contains('iz-pick')){var pid=e.target.id;IZS=e.target.value;drawIz();var n=document.getElementById(pid);if(n)n.focus();}});
 /* ---------- Story on IsekaiZero ----------
    Saved every 30 min by tools/stats/iz_story.py (stats-data/iz-story.json). Row: n = totals in STF order, c = IZ's own [chats, messages] as [today, week, month], p = [popularity, trending].
