@@ -129,13 +129,15 @@ const SOURCES = CFG.sources || [
   { key: 'sgo', story: 'The Stars Are Going Out', base: '/stars-going-out/', files: ['data/site.json'], color: '#cdb6ff' },
   { key: 'ew', story: 'I Saved Eight Worlds', base: '/eight-worlds/', files: ['data/site.json'], color: '#f7e2a6' },
   { key: 'wt', story: 'I Watched Them Die', base: '/watched-them-die/', files: ['data/site.json'], color: '#f2cf7a' },
+  { key: 'de', story: 'Deny Everything', base: '', files: ['data/deny-everything.json'], color: '#c3a6ff' },
   { key: 'single', story: 'Single', base: '', files: ['data/singles.json'], color: '#ff8fb8' },
 ];
 /* Best songs first: the same "Begin here" picks as the Encore sites, so a new listener doesn't start on a weak track. */
-const STARTER = CFG.starter || ['skin-and-static', 'dont-come-any-closer', 'a-little-louder', 'closer-no-ones-listening', 'ew-every-legend-is-me', 'sgo-why-her', 'es-count-again', 'wt-not-this-time', 'sf-still-yours', 'enc-come-and-take-it', 'enc-noon', 'enc-not-mine', 'enc-send', 'encx-spare-let-your-ego-breathe', 'enc-fight-me', 'v2-v2-day-fourteen', 'v2-v2-not-her', 'v2-v2-spoilers', 'v2-v2-hold-the-door', 'enc-day-off', 'enc-let-you-win', 'enc-born-for-the-crown', 'enc-rematch'];
+const STARTER = CFG.starter || ['skin-and-static', 'hate-that-i-want-you', 'you-should-be', 'not-quite-an-angel', 'dont-love-me-back', 'you-should-be-you-sure', 'not-quite-an-angel-duet', 'everybody-but-me', 'dont-come-any-closer', 'a-little-louder', 'closer-no-ones-listening', 'ew-every-legend-is-me', 'sgo-why-her', 'es-count-again', 'wt-not-this-time', 'sf-still-yours', 'enc-come-and-take-it', 'enc-noon', 'enc-not-mine', 'enc-send', 'encx-spare-let-your-ego-breathe', 'enc-fight-me', 'v2-v2-day-fourteen', 'v2-v2-not-her', 'v2-v2-spoilers', 'v2-v2-hold-the-door', 'enc-day-off', 'enc-let-you-win', 'enc-born-for-the-crown', 'enc-rematch'];
 const COLLS = CFG.colls || [
   { id: 'start', name: 'Start here' },
   { id: 'all', name: 'All songs' },
+  { id: 'de', name: 'Deny Everything' },
   { id: 'single', name: 'Singles' },
   { id: 'enc', name: 'Encore Academy' },
   { id: 'encx', name: 'Encore extra takes' },
@@ -340,7 +342,7 @@ function renderHead() {
       <button class="btn solid small" id="sAdd" ${SEL.size ? '' : 'disabled'}>Add to playlist ▾</button>
       ${pl ? `<button class="btn ghost small" id="sRm" ${SEL.size ? '' : 'disabled'}>Remove from this playlist</button>` : ''}
       <button class="btn ghost small" id="sDone">Done</button>
-      <span class="selhint">Tap songs to pick them. You can switch to other lists and keep picking.</span></div>` : ''}${V.coll === 'es' ? esEggHTML() : ''}`;
+      <span class="selhint">Tap songs to pick them. You can switch to other lists and keep picking.</span></div>` : ''}${V.coll === 'es' ? esEggHTML() : ''}${V.coll === 'de' ? '<img class="album-art" src="img/deny-everything.jpg" alt="Deny Everything album cover">' : ''}`;
   $('#mPlay') && ($('#mPlay').onclick = () => playList(L.map(s => s.key), 0, false));
   $('#mQuiz') && ($('#mQuiz').onclick = () => window.SQ && SQ.open());
   $('#mShuf') && ($('#mShuf').onclick = () => playList(L.map(s => s.key), Math.floor(Math.random() * L.length), true));

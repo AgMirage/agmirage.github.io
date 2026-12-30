@@ -207,6 +207,7 @@ body.side-open .music.view.on{grid-template-columns:220px minmax(0,1fr) 360px}
 .lb.new{color:var(--quill)}
 .mmain{display:flex;flex-direction:column;min-height:0;background:rgba(20,14,48,.55);border:1px solid var(--line);border-radius:20px;overflow:hidden}
 .mhead{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:14px;padding:18px 20px 10px}
+.mhead .album-art{order:-1;width:112px;height:112px;border-radius:12px;box-shadow:0 8px 26px rgba(0,0,0,.45)}
 .mhead h2{font-family:var(--serif);font-weight:500;font-size:clamp(26px,2.6vw,36px);margin:0;line-height:1.05}
 .mhead p{margin:4px 0 0;color:var(--mist);font-size:14px}
 .mh-btns{display:flex;flex-wrap:wrap;gap:8px}
