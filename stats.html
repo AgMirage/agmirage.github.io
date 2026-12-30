@@ -589,7 +589,8 @@ function izDayTable(A,id){
     var mark=c.loops.length?'<div class="izloop">🔁 looks like someone looping '+(all?c.loops.map(function(s){return esc(A.songs[s].t);}).join(', '):'it')+'</div>':'';
     var miss=all&&c.missed?'<div class="sub">IZ didn\'t count this for '+c.missed+' song'+(c.missed>1?'s':'')+'</div>':'';
     if(c.fixed)mark+='<div class="izfix">'+IZFIX+(all?' for '+c.fixed+' song'+(c.fixed>1?'s':''):'')+'</div>';
-    return '<tr><td><div class="st">'+esc(izDay(d,A))+'</div>'+mark+'</td><td>'+num('p')+'</td><td>'+(one?IZNO:num('n')+miss)+'</td><td>'+(one&&!c.f?IZNO:num('f'))+'</td><td>'+(one?na:num('l'))+'</td><td>'+(back||(one?na:izOne(A,d,all?'':id,bursts).rbad?IZNO:num('c')))+'</td><td>'+(back?na:one||(!all&&c.missed)?na:num('w'))+'</td><td>'+per+'</td></tr>';});
+    var since=d===A.days[A.days.length-1]&&A.resets&&A.resets.length?'<div class="sub">since '+esc(new Date(izStart(d,A)*1000).toLocaleString([], {month:'short',day:'numeric',hour:'numeric',minute:'2-digit'}))+'</div>':d===A.days[A.days.length-1]&&A.rows.length?'<div class="sub">first seen '+esc(new Date(A.rows[0].t*1000).toLocaleString([], {month:'short',day:'numeric',hour:'numeric',minute:'2-digit'}))+'</div>':'';
+    return '<tr><td><div class="st">'+esc(izDay(d,A))+'</div>'+since+mark+'</td><td>'+num('p')+'</td><td>'+(one?IZNO:num('n')+miss)+'</td><td>'+(one&&!c.f?IZNO:num('f'))+'</td><td>'+(one?na:num('l'))+'</td><td>'+(back||(one?na:izOne(A,d,all?'':id,bursts).rbad?IZNO:num('c')))+'</td><td>'+(back?na:one||(!all&&c.missed)?na:num('w'))+'</td><td>'+per+'</td></tr>';});
   var who=all?'Listens':'People';
   return '<div class="tw"><table class="izt izdays'+(all?' all':'')+'"><thead><tr><th>IZ day</th><th>Plays</th><th>'+who+'</th><th>Finished</th><th>Didn\'t finish</th><th>Came back</th><th>New (estimate)</th><th>Plays per '+(all?'listen':'person')+'</th></tr></thead><tbody>'+rows.join('')+'</tbody></table></div>';}
 function izDays(A,ids){
