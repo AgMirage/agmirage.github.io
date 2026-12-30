@@ -477,5 +477,18 @@ body.np-open .bar{display:none}
 .mfrom{display:block;margin-top:12px;font-size:14px;color:var(--mist)}
 .mfrom select{display:block;width:100%;margin-top:6px;font:15px var(--sans);color:var(--moon);background:#2a1f5c;border:1px solid var(--line);border-radius:10px;padding:9px 10px}
 
+/* duets: each voice has its own side and colour (same layout as the Encore site), so colour isn't the only clue */
+.lyr .vL,.np-lyr .vL{--vc:255,179,217;text-align:left}
+.lyr .vR,.np-lyr .vR{--vc:159,212,255;text-align:right}
+.lyr .vC,.np-lyr .vC{--vc:242,201,125;text-align:center}
+.lyr .tag:is(.vL,.vR,.vC){color:rgb(var(--vc))}
+.lyr p:is(.vL,.vR,.vC),.np-lyr p:is(.vL,.vR,.vC){color:rgb(var(--vc))}
+.lyr.synced p:is(.vL,.vR,.vC),.np-lyr.synced p:is(.vL,.vR,.vC){color:rgba(var(--vc),.5)}
+.lyr.synced p:is(.vL,.vR,.vC).on,.np-lyr.synced p:is(.vL,.vR,.vC).on{color:rgb(var(--vc));text-shadow:0 0 18px rgba(var(--vc),.65)}
+.lyr.synced p:is(.vL,.vR,.vC):hover,.np-lyr.synced p:is(.vL,.vR,.vC):hover{color:rgba(var(--vc),.85)}
+.np-lyr.synced p:is(.vL,.vR,.vC).on span[data-w]{background:linear-gradient(90deg,rgb(var(--vc)) calc(var(--p) - 6%),rgba(var(--vc),.45) calc(var(--p) + 6%));-webkit-background-clip:text;background-clip:text}
+.lyr p.vR,.np-lyr.synced p.vR{transform-origin:right center}
+.lyr p.vC,.np-lyr.synced p.vC{transform-origin:center}
+.np-lyr p small.who{display:block;margin-bottom:2px;font-size:.45em;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:rgb(var(--vc))}
 .np-lyr p small.bg,.lyr p small.bg{display:block;margin-top:3px;font-size:.55em;font-style:italic;font-weight:400;letter-spacing:.03em;opacity:.5;color:inherit}
 .np-lyr p.on small.bg,.lyr p.on small.bg{opacity:.85}
