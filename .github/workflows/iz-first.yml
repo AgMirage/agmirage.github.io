@@ -1,0 +1,39 @@
+name: First play watch (stats.html, Songs on IsekaiZero)
+# Looks at newly released albums every minute to see which song gets played first (tools/stats/iz_first.py).
+# Each run watches for 55 minutes, then starts the next one while there is still something to watch.
+on:
+  schedule:
+    - cron: '17 * * * *'
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/iz-first.yml', 'tools/stats/iz_first.py']
+permissions:
+  contents: write
+  actions: write
+concurrency:
+  group: iz-first
+  cancel-in-progress: false
+jobs:
+  watch:
+    runs-on: ubuntu-latest
+    timeout-minutes: 70
+    steps:
+      - uses: actions/checkout@v4
+        with: { path: site }
+      - name: Watch
+        id: watch
+        run: |
+          git clone -q --depth 1 --branch stats-first "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" data || {
+            mkdir data && git -C data init -q -b stats-first && git -C data remote add origin "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git"; }
+          git -C data config user.name "stats-bot"
+          git -C data config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          python3 site/tools/stats/iz_first.py site/stats.html data 3300
+      - name: Start the next run
+        if: always() && steps.watch.outputs.more != 'no'
+        env: { GH_TOKEN: "${{ github.token }}" }
+        run: |
+          sleep 5
+          n=0; for st in queued pending waiting requested; do
+            c=$(gh api "repos/${{ github.repository }}/actions/workflows/iz-first.yml/runs?status=$st&per_page=5" --jq '.total_count' || echo 0); n=$((n + c)); done
+          if [ "$n" -gt 0 ]; then echo "a run is already waiting"; else gh workflow run iz-first.yml --repo "${{ github.repository }}" --ref main; fi
