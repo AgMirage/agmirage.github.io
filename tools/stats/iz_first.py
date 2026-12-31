@@ -1,11 +1,12 @@
 """Which song gets played first after an album goes out (stats.html, "Songs on IsekaiZero").
 
-Run by .github/workflows/iz-first.yml. Watches the albums in IZALB that are marked watch:1 and reads their public
+Run by .github/workflows/iz-first.yml. Watches the albums in stats.html's IZFIRST (and any it has already started on) and reads their public
 page every minute (every 5 minutes after the first 2 days, stops after 7). Saved in data/iz-first.json on the
 stats-first branch:
   pub     when IZ says the album was published
   first   per song: lo = last look with no play yet, hi = first look with one, at = IZ's "last activity" time when
-          the song had exactly one play at that look (that is when it was played), n = plays at that look
+          the song had exactly one play at that look (that is when it was played), n = plays at that look,
+          rec = found after a gap in watching, so worked out from IZ's times and not seen live
   rows    [plays, listens] per song, a new row only when something changed (for the graph)
 IZ counts a play after 30 seconds of listening, so this is the first PLAY, not the first click. No sign-in is used.
 
@@ -24,9 +25,8 @@ def stamp(s):
 
 
 def watched(html):
-    block = re.search(r'var IZALB=\[(.*?)\];', html, re.S)
-    return [m.group(1) for line in (block.group(1) if block else '').splitlines()
-            for m in [re.search(r"id:'([0-9a-f]{24})'", line)] if m and 'watch:1' in line]
+    block = re.search(r'var IZFIRST=\[(.*?)\];', html, re.S)
+    return re.findall(r"'([0-9a-f]{24})'", block.group(1) if block else '')
 
 
 def fetch(album):
@@ -64,6 +64,8 @@ def update(A, data, now):
     songs, first, rows = A.setdefault('songs', {}), A.setdefault('first', {}), A.setdefault('rows', [])
     before = A.get('checked') or A['pub']  # nothing can have been played before the album went out
     row = dict(rows[-1]['s']) if rows else {}
+    missed = now - before > 3 * (every(A, now) or SLOW)  # nobody was looking for a while
+    found = []
     A['order'] = []
     for t in data['tracks']:
         sid, e = t['_id'], t.get('engagement')
@@ -81,10 +83,19 @@ def update(A, data, now):
                 f['old'] = 1  # it had a play before the album went out (the song was public on its own)
             elif at and plays == 1 and at <= now + 60:
                 f['at'] = at
+            if missed:
+                f['rec'] = 1
+                if 'at' in f:
+                    found.append((at, sid))
             first[sid] = f
             news = True
     if not rows:
         rows.append({'t': A['pub'], 's': {}})
+    for at, sid in sorted(found):  # put the graph's steps where IZ says those plays happened
+        if at > rows[-1]['t']:
+            rows.append({'t': at - 1, 's': rows[-1]['s']})
+            rows.append({'t': at, 's': dict(rows[-1]['s'], **{sid: row[sid]})})
+            before = at
     if row != rows[-1]['s']:
         if rows[-1]['t'] < before:
             rows.append({'t': before, 's': rows[-1]['s']})  # so the graph steps at the right time
@@ -121,6 +132,7 @@ def main(html_path, datadir, seconds):
         H = {'albums': {}}
     with open(html_path) as f:
         ids = watched(f.read())
+    ids += [a for a in H['albums'] if a not in ids]  # once started, keep going even if the list is edited
     end, due, pushed = time.time() + seconds, {}, 0
     while True:
         now, news = int(time.time()), False
