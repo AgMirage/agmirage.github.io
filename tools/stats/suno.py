@@ -28,7 +28,7 @@ SEED_PLAYS = [16, 10, 3, 6, 4, 2, 4, 3, 2, 6, 2]
 
 def seed():
     s = {i: [p, 1, 0] for i, p in zip(SEED_SONGS, SEED_PLAYS)}
-    return {'t': SEED_T, 's': s, 'a': {SEED_ALBUM: [6, 0]}, 'm': [57, 11, 0]}
+    return {'t': SEED_T, 's': s, 'a': {SEED_ALBUM: [6, 0]}, 'm': [58, 11, 0]}
 
 
 def get(path):
@@ -91,7 +91,8 @@ def update(H, data, now):
         a['ids'] = data['tracks'].get(p['id']) or a.get('ids') or []
         al[p['id']] = [n(p, 'play_count'), n(p, 'upvote_count')]
     st = data['stats']
-    me = [n(st, 'play_count__sum'), n(st, 'upvote_count__sum'), n(st, 'followers_count')]
+    # added up from the songs: Suno's own profile totals can lag a play behind them
+    me = [sum(v[0] for v in cur.values()), sum(v[1] for v in cur.values()), n(st, 'followers_count')]
     row = {'t': now, 's': cur, 'a': al, 'm': me}
     same = lambda r: (r['s'], r['a'], r['m']) == (cur, al, me)
     if len(rows) >= 2 and same(rows[-1]) and same(rows[-2]):
