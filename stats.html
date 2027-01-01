@@ -723,7 +723,8 @@ function drawSn(){var el=document.getElementById('sn-body');if(!el)return;
   var tile=function(v,l,x){return '<div class="tile"><div class="v">'+v+'</div><div class="l">'+l+'</div>'+(x?'<div class="x">'+x+'</div>':'')+'</div>';};
   var up=function(g){return g>0?'<b style="color:var(--up)">+'+g+'</b>':String(g);};
   var since=function(id,i){var s=snStart(id);return s?A.now[id][i]-s.v[i]:0;};
-  var mine=function(i){return A.me[i]-A.rows[0].m[i];};
+  var mine=function(i){return A.me[i]-(i<2?Object.keys(A.rows[0].s).reduce(function(t,id){return t+A.rows[0].s[id][i];},0):A.rows[0].m[i]);};
+  var total=function(r,i){return Object.keys(r.s).reduce(function(t,id){return t+r.s[id][i];},0);}; /* added up from the songs: Suno's profile totals can lag behind them */
   var albums=Object.keys(A.albums).filter(function(a){return A.al[a];}),inAlbum={};
   var table=function(list,title,link){
     return '<div class="grp"><h2>'+esc(title)+'</h2>'+(link||'')+'<div class="tw"><table class="izt"><thead><tr><th>Song</th><th>Plays</th><th>Since saving started</th><th>Last 24 h</th><th>Likes</th><th>Comments</th></tr></thead><tbody>'+
@@ -739,7 +740,7 @@ function drawSn(){var el=document.getElementById('sn-body');if(!el)return;
    '<div class="grp"><h2>Over time</h2><div class="gctl"><label class="sub" for="sn-pick">Song </label><select id="sn-pick"><option value="all">All songs</option>'+ids.map(function(id){return '<option value="'+esc(id)+'"'+(id===SNS?' selected':'')+'>'+esc(A.songs[id].t)+'</option>';}).join('')+'</select>'+chips('range',RANGES.map(function(r){return r[0]==='all'?['all','Since tracking started']:r;}),GR.range)+'</div><div class="gsmall"><div class="gsm"><div class="gsh">Plays</div><div class="gbox" id="sn-g0"></div></div><div class="gsm"><div class="gsh">Likes</div><div class="gbox" id="sn-g1"></div></div></div>'+
    '<div class="gsm"><div class="gsh">New plays per song since saving started (the top 8)</div><div class="gleg" id="sn-leg"></div><div class="gbox" id="sn-g2"></div></div></div>';
   var rx=rangeX();
-  [0,1].forEach(function(i){var p=snPts(function(r){return SNS==='all'?r.m[i]:(r.s[SNS]||[])[i];});
+  [0,1].forEach(function(i){var p=snPts(function(r){return SNS==='all'?total(r,i):(r.s[SNS]||[])[i];});
     chart(document.getElementById('sn-g'+i),[{n:i?'Likes':'Plays',c:COL[1],p:p}],{h:150,x0:rx[0],x1:rx[1]});});
   var top=ids.filter(function(id){return since(id,0)>0;}).sort(function(a,b){return since(b,0)-since(a,0);}).slice(0,8);
   var ser=top.map(function(id,k){var s=snStart(id);return {n:A.songs[id].t,c:COL[k],p:snPts(function(r){return r.s[id]?r.s[id][0]-s.v[0]:null;})};});
