@@ -424,15 +424,16 @@ $('#style').onchange = e => { V.style = e.target.value; renderRows(); };
 $('#singer').onchange = e => { V.singer = e.target.value; renderRows(); };
 $('#takes').onchange = e => { V.takes = e.target.checked; renderRows(); };
 $('#rows').addEventListener('click', e => {
+  const pk = e.target.closest('[data-picked]'); if (pk) { STATS.setPicked(pk.dataset.picked === '1'); renderRows(); return; }
   const rg = e.target.closest('[data-range]'); if (rg) { STATS.setRange(rg.dataset.range); renderRows(); return; }
-  const st = e.target.closest('[data-st]'); if (st) { const keys = visible().map(s => s.key); if (!keys.includes(st.dataset.st)) keys.unshift(st.dataset.st); playList(keys, keys.indexOf(st.dataset.st), Q.shuffle); return; }
+  const st = e.target.closest('[data-st]'); if (st) { const keys = visible().map(s => s.key); if (!keys.includes(st.dataset.st)) keys.unshift(st.dataset.st); playList(keys, keys.indexOf(st.dataset.st), Q.shuffle, true); return; }
   const row = e.target.closest('.row'); if (!row) return;
   const k = row.dataset.k;
   if (e.target.closest('.r-more')) return openMenu(e.target.closest('.r-more'), k);
   if (e.target.closest('.r-love')) { toggleLove(k); renderAll(); return; }
   if (e.target.closest('.grip')) return;
   if (SEL) { SEL.has(k) ? SEL.delete(k) : SEL.add(k); row.classList.toggle('picked', SEL.has(k)); const c = row.querySelector('.r-chk'); c && c.setAttribute('aria-checked', SEL.has(k)); renderHead(); return; }
-  const L = visible(); playList(L.map(s => s.key), +row.dataset.i, Q.shuffle);
+  const L = visible(); playList(L.map(s => s.key), +row.dataset.i, Q.shuffle, true);
 });
 $('#rows').addEventListener('dblclick', e => e.preventDefault());
 
@@ -505,13 +506,13 @@ function smartShuffle(keys, prevKey) {
   }
   return out;
 }
-function playList(keys, i, shuffle) {
+function playList(keys, i, shuffle, picked) {
   if (!keys.length) return;
   Q.base = keys.slice(); Q.shuffle = !!shuffle;
   const first = keys[i] || keys[0];
   Q.list = shuffle ? [first, ...smartShuffle(keys.filter(k => k !== first), first)] : keys.slice();
   Q.pos = shuffle ? 0 : Math.max(0, keys.indexOf(first));
-  start(true);
+  start(true, 0, picked);
 }
 function insertNext(k) { if (Q.pos < 0) { Q.list = [k]; Q.pos = 0; start(true); return; } Q.list.splice(Q.pos + 1, 0, k); saveQ(); renderSide(); }
 function appendQ(k) { if (Q.pos < 0) { Q.list = [k]; Q.pos = 0; start(true); return; } Q.list.push(k); saveQ(); renderSide(); }
@@ -574,8 +575,9 @@ function esTrack(t, d) {
 
 /* ---------- player ---------- */
 let counted = {};
-function start(autoplay, at) {
+function start(autoplay, at, picked) {
   const s = BY[Q.list[Q.pos]]; if (!s) return;
+  Q.pick = !!picked; /* did the listener press this song (vs shuffle / queue)? only used by My listening */
   audio.src = s.audio; if (at) audio.currentTime = at;
   if (autoplay) audio.play().catch(() => {});
   $('#barArt').src = s.thumb; $('#barArt').onerror = () => { $('#barArt').onerror = null; $('#barArt').src = s.full; };
@@ -595,7 +597,7 @@ function next(auto) {
   start(true);
 }
 function prev() { if (audio.currentTime > 4 || Q.pos <= 0) { audio.currentTime = 0; return; } Q.pos--; start(true); }
-function restore() { paintToggles(); if (Q.pos >= 0 && Q.list[Q.pos]) start(false, Q.t || 0); }
+function restore() { paintToggles(); if (Q.pos >= 0 && Q.list[Q.pos]) start(false, Q.t || 0, Q.pick); }
 audio.addEventListener('play', () => { $('#pp').textContent = '⏸'; $('#pp').setAttribute('aria-label', 'Pause'); document.body.classList.add('is-playing'); npPP(); });
 audio.addEventListener('pause', () => { $('#pp').textContent = '▶'; $('#pp').setAttribute('aria-label', 'Play'); document.body.classList.remove('is-playing'); saveQ(); npPP(); });
 audio.addEventListener('loadedmetadata', () => { const s = BY[Q.list[Q.pos]]; if (s && !s.dur && isFinite(audio.duration)) { s.dur = Math.round(audio.duration); DUR[s.key] = s.dur; store.set('nqDur', DUR); } $('#tdur').textContent = fmt(audio.duration); });
@@ -607,7 +609,7 @@ audio.addEventListener('timeupdate', () => {
   if (d && t / d > .8 && !counted.f) { counted.f = 1; hit('f-' + Q.list[Q.pos]); }
   if (Date.now() - lastSave > 5000) { lastSave = Date.now(); saveQ(); }
   syncLyrics(t); npTick(t, d); esTrack(t, d);
-  if (STATS && STATS.tick(Q.list[Q.pos], t, d, !audio.paused && !audio.seeking) && V.coll === 'stats') renderRows(true);
+  if (STATS && STATS.tick(Q.list[Q.pos], t, d, !audio.paused && !audio.seeking, Q.pick || Q.repeat === 'one') && V.coll === 'stats') renderRows(true);
 });
 audio.addEventListener('ended', () => next(true));
 let seeking = false;
@@ -667,7 +669,7 @@ function fillQueue(body) {
     const i = +it.dataset.i;
     if (e.target.closest('.qx')) { Q.list.splice(i, 1); saveQ(); renderSide(); return; }
     if (e.target.closest('.grip')) return;
-    Q.pos = i; start(true);
+    Q.pos = i; start(true, 0, true);
   };
   sortable(ql, '.qi', (from, to) => { const a = Q.list, o = Q.pos + 1; a.splice(o + to, 0, a.splice(o + from, 1)[0]); saveQ(); renderSide(); });
 }
