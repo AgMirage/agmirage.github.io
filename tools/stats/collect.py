@@ -86,6 +86,11 @@ try:
     iz_story.run(html, os.path.join(os.path.dirname(os.path.abspath(OUT)), 'iz-story.json'))
 except Exception as e:
     print('iz story failed:', repr(e))
+try:
+    import os, suno
+    suno.run(html, os.path.join(os.path.dirname(os.path.abspath(OUT)), 'suno.json'))
+except Exception as e:
+    print('suno failed:', repr(e))
 try:  # last: the playlist walk is the slow one, so everything above is already written
     import os, iz_lists
     iz_lists.run(html, os.path.join(os.path.dirname(os.path.abspath(OUT)), 'iz-lists.json'))

@@ -250,6 +250,8 @@ var IZALB=[
  {id:'6b334a62028c67f80c3aa90c',t:'Day Off: Encore Love Songs [Extra]',s:'Encore Love Songs'},
  {id:'6b374939ddad75818c619c0a',t:'Ruined for Good',s:'Ruined for Good'}
 ]; /* a = songs in Set A (the rest are Set B), or b = songs in Set B (the rest are Set A); pair = two takes of one song */
+/* The public Suno profile whose numbers are saved by tools/stats/suno.py (it reads this); new songs and albums show up by themselves. */
+var SUNO='what_is_c8h10n4o2';
 /* Releases checked every minute after they go out for which song is played first (tools/stats/iz_first.py). One [group] per release, each raced on its own. Its own list, so editing an album's line can't switch the watch off. */
 var IZFIRST=[['6b374939ddad75818c619c0a'],['6b337a4ca5dfa1989857397d','6b3385a372570a0d3bfe003b','6b334a62028c67f80c3aa90c']];
 function izGroup(id){return IZFIRST.find(function(g){return g.indexOf(id)>=0;});}
@@ -297,6 +299,8 @@ function snapNow(){var cur={};Object.keys(C).forEach(function(k){cur[k]=C[k];});
     cur['izal/'+a+'/0']=izSum(n,0);cur['izal/'+a+'/1']=A.album[1];cur['izal/'+a+'/2']=A.album[2];cur['izal/'+a+'/f']=izFin(A,'all');
     if(IZL&&IZL.checked){cur['izpl/'+a]=izLists(A.order).length;A.order.forEach(function(id){cur['izpl/s/'+id]=izLists([id]).length;});}});
   if(IZD&&IZD.charts)Object.keys(IZD.charts).forEach(function(c){var R=IZD.charts[c].rows,p=R[R.length-1].p;cur['izch/'+c]=1;Object.keys(p).forEach(function(k){cur['izch/'+c+'/'+k]=p[k];});});
+  if(SND&&SND.now){Object.keys(SND.now).forEach(function(id){SND.now[id].forEach(function(v,i){cur['sn/'+id+'/'+i]=v;});});
+    Object.keys(SND.al).forEach(function(id){SND.al[id].forEach(function(v,i){cur['snal/'+id+'/'+i]=v;});});SND.me.forEach(function(v,i){cur['snme/'+i]=v;});}
   Object.keys(KP).forEach(function(k){cur[k]=KP[k];});
   if(STD)Object.keys(STD.stories).forEach(function(k){var R=STD.stories[k].rows;R[R.length-1].n.forEach(function(v,i){cur['izst/'+k+'/'+i]=v;});});
   Object.keys(OO).forEach(function(id){var d=OO[id];['chatUserCount','chatCount','totalMessageCount','likeCount','commentCount'].forEach(function(f){cur['ooc/'+id+'/'+f]=d[f];});});
@@ -525,7 +529,7 @@ function drawStory(s){var box=document.getElementById('gs-'+s.id);if(!box)return
 function drawHub(){var box=document.getElementById('gs-hub');if(!box)return;var rx=rangeX(),list=[['a0','People'],['a1','Visits'],['a2','Song plays']];
   box.innerHTML=list.map(function(m){return '<div class="gsm"><div class="gsh">'+m[1]+'<span class="gsd" id="gd-hub-'+m[0]+'"></span></div><div class="gbox" id="gc-hub-'+m[0]+'"></div></div>';}).join('');
   list.forEach(function(m){var p=pts('hub',['a',m[0][1]]);chart(document.getElementById('gc-hub-'+m[0]),[{n:m[1],c:COL[0],p:p}],{h:150,x0:rx[0],x1:rx[1]});var g=grow(p,864e5);document.getElementById('gd-hub-'+m[0]).textContent=g!=null?'+'+g+' in 24h':'';});}
-function drawCur(){var t=(location.hash||'#all').slice(1);if(t==='chars'){drawChars();}else if(t==='iz-songs'){drawIz();}else if(t==='iz-story'){drawSt();}else if(t==='all'||!document.getElementById('s-'+t)){drawGraphs();var gf=document.getElementById('g-fol');if(gf){var rx=rangeX();chart(gf,[{n:'Followers',c:COL[6],p:fpts()}],{h:150,x0:rx[0],x1:rx[1]});}drawGrowth();drawHours();}else if(t==='hub')drawHub();else{var s=S.find(function(x){return x.id===t;});if(s)drawStory(s);}
+function drawCur(){var t=(location.hash||'#all').slice(1);if(t==='chars'){drawChars();}else if(t==='iz-songs'){drawIz();}else if(t==='iz-story'){drawSt();}else if(t==='suno'){drawSn();}else if(t==='all'||!document.getElementById('s-'+t)){drawGraphs();var gf=document.getElementById('g-fol');if(gf){var rx=rangeX();chart(gf,[{n:'Followers',c:COL[6],p:fpts()}],{h:150,x0:rx[0],x1:rx[1]});}drawGrowth();drawHours();}else if(t==='hub')drawHub();else{var s=S.find(function(x){return x.id===t;});if(s)drawStory(s);}
   var n=(HIST&&HIST.rows||[]).length,first=n?HIST.rows[0].t*1000:null;
   document.querySelectorAll('.gnote').forEach(function(el){el.textContent=n?'Saved every 30 min since '+tLabel(first,true)+' ('+n+' snapshots) plus right now. Dashed line = no snapshots in between (e.g. launch day to when tracking started).':'Snapshots start every 30 min from now on; for now the graph shows launch and right now.';});
   document.querySelectorAll('[data-range]').forEach(function(b){b.classList.toggle('on',b.dataset.range===GR.range);});}
@@ -703,6 +707,45 @@ function drawIz(){var el=document.getElementById('iz-body');if(!el)return;
   izBars(document.getElementById('iz-g2'),A.days.filter(function(d){return rx[0]==null||d.to*1000>=rx[0];}).slice(-14).map(function(d){return {n:izDay(d,A),v:all?izSum(d.s,2):((d.s[IZS]||[])[2]||0)};}));}
 document.addEventListener('click',function(e){var b=e.target.closest('[data-iza]'),s=e.target.closest('[data-izs]');if(b){IZPICKED=true;IZA=b.dataset.iza;IZS='all';drawIz();}else if(s){IZS=s.dataset.izs;drawIz();document.getElementById('iz-days').scrollIntoView({block:'start',behavior:'smooth'});}});
 document.addEventListener('change',function(e){if(e.target.classList.contains('iz-pick')){var pid=e.target.id;IZS=e.target.value;drawIz();var n=document.getElementById(pid);if(n)n.focus();}});
+/* ---------- Songs on Suno ----------
+   Saved every 30 min by tools/stats/suno.py (stats-data/suno.json) from the public profile. now: [plays, likes, comments] per song;
+   al: [plays, likes] per album; me: [plays, likes, followers]; rows = the history. All-time numbers only, so "since release" is
+   worked out from the first saved row that has the song. */
+var SND=null,SNERR=false,SNS='all';
+async function loadSn(){try{var r=await fetch('https://raw.githubusercontent.com/AgMirage/agmirage.github.io/stats-data/suno.json?t='+Math.floor(Date.now()/60000));if(!r.ok)throw new Error(r.status);SND=await r.json();SNERR=false;}catch(e){SNERR=true;}}
+function snStart(id){var r=SND.rows.find(function(r){return r.s[id];});return r?{t:r.t,v:r.s[id]}:null;}
+function snPts(get){var out=[];SND.rows.forEach(function(r){var v=get(r);if(v==null)return;var l=out[out.length-1];out.push([r.t*1000,v,!!l&&v!==l[1]&&r.t*1000-l[0]>3*3600e3]);});return out;}
+function drawSn(){var el=document.getElementById('sn-body');if(!el)return;
+  if(!SND||!SND.now){el.innerHTML='<p class="note">'+(SNERR||SND?'No Suno numbers saved yet, or they couldn\'t be loaded just now. They are saved about every 30 min; press Refresh to try again.':'Loading...')+'</p>';return;}
+  var A=SND,ids=Object.keys(A.now);if(SNS!=='all'&&!A.now[SNS])SNS='all';
+  var dayAgo=Date.now()/1000-86400,base=null;A.rows.forEach(function(r){if(r.t<=dayAgo)base=r;});
+  var stale=Date.now()-A.checked*1000>3*3600e3,start=A.rows[0].t*1000;
+  var tile=function(v,l,x){return '<div class="tile"><div class="v">'+v+'</div><div class="l">'+l+'</div>'+(x?'<div class="x">'+x+'</div>':'')+'</div>';};
+  var up=function(g){return g>0?'<b style="color:var(--up)">+'+g+'</b>':String(g);};
+  var since=function(id,i){var s=snStart(id);return s?A.now[id][i]-s.v[i]:0;};
+  var mine=function(i){return A.me[i]-A.rows[0].m[i];};
+  var albums=Object.keys(A.albums).filter(function(a){return A.al[a];}),inAlbum={};
+  var table=function(list,title,link){
+    return '<div class="grp"><h2>'+esc(title)+'</h2>'+(link||'')+'<div class="tw"><table class="izt"><thead><tr><th>Song</th><th>Plays</th><th>Since saving started</th><th>Last 24 h</th><th>Likes</th><th>Comments</th></tr></thead><tbody>'+
+    list.map(function(id,k){var n=A.now[id],d=function(i){return delta('sn/'+id+'/'+i,n[i]);};
+      return '<tr><td><div class="st">'+(k+1)+'. <a href="https://suno.com/song/'+esc(id)+'" target="_blank" rel="noopener">'+esc(A.songs[id].t)+'</a></div></td><td>'+n[0]+d(0)+'</td><td>'+up(since(id,0))+'</td><td>'+(base&&base.s[id]?up(n[0]-base.s[id][0]):'<span class="n0">-</span>')+'</td><td>'+n[1]+d(1)+'</td><td>'+n[2]+d(2)+'</td></tr>';}).join('')+'</tbody></table></div></div>';};
+  var tables=albums.map(function(a){var al=A.albums[a],list=al.ids.filter(function(id){return A.now[id];});list.forEach(function(id){inAlbum[id]=1;});
+    return table(list,al.t,'<p class="note" style="margin-top:0">'+A.al[a][0]+delta('snal/'+a+'/0',A.al[a][0])+' album plays, '+A.al[a][1]+delta('snal/'+a+'/1',A.al[a][1])+' album likes. <a href="https://suno.com/album/'+esc(a)+'" target="_blank" rel="noopener">Open the album</a></p>');}).join('');
+  var rest=ids.filter(function(id){return !inAlbum[id];}).sort(function(a,b){return A.now[b][0]-A.now[a][0];});
+  if(rest.length)tables+=table(rest,albums.length?'Not on an album':'Every song');
+  el.innerHTML='<p class="note" style="margin-top:0">Saved '+ago(A.checked*1000)+(stale?'. <b style="color:var(--gold)">That\'s older than it should be, so the saver may be stuck.</b>':', new numbers every 30 min or so.')+' <a href="https://suno.com/@'+SUNO+'" target="_blank" rel="noopener">Open the profile</a></p>'+
+   '<div class="tiles">'+[['song plays',0],['song likes',1],['followers',2]].map(function(x){var i=x[1];return tile(A.me[i]+delta('snme/'+i,A.me[i]),x[0],up(mine(i))+' since '+tLabel(start,true));}).join('')+tile(ids.length,'published songs')+'</div>'+tables+
+   '<p class="note">Suno shows only all-time totals, so this page saves them and works out the changes. The starting line is '+tLabel(start,true)+', when Ruined for Good went out: plays and likes from before that are in the totals, and Suno doesn\'t say whose they are. It may count your own listening too. Suno shows no finishes and no listener numbers.</p>'+
+   '<div class="grp"><h2>Over time</h2><div class="gctl"><label class="sub" for="sn-pick">Song </label><select id="sn-pick"><option value="all">All songs</option>'+ids.map(function(id){return '<option value="'+esc(id)+'"'+(id===SNS?' selected':'')+'>'+esc(A.songs[id].t)+'</option>';}).join('')+'</select>'+chips('range',RANGES.map(function(r){return r[0]==='all'?['all','Since tracking started']:r;}),GR.range)+'</div><div class="gsmall"><div class="gsm"><div class="gsh">Plays</div><div class="gbox" id="sn-g0"></div></div><div class="gsm"><div class="gsh">Likes</div><div class="gbox" id="sn-g1"></div></div></div>'+
+   '<div class="gsm"><div class="gsh">New plays per song since saving started (the top 8)</div><div class="gleg" id="sn-leg"></div><div class="gbox" id="sn-g2"></div></div></div>';
+  var rx=rangeX();
+  [0,1].forEach(function(i){var p=snPts(function(r){return SNS==='all'?r.m[i]:(r.s[SNS]||[])[i];});
+    chart(document.getElementById('sn-g'+i),[{n:i?'Likes':'Plays',c:COL[1],p:p}],{h:150,x0:rx[0],x1:rx[1]});});
+  var top=ids.filter(function(id){return since(id,0)>0;}).sort(function(a,b){return since(b,0)-since(a,0);}).slice(0,8);
+  var ser=top.map(function(id,k){var s=snStart(id);return {n:A.songs[id].t,c:COL[k],p:snPts(function(r){return r.s[id]?r.s[id][0]-s.v[0]:null;})};});
+  document.getElementById('sn-leg').innerHTML=ser.map(function(s){return '<span class="gl" style="display:inline-block;margin:0 6px 6px 0"><i style="background:'+s.c+'"></i>'+esc(s.n)+'</span>';}).join('');
+  chart(document.getElementById('sn-g2'),ser,{h:240,x0:rx[0],x1:rx[1],empty:'No new plays yet.'});}
+document.addEventListener('change',function(e){if(e.target.id==='sn-pick'){SNS=e.target.value;drawSn();var n=document.getElementById('sn-pick');if(n)n.focus();}});
 /* ---------- Story on IsekaiZero ----------
    Saved every 30 min by tools/stats/iz_story.py (stats-data/iz-story.json). Row: n = totals in STF order, c = IZ's own [chats, messages] as [today, week, month], p = [popularity, trending].
    Impressions and feed views carry IZ's own names because IZ doesn't explain them. */
@@ -753,9 +796,9 @@ function graphBlock(id){return '<div class="grp"><h2>Over time</h2><div class="g
 
 /* ---------- build the page ---------- */
 var nav=document.getElementById('nav'),main=document.getElementById('main');
-var TABS=[['all','All sites']].concat([['hub','My hub'],['chars','Character titles'],['iz-story','Story on IsekaiZero'],['iz-songs','Songs on IsekaiZero']]).concat(S.map(function(s){return [s.id,s.t];}));
+var TABS=[['all','All sites']].concat([['hub','My hub'],['chars','Character titles'],['iz-story','Story on IsekaiZero'],['iz-songs','Songs on IsekaiZero'],['suno','Songs on Suno']]).concat(S.map(function(s){return [s.id,s.t];}));
 /* Stories grouped by series in the side list and the All stories table (the owner, Dec 16). A story missing here lands in "Other stories". */
-var GROUPS=[['Overview',['all','hub','chars']],['Class Zero',['misfits','unsealed']],['Music academies',['encore','encore-v2','idol-gate']],['The Stars',['stars-going-out','thousand-years']],['Standalones',['eighth-sin','eight-worlds','watched-them-die']],['IsekaiZero',['iz-story','iz-songs','eight-worlds-m17','iz-hub']]];
+var GROUPS=[['Overview',['all','hub','chars']],['Class Zero',['misfits','unsealed']],['Music academies',['encore','encore-v2','idol-gate']],['The Stars',['stars-going-out','thousand-years']],['Standalones',['eighth-sin','eight-worlds','watched-them-die']],['IsekaiZero',['iz-story','iz-songs','eight-worlds-m17','iz-hub']],['Suno',['suno']]];
 (function(){var seen={};GROUPS.forEach(function(g){g[1].forEach(function(id){seen[id]=1;});});var rest=TABS.filter(function(t){return !seen[t[0]];}).map(function(t){return t[0];});if(rest.length)GROUPS.push(['Other stories',rest]);})();
 var TNAME={};TABS.forEach(function(t){TNAME[t[0]]=t[1];});
 function shortName(id,g){var n=TNAME[id]||id;return g==='Class Zero'?n.replace(/^Class Zero:\s*/,''):n;}
@@ -816,6 +859,7 @@ html+='<section id="s-chars"><div class="tw"><table><thead><tr><th>Character</th
  '<div class="grp"><h2>Over time</h2><div class="gctl">'+chips('range',RANGES,GR.range)+'</div><div class="gsmall" id="gs-chars"></div><p class="note gnote"></p></div></section>';
 html+='<section id="s-iz-story"><div class="shead"><span class="dot" style="background:'+COL[0]+'"></span><h3>Story on IsekaiZero</h3></div><div id="st-body"></div></section>';
 html+='<section id="s-iz-songs"><div class="shead"><span class="dot" style="background:'+COL[6]+'"></span><h3>Songs on IsekaiZero</h3></div><div class="gctl" id="iz-tabs">'+IZALB.map(function(a){return [a.id,a.s];}).concat([['cmp','Set A vs Set B']]).map(function(x){return '<button class="gc" data-iza="'+x[0]+'">'+esc(x[1])+'</button>';}).join('')+'</div><div id="iz-body"></div></section>';
+html+='<section id="s-suno"><div class="shead"><span class="dot" style="background:'+COL[1]+'"></span><h3>Songs on Suno</h3></div><div id="sn-body"></div></section>';
 html+='<section id="s-hub"><div class="links"><a href="/" target="_blank" rel="noopener">Open my hub</a></div>'+
  '<div class="tiles">'+[['visitors','people (first visits)'],['visits','visits'],['plays','song plays']].map(function(k){return '<div class="tile"><div class="v">'+slot(HUB.ns+'/'+k[0])+'</div><div class="l">'+k[1]+'</div></div>';}).join('')+'</div>'+
  graphBlock('hub')+detailBlock(HUB.ns)+'<div class="grp"><h2>Where visits came from (since Dec 13)</h2><div class="chips pg">'+FROM.slice(1).map(function(f){return '<span class="chip">'+f[1]+'<b>'+slot(HUB.ns+'/from-'+f[0])+'</b></span>';}).join('')+'</div></div>'+
@@ -851,7 +895,7 @@ main.innerHTML=html;
 var PANES={all:[['Summary',/Totals|All stories/],['Compare',/^Compare stories/],['New & busy times',/New since|What time/],['Graphs',/over time|First days/i],['Site → OOC',/Site → OOC/],['Profile',/OOC profile/]],
   hub:[['Summary',/^$/],['Graphs',/Over time/],['Visitors',/Visitors in detail|Where visits|Tab opens|Visitor language|Visit path/],['Codes & secrets',/Secret page|Listening codes/],['Poll',/poll/i],['Clicks',/Clicks on each/],['Songs',/Songs played|Loved songs|Listening habits/]],
   story:[['Summary',/On OOC|How engaged|From my hub|^Website/],['Graphs',/Over time/],['Visitors',/Visitors in detail|Where visits|Tab opens|Visitor language|Visit path/],['Eggs & quizzes',/Easter egg|Secret page|quiz|Textbook|exam|guide/i],['Poll',/poll/i],['Clicks & extras',null],['Songs',/Songs played|Song previews|Listening habits/]]};
-function setupPanes(){document.querySelectorAll('section').forEach(function(sec){var id=sec.id.slice(2);if(id==='chars'||id==='iz-songs'||id==='iz-story')return;var P=PANES[id]||PANES.story;
+function setupPanes(){document.querySelectorAll('section').forEach(function(sec){var id=sec.id.slice(2);if(id==='chars'||id==='iz-songs'||id==='iz-story'||id==='suno')return;var P=PANES[id]||PANES.story;
   var grps=[].slice.call(sec.querySelectorAll(':scope > .grp')),used={};
   grps.forEach(function(g){var h=(g.querySelector('h2')||{}).textContent||'',k=-1;
     /* Songs first (so 'Song previews' isn't caught by other panes), then the rest in order; no match = the catch-all pane */
@@ -988,7 +1032,7 @@ async function loadAll(){
   LAZY=!DUMP&&!FORCE&&CT&&Date.now()-CT<12*3600000;NOLIVE=!DUMP&&!FORCE&&CT&&Date.now()-CT<45*60000;FULL=!NOLIVE&&!LAZY;FORCE=false;LIVEG={};JOBS={};DET={};
   prefill();pcts();if(CT)document.getElementById('upd').textContent=NOLIVE?'Numbers saved '+ago(CT)+' · checking the rest...':'Showing numbers saved '+ago(CT)+' · updating live...';
   route();
-  Promise.all([loadIz(),loadSt()]).then(function(){if(my===GEN){drawIz();drawSt();}});
+  Promise.all([loadIz(),loadSt(),loadSn()]).then(function(){if(my===GEN){drawIz();drawSt();drawSn();}});
   HP=loadHist();var hp=HP,o=loadOOC();loadProfile().then(drawKpis);loadChars();o.then(function(){drawConv();drawKpis();});Promise.all([o,hp]).then(function(){GRREADY=true;drawCur();});
   var first=[];
   S.forEach(function(s){if(!s.ns)return;first.push(want(s.ns,'visitors','all'),want(s.ns,'visits','all'));if(s.songs)first.push(want(s.ns,'plays','all'));});
