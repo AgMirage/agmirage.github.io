@@ -156,6 +156,7 @@ const store = {
   set(k, v) { k = (CFG.sp || '') + k; try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} }
 };
 let LIB = [], BY = {};
+const STATS = !CFG.sources && window.NQStats ? window.NQStats : null; /* "My listening", main hub only */
 /* taken off the player but still on their own site: the Rise Up take sings its own prompt */
 const HIDDEN = new Set(['encx-spare-rise-up']);
 let PL = store.get('nqPlaylists', []);
@@ -230,7 +231,7 @@ async function loadLibrary() {
   if (Q.pos >= Q.list.length) Q.pos = Q.list.length - 1;
   PL.forEach(p => p.songs = p.songs.filter(k => BY[k]));
   fillSelects();
-  if (!(V.coll === 'start' || V.coll === 'all' || V.coll === 'liked' || COLLS.some(c => c.id === V.coll) || curPL())) V.coll = 'start';
+  if (!((STATS && V.coll === 'stats') || V.coll === 'start' || V.coll === 'all' || V.coll === 'liked' || COLLS.some(c => c.id === V.coll) || curPL())) V.coll = 'start';
   if (V.style && ![...$('#style').options].some(o => o.value === V.style)) V.style = '';
   if (V.singer && ![...$('#singer').options].some(o => o.value === V.singer)) V.singer = '';
   $('#q').value = V.q; $('#sort').value = V.sort; $('#style').value = V.style; $('#singer').value = V.singer; $('#takes').checked = V.takes;
@@ -254,6 +255,7 @@ function renderLib() {
   const count = id => id === 'start' ? STARTER.filter(k => BY[k]).length : id === 'all' ? LIB.length : id === 'liked' ? [...LOVED].filter(k => BY[k]).length : LIB.filter(s => s.coll === id).length;
   $('#lib').innerHTML = `
     <h3>Library</h3>
+    ${STATS ? `<button class="lb mine${V.coll === 'stats' ? ' on' : ''}" data-c="stats">📊 My listening</button>` : ''}
     ${COLLS.filter(c => c.id === 'all' || c.id === 'liked' || count(c.id)).map(c => `<button class="lb${V.coll === c.id ? ' on' : ''}" data-c="${c.id}">${esc(c.name)}<span>${count(c.id)}</span></button>`).join('')}
     <h3>Playlists</h3>
     ${PL.map(p => `<button class="lb${V.coll === 'pl:' + p.id ? ' on' : ''}" data-c="pl:${p.id}">${esc(p.name)}<span>${p.songs.length}</span></button>`).join('')}
@@ -307,6 +309,7 @@ function fillSelects() {
 }
 function visible() {
   const pl = curPL();
+  if (STATS && V.coll === 'stats') return STATS.ranked(k => !!BY[k]).map(x => BY[x.k]);
   let L = pl ? pl.songs.map(k => BY[k]) : V.coll === 'start' ? STARTER.map(k => BY[k]).filter(Boolean) : V.coll === 'all' ? LIB.slice() : V.coll === 'liked' ? [...LOVED].map(k => BY[k]).filter(Boolean) : LIB.filter(s => s.coll === V.coll);
   if (!V.takes && !pl && V.coll !== 'encx' && V.coll !== 'v2x') L = L.filter(s => !s.spare);
   if (V.style) L = L.filter(s => s.styles.includes(V.style));
@@ -328,6 +331,11 @@ const fmt = s => (s && isFinite(s)) ? `${Math.floor(s / 60)}:${String(Math.floor
 const totalTime = L => { const m = Math.round(L.reduce((t, s) => t + (s.dur || 0), 0) / 60); return m >= 60 ? `${Math.floor(m / 60)} hr ${m % 60} min` : `${m} min`; };
 function renderHead() {
   const pl = curPL(), L = visible();
+  if (STATS && V.coll === 'stats') {
+    $('#mhead').innerHTML = `<div class="mh-text"><h2>My listening</h2><p>${esc(STATS.rangeName())}</p></div><div class="mh-btns"><button class="btn solid" id="mPlay" ${L.length ? '' : 'disabled'}>▶ Play my most played</button></div>`;
+    $('#mPlay').onclick = () => playList(L.map(s => s.key), 0, false);
+    return;
+  }
   const name = pl ? pl.name : (COLLS.find(c => c.id === V.coll) || {}).name || 'Songs';
   $('#mhead').innerHTML = `
     <div class="mh-text"><h2>${esc(name)}</h2><p>${L.length} song${L.length === 1 ? '' : 's'}${L.length ? ', ' + totalTime(L) : ''}${pl ? ' · your playlist' : ''}</p></div>
@@ -364,7 +372,11 @@ let lastRows = '';
 function renderRows(soft) {
   if (DRAGGING) { dragPending.rows = true; return; } /* never redraw the list under a drag */
   saveV();
+  const mine = !!STATS && V.coll === 'stats';
+  $('#music').classList.toggle('stats-on', mine);
+  if (mine && SEL) { SEL = null; document.body.classList.remove('sel-mode'); }
   renderHead();
+  if (mine) { const h = STATS.html(BY, esc, Q.list[Q.pos]); if (soft && h === lastRows) return; lastRows = h; $('#rows').innerHTML = h; return; }
   const L = visible(), pl = curPL(), cur = Q.list[Q.pos];
   const own = ownList(), drag = own && !SEL && V.sort === 'default' && !V.q && !V.style && !V.singer;
   const so = $('#sort'); so.options[0].text = own ? 'My order' : V.coll === 'all' ? 'Recommended (mixed)' : 'Story order'; so.querySelector('[value=added]').hidden = !own;
@@ -412,6 +424,8 @@ $('#style').onchange = e => { V.style = e.target.value; renderRows(); };
 $('#singer').onchange = e => { V.singer = e.target.value; renderRows(); };
 $('#takes').onchange = e => { V.takes = e.target.checked; renderRows(); };
 $('#rows').addEventListener('click', e => {
+  const rg = e.target.closest('[data-range]'); if (rg) { STATS.setRange(rg.dataset.range); renderRows(); return; }
+  const st = e.target.closest('[data-st]'); if (st) { const keys = visible().map(s => s.key); if (!keys.includes(st.dataset.st)) keys.unshift(st.dataset.st); playList(keys, keys.indexOf(st.dataset.st), Q.shuffle); return; }
   const row = e.target.closest('.row'); if (!row) return;
   const k = row.dataset.k;
   if (e.target.closest('.r-more')) return openMenu(e.target.closest('.r-more'), k);
@@ -568,7 +582,7 @@ function start(autoplay, at) {
   $('#barTitle').textContent = s.title; $('#barSub').textContent = `${s.singer} · ${s.story}`;
   document.body.classList.add('has-song');
   if ('mediaSession' in navigator && window.MediaMetadata) navigator.mediaSession.metadata = new MediaMetadata({ title: s.title, artist: s.singer, album: s.story, artwork: [{ src: new URL(s.thumb, location.href).href, sizes: '360x360', type: 'image/jpeg' }] });
-  esLis = 0; esLast = -1;
+  esLis = 0; esLast = -1; STATS && STATS.reset();
   counted = {}; if (autoplay) { hit('plays'); hit('p-' + s.key); }
   saveQ(); paintToggles(); renderRows(true); renderSide(); markPlaying(); renderNP(); paintLove();
 }
@@ -593,6 +607,7 @@ audio.addEventListener('timeupdate', () => {
   if (d && t / d > .8 && !counted.f) { counted.f = 1; hit('f-' + Q.list[Q.pos]); }
   if (Date.now() - lastSave > 5000) { lastSave = Date.now(); saveQ(); }
   syncLyrics(t); npTick(t, d); esTrack(t, d);
+  if (STATS && STATS.tick(Q.list[Q.pos], t, d, !audio.paused && !audio.seeking) && V.coll === 'stats') renderRows(true);
 });
 audio.addEventListener('ended', () => next(true));
 let seeking = false;
@@ -828,6 +843,7 @@ const VIEWS = CFG.views || ['home', 'stories', 'music', 'about'];
 function route() {
   let id = location.hash.slice(1) || 'home', target = null;
   if (id === 'eighth-sin-songs') { V.coll = 'es'; id = 'music'; history.replaceState(null, '', '#music'); renderAll(); }
+  if (id === 'listening' && STATS) { V.coll = 'stats'; id = 'music'; history.replaceState(null, '', '#music'); renderAll(); }
   if (id === 'unreleased') { V.coll = 'sf'; id = 'music'; history.replaceState(null, '', '#music'); renderAll(); }
   if (id.startsWith('s-')) { target = id; id = 'stories'; }
   if (!VIEWS.includes(id)) id = 'home';
