@@ -131,6 +131,7 @@ const SOURCES = CFG.sources || [
   { key: 'wt', story: 'I Watched Them Die', base: '/watched-them-die/', files: ['data/site.json'], color: '#f2cf7a' },
   { key: 'de', story: 'Deny Everything', base: '', files: ['data/deny-everything.json'], color: '#c3a6ff' },
   { key: 'rg', story: 'Ruined for Good', base: '', files: ['data/ruined-for-good.json'], color: '#ffb46b' },
+  { key: 'ptl', story: 'Play It a Little Louder', base: '', files: ['data/play-it-a-little-louder.json'], color: '#e8b04a' },
   { key: 'single', story: 'Single', base: '', files: ['data/singles.json'], color: '#ff8fb8' },
 ];
 /* Best songs first: the same "Begin here" picks as the Encore sites, so a new listener doesn't start on a weak track. */
@@ -138,6 +139,7 @@ const STARTER = CFG.starter || ['skin-and-static', 'rg-ruined-everyone-else', 'r
 const COLLS = CFG.colls || [
   { id: 'start', name: 'Start here' },
   { id: 'all', name: 'All songs' },
+  { id: 'ptl', name: 'Play It a Little Louder', keys: ['ptl-dont-love-me-back', 'ptl-hate-that-i-want-you', 'ptl-everybody-but-me', 'ptl-cant-turn-you-off', 'ptl-ruined-everyone-else', 'closer-no-ones-listening', 'ptl-strangers-again', 'skin-and-static', 'a-little-louder'] },
   { id: 'rg', name: 'Ruined for Good' },
   { id: 'de', name: 'Deny Everything' },
   { id: 'single', name: 'Singles' },
@@ -158,6 +160,8 @@ const store = {
   set(k, v) { k = (CFG.sp || '') + k; try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} }
 };
 let LIB = [], BY = {};
+/* a list's songs: an album with `keys` plays them in that order (it can borrow singles, so one song keeps one play and love count) */
+const inColl = id => { const c = COLLS.find(x => x.id === id); return c && c.keys ? c.keys.map(k => BY[k]).filter(Boolean) : LIB.filter(s => s.coll === id); };
 const STATS = !CFG.sources && window.NQStats ? window.NQStats : null; /* "My listening", main hub only */
 /* taken off the player but still on their own site: the Rise Up take sings its own prompt */
 const HIDDEN = new Set(['encx-spare-rise-up']);
@@ -254,7 +258,7 @@ async function probeDurations() {
 
 /* ---------- library sidebar ---------- */
 function renderLib() {
-  const count = id => id === 'start' ? STARTER.filter(k => BY[k]).length : id === 'all' ? LIB.length : id === 'liked' ? [...LOVED].filter(k => BY[k]).length : LIB.filter(s => s.coll === id).length;
+  const count = id => id === 'start' ? STARTER.filter(k => BY[k]).length : id === 'all' ? LIB.length : id === 'liked' ? [...LOVED].filter(k => BY[k]).length : inColl(id).length;
   $('#lib').innerHTML = `
     <h3>Library</h3>
     ${STATS ? `<button class="lb mine${V.coll === 'stats' ? ' on' : ''}" data-c="stats">📊 My listening</button>` : ''}
@@ -275,7 +279,7 @@ const ownList = () => V.coll === 'liked' || V.coll.startsWith('pl:'); /* lists t
 const curPL = () => V.coll.startsWith('pl:') ? PL.find(p => 'pl:' + p.id === V.coll) : null;
 /* every song in a list, ignoring search/filters (for "start a new playlist from...") */
 const collKeys = id => !id ? [] : id === 'start' ? STARTER.filter(k => BY[k]) : id === 'all' ? LIB.map(s => s.key) : id === 'liked' ? [...LOVED].filter(k => BY[k])
-  : id.startsWith('pl:') ? ((PL.find(p => 'pl:' + p.id === id) || {}).songs || []).slice() : LIB.filter(s => s.coll === id).map(s => s.key);
+  : id.startsWith('pl:') ? ((PL.find(p => 'pl:' + p.id === id) || {}).songs || []).slice() : inColl(id).map(s => s.key);
 function addKeys(p, keys) {
   let n = 0; const t = Date.now(); p.added = p.added || {};
   keys.forEach(k => { if (BY[k] && !p.songs.includes(k)) { p.songs.push(k); p.added[k] = t; n++; } });
@@ -312,7 +316,7 @@ function fillSelects() {
 function visible() {
   const pl = curPL();
   if (STATS && V.coll === 'stats') return STATS.ranked(k => !!BY[k]).map(x => BY[x.k]);
-  let L = pl ? pl.songs.map(k => BY[k]) : V.coll === 'start' ? STARTER.map(k => BY[k]).filter(Boolean) : V.coll === 'all' ? LIB.slice() : V.coll === 'liked' ? [...LOVED].map(k => BY[k]).filter(Boolean) : LIB.filter(s => s.coll === V.coll);
+  let L = pl ? pl.songs.map(k => BY[k]) : V.coll === 'start' ? STARTER.map(k => BY[k]).filter(Boolean) : V.coll === 'all' ? LIB.slice() : V.coll === 'liked' ? [...LOVED].map(k => BY[k]).filter(Boolean) : inColl(V.coll);
   if (!V.takes && !pl && V.coll !== 'encx' && V.coll !== 'v2x') L = L.filter(s => !s.spare);
   if (V.style) L = L.filter(s => s.styles.includes(V.style));
   if (V.singer) L = L.filter(s => nrm(s.singer).includes(nrm(V.singer)));
@@ -352,7 +356,7 @@ function renderHead() {
       <button class="btn solid small" id="sAdd" ${SEL.size ? '' : 'disabled'}>Add to playlist ▾</button>
       ${pl ? `<button class="btn ghost small" id="sRm" ${SEL.size ? '' : 'disabled'}>Remove from this playlist</button>` : ''}
       <button class="btn ghost small" id="sDone">Done</button>
-      <span class="selhint">Tap songs to pick them. You can switch to other lists and keep picking.</span></div>` : ''}${V.coll === 'es' ? esEggHTML() : ''}${V.coll === 'de' ? '<img class="album-art" src="img/deny-everything.jpg" alt="Deny Everything album cover">' : ''}${V.coll === 'rg' ? '<img class="album-art" src="img/ruined-for-good.jpg" alt="Ruined for Good album cover">' : ''}`;
+      <span class="selhint">Tap songs to pick them. You can switch to other lists and keep picking.</span></div>` : ''}${V.coll === 'es' ? esEggHTML() : ''}${V.coll === 'de' ? '<img class="album-art" src="img/deny-everything.jpg" alt="Deny Everything album cover">' : ''}${V.coll === 'rg' ? '<img class="album-art" src="img/ruined-for-good.jpg" alt="Ruined for Good album cover">' : ''}${V.coll === 'ptl' ? '<img class="album-art" src="img/play-it-a-little-louder.jpg" alt="Play It a Little Louder album cover">' : ''}`;
   $('#mPlay') && ($('#mPlay').onclick = () => playList(L.map(s => s.key), 0, false));
   $('#mQuiz') && ($('#mQuiz').onclick = () => window.SQ && SQ.open());
   $('#mShuf') && ($('#mShuf').onclick = () => playList(L.map(s => s.key), Math.floor(Math.random() * L.length), true));
