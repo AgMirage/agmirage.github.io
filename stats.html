@@ -719,7 +719,18 @@ document.addEventListener('change',function(e){if(e.target.classList.contains('i
    al: [plays, likes] per album; me: [plays, likes, followers]; rows = the history. All-time numbers only, so "since release" is
    worked out from the first saved row that has the song. */
 var SND=null,SNERR=false,SNS='all';
-async function loadSn(){try{var r=await fetch('https://raw.githubusercontent.com/AgMirage/agmirage.github.io/stats-data/suno.json?t='+Math.floor(Date.now()/60000));if(!r.ok)throw new Error(r.status);SND=await r.json();SNERR=false;}catch(e){SNERR=true;}}
+/* The accent paper's test takes are public only so its links play: kept out of the totals, tables, graphs and "new" glow here.
+   suno.json still saves their numbers. */
+var SNTEST='78317d41 bc995014 8abd8095 f42ace3c b091db29 3fac7273 62c37216 2dd29d20 5641c08b 752ef654 b06c7bc9 ba51159a 5174e86c d983d6f9 ae5bdf3a aec533e6 5123c66e 79970e9a 5c725096 313f27fa ceb69f6c ea217e14 f614451c fa1ddbd3 a16fa148 0496b874 28cc23b5 be3c25a5 e9305a9a c30ccacb 10f70039 14eb8c6e cde9cdfe b1ff520f 4f30aeb8 67910266 84878c19 6ad17afd f5305b14 8438a066 f20b5f41 7300544e e25f99aa 94c02804 755123fe 8198a779 faac65ba 0a49b4b0 ab2bed46 7e0d30e0 91a01eae 5dd94626 84b8b662 d7ead858 2c824f82 6609d477 8700d7f2 d60a7603 dba82573 0c17f0ce ffaa37fb 92f0f111 57a18fe4 802eec5e'.split(' ');
+function snClean(d){if(!d||!d.now)return d;
+  var isT=function(id){return SNTEST.indexOf(id.slice(0,8))>-1||/^Testing /.test((d.songs[id]||{}).t||'');};
+  var cut=function(o){var out={};Object.keys(o).forEach(function(id){if(!isT(id))out[id]=o[id];});return out;};
+  var less=function(m,all){var x=m.slice();Object.keys(all).forEach(function(id){if(isT(id)){x[0]-=all[id][0];x[1]-=all[id][1];}});return x;};
+  var t=Object.keys(d.now).filter(isT);
+  d.test={n:t.length,p:t.reduce(function(a,id){return a+d.now[id][0];},0),l:t.reduce(function(a,id){return a+d.now[id][1];},0)};
+  d.rows=d.rows.map(function(r){return {t:r.t,s:cut(r.s),a:r.a,m:less(r.m,r.s)};});
+  d.me=less(d.me,d.now);d.now=cut(d.now);return d;}
+async function loadSn(){try{var r=await fetch('https://raw.githubusercontent.com/AgMirage/agmirage.github.io/stats-data/suno.json?t='+Math.floor(Date.now()/60000));if(!r.ok)throw new Error(r.status);SND=snClean(await r.json());SNERR=false;}catch(e){SNERR=true;}}
 function snStart(id){var r=SND.rows.find(function(r){return r.s[id];});return r?{t:r.t,v:r.s[id]}:null;}
 function snPts(get){var out=[];SND.rows.forEach(function(r){var v=get(r);if(v==null)return;var l=out[out.length-1];out.push([r.t*1000,v,!!l&&v!==l[1]&&r.t*1000-l[0]>3*3600e3]);});return out;}
 function drawSn(){var el=document.getElementById('sn-body');if(!el)return;
@@ -743,6 +754,7 @@ function drawSn(){var el=document.getElementById('sn-body');if(!el)return;
   if(rest.length)tables+=table(rest,albums.length?'Not on an album':'Every song');
   el.innerHTML='<p class="note" style="margin-top:0">Saved '+ago(A.checked*1000)+(stale?'. <b style="color:var(--gold)">That\'s older than it should be, so the saver may be stuck.</b>':', new numbers every 30 min or so.')+' <a href="https://suno.com/@'+SUNO+'" target="_blank" rel="noopener">Open the profile</a></p>'+
    '<div class="tiles">'+[['song plays',0],['song likes',1],['followers',2]].map(function(x){var i=x[1];return tile(A.me[i]+delta('snme/'+i,A.me[i]),x[0],up(mine(i))+' since '+tLabel(start,true));}).join('')+tile(ids.length,'published songs')+'</div>'+tables+
+   (A.test&&A.test.n?'<details class="note"><summary>Paper test clips (not counted above)</summary><p>'+A.test.n+' public, '+A.test.p+' plays, '+A.test.l+' likes between them.</p></details>':'')+
    '<p class="note">Suno shows only all-time totals, so this page saves them and works out the changes. The starting line is '+tLabel(start,true)+', when Ruined for Good went out: plays and likes from before that are in the totals, and Suno doesn\'t say whose they are. It looks like it counts your own listening too, so new plays can still be yours. Suno shows no finishes and no listener numbers.</p>'+
    '<div class="grp"><h2>Over time</h2><div class="gctl"><label class="sub" for="sn-pick">Song </label><select id="sn-pick"><option value="all">All songs</option>'+ids.map(function(id){return '<option value="'+esc(id)+'"'+(id===SNS?' selected':'')+'>'+esc(A.songs[id].t)+'</option>';}).join('')+'</select>'+chips('range',RANGES.map(function(r){return r[0]==='all'?['all','Since tracking started']:r;}),GR.range)+'</div><div class="gsmall"><div class="gsm"><div class="gsh">Plays</div><div class="gbox" id="sn-g0"></div></div><div class="gsm"><div class="gsh">Likes</div><div class="gbox" id="sn-g1"></div></div></div>'+
    '<div class="gsm"><div class="gsh">New plays per song since saving started (the top 8)</div><div class="gleg" id="sn-leg"></div><div class="gbox" id="sn-g2"></div></div></div>';
