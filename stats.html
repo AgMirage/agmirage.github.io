@@ -143,7 +143,7 @@ tbody tr.gh td{background:var(--ink);color:var(--gold);font-size:12px;font-weigh
 <main id="main"></main></div>
 <script>
 /* Marks this browser as the owner's on EVERY site (all share agmirage.github.io), so her own visits never count. */
-['hubOwner','encOwner','czOwner','esOwner','igOwner','sgOwner','ewOwner','wtOwner','m17Owner','izOwner'].forEach(function(k){try{localStorage.setItem(k,'1');}catch(e){}});
+['hubOwner','encOwner','czOwner','esOwner','igOwner','sgOwner','ewOwner','wtOwner','m17Owner','izOwner','gobOwner'].forEach(function(k){try{localStorage.setItem(k,'1');}catch(e){}});
 
 var AB='https://abacus.jasoncameron.dev/get/';
 var OOC='https://api.ooc.ai/ooc-api/stories/';
@@ -204,6 +204,13 @@ var S=[
          ['Which legend quiz',[['q-start','Started'],['q-saint','Saint'],['q-witch','Witch'],['q-duke','Duke'],['q-sword','Sword'],['q-zero','Zero'],['q-pilot','Pilot'],['q-bride','Bride'],['q-star','Star'],['q-share','Shared']]],
          ['Easter eggs',[['egg-exam','Exam code (5+)'],['egg-exam8','Exam code (8+)'],['egg-exam10','Exam code (10/10)'],['egg-songs','Songs code (5 songs + the sea)'],['egg-songs-all','Songs code (every song)'],['egg-copy','Copied a code']]],
          ['Secret page + egg animations',[['sp-open','Secret page opened (all opens)'],['sp-open-u','Secret page: different people who opened it'],['sp-return','Came back to the secret page on another day'],['sp-ok','Unlocked with the passcode (all)'],['sp-ok-u','Different people who unlocked it'],['sp-try','Wrong passcode tries (all)'],['sp-try-u','Different people who tried a wrong passcode'],['a-vault','Secret page clip plays'],['a-exam5','Exam 5+ clip plays'],['a-exam8','Exam 8+ clip plays'],['a-exam10','Exam 10/10 clip plays'],['a-songs','Songs clip plays'],['a-songsall','All songs clip plays']]]]},
+ {id:'goblin',iz:true,t:'The Goblin Method',site:'/goblin-method/',ns:'goblin-method-paper',since:'Jan 1, 2027',
+  tabs:[['home','Home'],['listen','Listen'],['how','How to'],['found','Findings'],['paper','Paper']],
+  extra:[['Totals',[['plays','All plays'],['dl-pdf','PDF downloads']]],
+   ['Plays: whole songs',[['p-song-dont-love-me-back','Don\'t Love Me Back (goblin)'],['p-orig-dont-love-me-back','Don\'t Love Me Back (original)'],['p-song-hate-that-i-want-you','Hate That I Want You (goblin)'],['p-orig-hate-that-i-want-you','Hate That I Want You (original)'],['p-song-everybody-but-me','Everybody But Me (goblin)'],['p-orig-everybody-but-me','Everybody But Me (original)']]],
+   ['Plays: test clips',[['p-greek-goblin','Greek, goblin'],['p-greek-normal','Greek, normal'],['p-irish-goblin','Irish, goblin'],['p-irish-normal','Irish, normal'],['p-german-goblin','German, goblin'],['p-german-normal','German, normal'],['p-polish-goblin','Polish, goblin'],['p-greek-male-goblin','Greek male, goblin'],['p-second-song-goblin','Greek second song, goblin']]],
+   ['Finished: whole songs',[['f-song-dont-love-me-back','Don\'t Love Me Back (goblin)'],['f-orig-dont-love-me-back','Don\'t Love Me Back (original)'],['f-song-hate-that-i-want-you','Hate That I Want You (goblin)'],['f-orig-hate-that-i-want-you','Hate That I Want You (original)'],['f-song-everybody-but-me','Everybody But Me (goblin)'],['f-orig-everybody-but-me','Everybody But Me (original)']]],
+   ['Finished: test clips',[['f-greek-goblin','Greek, goblin'],['f-greek-normal','Greek, normal'],['f-irish-goblin','Irish, goblin'],['f-irish-normal','Irish, normal'],['f-german-goblin','German, goblin'],['f-german-normal','German, normal'],['f-polish-goblin','Polish, goblin'],['f-greek-male-goblin','Greek male, goblin'],['f-second-song-goblin','Greek second song, goblin']]]]},
  {id:'iz-hub',iz:true,t:'IsekaiZero hub (M17)',site:'/iz/',ns:'agmirage-izhub',since:'Dec 19, 2026',
   tabs:[['home','Home'],['stories','Story'],['music','Music'],['codes','Secret codes'],['about','About']],
   extra:[['Clicks',[['play','Play on IsekaiZero'],['to-site','Opened the F Rank story site'],['plays','Song plays started'],['code-ok','Secret codes unlocked']]],
@@ -799,7 +806,7 @@ function graphBlock(id){return '<div class="grp"><h2>Over time</h2><div class="g
 var nav=document.getElementById('nav'),main=document.getElementById('main');
 var TABS=[['all','All sites']].concat([['hub','My hub'],['chars','Character titles'],['iz-story','Story on IsekaiZero'],['iz-songs','Songs on IsekaiZero'],['suno','Songs on Suno']]).concat(S.map(function(s){return [s.id,s.t];}));
 /* Stories grouped by series in the side list and the All stories table (the owner, Dec 16). A story missing here lands in "Other stories". */
-var GROUPS=[['Overview',['all','hub','chars']],['Class Zero',['misfits','unsealed']],['Music academies',['encore','encore-v2','idol-gate']],['The Stars',['stars-going-out','thousand-years']],['Standalones',['eighth-sin','eight-worlds','watched-them-die']],['IsekaiZero',['iz-story','iz-songs','eight-worlds-m17','iz-hub']],['Suno',['suno']]];
+var GROUPS=[['Overview',['all','hub','chars']],['Class Zero',['misfits','unsealed']],['Music academies',['encore','encore-v2','idol-gate']],['The Stars',['stars-going-out','thousand-years']],['Standalones',['eighth-sin','eight-worlds','watched-them-die']],['IsekaiZero',['iz-story','iz-songs','eight-worlds-m17','iz-hub']],['Suno',['suno']],['Research',['goblin']]];
 (function(){var seen={};GROUPS.forEach(function(g){g[1].forEach(function(id){seen[id]=1;});});var rest=TABS.filter(function(t){return !seen[t[0]];}).map(function(t){return t[0];});if(rest.length)GROUPS.push(['Other stories',rest]);})();
 var TNAME={};TABS.forEach(function(t){TNAME[t[0]]=t[1];});
 function shortName(id,g){var n=TNAME[id]||id;return g==='Class Zero'?n.replace(/^Class Zero:\s*/,''):n;}
